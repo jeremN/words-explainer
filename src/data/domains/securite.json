@@ -1,0 +1,35 @@
+{
+  "id": "securite",
+  "titre": "Sécurité et conformité",
+  "resume": "Qui peut faire quoi, et ce qu'on doit pouvoir prouver.",
+  "termes": [
+    {
+      "terme": "Authn vs authz",
+      "fr": "authentification et autorisation",
+      "definition": "L'authentification établit qui tu es. L'autorisation décide ce que tu as le droit de faire. Une erreur 401 signale un échec de la première, une 403 de la seconde.",
+      "vuDans": "OpenID Connect pour l'authentification ; les rôles (RBAC) et Zanzibar de Google pour l'autorisation.",
+      "aDemander": "« Sépare les deux : un middleware d'authentification, puis une vérification de droits par ressource. »"
+    },
+    {
+      "terme": "Audit log",
+      "fr": "journal d'audit",
+      "definition": "Journal en ajout seul qui consigne qui a fait quoi, quand et sur quoi, pour pouvoir le prouver après coup. Il se distingue des journaux de débogage, que l'on peut purger.",
+      "vuDans": "AWS CloudTrail ; le journal d'audit de GitHub ; attendu comme preuve lors d'un audit SOC 2.",
+      "aDemander": "« Ajoute un journal d'audit immuable : acteur, action, cible, horodatage, pour chaque opération d'administration. »"
+    },
+    {
+      "terme": "PII/secret redaction",
+      "fr": "masquage des données personnelles et des secrets",
+      "definition": "Retirer ou masquer les données personnelles et les secrets (clés, jetons) avant qu'ils n'atteignent les journaux, les traces, un prompt ou un tiers.",
+      "vuDans": "gitleaks et TruffleHog pour détecter les secrets dans le code ; Microsoft Presidio pour repérer et masquer les données personnelles.",
+      "aDemander": "« Ajoute un filtre qui masque e-mails, jetons et numéros de carte avant l'écriture des journaux. »"
+    },
+    {
+      "terme": "NSA CNSA Suite 2.0",
+      "fr": "suite d'algorithmes CNSA 2.0",
+      "definition": "La liste d'algorithmes cryptographiques que la NSA impose aux systèmes de sécurité nationale américains, publiée en 2022, mise à jour en 2024 avec les noms définitifs des algorithmes, et choisie pour résister à un ordinateur quantique. L'usage exclusif est exigé entre 2030 et 2033 selon les catégories d'équipement.",
+      "vuDans": "ML-KEM-1024 pour l'échange de clés, ML-DSA-87 pour les signatures, AES-256, SHA-384 ou SHA-512, LMS et XMSS pour signer logiciels et firmwares.",
+      "aDemander": "« Inventorie notre cryptographie et signale ce qui sort de CNSA 2.0 (RSA, ECDH, ECDSA). »"
+    }
+  ]
+}

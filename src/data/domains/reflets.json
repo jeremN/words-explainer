@@ -1,0 +1,43 @@
+{
+  "id": "reflets",
+  "titre": "Reflets",
+  "resume": "Plusieurs techniques, chacune avec ses trous, que l'on enchaîne.",
+  "termes": [
+    {
+      "terme": "Screen-space reflections (SSR)",
+      "definition": "Chercher le reflet dans l'image déjà rendue, en avançant le long du rayon dans le tampon de profondeur. Tout ce qui est hors de l'écran ne peut pas se refléter.",
+      "vuDans": "Proposé dans tous les moteurs depuis Crysis 2.",
+      "aDemander": "« Que montre le reflet quand l'objet reflété sort du cadre ? »"
+    },
+    {
+      "terme": "Ray-traced reflections",
+      "definition": "Lancer un vrai rayon dans la scène pour chaque reflet. Les objets hors champ ou cachés se reflètent correctement.",
+      "vuDans": "Battlefield V, premier grand jeu à les proposer.",
+      "aDemander": "« Reflets par lancer de rayons sur les surfaces lisses seulement. »"
+    },
+    {
+      "terme": "Planar reflections",
+      "definition": "Rendre la scène une seconde fois, vue en miroir, pour une surface plane. Exact, mais coûteux et limité à un plan.",
+      "vuDans": "Les miroirs et les sols d'eau calmes.",
+      "aDemander": "« Reflet planaire pour ce miroir, avec résolution réduite et liste d'objets limitée. »"
+    },
+    {
+      "terme": "Reflection probes / box projection",
+      "definition": "Une image panoramique capturée en un point sert de reflet. La projection en boîte la corrige pour qu'elle colle aux murs d'une pièce.",
+      "vuDans": "La correction de parallaxe décrite par Sébastien Lagarde (2012).",
+      "aDemander": "« Active la projection en boîte et ajuste le volume à la pièce. »"
+    },
+    {
+      "terme": "Glossy reflections",
+      "definition": "Les reflets flous des surfaces rugueuses. Ils demandent plusieurs rayons par pixel ou un débruitage.",
+      "vuDans": "Un sol en béton ciré ; du métal brossé.",
+      "aDemander": "« Jusqu'à quelle rugosité traçons-nous des rayons avant de passer aux sondes ? »"
+    },
+    {
+      "terme": "Hybrid reflections (screen-space + ray traced + probe fallback)",
+      "definition": "Une chaîne de repli : on cherche d'abord dans l'image, puis par un rayon si la recherche échoue, puis dans une sonde en dernier recours.",
+      "vuDans": "L'approche de la plupart des moteurs récents.",
+      "aDemander": "« Affiche en fausses couleurs quelle technique a servi pour chaque pixel. »"
+    }
+  ]
+}

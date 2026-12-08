@@ -4,24 +4,50 @@ Lexique dessiné de 358 termes d'expert, rangés en 28 domaines et quatre famill
 
 Pour chaque terme : son sens en une phrase, un système réel qui l'emploie, et ce qu'il permet de demander. Le format vient du skill `reframe` de pstack.
 
-## Lancer en local
+Site : https://jeremn.github.io/words-explainer/
 
-Le site est statique, sans dépendance ni étape de build. Ouvrir `index.html` dans un navigateur suffit, ou :
+## Développer
+
+Le site est construit avec [Astro](https://astro.build) et ne dépend de rien d'autre. Il faut Node 22 ou plus récent.
 
 ```sh
-python3 -m http.server
+npm install
+npm run dev      # serveur local avec rechargement
+npm run build    # génère le site statique dans dist/
+npm run preview  # sert dist/ pour vérifier le résultat
 ```
+
+## Déploiement
+
+Chaque push sur `main` lance `.github/workflows/deploy.yml`, qui construit le site et le publie sur GitHub Pages. Dans les réglages du dépôt, la source de Pages doit être « GitHub Actions ».
+
+L'adresse et le sous-dossier sont déclarés dans `astro.config.mjs` (`site` et `base`) ; il faut les changer si le dépôt est renommé ou si le site passe sur un domaine à lui.
 
 ## Organisation
 
-- `index.html` : structure et styles.
-- `app.js` : navigation par hash, recherche, galerie des planches, clavier.
-- `data/*.js` : les termes, un fichier par groupe de domaines.
-- `figs-base.js`, `figs-plus.js` : les schémas, en SVG écrit à la main.
+- `src/data/domains/*.json` : les termes, un fichier par domaine.
+- `src/data/families.js` : les quatre familles et l'ordre des domaines.
+- `src/figures/` : les schémas, en SVG écrit à la main (`base.js` contient aussi les aides de dessin).
+- `src/lib/lex.js` : assemble domaines, termes et planches au moment du build.
+- `src/pages/` : l'accueil, une page par domaine (`[domaine].astro`), la galerie des planches, l'index de recherche (`search.json.js`) et les fragments de planche chargés par l'accueil.
+- `src/layouts/Layout.astro` : l'habillage commun, la recherche et les raccourcis clavier.
+- `src/styles/global.css` : tous les styles.
 
 ## Ajouter un terme
 
-Dans le fichier `data/` du domaine, ajouter une ligne `[terme, définition, vu dans, à demander]` (ou avec la traduction française en deuxième position). Pour lui donner un schéma, ajouter une entrée du même nom dans `figs-plus.js`.
+Dans le fichier JSON du domaine, ajouter un objet à `termes` :
+
+```json
+{
+  "terme": "Coyote time",
+  "fr": "temps du coyote",
+  "definition": "…",
+  "vuDans": "…",
+  "aDemander": "« … »"
+}
+```
+
+`fr` et `vuDans` sont facultatifs. Pour donner un schéma au terme, ajouter dans `src/figures/index.js` une entrée dont la clé est son nom en minuscules.
 
 ## Fiabilité
 

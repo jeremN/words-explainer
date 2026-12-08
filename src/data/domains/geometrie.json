@@ -1,0 +1,67 @@
+{
+  "id": "geometrie",
+  "titre": "Géométrie et détail",
+  "resume": "Les formes, leurs contours et ce qui les anime.",
+  "termes": [
+    {
+      "terme": "Virtualized geometry / meshlets",
+      "definition": "Les modèles sont découpés en petits paquets de triangles, organisés en une hiérarchie de niveaux de détail. Le moteur ne charge et ne dessine que ceux dont l'écran a besoin.",
+      "vuDans": "Nanite dans Unreal Engine 5 (Karis, SIGGRAPH 2021).",
+      "aDemander": "« Quels modèles gagnent à passer en géométrie virtualisée, et lesquels non ? »"
+    },
+    {
+      "terme": "Mesh shaders",
+      "definition": "Une étape programmable du GPU qui traite la géométrie par petits paquets et peut les éliminer avant de les dessiner.",
+      "vuDans": "DirectX 12 Ultimate ; Alan Wake 2.",
+      "aDemander": "« Élimine les meshlets invisibles dans un task shader avant le mesh shader. »"
+    },
+    {
+      "terme": "Alpha to coverage",
+      "definition": "Convertir la transparence d'un pixel en nombre d'échantillons MSAA couverts. Les bords du feuillage sont adoucis sans avoir à trier.",
+      "vuDans": "Les feuilles et les grillages rendus en MSAA.",
+      "aDemander": "« Active l'alpha to coverage sur le feuillage. »"
+    },
+    {
+      "terme": "Alpha testing vs alpha blending",
+      "definition": "Le test alpha garde ou rejette chaque pixel : bords durs, mais pas de tri. Le mélange alpha donne une vraie transparence, mais exige de dessiner du fond vers l'avant.",
+      "vuDans": "Feuillage et grillages en test ; verre et fumée en mélange.",
+      "aDemander": "« Quels matériaux en mélange alpha pourraient passer en test alpha ? »"
+    },
+    {
+      "terme": "Order-independent transparency",
+      "definition": "Des techniques qui donnent une transparence correcte sans trier les objets.",
+      "vuDans": "Le weighted blended OIT de McGuire et Bavoil (2013).",
+      "aDemander": "« Les particules se trient mal entre elles : essaie une transparence indépendante de l'ordre. »"
+    },
+    {
+      "terme": "Hair and fur strands",
+      "definition": "Représenter cheveux et poils par de vrais brins simulés et éclairés un par un, au lieu de plaques texturées.",
+      "vuDans": "TressFX ; les Grooms d'Unreal ; le modèle d'éclairage de Marschner (2003).",
+      "aDemander": "« Brins pour le héros en gros plan, plaques pour les personnages lointains. »"
+    },
+    {
+      "terme": "Cloth simulation",
+      "definition": "Simuler un tissu comme un réseau de points reliés par des contraintes de longueur, soumis à la gravité, au vent et aux collisions.",
+      "vuDans": "La Position Based Dynamics de Müller et al.",
+      "aDemander": "« Simule la cape avec des capsules de collision sur le corps. »"
+    },
+    {
+      "terme": "Skinning / blend shapes",
+      "definition": "Le skinning déforme un modèle en attachant chaque point à des os. Les blend shapes mélangent des formes sculptées, surtout pour les visages.",
+      "vuDans": "Le linear blend skinning et son défaut « papier de bonbon » aux torsions.",
+      "aDemander": "« Corrige l'écrasement du coude par un os correctif ou une forme corrective. »"
+    },
+    {
+      "terme": "Silhouette detail",
+      "definition": "Le contour d'un objet trahit sa pauvreté en triangles, quoi que fassent les textures de relief.",
+      "vuDans": "Un rocher au contour anguleux malgré une belle normal map.",
+      "aDemander": "« Mets les triangles là où le contour se voit, pas sur les faces planes. »"
+    },
+    {
+      "terme": "Bevelled edges / edge wear",
+      "definition": "Dans le réel, aucune arête n'est parfaitement vive. Un petit chanfrein accroche la lumière, et l'usure s'y concentre.",
+      "vuDans": "Les chanfreins à normales pondérées.",
+      "aDemander": "« Ajoute un chanfrein de 2 mm aux arêtes vives et de l'usure dessus. »"
+    }
+  ]
+}

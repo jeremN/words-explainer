@@ -1,0 +1,26 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Plate from "../components/Plate.astro";
+import { FAMILIES, PLATES } from "../lib/lex.js";
+---
+<Layout title="Planches" description={`Les ${PLATES.length} schémas du lexique : les mécanismes qui se comprennent mieux en dessin qu'en phrase.`} label="Planches">
+  <header class="view-head">
+    <p class="kicker">Galerie<span class="dot"></span>{PLATES.length} schémas</p>
+    <h1>Planches</h1>
+    <p class="lead">Les mécanismes qui se comprennent mieux en dessin qu'en phrase. Chaque planche renvoie à sa définition.</p>
+    <div class="filters seg" role="group" aria-label="Filtrer par famille">
+      <button type="button" data-f="" aria-pressed="true">Toutes</button>
+      {FAMILIES.map((f) => <button type="button" data-f={f.name} aria-pressed="false">{f.name}</button>)}
+    </div>
+  </header>
+  <div class="gallery">{PLATES.map((p) => <Plate plate={p} anchor />)}</div>
+</Layout>
+
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>(".filters button")];
+  const plates = [...document.querySelectorAll<HTMLElement>(".gallery .plate")];
+  buttons.forEach((b) => b.addEventListener("click", () => {
+    buttons.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+    plates.forEach((p) => { p.hidden = !!b.dataset.f && p.dataset.fam !== b.dataset.f; });
+  }));
+</script>

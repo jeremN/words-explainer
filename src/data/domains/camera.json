@@ -1,0 +1,91 @@
+{
+  "id": "camera",
+  "titre": "Caméra",
+  "resume": "Ce que l'objectif et le capteur ajoutent à l'image.",
+  "termes": [
+    {
+      "terme": "Tone mapping (ACES / AgX)",
+      "definition": "Ramener les intensités très étendues de la scène dans ce qu'un écran peut afficher, avec une transition douce vers le blanc. ACES et AgX sont deux courbes répandues.",
+      "vuDans": "ACES vient du cinéma ; AgX est le réglage par défaut de Blender 4.",
+      "aDemander": "« Compare ACES et AgX sur des lumières très saturées : laquelle garde la teinte ? »"
+    },
+    {
+      "terme": "Exposure / eye adaptation",
+      "definition": "Régler la luminosité globale de l'image, comme l'œil qui s'habitue en passant d'un tunnel au plein jour.",
+      "vuDans": "L'exposition automatique par histogramme des moteurs.",
+      "aDemander": "« Exposition automatique bornée, avec une adaptation plus lente vers le sombre. »"
+    },
+    {
+      "terme": "Colour grading / LUT",
+      "definition": "Donner son ambiance à l'image en modifiant couleurs et contrastes. Une LUT est une table qui fait correspondre chaque couleur d'entrée à une couleur de sortie.",
+      "vuDans": "L'étalonnage de cinéma ; les LUT 3D.",
+      "aDemander": "« Applique une LUT par zone du jeu, avec fondu entre deux zones. »"
+    },
+    {
+      "terme": "White balance",
+      "definition": "Compenser la teinte de l'éclairage pour qu'un objet blanc paraisse blanc, ou la conserver exprès pour l'ambiance.",
+      "vuDans": "La température de couleur en kelvins : 6500 K pour la lumière du jour.",
+      "aDemander": "« Règle la balance des blancs à 5500 K en extérieur et laisse l'intérieur chaud. »"
+    },
+    {
+      "terme": "Physical camera (aperture, shutter, ISO)",
+      "definition": "Piloter la caméra virtuelle avec les trois réglages d'un appareil photo : ouverture, temps de pose, sensibilité.",
+      "vuDans": "Les caméras physiques d'Unreal et d'Unity HDRP.",
+      "aDemander": "« Fixe ouverture, vitesse et ISO, et déduis-en exposition, flou de profondeur et flou de mouvement. »"
+    },
+    {
+      "terme": "Depth of field / bokeh",
+      "definition": "Seule une plage de distances est nette. Le bokeh désigne la forme que prennent les points lumineux hors mise au point.",
+      "vuDans": "Le cercle de confusion en optique.",
+      "aDemander": "« Profondeur de champ déduite de l'ouverture, avec bokeh en disque. »"
+    },
+    {
+      "terme": "Motion blur",
+      "definition": "Le flou laissé par ce qui bouge pendant le temps de pose. Bien dosé, il lisse le mouvement à faible framerate.",
+      "vuDans": "Le flou par objet à partir des vecteurs de mouvement (McGuire et al., 2012).",
+      "aDemander": "« Flou de mouvement par objet, réglable et désactivable dans les options. »"
+    },
+    {
+      "terme": "Bloom / glare",
+      "definition": "Le halo qui déborde autour des zones très lumineuses, comme dans un vrai objectif ou dans l'œil.",
+      "vuDans": "La méthode de Call of Duty: Advanced Warfare (Jimenez, 2014).",
+      "aDemander": "« Bloom sans seuil, proportionnel à l'intensité, discret. »"
+    },
+    {
+      "terme": "Lens flare",
+      "definition": "Les taches et anneaux produits par les reflets de la lumière entre les lentilles de l'objectif.",
+      "vuDans": "Les reflets horizontaux des objectifs anamorphiques au cinéma.",
+      "aDemander": "« Ajoute un flare léger, uniquement quand le soleil est visible. »"
+    },
+    {
+      "terme": "Chromatic aberration",
+      "definition": "Des franges colorées sur les bords de l'image, parce que l'objectif ne dévie pas toutes les couleurs de la même façon.",
+      "vuDans": "Un défaut d'optique, souvent surdosé dans les jeux.",
+      "aDemander": "« Aberration chromatique limitée aux coins, avec option pour la couper. »"
+    },
+    {
+      "terme": "Vignetting",
+      "definition": "L'assombrissement des coins de l'image.",
+      "vuDans": "Un effet naturel des objectifs, plus fort à grande ouverture.",
+      "aDemander": "« Vignettage léger, lié à l'ouverture de la caméra. »"
+    },
+    {
+      "terme": "Film grain / sensor noise",
+      "definition": "Un bruit fin ajouté à l'image. Il donne de la matière et masque les bandes dans les dégradés.",
+      "vuDans": "Le grain de pellicule ; le bruit d'un capteur en basse lumière.",
+      "aDemander": "« Grain plus fort dans les ombres, renouvelé à chaque frame. »"
+    },
+    {
+      "terme": "Lens distortion",
+      "definition": "La déformation des lignes droites par l'objectif : bombées vers l'extérieur (barillet) ou vers l'intérieur (coussinet).",
+      "vuDans": "Les grands-angles ; les objectifs fisheye.",
+      "aDemander": "« Légère distorsion en barillet sur la caméra de cinématique. »"
+    },
+    {
+      "terme": "Halation",
+      "definition": "Un halo rougeâtre autour des hautes lumières, propre à la pellicule : la lumière traverse le film, rebondit sur son support et l'impressionne à nouveau.",
+      "vuDans": "Les néons et phares dans les films tournés sur pellicule.",
+      "aDemander": "« Ajoute une halation rouge-orangé autour des sources vives. »"
+    }
+  ]
+}

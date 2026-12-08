@@ -1,0 +1,42 @@
+{
+  "id": "automates",
+  "titre": "Automates",
+  "resume": "Machines à états et jeux, la base du model checking.",
+  "termes": [
+    {
+      "terme": "Büchi automata",
+      "fr": "automates de Büchi",
+      "definition": "Automates qui lisent des mots infinis : un mot est accepté si un état acceptant est visité infiniment souvent. Ils décrivent des comportements qui ne s'arrêtent jamais.",
+      "vuDans": "SPIN traduit la négation d'une formule LTL en automate de Büchi et cherche un cycle acceptant.",
+      "aDemander": "« Traduis cette formule LTL en automate de Büchi et montre-moi le cycle qui la viole. »"
+    },
+    {
+      "terme": "Parity games",
+      "fr": "jeux de parité",
+      "definition": "Jeux infinis à deux joueurs sur un graphe dont chaque sommet porte un entier ; le gagnant dépend de la parité de la plus grande priorité vue infiniment souvent.",
+      "vuDans": "Équivalents au model checking du mu-calcul ; algorithme quasi polynomial de Calude et al. (2017) ; solveur Oink, synthèse avec Strix.",
+      "aDemander": "« Réduis ce problème de synthèse de contrôleur à un jeu de parité et résous-le. »"
+    },
+    {
+      "terme": "Modal mu-calculus",
+      "fr": "mu-calcul modal",
+      "definition": "Logique sur les systèmes à états, munie de plus petits et plus grands points fixes. Elle est assez expressive pour contenir LTL, CTL et CTL*.",
+      "vuDans": "Kozen (1983) ; langage de propriétés des outils mCRL2 et CADP.",
+      "aDemander": "« Exprime \"toujours possible de revenir à l'état initial\" en mu-calcul et vérifie-le. »"
+    },
+    {
+      "terme": "Myhill-Nerode equivalence",
+      "fr": "équivalence de Myhill-Nerode",
+      "definition": "Deux débuts de mot sont équivalents si aucune suite ne permet de les distinguer. Un langage est régulier quand il y a un nombre fini de classes, et ces classes sont les états de l'automate minimal.",
+      "vuDans": "La minimisation d'automates (Hopcroft) ; l'algorithme L* d'Angluin pour apprendre un automate par requêtes.",
+      "aDemander": "« Quels états de ma machine à états sont indistinguables et peuvent être fusionnés ? »"
+    },
+    {
+      "terme": "Stuttering simulation",
+      "fr": "simulation avec bégaiement",
+      "definition": "Une simulation où un système peut faire plusieurs pas internes invisibles (ou aucun) là où l'autre en fait un. Elle permet de comparer deux niveaux de détail différents.",
+      "vuDans": "Le raffinement en TLA de Lamport, invariant au bégaiement ; les diagrammes de simulation de CompCert.",
+      "aDemander": "« Montre que l'implémentation raffine la spec à bégaiement près, avec la fonction de correspondance. »"
+    }
+  ]
+}

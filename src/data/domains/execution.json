@@ -1,0 +1,56 @@
+{
+  "id": "execution",
+  "titre": "Exécution et plateformes",
+  "resume": "Où tourne le code, et ce qui le ralentit.",
+  "termes": [
+    {
+      "terme": "I/O bound vs compute bound",
+      "fr": "limité par les entrées-sorties ou par le calcul",
+      "definition": "Un programme limité par les entrées-sorties passe son temps à attendre le réseau ou le disque : l'asynchrone l'aide. Un programme limité par le calcul occupe le processeur : il lui faut plus de cœurs ou un meilleur algorithme.",
+      "vuDans": "La boucle d'événements de Node.js, à l'aise en I/O et bloquée par un calcul long ; le GIL de Python.",
+      "aDemander": "« Ce traitement est-il limité par l'I/O ou par le CPU ? Profile-le avant de choisir async ou workers. »"
+    },
+    {
+      "terme": "Batching db queries",
+      "fr": "regroupement des requêtes",
+      "definition": "Regrouper beaucoup de petites requêtes en une seule. Le cas classique à éviter est le N+1 : une requête pour la liste, puis une par élément.",
+      "vuDans": "DataLoader, créé chez Facebook pour GraphQL ; les options include et prefetch des ORM.",
+      "aDemander": "« Repère les requêtes N+1 de cette page et regroupe-les avec un DataLoader ou une jointure. »"
+    },
+    {
+      "terme": "Workflow orchestration",
+      "fr": "orchestration de workflows",
+      "definition": "Un moteur exécute un processus en plusieurs étapes, retient où il en est, relance ce qui échoue et reprend après un redémarrage.",
+      "vuDans": "Temporal, AWS Step Functions, Airflow, Inngest.",
+      "aDemander": "« Transforme cette suite d'appels en workflow durable : étapes idempotentes, reprises, compensation en cas d'échec. »"
+    },
+    {
+      "terme": "Cloudflare",
+      "fr": "Cloudflare",
+      "definition": "Un réseau mondial de serveurs placé devant ton site (cache, DNS, protection contre les attaques), devenu une plateforme pour exécuter du code au plus près des utilisateurs.",
+      "vuDans": "Workers pour le code, KV et R2 pour le stockage, D1 pour le SQL, Durable Objects pour l'état.",
+      "aDemander": "« Déploie cette API sur Workers avec D1, et dis-moi ce qui ne tourne pas dans ce runtime. »"
+    },
+    {
+      "terme": "Durable objects",
+      "fr": "Durable Objects",
+      "definition": "Sur Cloudflare, un objet doté d'une identité unique, d'un seul exemplaire actif dans le monde et de son propre stockage. Il s'exécute sur un seul fil, donc sans accès parallèle à son état. Deux requêtes peuvent tout de même s'entrelacer pendant une attente qui ne touche pas au stockage, un appel réseau par exemple.",
+      "vuDans": "Salons de discussion, documents collaboratifs, limiteurs de débit ; c'est une forme du modèle d'acteurs.",
+      "aDemander": "« Un Durable Object par salon : il garde les connexions WebSocket et l'état, sans base partagée. »"
+    },
+    {
+      "terme": "Effect-ts",
+      "fr": "Effect",
+      "definition": "Bibliothèque TypeScript où chaque calcul est une valeur de type Effect<Succès, Erreur, Dépendances>. Les erreurs possibles et les services requis se lisent dans le type.",
+      "vuDans": "Le projet Effect, inspiré de ZIO en Scala.",
+      "aDemander": "« Réécris ce service avec Effect : erreurs typées, reprises avec Schedule, dépendances fournies par des Layer. »"
+    },
+    {
+      "terme": "Gemini neon",
+      "fr": "Gemini et Neon",
+      "definition": "Lu ici comme deux produits distincts. Gemini est la famille de modèles d'IA de Google, accessible par API. Neon est un Postgres serverless qui sépare stockage et calcul, se met en veille à vide et permet de créer des branches de la base comme dans Git.",
+      "vuDans": "Une branche Neon par pull request pour tester une migration ; pgvector pour stocker des embeddings.",
+      "aDemander": "« Crée une branche Neon par PR, et stocke les embeddings produits par Gemini dans pgvector. »"
+    }
+  ]
+}

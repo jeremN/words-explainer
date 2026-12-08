@@ -1,0 +1,103 @@
+{
+  "id": "multijoueur",
+  "titre": "Multijoueur et réseau",
+  "resume": "Faire croire à chacun que le jeu répond tout de suite, malgré le délai.",
+  "termes": [
+    {
+      "terme": "Client-side prediction",
+      "definition": "Le client applique ses propres commandes immédiatement, sans attendre la confirmation du serveur.",
+      "vuDans": "QuakeWorld (1996) ; les articles de Gabriel Gambetta sur le multijoueur rapide.",
+      "aDemander": "« Applique les entrées localement et numérote-les pour la réconciliation. »"
+    },
+    {
+      "terme": "Server reconciliation",
+      "definition": "Quand l'état officiel du serveur arrive, le client repart de cet état et rejoue les commandes que le serveur n'a pas encore traitées.",
+      "vuDans": "Décrit pas à pas par Gabriel Gambetta.",
+      "aDemander": "« À chaque mise à jour serveur, rejoue les entrées non acquittées par-dessus. »"
+    },
+    {
+      "terme": "Rubber-banding (network)",
+      "definition": "Le personnage est ramené brutalement en arrière, comme tiré par un élastique, quand la prédiction du client et le serveur divergent trop.",
+      "vuDans": "Typique des connexions instables.",
+      "aDemander": "« Corrige les petits écarts en douceur sur quelques frames au lieu de téléporter. »"
+    },
+    {
+      "terme": "Entity interpolation",
+      "definition": "Les autres joueurs sont affichés légèrement dans le passé, en glissant entre deux positions reçues. Le mouvement est fluide, au prix d'un petit retard.",
+      "vuDans": "Le moteur Source et son délai d'interpolation.",
+      "aDemander": "« Affiche les entités distantes 100 ms dans le passé, interpolées entre deux snapshots. »"
+    },
+    {
+      "terme": "Extrapolation / dead reckoning",
+      "definition": "Prolonger la trajectoire d'un objet à partir de sa dernière position et de sa vitesse connues, en attendant des nouvelles.",
+      "vuDans": "Les simulateurs militaires (protocole DIS) ; les jeux de course.",
+      "aDemander": "« Extrapole au plus 250 ms, puis fige l'entité. »"
+    },
+    {
+      "terme": "Lag compensation / rewind",
+      "definition": "Pour juger un tir, le serveur remonte le monde à l'instant où le tireur a vu sa cible. Contrepartie : on peut mourir juste après s'être mis à couvert.",
+      "vuDans": "Le moteur de Half-Life et Counter-Strike, décrit par Yahn Bernier de Valve (2001), repris ensuite par le moteur Source.",
+      "aDemander": "« Garde 1 s d'historique des hitboxes et rembobine selon le ping du tireur, plafonné à 200 ms. »"
+    },
+    {
+      "terme": "Rollback netcode",
+      "definition": "Chaque client simule tout de suite en devinant les commandes adverses. Quand la vraie commande arrive, il revient en arrière et resimule jusqu'au présent.",
+      "vuDans": "GGPO de Tony Cannon ; les jeux de combat modernes.",
+      "aDemander": "« La simulation doit pouvoir sauvegarder, restaurer et rejouer 8 frames en moins d'une frame. »"
+    },
+    {
+      "terme": "Authoritative server",
+      "definition": "Le serveur seul décide de l'état du jeu. Les clients envoient des intentions, pas des résultats.",
+      "vuDans": "La base de presque tous les jeux compétitifs en ligne.",
+      "aDemander": "« Le client envoie \"je veux tirer\", jamais \"j'ai touché\". »"
+    },
+    {
+      "terme": "Tick rate",
+      "definition": "Le nombre de fois par seconde où le serveur fait avancer la simulation.",
+      "vuDans": "64 ticks dans le matchmaking officiel de CS:GO (128 sur FACEIT), 128 dans Valorant.",
+      "aDemander": "« Quel tick rate tient dans notre budget CPU et bande passante par joueur ? »"
+    },
+    {
+      "terme": "Snapshot compression / delta encoding",
+      "definition": "N'envoyer que ce qui a changé depuis le dernier état que le client a confirmé avoir reçu.",
+      "vuDans": "Le modèle réseau de Quake 3 ; l'article « Snapshot Compression » de Glenn Fiedler.",
+      "aDemander": "« Encode chaque snapshot en différence par rapport au dernier acquitté, positions quantifiées. »"
+    },
+    {
+      "terme": "Interest management / relevancy",
+      "definition": "N'envoyer à chaque joueur que les entités qui le concernent, selon la distance ou la visibilité.",
+      "vuDans": "La pertinence des acteurs dans Unreal ; le Replication Graph de Fortnite.",
+      "aDemander": "« Répartis les entités sur une grille et ne réplique que les cellules voisines du joueur. »"
+    },
+    {
+      "terme": "Jitter buffer",
+      "definition": "Une petite file d'attente qui lisse l'arrivée irrégulière des paquets, en échange d'un léger retard.",
+      "vuDans": "La voix sur IP ; WebRTC.",
+      "aDemander": "« Ajuste la taille du tampon à la gigue mesurée plutôt qu'à une valeur fixe. »"
+    },
+    {
+      "terme": "Clock synchronization",
+      "definition": "Estimer le décalage entre l'horloge du client et celle du serveur, pour que les deux parlent du même instant.",
+      "vuDans": "NTP ; l'algorithme de Cristian.",
+      "aDemander": "« Estime le décalage d'horloge par allers-retours répétés et filtre les mesures aberrantes. »"
+    },
+    {
+      "terme": "Input-to-photon latency",
+      "definition": "Le délai total entre l'appui sur un bouton et le changement d'un pixel à l'écran : périphérique, jeu, rendu, affichage.",
+      "vuDans": "Mesuré par les outils NVIDIA Reflex et LDAT.",
+      "aDemander": "« Mesure la latence de bout en bout et dis quelle étape pèse le plus. »"
+    },
+    {
+      "terme": "Bandwidth budget",
+      "definition": "Le débit maximal qu'on s'autorise par joueur, réparti entre les types de données.",
+      "vuDans": "Souvent quelques dizaines de kilobits par seconde et par client.",
+      "aDemander": "« Combien d'octets par tick et par joueur, et qui en consomme le plus ? »"
+    },
+    {
+      "terme": "Cheat resistance",
+      "definition": "Ne jamais croire le client : valider chaque action côté serveur et ne pas lui envoyer ce que le joueur ne doit pas voir.",
+      "vuDans": "Le « brouillard de guerre » de Valorant, qui n'envoie pas la position des ennemis cachés.",
+      "aDemander": "« Quelles données le client reçoit-il qu'un tricheur pourrait exploiter ? »"
+    }
+  ]
+}

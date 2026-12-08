@@ -1,0 +1,67 @@
+{
+  "id": "production",
+  "titre": "Production et qualité",
+  "resume": "Comparer, mesurer et retrouver ce qui a cassé.",
+  "termes": [
+    {
+      "terme": "Kill switches / feature flags",
+      "definition": "Un interrupteur à distance qui coupe une fonctionnalité en production sans publier de correctif.",
+      "vuDans": "Les réglages serveur des jeux en ligne.",
+      "aDemander": "« Chaque nouvelle fonctionnalité doit pouvoir être coupée à distance. »"
+    },
+    {
+      "terme": "A/B captures",
+      "definition": "Deux captures prises au même endroit, au même instant de jeu, avant et après un changement, pour les comparer en alternance.",
+      "vuDans": "Les positions de caméra enregistrées pour les comparaisons.",
+      "aDemander": "« Capture dix points de vue fixes avant et après ce changement. »"
+    },
+    {
+      "terme": "Blind review",
+      "definition": "Juger des images sans savoir laquelle est l'ancienne et laquelle la nouvelle. On évite de voir ce qu'on espère voir.",
+      "vuDans": "Les tests à l'aveugle en audio et en image.",
+      "aDemander": "« Présente les deux versions dans un ordre aléatoire, sans étiquette. »"
+    },
+    {
+      "terme": "Reference matching (photo targets)",
+      "definition": "Reproduire dans le moteur une photographie réelle, dans les mêmes conditions, et comparer côte à côte.",
+      "vuDans": "Les mires de couleur et les boules chromée et grise posées sur un tournage.",
+      "aDemander": "« Reconstitue cette photo dans le moteur et liste les écarts. »"
+    },
+    {
+      "terme": "Look development",
+      "definition": "La phase où l'on fixe l'apparence des matériaux et des personnages, en les observant sous plusieurs éclairages neutres.",
+      "vuDans": "Les scènes de lookdev avec éclairages de référence.",
+      "aDemander": "« Présente ce matériau sous trois éclairages neutres avec une mire de couleur. »"
+    },
+    {
+      "terme": "Telemetry / heatmaps",
+      "definition": "Collecter ce que font réellement les joueurs et le projeter sur la carte : où ils meurent, où ils se perdent, où ils ne vont jamais.",
+      "vuDans": "Les cartes de chaleur de Bungie pour Halo 3.",
+      "aDemander": "« Enregistre position et cause de chaque mort et affiche une carte de chaleur par niveau. »"
+    },
+    {
+      "terme": "Playtesting",
+      "definition": "Observer de vraies personnes jouer, sans les aider ni leur expliquer. Ce qu'elles font compte plus que ce qu'elles disent.",
+      "vuDans": "La pratique de Valve ; la méthode RITE des studios Microsoft.",
+      "aDemander": "« Prépare un protocole de test : tâches, points d'observation, questions de fin. »"
+    },
+    {
+      "terme": "Crash reporting",
+      "definition": "Collecter automatiquement l'état du programme à chaque plantage et regrouper les rapports identiques.",
+      "vuDans": "Sentry, Crashpad, BugSplat.",
+      "aDemander": "« Envoie un rapport à chaque crash, avec version et dernières actions. »"
+    },
+    {
+      "terme": "Bisecting regressions",
+      "definition": "Trouver le changement fautif par dichotomie : on teste la version du milieu, puis la moitié qui contient le défaut, et ainsi de suite.",
+      "vuDans": "La commande git bisect.",
+      "aDemander": "« Lance un git bisect automatisé avec ce test entre la dernière bonne version et la première mauvaise. »"
+    },
+    {
+      "terme": "Visual regression testing",
+      "definition": "Comparer automatiquement des captures à des images de référence et signaler tout écart visible.",
+      "vuDans": "Les comparaisons d'images en intégration continue ; l'outil FLIP de NVIDIA pour mesurer l'écart perçu.",
+      "aDemander": "« Capture les scènes de test à chaque build et bloque si l'écart dépasse le seuil. »"
+    }
+  ]
+}

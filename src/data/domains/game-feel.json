@@ -1,0 +1,232 @@
+{
+  "id": "game-feel",
+  "titre": "Game feel",
+  "resume": "Ce que la main ressent quand on tient la manette : tolérances, courbes, retours.",
+  "termes": [
+    {
+      "terme": "Coyote time",
+      "fr": "temps du coyote",
+      "definition": "Courte fenêtre (environ 100 ms) pendant laquelle le jeu accepte encore un saut alors que le personnage vient de quitter le bord de la plateforme. Le joueur croit avoir sauté à temps, le jeu lui donne raison.",
+      "vuDans": "Celeste, dont les développeurs ont détaillé ces tolérances ; le nom vient du coyote des cartoons qui reste suspendu au-dessus du vide.",
+      "aDemander": "« Ajoute 6 frames de coyote time sur le saut. »"
+    },
+    {
+      "terme": "Jump buffering",
+      "definition": "Si le joueur appuie sur saut juste avant de toucher le sol, le jeu retient l'appui et déclenche le saut à l'atterrissage.",
+      "vuDans": "Celeste ; la plupart des jeux de plateforme modernes.",
+      "aDemander": "« Mémorise l'appui sur saut pendant 8 frames et consomme-le à l'atterrissage. »"
+    },
+    {
+      "terme": "Input buffering",
+      "definition": "La version générale : toute commande saisie pendant qu'une action se termine est gardée en attente et exécutée dès que possible.",
+      "vuDans": "Les jeux de combat comme Street Fighter ; la file d'actions de Dark Souls.",
+      "aDemander": "« Ajoute un tampon d'entrées de 150 ms sur attaque, esquive et saut. »"
+    },
+    {
+      "terme": "Hitstop",
+      "fr": "arrêt à l'impact",
+      "definition": "Gel du jeu (ou des deux combattants) pendant quelques images au moment où un coup porte. La pause donne du poids au coup et laisse le temps de le lire.",
+      "vuDans": "Street Fighter, Super Smash Bros., Monster Hunter.",
+      "aDemander": "« Mets 4 frames de hitstop sur l'attaquant et la cible, proportionnel aux dégâts. »"
+    },
+    {
+      "terme": "Impact frame",
+      "fr": "image d'impact",
+      "definition": "Une ou deux images très contrastées, souvent en noir et blanc ou en couleurs inversées, insérées à l'instant exact d'un choc pour le faire claquer.",
+      "vuDans": "Les scènes d'action d'anime ; en jeu, le flash blanc d'un ennemi touché.",
+      "aDemander": "« Insère une impact frame d'une image, silhouette inversée, juste avant le hitstop. »"
+    },
+    {
+      "terme": "Screen shake / trauma",
+      "definition": "Secousse de caméra à l'impact. Dans le modèle « trauma », chaque choc ajoute à une jauge de 0 à 1 qui retombe avec le temps ; l'amplitude suit le carré de la jauge, multiplié par un bruit lisse.",
+      "vuDans": "La conférence GDC de Squirrel Eiserloh sur les caméras ; « The Art of Screenshake » de Vlambeer.",
+      "aDemander": "« Implémente le shake par trauma : bruit de Perlin, amplitude = trauma², option pour le réduire. »"
+    },
+    {
+      "terme": "Camera lead / look-ahead",
+      "definition": "La caméra se décale dans la direction du déplacement ou du regard pour montrer ce qui arrive plutôt que ce qu'on quitte.",
+      "vuDans": "Super Mario World ; la conférence « Scroll Back » d'Itay Keren sur les caméras 2D.",
+      "aDemander": "« Décale la caméra de 2 unités devant le joueur, avec transition douce au demi-tour. »"
+    },
+    {
+      "terme": "Camera damping / smoothing",
+      "definition": "La caméra rejoint sa cible progressivement, comme tirée par un ressort amorti, au lieu de lui coller à chaque image.",
+      "vuDans": "SmoothDamp et Cinemachine dans Unity.",
+      "aDemander": "« Amortis la caméra avec un ressort critique, indépendant du framerate. »"
+    },
+    {
+      "terme": "Acceleration curves",
+      "definition": "La courbe de la vitesse dans le temps quand on pousse le stick. Une montée instantanée donne un personnage nerveux, une montée lente un personnage lourd.",
+      "vuDans": "Le livre « Game Feel » de Steve Swink, qui décortique l'accélération de Super Mario Bros.",
+      "aDemander": "« Atteins la vitesse max en 6 frames au sol, 12 en l'air. »"
+    },
+    {
+      "terme": "Deceleration / friction curves",
+      "definition": "La courbe inverse : à quelle vitesse le personnage s'arrête quand on relâche. Une friction faible donne une sensation de glace.",
+      "vuDans": "Mario glisse avant de s'arrêter ; Mega Man s'arrête net.",
+      "aDemander": "« Arrêt en 3 frames au sol, friction divisée par quatre sur la glace. »"
+    },
+    {
+      "terme": "Air control",
+      "definition": "Le degré de contrôle horizontal pendant un saut. Fort, on corrige en l'air ; nul, le saut est engagé dès le départ.",
+      "vuDans": "Présent dans Super Mario Bros. ; quasi nul dans le premier Castlevania.",
+      "aDemander": "« Mets le contrôle aérien à 60 % de l'accélération au sol. »"
+    },
+    {
+      "terme": "Variable jump height",
+      "definition": "Un appui bref donne un petit saut, un appui maintenu un grand. En pratique, relâcher le bouton coupe la vitesse ascendante.",
+      "vuDans": "Super Mario Bros.",
+      "aDemander": "« Au relâchement du bouton, divise la vitesse verticale par deux si elle est encore positive. »"
+    },
+    {
+      "terme": "Apex hang / gravity modulation",
+      "definition": "La gravité est réduite près du sommet du saut, pour laisser le temps de viser l'atterrissage, puis augmentée à la descente pour éviter l'effet flottant.",
+      "vuDans": "Celeste réduit la gravité au sommet tant que le bouton est maintenu.",
+      "aDemander": "« Gravité × 0,5 quand la vitesse verticale est proche de zéro, × 1,5 à la descente. »"
+    },
+    {
+      "terme": "Fast fall",
+      "definition": "Appuyer vers le bas en l'air pour tomber plus vite. Le joueur choisit son rythme de chute.",
+      "vuDans": "Super Smash Bros. Melee ; Celeste.",
+      "aDemander": "« Bas maintenu en l'air : vitesse de chute max × 1,5. »"
+    },
+    {
+      "terme": "Corner correction",
+      "definition": "Quand la tête du personnage accroche un coin de plafond de quelques pixels, le jeu le décale sur le côté au lieu d'arrêter le saut.",
+      "vuDans": "Celeste.",
+      "aDemander": "« Si le saut heurte un coin de moins de 4 pixels, pousse le personnage latéralement. »"
+    },
+    {
+      "terme": "Ledge forgiveness",
+      "definition": "Si le personnage accroche le coin d'une plateforme à quelques pixels près, le jeu le hisse dessus au lieu de le bloquer.",
+      "vuDans": "Celeste, pour les dashs horizontaux qui accrochent un coin.",
+      "aDemander": "« Si les pieds arrivent à moins de 3 pixels sous le rebord, pose le personnage dessus. »"
+    },
+    {
+      "terme": "Step-up / step offset",
+      "definition": "Le personnage monte tout seul les petites marches et les bordures sans avoir à sauter.",
+      "vuDans": "Le paramètre Step Offset du CharacterController d'Unity ; la hauteur de marche fixée dans le code des moteurs Quake.",
+      "aDemander": "« Autorise la montée automatique des obstacles de moins de 30 cm. »"
+    },
+    {
+      "terme": "Slope handling",
+      "definition": "Les règles de comportement sur les pentes : rester collé au sol en descendant, garder une vitesse constante, glisser au-delà d'un certain angle.",
+      "vuDans": "Le paramètre Slope Limit des contrôleurs de personnage.",
+      "aDemander": "« Colle le personnage au sol en descente et fais-le glisser au-delà de 45°. »"
+    },
+    {
+      "terme": "Animation cancelling",
+      "definition": "Interrompre la fin d'une animation par une autre action. Sans cela, le personnage semble ne pas répondre.",
+      "vuDans": "Les annulations de Street Fighter II, à l'origine des combos.",
+      "aDemander": "« Autorise l'esquive à annuler la récupération d'une attaque à partir de la frame 12. »"
+    },
+    {
+      "terme": "Animation principles (anticipation, follow-through, overshoot)",
+      "definition": "L'anticipation et le follow-through font partie des douze principes de l'animation classique ; l'overshoot en découle. L'anticipation prépare le geste, le follow-through le prolonge après l'arrêt, l'overshoot dépasse la pose finale avant d'y revenir.",
+      "vuDans": "« The Illusion of Life » de Thomas et Johnston (Disney).",
+      "aDemander": "« Ajoute 3 frames d'anticipation et un overshoot de 10 % sur l'ouverture du menu. »"
+    },
+    {
+      "terme": "Squash and stretch",
+      "definition": "Déformer un objet en gardant son volume : écrasé à l'atterrissage, étiré en pleine vitesse. Le mouvement paraît vivant et élastique.",
+      "vuDans": "Le premier principe de Disney ; la démonstration « Juice it or lose it ».",
+      "aDemander": "« Étire le personnage de 20 % en hauteur au décollage, écrase-le à l'atterrissage. »"
+    },
+    {
+      "terme": "Easing curves",
+      "definition": "Les courbes qui règlent la vitesse d'une transition : départ doux (ease-in), arrivée douce (ease-out), ou les deux. Un mouvement linéaire paraît mécanique.",
+      "vuDans": "Les équations de Robert Penner ; cubic-bezier en CSS.",
+      "aDemander": "« Passe ces transitions en ease-out cubique sur 200 ms. »"
+    },
+    {
+      "terme": "Root motion",
+      "definition": "Le déplacement du personnage vient de l'animation elle-même, par son os racine, et non du code. Les pieds ne glissent plus, mais le contrôle est moins direct.",
+      "vuDans": "Les options Root Motion d'Unity et d'Unreal.",
+      "aDemander": "« Utilise le root motion pour les attaques, le déplacement par code pour la course. »"
+    },
+    {
+      "terme": "Motion matching",
+      "definition": "À chaque instant, le système cherche dans une grande base de captures de mouvement la pose qui correspond le mieux à la pose actuelle et à la trajectoire voulue.",
+      "vuDans": "For Honor (Simon Clavet, GDC 2016) ; The Last of Us Part II.",
+      "aDemander": "« Quelles caractéristiques de pose et de trajectoire comparer pour le motion matching ? »"
+    },
+    {
+      "terme": "Inverse kinematics (IK) / foot planting",
+      "definition": "Calculer les angles des articulations pour qu'une main ou un pied atteigne un point donné. Sert à poser les pieds sur un sol irrégulier.",
+      "vuDans": "L'IK à deux os ; l'algorithme FABRIK.",
+      "aDemander": "« Ajoute une IK des pieds par lancer de rayon, avec ajustement de la hauteur du bassin. »"
+    },
+    {
+      "terme": "Procedural animation",
+      "definition": "Une animation calculée par le code à l'exécution au lieu d'être dessinée à l'avance. Elle s'adapte à toutes les situations.",
+      "vuDans": "Rain World ; la conférence GDC de David Rosen sur Overgrowth.",
+      "aDemander": "« Anime les pattes de l'araignée de façon procédurale : chaque patte avance quand elle est trop loin de sa cible. »"
+    },
+    {
+      "terme": "Ragdoll / active ragdoll",
+      "definition": "Un corps articulé confié à la simulation physique. La version active ajoute des moteurs aux articulations pour qu'il tente de suivre une animation.",
+      "vuDans": "Euphoria dans GTA IV ; Gang Beasts ; Human Fall Flat.",
+      "aDemander": "« Passe en ragdoll actif à l'impact, puis reviens à l'animation en 0,5 s. »"
+    },
+    {
+      "terme": "Juice",
+      "definition": "Une abondance de retours pour la moindre action : particules, sons, secousses, rebonds. Le jeu répond plus qu'on ne lui demande.",
+      "vuDans": "« Juice it or lose it » de Jonasson et Purho (2012).",
+      "aDemander": "« Liste les cinq actions les plus fréquentes et ajoute trois retours à chacune. »"
+    },
+    {
+      "terme": "Feedback layering (sound + visual + haptic)",
+      "definition": "Superposer plusieurs canaux pour un même événement, synchronisés à l'image près. Chacun renforce les autres.",
+      "vuDans": "Un tir réussi : flash, son d'impact, recul de caméra, vibration.",
+      "aDemander": "« Pour chaque coup reçu : son, flash, shake et vibration déclenchés sur la même frame. »"
+    },
+    {
+      "terme": "Haptics / rumble",
+      "definition": "Les vibrations de la manette. Les moteurs récents rendent des textures fines, pas seulement un grondement.",
+      "vuDans": "Le HD Rumble de la Switch ; la DualSense de la PS5.",
+      "aDemander": "« Vibration courte et sèche pour l'impact, longue et sourde pour le moteur. »"
+    },
+    {
+      "terme": "Adaptive triggers",
+      "definition": "Des gâchettes dont la résistance change selon l'action : tension d'un arc, cran d'une détente.",
+      "vuDans": "La DualSense : Astro's Playroom, Returnal (gâchette gauche à mi-course pour viser, à fond pour le tir secondaire).",
+      "aDemander": "« Ajoute un point dur à mi-course de la gâchette droite pour le tir chargé. »"
+    },
+    {
+      "terme": "Aim assist / magnetism",
+      "definition": "Des aides discrètes à la visée au stick : le viseur ralentit près d'une cible, glisse légèrement vers elle, et les balles dévient un peu en sa faveur.",
+      "vuDans": "Halo, référence du genre sur console.",
+      "aDemander": "« Ajoute une friction de visée de 40 % dans un cône de 3° autour des cibles. »"
+    },
+    {
+      "terme": "Input dead zones / response curves",
+      "definition": "La zone morte ignore les petits mouvements du stick, qui ne revient jamais exactement au centre. La courbe de réponse transforme l'inclinaison en vitesse.",
+      "vuDans": "Les zones mortes radiales plutôt que par axe ; les réglages avancés des FPS console.",
+      "aDemander": "« Zone morte radiale de 12 %, puis courbe quadratique jusqu'au bord. »"
+    },
+    {
+      "terme": "Turn rate / sensitivity curves",
+      "definition": "La vitesse maximale de rotation de la caméra et la façon dont elle accélère quand le stick est poussé à fond.",
+      "vuDans": "Les réglages de visée avancés d'Apex Legends.",
+      "aDemander": "« Rotation de 180°/s, montant à 300°/s après 0,3 s de stick à fond. »"
+    },
+    {
+      "terme": "Readability / telegraphing",
+      "definition": "Annoncer une attaque par une pose, un son ou un éclat, assez tôt pour que le joueur puisse réagir. La difficulté devient juste.",
+      "vuDans": "Punch-Out!! ; les boss de Dark Souls.",
+      "aDemander": "« Chaque attaque ennemie doit avoir au moins 400 ms d'annonce visible et sonore. »"
+    },
+    {
+      "terme": "Weight / heft",
+      "definition": "L'impression de masse, obtenue par l'inertie, des temps d'anticipation plus longs, des sons graves et une caméra qui encaisse.",
+      "vuDans": "Les armes de Monster Hunter ; la hache de God of War (2018).",
+      "aDemander": "« Le marteau doit paraître lourd : anticipation longue, hitstop marqué, récupération lente. »"
+    },
+    {
+      "terme": "Momentum preservation",
+      "definition": "Conserver la vitesse acquise à travers les transitions : saut, glissade, course sur un mur. Le joueur est récompensé d'enchaîner.",
+      "vuDans": "Titanfall 2 ; le bunny hopping de Quake ; Sonic.",
+      "aDemander": "« Ne remets jamais la vitesse horizontale à zéro lors d'un saut ou d'une glissade. »"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+---
+import Figure from "./Figure.astro";
+import { pad } from "../lib/lex.js";
+const { term, index } = Astro.props;
+---
+<article class="term" id={term.slug}>
+  <h3>
+    <span class="no">{pad(index + 1)}</span>{term.terme}
+    {term.fr && <span class="fr">{term.fr}</span>}
+  </h3>
+  <div>
+    <p>{term.definition}</p>
+    <Figure terme={term.terme} />
+    <dl>
+      {term.vuDans && <div><dt>Vu dans</dt><dd>{term.vuDans}</dd></div>}
+      <div><dt>À demander</dt><dd class="ask">{term.aDemander}</dd></div>
+    </dl>
+  </div>
+</article>

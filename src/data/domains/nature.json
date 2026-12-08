@@ -1,0 +1,61 @@
+{
+  "id": "nature",
+  "titre": "Nature",
+  "resume": "Végétation et terrain, placés par des règles plutôt qu'à la main.",
+  "termes": [
+    {
+      "terme": "Foliage translucency",
+      "definition": "Les feuilles laissent passer une partie de la lumière. À contre-jour, la forêt s'illumine en vert clair.",
+      "vuDans": "Le modèle d'éclairage Two Sided Foliage d'Unreal.",
+      "aDemander": "« Ajoute la transmission aux feuilles pour le contre-jour. »"
+    },
+    {
+      "terme": "Wind animation (trunk, branch, leaf)",
+      "definition": "Trois mouvements superposés : le tronc se balance lentement, les branches ondulent, les feuilles frémissent vite.",
+      "vuDans": "Le modèle de vent de SpeedTree ; la végétation de Crysis, décrite dans GPU Gems 3, s'en tient à deux niveaux (plante entière, puis feuilles).",
+      "aDemander": "« Anime le vent sur trois niveaux, avec des rafales qui traversent la scène. »"
+    },
+    {
+      "terme": "Grass blades",
+      "definition": "Chaque brin d'herbe est une petite géométrie générée et animée sur le GPU, au lieu de touffes peintes sur des plaques.",
+      "vuDans": "Ghost of Tsushima (GDC 2021).",
+      "aDemander": "« Génère les brins par tuile, densité réduite avec la distance. »"
+    },
+    {
+      "terme": "Procedural scattering",
+      "definition": "Placer rochers, plantes et débris selon des règles (pente, altitude, proximité de l'eau) plutôt qu'un par un.",
+      "vuDans": "Le placement procédural sur GPU de Horizon Zero Dawn (GDC 2017) ; Houdini.",
+      "aDemander": "« Répartis les rochers selon la pente et l'altitude, jamais sur les chemins. »"
+    },
+    {
+      "terme": "Biome / ecotope rules",
+      "definition": "Décrire quel ensemble de plantes pousse où et dans quelles proportions, comme le ferait un écologue.",
+      "vuDans": "Les « écotopes » de Horizon Zero Dawn.",
+      "aDemander": "« Définis trois biomes avec leurs espèces, leurs densités et leurs zones de transition. »"
+    },
+    {
+      "terme": "Tree growth models (space colonization, L-systems)",
+      "definition": "Faire pousser des arbres par algorithme. Les L-systèmes appliquent des règles de réécriture ; la colonisation de l'espace fait croître les branches vers des points à atteindre.",
+      "vuDans": "Lindenmayer (1968) ; Runions et al. (2007).",
+      "aDemander": "« Génère dix variantes de chêne par colonisation de l'espace. »"
+    },
+    {
+      "terme": "Leaf litter",
+      "definition": "Feuilles mortes, brindilles et aiguilles au sol. Sans elles, un sous-bois paraît trop propre.",
+      "vuDans": "Des decals et de petits modèles dispersés au pied des arbres.",
+      "aDemander": "« Ajoute une litière au pied des arbres, plus dense sous la couronne. »"
+    },
+    {
+      "terme": "Terrain blending (objects into ground)",
+      "definition": "Fondre la base des rochers et des racines dans le sol, pour supprimer la ligne dure à l'intersection.",
+      "vuDans": "Les Runtime Virtual Textures d'Unreal.",
+      "aDemander": "« Fonds la base des rochers dans la texture du terrain sur 30 cm. »"
+    },
+    {
+      "terme": "Erosion / hydrology",
+      "definition": "Simuler l'eau qui ruisselle, creuse des ravines et dépose des sédiments, pour obtenir un relief crédible.",
+      "vuDans": "World Machine, Gaea, Houdini.",
+      "aDemander": "« Applique une érosion hydraulique et tire-en des masques d'écoulement pour les textures. »"
+    }
+  ]
+}

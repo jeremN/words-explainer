@@ -1,0 +1,73 @@
+{
+  "id": "ombres",
+  "titre": "Ombres et obscurité",
+  "resume": "Ce qui ancre les objets dans la scène.",
+  "termes": [
+    {
+      "terme": "Shadow maps",
+      "definition": "On rend la scène vue depuis la lumière en ne gardant que la profondeur. Un point est dans l'ombre s'il est plus loin de la lumière que ce que cette image a enregistré.",
+      "vuDans": "Lance Williams (1978).",
+      "aDemander": "« Quelle résolution de shadow map par mètre obtient-on à l'écran ? »"
+    },
+    {
+      "terme": "Cascaded shadow maps",
+      "definition": "Plusieurs shadow maps pour le soleil, une par tranche de distance : fine près de la caméra, grossière au loin.",
+      "vuDans": "La solution standard pour les ombres du soleil en extérieur.",
+      "aDemander": "« Quatre cascades, répartition logarithmique, fondu entre cascades. »"
+    },
+    {
+      "terme": "Virtual shadow maps",
+      "definition": "Une shadow map de résolution énorme, découpée en pages. Seules les pages réellement vues à l'écran sont calculées et gardées en cache.",
+      "vuDans": "Unreal Engine 5.",
+      "aDemander": "« Combien de pages sont invalidées par frame, et par quels objets ? »"
+    },
+    {
+      "terme": "Ray-traced shadows",
+      "definition": "Lancer un rayon de chaque point vers la lumière. Avec une lumière étendue, la pénombre est exacte : nette au contact, floue au loin.",
+      "vuDans": "Les ombres ray tracing des jeux récents, suivies d'un débruitage.",
+      "aDemander": "« Un rayon par pixel vers le soleil, puis débruitage. »"
+    },
+    {
+      "terme": "PCF / PCSS soft shadows",
+      "definition": "PCF adoucit le bord d'une ombre en moyennant plusieurs tests voisins. PCSS règle en plus la largeur du flou selon la distance entre l'objet et son ombre.",
+      "vuDans": "PCSS : Randima Fernando (2005).",
+      "aDemander": "« Passe à PCSS pour que les ombres soient nettes au contact et floues au loin. »"
+    },
+    {
+      "terme": "Contact shadows",
+      "definition": "Un court lancer de rayon dans l'image, vers la lumière, pour rattraper les petites ombres de contact que la shadow map ne résout pas.",
+      "vuDans": "L'option Contact Shadows d'Unreal et d'Unity HDRP.",
+      "aDemander": "« Ajoute des ombres de contact sur 20 cm pour ancrer les petits objets. »"
+    },
+    {
+      "terme": "Shadow bias / acne / peter-panning",
+      "definition": "Par imprécision, une surface peut s'ombrer elle-même en rayures (acné). On décale le test pour l'éviter ; trop décalée, l'ombre se détache de l'objet, qui semble flotter (peter-panning).",
+      "vuDans": "Le réglage de biais de toute shadow map.",
+      "aDemander": "« Utilise un biais selon la pente et la normale plutôt qu'une constante. »"
+    },
+    {
+      "terme": "Ambient occlusion (SSAO / GTAO / RTAO)",
+      "definition": "Assombrir les creux et les coins, moins exposés à la lumière ambiante. SSAO et GTAO l'estiment depuis l'image, RTAO par lancer de rayons.",
+      "vuDans": "Crysis (2007) pour le SSAO ; GTAO de Jimenez et al. (2016).",
+      "aDemander": "« Compare GTAO et RTAO sur cette scène : halos, détails manquants. »"
+    },
+    {
+      "terme": "Specular occlusion",
+      "definition": "Atténuer aussi les reflets dans les creux. Sinon, les cavités brillent en reflétant un ciel qu'elles ne voient pas.",
+      "vuDans": "Les approximations de Lagarde et de Jimenez.",
+      "aDemander": "« Pourquoi l'intérieur de cette fissure reflète-t-il le ciel ? »"
+    },
+    {
+      "terme": "Bent normals",
+      "definition": "La direction moyenne dans laquelle une surface voit le ciel sans obstacle. On s'en sert à la place de la normale pour lire l'éclairage ambiant.",
+      "vuDans": "Cuites dans une texture ou calculées par GTAO.",
+      "aDemander": "« Cuis une texture de bent normals et utilise-la pour l'éclairage ambiant. »"
+    },
+    {
+      "terme": "Capsule shadows (characters)",
+      "definition": "Approcher un personnage par quelques capsules pour lui donner une ombre douce dans la lumière indirecte, là où aucune shadow map ne s'applique.",
+      "vuDans": "Les ombres ambiantes de The Last of Us, où les personnages sont approchés par des sphères ; l'option Capsule Shadows d'Unreal Engine 4, qui en reprend l'idée.",
+      "aDemander": "« Ajoute des ombres de capsules pour ancrer les personnages en intérieur. »"
+    }
+  ]
+}

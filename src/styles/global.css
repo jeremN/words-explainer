@@ -1,19 +1,3 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le mot juste</title>
-<meta name="description" content="Lexique dessiné de 358 termes d'expert, du game feel aux méthodes formelles : un mot, son sens, un système réel qui l'emploie, ce qu'il permet de demander.">
-<meta property="og:title" content="Le mot juste">
-<meta property="og:description" content="358 termes d'expert expliqués en une phrase, avec 86 schémas.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#eef2f4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b2239" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<style>
 /* Direction : feuille de plan de bureau d'études. Papier quadrillé encadré, encre bleu nuit, orange de traçage.
    En sombre, le même dessin devient un tirage bleu. Aucun arrondi, aucune ombre : des filets d'un pixel. */
 :root{
@@ -198,37 +182,9 @@ footer p{max-width:72ch;margin:0;border-top:1px solid var(--line);padding-top:16
   .where,#sheet{display:none}
   .stats b{font-size:2.8rem}
 }
-</style>
-</head>
-<body>
-<div class="lamp" id="lamp" aria-hidden="true"></div><div class="frame" aria-hidden="true"></div>
-<div class="top"><div class="wrap">
-  <a class="brand" href="#accueil">Le mot <b>juste</b></a>
-  <nav class="seg" aria-label="Navigation principale"><a href="#accueil" id="nav-accueil">Index</a><a href="#planches" id="nav-planches">Planches</a></nav>
-  <label for="q" hidden>Chercher un terme</label>
-  <input id="q" type="search" placeholder="Chercher : quorum, saut, reflet…" autocomplete="off">
-  <p class="where" id="where"></p>
-  <span class="seg"><button type="button" id="btn-theme" aria-label="Basculer clair / sombre" title="Thème (T)">◐ Thème</button></span>
-</div></div>
 
-<main class="wrap" id="view"></main>
-
-<nav class="rail" aria-label="Progression dans les domaines">
-  <a class="tb" id="btn-prev" aria-label="Domaine précédent">←</a>
-  <div class="ticks" id="ticks"></div>
-  <span id="sheet"></span>
-  <a class="tb" id="btn-next" aria-label="Domaine suivant">→</a>
-</nav>
-<footer><div class="wrap"><p>Définitions rédigées par Claude, puis relues et recoupées par recherche web. Les valeurs chiffrées des demandes types (frames, pourcentages, distances) sont des ordres de grandeur, pas des réglages recommandés. Méthode inspirée du skill <code>reframe</code> de pstack : un mot, son sens, un système réel qui l'emploie, ce qu'il permet de demander.</p></div></footer>
-
-<script src="data/jeu.js"></script>
-<script src="data/ui-net.js"></script>
-<script src="data/perf-lumiere.js"></script>
-<script src="data/surfaces.js"></script>
-<script src="data/image.js"></script>
-<script src="data/theorie.js"></script>
-<script src="figs-base.js"></script>
-<script src="figs-plus.js"></script>
-<script src="app.js"></script>
-</body>
-</html>
+/* ajouts de la version Astro */
+.term:target{animation:flash 1.8s ease-out}
+.plate:target{outline:2px solid var(--accent);outline-offset:3px}
+@keyframes flash{from{background:var(--accent-soft)}to{background:transparent}}
+[hidden]{display:none!important}

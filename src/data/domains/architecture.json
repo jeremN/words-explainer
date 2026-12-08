@@ -1,0 +1,63 @@
+{
+  "id": "architecture",
+  "titre": "Architecture et modélisation",
+  "resume": "Des choix de structure qui coûtent cher à changer après coup.",
+  "termes": [
+    {
+      "terme": "Local-first",
+      "fr": "local d'abord",
+      "definition": "Les données vivent d'abord sur l'appareil de l'utilisateur. L'application marche hors ligne et se synchronise en arrière-plan, souvent grâce à des CRDT qui fusionnent les modifications sans conflit.",
+      "vuDans": "L'essai « Local-first software » d'Ink & Switch (2019) ; Automerge, Yjs. Linear est souvent cité pour son moteur de synchronisation, construit autour d'un serveur central.",
+      "aDemander": "« Rends cet écran local-first : lecture et écriture dans une base locale, file de synchronisation, résolution des conflits. »"
+    },
+    {
+      "terme": "Event-sourced",
+      "fr": "piloté par les événements enregistrés",
+      "definition": "L'état n'est pas stocké directement. On enregistre la suite des événements qui se sont produits, et l'état se recalcule en les rejouant. On garde ainsi tout l'historique.",
+      "vuDans": "Martin Fowler et Greg Young ; le journal comptable, où l'on ne rature jamais et où l'on ajoute une écriture corrective ; souvent associé à CQRS.",
+      "aDemander": "« Modélise les commandes en event sourcing : liste des événements, fonction de réduction, projection pour la lecture. »"
+    },
+    {
+      "terme": "Explicit state machine",
+      "fr": "machine à états explicite",
+      "definition": "Écrire la liste des états possibles et des transitions autorisées, au lieu de combiner des booléens (isLoading, hasError) qui permettent des états absurdes.",
+      "vuDans": "Les statecharts de Harel (1987) ; XState ; les unions discriminées de TypeScript et les enums de Rust.",
+      "aDemander": "« Remplace ces quatre booléens par une machine à états, et liste les transitions interdites. »"
+    },
+    {
+      "terme": "Composable primitives",
+      "fr": "primitives composables",
+      "definition": "De petites briques qui font une seule chose et se combinent librement, plutôt qu'une grosse fonctionnalité figée avec vingt options.",
+      "vuDans": "Les tubes Unix ; les composants Radix UI ; les briques de Cloudflare (stockage, files, calcul).",
+      "aDemander": "« Découpe ce composant en trois primitives que l'appelant assemble lui-même. »"
+    },
+    {
+      "terme": "Preemptive pluralization",
+      "fr": "pluralisation préventive",
+      "definition": "Prévoir « plusieurs » dès le départ là où l'on croit n'avoir besoin que d'« un » : plusieurs comptes par utilisateur, plusieurs devises. Passer de 1 à N plus tard oblige à tout réécrire.",
+      "vuDans": "L'essai de swyx, « Preemptive Pluralization is (Probably) Not Evil ».",
+      "aDemander": "« Modélise utilisateurs et espaces de travail en plusieurs-à-plusieurs dès maintenant, même avec un seul espace. »"
+    },
+    {
+      "terme": "Versioning schemas",
+      "fr": "versionnage des schémas",
+      "definition": "Numéroter la forme des données et fixer quelles évolutions restent compatibles, pour que l'ancien et le nouveau code puissent se parler pendant une migration.",
+      "vuDans": "Protobuf et ses numéros de champ ; Avro avec un schema registry ; les migrations de base en deux temps (expand, puis contract).",
+      "aDemander": "« Ce changement de schéma est-il rétrocompatible ? Propose une migration expand/contract. »"
+    },
+    {
+      "terme": "Control plane vs data plane",
+      "fr": "plan de contrôle et plan de données",
+      "definition": "Le plan de données traite chaque requête. Le plan de contrôle décide de la configuration et la distribue. Bien séparés, le trafic continue de passer même si le contrôle tombe.",
+      "vuDans": "Kubernetes (serveur d'API d'un côté, pods de l'autre) ; Envoy piloté par Istio ; la « stabilité statique » chez AWS.",
+      "aDemander": "« Que se passe-t-il pour les requêtes en cours si le plan de contrôle est indisponible ? »"
+    },
+    {
+      "terme": "Context layer",
+      "fr": "couche de contexte",
+      "definition": "La couche qui rassemble et fournit à un modèle d'IA ce qu'il doit savoir pour répondre : documents, schéma des données, définitions métier, historique. Le terme est récent et son sens varie encore selon les auteurs.",
+      "vuDans": "Le Model Context Protocol (MCP) ; la recherche augmentée (RAG) ; la couche sémantique des outils de données.",
+      "aDemander": "« Quelles sources l'agent doit-il pouvoir lire, et sous quelle forme les lui exposer ? »"
+    }
+  ]
+}

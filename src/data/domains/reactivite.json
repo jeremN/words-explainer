@@ -1,0 +1,64 @@
+{
+  "id": "reactivite",
+  "titre": "Réactivité",
+  "resume": "Paraître rapide, même quand le travail est lent.",
+  "termes": [
+    {
+      "terme": "Perceived latency",
+      "fr": "latence perçue",
+      "definition": "Le délai que l'utilisateur ressent, qui diffère du délai mesuré. Une réponse visuelle immédiate fait paraître rapide une opération lente.",
+      "vuDans": "Les écrans squelettes de Facebook et LinkedIn ; Instagram, qui envoie la photo pendant que tu écris la légende.",
+      "aDemander": "« Réduis la latence perçue : retour visuel au tap en moins de 100 ms, squelettes, préchargement au survol. »"
+    },
+    {
+      "terme": "Optimistic UI",
+      "fr": "interface optimiste",
+      "definition": "L'interface affiche le résultat d'une action tout de suite, en pariant que le serveur acceptera, et revient en arrière s'il refuse.",
+      "vuDans": "Le bouton « J'aime » des réseaux sociaux ; useOptimistic de React, TanStack Query.",
+      "aDemander": "« Rends cette mutation optimiste, avec rollback et message d'erreur si la requête échoue. »"
+    },
+    {
+      "terme": "Graceful degradation",
+      "fr": "dégradation élégante",
+      "definition": "Quand un composant tombe, le produit continue de fonctionner en offrant moins, au lieu de ne plus rien offrir.",
+      "vuDans": "Netflix, qui affiche des recommandations génériques quand le service de personnalisation ne répond pas.",
+      "aDemander": "« Si l'API tierce échoue, sers le cache périmé avec un bandeau au lieu d'une page d'erreur. »"
+    },
+    {
+      "terme": "Progressive enhancement",
+      "definition": "Le chemin inverse : partir d'une base qui marche partout, puis ajouter des améliorations là où l'appareil ou le navigateur les supporte.",
+      "vuDans": "Un formulaire HTML qui fonctionne sans JavaScript et s'enrichit avec.",
+      "aDemander": "« La page doit rester utilisable sans JavaScript ; ajoute le reste par-dessus. »"
+    },
+    {
+      "terme": "Skeleton screens / placeholders",
+      "definition": "Des formes grises qui dessinent la mise en page pendant le chargement. L'utilisateur voit où le contenu va arriver, et rien ne saute.",
+      "vuDans": "Le terme vient de Luke Wroblewski ; Facebook, LinkedIn, YouTube.",
+      "aDemander": "« Remplace le spinner par un squelette aux dimensions exactes du contenu. »"
+    },
+    {
+      "terme": "Instant feedback",
+      "definition": "Toute action reçoit une réaction visible en moins de 100 ms environ, même si le vrai résultat arrive plus tard.",
+      "vuDans": "Les seuils de Jakob Nielsen : 0,1 s paraît instantané, 1 s garde le fil, 10 s perd l'attention.",
+      "aDemander": "« Chaque bouton doit changer d'état à l'appui, avant toute requête. »"
+    },
+    {
+      "terme": "Debounce / throttle",
+      "definition": "Debounce : attendre que les événements cessent avant d'agir. Throttle : agir au plus une fois par intervalle. Deux façons de ne pas réagir à chaque frappe ou à chaque pixel de défilement.",
+      "vuDans": "La recherche au fil de la frappe ; les fonctions de Lodash.",
+      "aDemander": "« Debounce de 250 ms sur la recherche, throttle de 100 ms sur le défilement. »"
+    },
+    {
+      "terme": "Prefetching",
+      "definition": "Charger ce dont l'utilisateur aura probablement besoin avant qu'il le demande.",
+      "vuDans": "Le préchargement des liens de Next.js ; instant.page, qui charge au survol.",
+      "aDemander": "« Précharge la page suivante au survol du lien, sauf en connexion limitée. »"
+    },
+    {
+      "terme": "Loading masking (corridors, elevators, fades)",
+      "definition": "Cacher un chargement derrière un moment qui reste jouable ou regardable, au lieu d'un écran d'attente.",
+      "vuDans": "Les ascenseurs de Mass Effect ; les passages étroits de God of War (2018).",
+      "aDemander": "« Où placer un passage lent pour laisser le temps de charger la zone suivante ? »"
+    }
+  ]
+}

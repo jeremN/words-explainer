@@ -1,0 +1,151 @@
+---
+/* Habillage commun : cartouche haut, recherche, rail de progression, pied de page. */
+import "../styles/global.css";
+import { BY_ID, FAMILIES, ORDER, ROMAN, familyOf, pad, url } from "../lib/lex.js";
+const { title, description, current = null, label = "" } = Astro.props;
+const i = ORDER.indexOf(current);
+const prev = i > 0 ? ORDER[i - 1] : null;
+const next = i < 0 ? ORDER[0] : ORDER[i + 1];
+const fam = current && familyOf(current);
+const page = Astro.url.pathname;
+const desc = description || "Lexique dessiné de 358 termes d'expert, du game feel aux méthodes formelles : un mot, son sens, un système réel qui l'emploie, ce qu'il permet de demander.";
+const fullTitle = title ? `${title} · Le mot juste` : "Le mot juste";
+---
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{fullTitle}</title>
+<meta name="description" content={desc}>
+<meta property="og:title" content={fullTitle}>
+<meta property="og:description" content={desc}>
+<meta property="og:type" content="website">
+<link rel="canonical" href={new URL(page, Astro.site)}>
+<meta name="theme-color" content="#eef2f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b2239" media="(prefers-color-scheme: dark)">
+<link rel="icon" href={url("favicon.svg")} type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script is:inline>
+  /* thème choisi à la main, appliqué avant le premier affichage */
+  try { var t = localStorage.getItem("mj-theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body data-base={url()}>
+<div class="lamp" id="lamp" aria-hidden="true"></div><div class="frame" aria-hidden="true"></div>
+<div class="top"><div class="wrap">
+  <a class="brand" href={url()}>Le mot <b>juste</b></a>
+  <nav class="seg" aria-label="Navigation principale">
+    <a href={url()} id="nav-index" aria-current={label === "Index" ? "page" : undefined}>Index</a>
+    <a href={url("planches/")} id="nav-planches" aria-current={label === "Planches" ? "page" : undefined}>Planches</a>
+  </nav>
+  <label for="q" hidden>Chercher un terme</label>
+  <input id="q" type="search" placeholder="Chercher : quorum, saut, reflet…" autocomplete="off">
+  <p class="where">{fam && `Partie ${ROMAN[FAMILIES.indexOf(fam)]} · ${fam.name}`}</p>
+  <span class="seg"><button type="button" id="btn-theme" aria-label="Basculer clair / sombre" title="Thème (T)">◐ Thème</button></span>
+</div></div>
+
+<main class="wrap" id="view"><slot /></main>
+<div class="wrap" id="results" hidden style="padding-top:44px;padding-bottom:120px;min-height:70vh" aria-live="polite"></div>
+
+<nav class="rail" aria-label="Progression dans les domaines">
+  <a class="tb" id="btn-prev" href={prev ? url(prev + "/") : undefined} aria-disabled={prev ? undefined : "true"} aria-label="Domaine précédent">←</a>
+  <div class="ticks">
+    {FAMILIES.map((f) => (
+      <span>
+        {f.ids.filter((id) => BY_ID[id]).map((id) => (
+          <a class:list={["tick", { past: i >= 0 && ORDER.indexOf(id) < i }]} href={url(id + "/")}
+             title={BY_ID[id].titre} aria-label={BY_ID[id].titre} aria-current={id === current ? "true" : undefined}></a>
+        ))}
+      </span>
+    ))}
+  </div>
+  <span id="sheet">{i >= 0 ? `Feuille ${pad(i + 1)} / ${ORDER.length}` : label}</span>
+  <a class="tb" id="btn-next" href={next ? url(next + "/") : undefined} aria-disabled={next ? undefined : "true"} aria-label="Domaine suivant">→</a>
+</nav>
+<footer><div class="wrap"><p>Définitions rédigées par Claude, puis relues et recoupées par recherche web. Les valeurs chiffrées des demandes types (frames, pourcentages, distances) sont des ordres de grandeur, pas des réglages recommandés. Méthode inspirée du skill <code>reframe</code> de pstack : un mot, son sens, un système réel qui l'emploie, ce qu'il permet de demander.</p></div></footer>
+
+<script>
+  const base = document.body.dataset.base!;
+  const view = document.getElementById("view")!, results = document.getElementById("results")!;
+  const q = document.getElementById("q") as HTMLInputElement;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const esc = (s: string) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+
+  /* entrée en scène : les premiers blocs arrivent en cascade, les chiffres comptent jusqu'à leur valeur */
+  if (!reduce) {
+    [...view.querySelectorAll<HTMLElement>(".kicker,h1,.lead,.stats,.actions,.keys,#hero-plate,.dom-head p,.dom-meta,.family,.term,.gallery .plate")]
+      .slice(0, 14).forEach((e, k) => { e.classList.add("rv"); e.style.setProperty("--rd", 40 + k * 45 + "ms"); });
+    view.querySelectorAll<HTMLElement>("b[data-n]").forEach((b) => {
+      const n = +b.dataset.n!, t0 = performance.now() + 250;
+      b.textContent = "0";
+      const step = (t: number) => { const x = Math.min(1, Math.max(0, (t - t0) / 900)); b.textContent = String(Math.round(n * (1 - Math.pow(1 - x, 3)))); if (x < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* recherche : l'index est chargé à la première frappe, les résultats remplacent la page le temps de la saisie */
+  type Hit = { t: string; fr: string; d: string; e: string; dom: string; domName: string; slug: string; fig: boolean };
+  let index: Promise<Hit[]> | null = null;
+  const load = () => (index ??= fetch(base + "search.json").then((r) => r.json()));
+  async function search() {
+    const term = q.value.trim();
+    view.hidden = !!term; results.hidden = !term;
+    if (!term) return;
+    const terms = await load();
+    if (q.value.trim() !== term) return;
+    const w = term.toLowerCase().split(/\s+/).filter(Boolean);
+    const score = (x: Hit) => {
+      const name = (x.t + " " + x.fr).toLowerCase(), all = (name + " " + x.d + " " + x.e).toLowerCase();
+      if (!w.every((k) => all.includes(k))) return 0;
+      return w.every((k) => name.includes(k)) ? 2 : 1;
+    };
+    const hits = terms.map((x) => [score(x), x] as const).filter((h) => h[0]).sort((a, b) => b[0] - a[0]).slice(0, 80);
+    results.innerHTML =
+      `<header class="view-head"><p class="kicker">Recherche<span class="dot"></span>${esc(term)}</p><h1>${hits.length} résultat${hits.length > 1 ? "s" : ""}</h1></header>` +
+      (hits.length
+        ? `<ul class="results">${hits.map(([, x]) => `<li><a href="${base}${x.dom}/#${x.slug}"><strong>${esc(x.t)}<small>${esc(x.domName)}${x.fig ? " · planche" : ""}</small></strong><span>${esc(x.d)}</span></a></li>`).join("")}</ul>`
+        : `<p class="empty">Aucun terme ne correspond à « ${esc(term)} ». Essaie un mot plus court, en français ou en anglais.</p>`);
+  }
+  q.addEventListener("input", search);
+  q.addEventListener("focus", load, { once: true });
+  /* un résultat qui pointe dans la page courante : on referme la recherche avant de défiler */
+  results.addEventListener("click", (ev) => { if ((ev.target as HTMLElement).closest("a")) { q.value = ""; view.hidden = false; results.hidden = true; } });
+
+  /* thème : suit le système, T ou le bouton pour forcer */
+  const root = document.documentElement;
+  function toggleTheme() {
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("mj-theme", root.dataset.theme); } catch (e) {}
+  }
+  document.getElementById("btn-theme")!.addEventListener("click", toggleTheme);
+
+  /* clavier : flèches entre domaines, / chercher, O index, P planches, T thème */
+  const go = (id: string) => { const h = document.getElementById(id)?.getAttribute("href"); if (h) location.href = h; };
+  document.addEventListener("keydown", (ev) => {
+    if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    const el = ev.target as HTMLElement;
+    if (el === q) { if (ev.key === "Escape") { q.value = ""; q.blur(); search(); } return; }
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return;
+    const k = ev.key.toLowerCase();
+    if (k === "arrowright") go("btn-next");
+    else if (k === "arrowleft") go("btn-prev");
+    else if (k === "/") { ev.preventDefault(); q.focus(); }
+    else if (k === "o") go("nav-index");
+    else if (k === "p") go("nav-planches");
+    else if (k === "t") toggleTheme();
+  });
+
+  /* halo qui suit le pointeur, avec un peu d'inertie */
+  if (!reduce && matchMedia("(pointer: fine)").matches) {
+    const lamp = document.getElementById("lamp")!;
+    let tx = innerWidth / 2, ty = innerHeight * 0.3, x = tx, y = ty, run = false;
+    const tick = () => { x += (tx - x) * 0.07; y += (ty - y) * 0.07; lamp.style.transform = `translate(${x}px,${y}px)`; if (Math.abs(tx - x) + Math.abs(ty - y) > 0.5) requestAnimationFrame(tick); else run = false; };
+    addEventListener("pointermove", (e) => { tx = e.clientX; ty = e.clientY; if (!run) { run = true; requestAnimationFrame(tick); } }, { passive: true });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+{
+  "id": "materiaux",
+  "titre": "Matériaux et surfaces",
+  "resume": "Comment une surface renvoie la lumière, et comment on lui donne une histoire.",
+  "termes": [
+    {
+      "terme": "BRDF",
+      "definition": "La fonction qui dit, pour un matériau, quelle part de la lumière venant d'une direction repart dans une autre. C'est la définition mathématique de son apparence.",
+      "vuDans": "Le modèle « principled » de Disney (Burley, 2012).",
+      "aDemander": "« Quelle BRDF utilise ce shader, et conserve-t-elle l'énergie ? »"
+    },
+    {
+      "terme": "GGX / microfacet model",
+      "definition": "On imagine la surface comme une multitude de minuscules miroirs orientés au hasard. GGX décrit la répartition de leurs orientations, avec un reflet à cœur vif et longue traîne.",
+      "vuDans": "Walter et al. (2007) ; le standard actuel des moteurs.",
+      "aDemander": "« Passe la distribution spéculaire en GGX. »"
+    },
+    {
+      "terme": "Multi-scatter / energy compensation",
+      "definition": "Le modèle à microfacettes classique ignore la lumière qui rebondit entre les facettes. Les matériaux rugueux en sortent trop sombres ; on rend l'énergie perdue.",
+      "vuDans": "Kulla et Conty (2017) ; le moteur Filament.",
+      "aDemander": "« Ce métal rugueux s'assombrit-il par rapport à la référence ? Ajoute la compensation d'énergie. »"
+    },
+    {
+      "terme": "Clear coat",
+      "definition": "Une fine couche transparente et brillante posée sur le matériau, avec son propre reflet.",
+      "vuDans": "La peinture de voiture ; la fibre de carbone vernie.",
+      "aDemander": "« Ajoute un vernis à la carrosserie, plus lisse que la couche du dessous. »"
+    },
+    {
+      "terme": "Sheen",
+      "definition": "Le reflet doux qui apparaît sur les bords des tissus, vus presque de profil.",
+      "vuDans": "Le velours ; l'extension sheen de glTF.",
+      "aDemander": "« Donne du sheen au velours pour éclaircir les bords. »"
+    },
+    {
+      "terme": "Anisotropy",
+      "definition": "Un reflet étiré dans une direction, à cause de rayures ou de fibres alignées.",
+      "vuDans": "Le métal brossé ; les cheveux ; le fond d'une casserole.",
+      "aDemander": "« Étire les reflets de l'inox brossé le long des rayures. »"
+    },
+    {
+      "terme": "Subsurface scattering (SSS)",
+      "definition": "La lumière entre dans la matière, s'y diffuse et ressort un peu plus loin. Sans cela, la peau a l'air de plâtre.",
+      "vuDans": "La peau, la cire, le marbre ; les travaux de Jorge Jimenez sur la peau.",
+      "aDemander": "« Ajoute de la diffusion sous la surface à la peau, plus marquée dans le rouge. »"
+    },
+    {
+      "terme": "Translucency / transmission",
+      "definition": "La lumière traverse un objet mince et l'éclaire de l'autre côté.",
+      "vuDans": "Une feuille à contre-jour ; une oreille devant le soleil.",
+      "aDemander": "« Les feuilles doivent s'illuminer quand le soleil est derrière. »"
+    },
+    {
+      "terme": "Thin-film interference",
+      "definition": "Les couleurs changeantes d'une couche très mince, dont l'épaisseur est proche de la longueur d'onde de la lumière.",
+      "vuDans": "Les bulles de savon ; une tache d'huile ; Belcour et Barla (2017).",
+      "aDemander": "« Ajoute une irisation de film mince sur la bulle, selon l'angle de vue. »"
+    },
+    {
+      "terme": "Fresnel",
+      "definition": "Toute surface réfléchit davantage quand on la regarde de biais. Un lac est transparent à tes pieds et miroir au loin.",
+      "vuDans": "L'approximation de Schlick.",
+      "aDemander": "« Le reflet augmente-t-il bien à angle rasant sur ce matériau ? »"
+    },
+    {
+      "terme": "Roughness / metalness workflow",
+      "definition": "Décrire un matériau par trois cartes : couleur de base, rugosité, caractère métallique. Un métal n'a pas de couleur diffuse et teinte ses reflets.",
+      "vuDans": "Le format glTF 2.0 ; Unreal ; Substance.",
+      "aDemander": "« Vérifie que la carte metallic ne contient que du noir ou du blanc, hors transitions. »"
+    },
+    {
+      "terme": "Normal mapping",
+      "definition": "Une texture qui modifie l'orientation de la surface pixel par pixel. Le relief est simulé dans l'éclairage, sans ajouter de triangles.",
+      "vuDans": "Généralisé depuis Doom 3 et Half-Life 2.",
+      "aDemander": "« Cuis la normal map du modèle haute définition sur le modèle de jeu. »"
+    },
+    {
+      "terme": "Parallax occlusion mapping (POM)",
+      "definition": "Avancer pas à pas dans une carte de hauteur pour décaler la texture selon l'angle de vue. Le relief paraît creusé, mais le contour de l'objet reste plat.",
+      "vuDans": "Les pavés et murs de brique de nombreux jeux.",
+      "aDemander": "« Ajoute du POM aux pavés, avec ombrage propre et moins de pas au loin. »"
+    },
+    {
+      "terme": "Displacement / tessellation",
+      "definition": "Subdiviser la surface et déplacer réellement ses points selon une carte de hauteur. Le contour change aussi, contrairement au POM.",
+      "vuDans": "La tessellation matérielle ; le déplacement sur géométrie Nanite.",
+      "aDemander": "« Utilise un vrai déplacement là où le contour se voit, du POM ailleurs. »"
+    },
+    {
+      "terme": "Detail maps",
+      "definition": "De petites textures très fines, répétées, ajoutées par-dessus la texture principale quand la caméra s'approche.",
+      "vuDans": "Les pores de la peau ; le grain du béton.",
+      "aDemander": "« Ajoute une detail map qui apparaît à moins de 2 m. »"
+    },
+    {
+      "terme": "Triplanar mapping",
+      "definition": "Projeter la texture selon les trois axes du monde et mélanger selon l'orientation de la surface. Aucun dépliage UV n'est nécessaire.",
+      "vuDans": "Les falaises et les terrains.",
+      "aDemander": "« Passe les falaises en triplanaire pour supprimer l'étirement sur les parois. »"
+    },
+    {
+      "terme": "Texture bombing / anti-tiling",
+      "definition": "Casser la répétition visible d'une texture en la décalant, la tournant ou la mélangeant de façon aléatoire.",
+      "vuDans": "La texturation stochastique de Heitz et Neyret (2018).",
+      "aDemander": "« La répétition de l'herbe se voit depuis le ciel : applique un échantillonnage stochastique. »"
+    },
+    {
+      "terme": "Decals",
+      "definition": "Des textures projetées sur les surfaces existantes : impacts, flaques, marquages au sol, saleté.",
+      "vuDans": "Les decals différés des moteurs.",
+      "aDemander": "« Ajoute des decals de fuite sous chaque tuyau et de saleté dans les angles. »"
+    },
+    {
+      "terme": "Weathering / wear masks",
+      "definition": "Des masques qui placent l'usure là où elle arriverait vraiment : éclats sur les arêtes, saleté dans les creux, coulures sous les fixations.",
+      "vuDans": "Les générateurs de Substance Painter, basés sur la courbure et l'occlusion.",
+      "aDemander": "« Génère un masque d'usure à partir de la courbure et un masque de crasse à partir de l'occlusion. »"
+    },
+    {
+      "terme": "Wetness / puddles",
+      "definition": "Une surface mouillée devient plus sombre et plus lisse. Les creux se remplissent de flaques qui reflètent comme un miroir.",
+      "vuDans": "La série d'articles de Sébastien Lagarde sur l'eau et la pluie.",
+      "aDemander": "« Paramètre d'humidité global : assombrit la couleur, baisse la rugosité, remplit les creux. »"
+    },
+    {
+      "terme": "Snow / dust accumulation",
+      "definition": "Une couche qui se dépose sur les faces tournées vers le haut, quel que soit l'objet dessous.",
+      "vuDans": "Un mélange selon la direction de la normale dans le monde.",
+      "aDemander": "« Ajoute de la neige sur toutes les faces orientées vers le haut, avec un seuil réglable. »"
+    },
+    {
+      "terme": "Texel density",
+      "definition": "Le nombre de pixels de texture par mètre de surface. Constant dans toute la scène, il évite qu'un objet flou jouxte un objet net.",
+      "vuDans": "Une cible courante : 1024 pixels par mètre.",
+      "aDemander": "« Affiche la densité de texels et signale les objets hors cible. »"
+    },
+    {
+      "terme": "Virtual texturing",
+      "definition": "Une texture gigantesque dont seules les tuiles visibles, au niveau de détail utile, sont chargées en mémoire.",
+      "vuDans": "Le MegaTexture d'id Software, généralisé à tout le jeu dans Rage ; les Virtual Textures d'Unreal.",
+      "aDemander": "« Passe le terrain en texture virtuelle pour fusionner ses couches en une seule lecture. »"
+    },
+    {
+      "terme": "Scanned / photogrammetry materials",
+      "definition": "Des matériaux et objets reconstruits à partir de photographies du réel, puis nettoyés de leur éclairage d'origine.",
+      "vuDans": "Quixel Megascans ; Star Wars Battlefront (2015).",
+      "aDemander": "« Utilise des scans pour les roches et vérifie que l'éclairage capturé a été retiré. »"
+    },
+    {
+      "terme": "Material layering / blending",
+      "definition": "Construire un matériau en empilant des couches (métal, peinture, rouille, poussière) mélangées par des masques.",
+      "vuDans": "Les Material Layers d'Unreal ; le mélange par hauteur.",
+      "aDemander": "« Mélange peinture et rouille selon la hauteur, pas par un simple fondu. »"
+    }
+  ]
+}

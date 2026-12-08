@@ -1,0 +1,17 @@
+---
+/* Une planche : le schéma d'un terme, sa légende, et le lien vers sa définition. */
+import Figure from "./Figure.astro";
+import { BY_ID, PLATES, figOf, pad, url, familyOf } from "../lib/lex.js";
+const { plate, prefix = "", anchor = false } = Astro.props;
+const href = url(`${plate.dom}/#${plate.slug}`);
+---
+<div class="plate" id={anchor ? plate.slug : undefined} data-fam={familyOf(plate.dom).name}>
+  <p class="kicker" style="margin:4px 0 0">Planche<span class="dot"></span>{BY_ID[plate.dom].titre}</p>
+  <a href={href}><h3>{plate.terme}</h3></a>
+  <Figure terme={plate.terme} caption={false} prefix={prefix} />
+  <p>{figOf(plate.terme)[2]}</p>
+  <div class="cartouche">
+    <span>Fig. {pad(PLATES.indexOf(plate) + 1)} / {PLATES.length}</span>
+    <a href={href}>Lire la définition →</a>
+  </div>
+</div>

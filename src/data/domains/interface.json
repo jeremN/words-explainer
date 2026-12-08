@@ -1,0 +1,117 @@
+{
+  "id": "interface",
+  "titre": "Interface",
+  "resume": "Aider à trouver, comprendre et choisir sans effort.",
+  "termes": [
+    {
+      "terme": "Progressive disclosure",
+      "fr": "divulgation progressive",
+      "definition": "Montrer d'abord l'essentiel et ne révéler les options avancées que lorsque l'utilisateur les demande.",
+      "vuDans": "La boîte d'impression avec son bouton « Plus de paramètres » ; principe déjà appliqué dans le Xerox Star, étudié chez IBM dans les années 1980 par John Carroll et ses collègues, popularisé par Jakob Nielsen.",
+      "aDemander": "« Garde trois champs visibles et replie le reste derrière Options avancées. »"
+    },
+    {
+      "terme": "Information scent",
+      "fr": "piste d'information",
+      "definition": "Les indices (libellés, extraits, aperçus) qui laissent deviner si un lien mène à ce qu'on cherche. Si la piste est faible, les gens abandonnent ou errent.",
+      "vuDans": "La théorie de l'information foraging de Pirolli et Card (Xerox PARC).",
+      "aDemander": "« Renomme les entrées du menu pour dire ce qu'on trouve derrière. »"
+    },
+    {
+      "terme": "Visual hierarchy",
+      "definition": "L'ordre dans lequel l'œil parcourt l'écran, réglé par la taille, le contraste, la couleur et la position.",
+      "vuDans": "Un titre, une action principale, le reste en retrait.",
+      "aDemander": "« Quelle est la première chose qu'on voit ici ? Est-ce la plus importante ? »"
+    },
+    {
+      "terme": "Gestalt principles",
+      "definition": "Les lois selon lesquelles l'œil regroupe spontanément : ce qui est proche, semblable, aligné ou enfermé dans un même cadre semble aller ensemble.",
+      "vuDans": "La psychologie de la forme (Wertheimer, Köhler, Koffka).",
+      "aDemander": "« Rapproche chaque libellé de son champ et écarte les groupes entre eux. »"
+    },
+    {
+      "terme": "Fitts's law",
+      "definition": "Le temps pour atteindre une cible augmente avec sa distance et diminue avec sa taille. Les bords d'écran sont des cibles infinies.",
+      "vuDans": "Paul Fitts (1954) ; la barre de menus de macOS collée en haut de l'écran.",
+      "aDemander": "« Agrandis les cibles tactiles à 44 px et rapproche l'action principale du pouce. »"
+    },
+    {
+      "terme": "Hick's law",
+      "definition": "Le temps de décision augmente avec le nombre d'options, selon un logarithme. Moins de choix simultanés, des choix plus rapides.",
+      "vuDans": "Hick (1952) et Hyman (1953).",
+      "aDemander": "« Réduis ce menu à cinq entrées et regroupe le reste. »"
+    },
+    {
+      "terme": "Recognition over recall",
+      "definition": "Il est plus facile de reconnaître une option affichée que de se la rappeler de mémoire.",
+      "vuDans": "La sixième heuristique de Jakob Nielsen ; les menus face à la ligne de commande.",
+      "aDemander": "« Affiche les choix récents au lieu de demander de retaper. »"
+    },
+    {
+      "terme": "Consistency / standards",
+      "definition": "La même chose se présente et se comporte partout de la même façon, et comme ailleurs. Les utilisateurs passent l'essentiel de leur temps sur d'autres produits que le tien.",
+      "vuDans": "La quatrième heuristique de Nielsen ; la loi de Jakob.",
+      "aDemander": "« Liste les endroits où le même geste produit deux effets différents. »"
+    },
+    {
+      "terme": "Mental model",
+      "definition": "L'idée que l'utilisateur se fait du fonctionnement du système. Quand elle diffère du fonctionnement réel, il se trompe sans comprendre pourquoi.",
+      "vuDans": "Don Norman.",
+      "aDemander": "« Comment un nouvel utilisateur croit-il que la synchronisation marche ? »"
+    },
+    {
+      "terme": "Wayfinding",
+      "definition": "L'ensemble des repères qui permettent de savoir où l'on est, où l'on peut aller et comment revenir.",
+      "vuDans": "Kevin Lynch, « L'Image de la cité » : chemins, limites, quartiers, nœuds, repères.",
+      "aDemander": "« Le joueur peut-il s'orienter dans cette zone sans ouvrir la carte ? »"
+    },
+    {
+      "terme": "Minimap / compass",
+      "definition": "Une carte réduite ou une boussole toujours à l'écran. Pratique, mais le joueur risque de regarder l'outil au lieu du monde.",
+      "vuDans": "La minicarte de GTA ; la boussole de Skyrim.",
+      "aDemander": "« Teste une boussole à la place de la minicarte et vois si les joueurs lèvent les yeux. »"
+    },
+    {
+      "terme": "Waypoints / markers",
+      "definition": "Des marqueurs posés sur l'objectif, visibles à travers le décor.",
+      "vuDans": "Ghost of Tsushima les remplace par le vent qui souffle vers la destination.",
+      "aDemander": "« Peut-on guider par un élément du monde plutôt que par une icône flottante ? »"
+    },
+    {
+      "terme": "Contextual prompts",
+      "definition": "L'indication d'une action n'apparaît que là et quand elle est possible.",
+      "vuDans": "« Appuyez sur X pour ouvrir », affiché devant la porte.",
+      "aDemander": "« Montre l'invite seulement quand le joueur regarde l'objet à portée. »"
+    },
+    {
+      "terme": "Focus states / controller navigation",
+      "definition": "L'élément sélectionné doit toujours être évident, et tout doit être atteignable avec les directions d'une manette ou la touche Tab.",
+      "vuDans": ":focus-visible sur le web ; les interfaces de console.",
+      "aDemander": "« Parcours tout le menu à la manette : le focus est-il toujours visible et logique ? »"
+    },
+    {
+      "terme": "Readable text at distance (legibility)",
+      "definition": "Un texte doit rester lisible depuis un canapé à trois mètres, ou sur un petit écran portable.",
+      "vuDans": "Les recommandations d'accessibilité de Xbox ; les critiques des textes minuscules sur console portable.",
+      "aDemander": "« Vérifie la taille de tous les textes pour une télévision à 3 m et une console portable. »"
+    },
+    {
+      "terme": "Safe area / overscan",
+      "definition": "La marge au bord de l'écran où il ne faut rien placer d'important, parce que certains téléviseurs rognent l'image et que les téléphones ont des encoches.",
+      "vuDans": "Le réglage de zone d'affichage au premier lancement des jeux console.",
+      "aDemander": "« Garde le HUD dans les 90 % centraux et ajoute un réglage de zone sûre. »"
+    },
+    {
+      "terme": "Accessibility (remapping, subtitles, colour-blind modes, motion comfort)",
+      "definition": "Permettre à chacun de jouer : touches reconfigurables, sous-titres lisibles, informations qui ne reposent pas que sur la couleur, réduction des secousses et du flou.",
+      "vuDans": "The Last of Us Part II et sa soixantaine d'options ; les Game Accessibility Guidelines.",
+      "aDemander": "« Quelle information n'est donnée que par la couleur ou que par le son ? »"
+    },
+    {
+      "terme": "Localization",
+      "definition": "Adapter le jeu à d'autres langues et cultures. Les textes s'allongent, certaines langues s'écrivent de droite à gauche, les pluriels suivent d'autres règles.",
+      "vuDans": "L'allemand, souvent 30 % plus long que l'anglais ; ICU MessageFormat pour les pluriels.",
+      "aDemander": "« Aucune chaîne en dur, aucune phrase assemblée par concaténation, des boîtes qui s'agrandissent. »"
+    }
+  ]
+}

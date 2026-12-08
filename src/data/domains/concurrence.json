@@ -1,0 +1,42 @@
+{
+  "id": "concurrence",
+  "titre": "Concurrence et systèmes distribués",
+  "resume": "Plusieurs acteurs, un seul état cohérent.",
+  "termes": [
+    {
+      "terme": "Linearizability",
+      "fr": "linéarisabilité (complément)",
+      "definition": "Même notion que plus haut. À ne pas confondre avec la sérialisabilité, qui porte sur des transactions et n'impose pas le respect du temps réel.",
+      "vuDans": "Les tests Jepsen avec le vérificateur Knossos ; Porcupine en Go.",
+      "aDemander": "« Enregistre un historique d'opérations concurrentes et passe-le dans un vérificateur de linéarisabilité. »"
+    },
+    {
+      "terme": "Hazard pointers",
+      "fr": "pointeurs de danger",
+      "definition": "Dans une structure sans verrou, chaque thread publie les pointeurs qu'il est en train de lire ; personne ne libère un nœud tant qu'il est publié. Cela règle la libération mémoire sûre et le problème ABA.",
+      "vuDans": "Maged Michael (2004) ; la bibliothèque Folly ; std::hazard_pointer en C++26.",
+      "aDemander": "« Protège la lecture de la tête de cette pile lock-free avec des hazard pointers. »"
+    },
+    {
+      "terme": "Dynamic partial-order reduction",
+      "fr": "réduction dynamique d'ordre partiel (DPOR)",
+      "definition": "Tester les entrelacements de threads en n'explorant que les ordres d'opérations qui se gênent réellement, découverts pendant l'exécution. Les ordres équivalents sont sautés.",
+      "vuDans": "Flanagan et Godefroid (2005) ; loom pour Rust ; Nidhugg.",
+      "aDemander": "« Écris un test loom qui explore tous les entrelacements pertinents de ces deux threads. »"
+    },
+    {
+      "terme": "Quorum intersection",
+      "fr": "intersection des quorums",
+      "definition": "Deux groupes de nœuds suffisants pour décider ont toujours au moins un membre commun, donc deux décisions ne peuvent pas s'ignorer.",
+      "vuDans": "Les majorités de Paxos et Raft ; R + W > N dans Dynamo ; Flexible Paxos, qui n'exige l'intersection qu'entre phases différentes.",
+      "aDemander": "« Avec 5 réplicas, quelles tailles de quorum lecture/écriture gardent l'intersection ? »"
+    },
+    {
+      "terme": "FLP impossibility",
+      "fr": "impossibilité FLP",
+      "definition": "Dans un réseau sans borne sur les délais, aucun algorithme déterministe de consensus ne garantit de terminer si un seul processus peut tomber en panne.",
+      "vuDans": "Fischer, Lynch et Paterson (1985). Paxos et Raft le contournent avec des délais d'attente, Ben-Or avec de l'aléa.",
+      "aDemander": "« Quelle hypothèse de synchronie mon protocole utilise-t-il pour échapper à FLP ? »"
+    }
+  ]
+}

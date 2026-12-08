@@ -1,0 +1,11 @@
+---
+/* Fragment HTML d'une planche seule, chargé par le bouton « Une planche au hasard » de l'accueil. */
+import Plate from "../../components/Plate.astro";
+import { PLATES } from "../../lib/lex.js";
+export const partial = true;
+export function getStaticPaths() {
+  return PLATES.map((p) => ({ params: { slug: p.slug }, props: { plate: p } }));
+}
+const { plate } = Astro.props;
+---
+<Plate plate={plate} prefix="h-" />

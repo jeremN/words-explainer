@@ -1,3 +1,4 @@
+import { T, L, P, C, box, FIG } from "./base.js";
 /* Deuxième série de planches. Mêmes aides que figs-base.js : T (texte), L (ligne), P (chemin), C (cercle), box. */
 const R=(x,y,w,h,c="n",rx=0)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}"${rx?` rx="${rx}"`:""}/>`;
 const PG=(pts,c="hs")=>`<polygon class="${c}" points="${pts}"/>`;
@@ -280,3 +281,5 @@ Object.assign(FIG,{
   +C(60,122,5,"f")+L(66,118,450,38,"a d","a")+T(455,22,"repère","ta")+T(60,148,"joueur","tm")+T(250,58,"visible de partout","ta"),
   `Un repère dépasse de tout le reste. Le joueur sait où aller sans qu'on le lui dise.`]
 });
+
+export { FIG };

@@ -1,0 +1,61 @@
+{
+  "id": "audio",
+  "titre": "Audio",
+  "resume": "Situer les sons dans l'espace et éviter qu'ils se répètent.",
+  "termes": [
+    {
+      "terme": "Spatial audio / HRTF",
+      "definition": "Reproduire au casque la façon dont la tête et les oreilles filtrent un son selon sa direction. On entend au-dessus et derrière.",
+      "vuDans": "Steam Audio ; Dolby Atmos pour casque ; le Tempest 3D de la PS5.",
+      "aDemander": "« Active le rendu HRTF pour le casque et garde un mode haut-parleurs. »"
+    },
+    {
+      "terme": "Occlusion / obstruction",
+      "definition": "Un son derrière un mur est étouffé. Si seul le trajet direct est bloqué, la réverbération de la pièce passe encore.",
+      "vuDans": "Un filtre passe-bas piloté par des lancers de rayons.",
+      "aDemander": "« Étouffe les sons derrière les murs, moins derrière une porte ouverte. »"
+    },
+    {
+      "terme": "Reverb zones / convolution reverb",
+      "definition": "Chaque lieu a sa réverbération. La version par convolution applique l'empreinte sonore enregistrée d'un vrai lieu.",
+      "vuDans": "Les réponses impulsionnelles d'églises, de grottes, de salles.",
+      "aDemander": "« Une zone de réverbération par type de lieu, avec fondu aux passages. »"
+    },
+    {
+      "terme": "Doppler effect",
+      "definition": "Un son qui s'approche paraît plus aigu, un son qui s'éloigne plus grave.",
+      "vuDans": "Le passage d'une voiture ou d'une sirène.",
+      "aDemander": "« Ajoute l'effet Doppler aux véhicules et aux projectiles. »"
+    },
+    {
+      "terme": "Ambience beds",
+      "definition": "Une nappe sonore de fond, en boucle, sur laquelle on pose des sons ponctuels déclenchés au hasard.",
+      "vuDans": "Vent et insectes en fond, oiseaux isolés par-dessus.",
+      "aDemander": "« Un fond par biome, plus des sons ponctuels aléatoires placés dans l'espace. »"
+    },
+    {
+      "terme": "Randomized variation (pitch, volume)",
+      "definition": "Varier légèrement hauteur, volume et échantillon à chaque déclenchement. Un son strictement répété s'entend tout de suite.",
+      "vuDans": "Les bruits de pas ; les tirs en rafale.",
+      "aDemander": "« Cinq variantes par pas, hauteur à ± 5 %, jamais deux fois la même de suite. »"
+    },
+    {
+      "terme": "Audio LOD",
+      "definition": "Simplifier les sons lointains : moins de couches, sources fusionnées, mise à jour moins fréquente.",
+      "vuDans": "Une foule lointaine jouée comme une seule source.",
+      "aDemander": "« Au-delà de 50 m, fusionne les sources d'un groupe en une seule. »"
+    },
+    {
+      "terme": "Adaptive / dynamic music",
+      "definition": "Une musique qui suit le jeu, en ajoutant ou retirant des couches d'instruments, ou en enchaînant des sections selon la situation.",
+      "vuDans": "iMUSE de LucasArts (1991) ; Wwise et FMOD.",
+      "aDemander": "« Trois couches de musique selon l'intensité du combat, transitions sur la mesure. »"
+    },
+    {
+      "terme": "Sound priority / voice limiting",
+      "definition": "Le nombre de sons joués en même temps est limité. On décide lesquels gardent leur voix quand il y en a trop.",
+      "vuDans": "Les voix virtuelles des moteurs audio.",
+      "aDemander": "« Limite à 32 voix, priorité aux dialogues et aux sons du joueur. »"
+    }
+  ]
+}

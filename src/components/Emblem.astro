@@ -1,0 +1,5 @@
+---
+import { EMBLEM } from "../lib/lex.js";
+const { id } = Astro.props;
+---
+<svg viewBox="0 0 48 48" aria-hidden="true" set:html={EMBLEM[id] || ""} />

@@ -1,0 +1,157 @@
+{
+  "id": "lumiere",
+  "titre": "Lumière",
+  "resume": "D'où vient la lumière, comment elle rebondit, et comment on l'approche en temps réel.",
+  "termes": [
+    {
+      "terme": "PBR (physically based rendering)",
+      "definition": "Décrire matériaux et lumières par des grandeurs physiques, en respectant la conservation de l'énergie. Un matériau bien réglé reste juste sous tous les éclairages.",
+      "vuDans": "Le modèle de Disney (Burley, 2012) ; Unreal Engine 4 (Karis, 2013).",
+      "aDemander": "« Vérifie que les couleurs de base restent dans les plages physiques plausibles. »"
+    },
+    {
+      "terme": "Linear colour space",
+      "definition": "Les calculs de lumière se font sur des valeurs proportionnelles à l'énergie. Les textures de couleur, stockées en sRGB, sont décodées avant et l'image réencodée après.",
+      "vuDans": "L'option d'espace colorimétrique linéaire des moteurs.",
+      "aDemander": "« Quelles textures sont lues en sRGB alors qu'elles contiennent des données, ou l'inverse ? »"
+    },
+    {
+      "terme": "HDR rendering",
+      "definition": "Calculer l'image avec des intensités bien supérieures au blanc de l'écran, puis la ramener dans la plage affichable à la fin.",
+      "vuDans": "Les cibles de rendu en virgule flottante.",
+      "aDemander": "« Garde toute la chaîne en flottant jusqu'au tone mapping. »"
+    },
+    {
+      "terme": "Global illumination (GI)",
+      "definition": "La lumière indirecte : celle qui arrive après avoir rebondi sur d'autres surfaces. Un mur rouge teinte le sol à côté.",
+      "vuDans": "Lumen dans Unreal Engine 5 ; les lightmaps précalculées.",
+      "aDemander": "« Quelle part de l'éclairage de cette scène est indirecte, et d'où vient-elle ? »"
+    },
+    {
+      "terme": "Multi-bounce GI",
+      "definition": "Compter plusieurs rebonds successifs. Sans eux, une pièce éclairée par une seule fenêtre reste trop sombre dans ses recoins.",
+      "vuDans": "Souvent obtenu en réinjectant l'éclairage de l'image précédente.",
+      "aDemander": "« Combien de rebonds calcule-t-on, et l'intérieur est-il assez clair ? »"
+    },
+    {
+      "terme": "Path tracing",
+      "definition": "Suivre le trajet aléatoire de nombreux rayons depuis la caméra, de rebond en rebond jusqu'aux lumières. C'est la méthode de référence, bruitée tant qu'on manque d'échantillons.",
+      "vuDans": "Kajiya (1986) ; le cinéma d'animation ; le mode path tracing de Cyberpunk 2077.",
+      "aDemander": "« Rends cette scène en path tracing pour servir de référence à comparer. »"
+    },
+    {
+      "terme": "Ray tracing (hardware ray queries)",
+      "definition": "Demander au GPU ce qu'un rayon rencontre en premier dans la scène. Le matériel accélère la traversée de la structure qui range les triangles.",
+      "vuDans": "DirectX Raytracing ; les extensions de ray tracing de Vulkan.",
+      "aDemander": "« Utilise une requête de rayon en ligne pour l'ombre de cette lumière. »"
+    },
+    {
+      "terme": "BVH / BLAS / TLAS",
+      "definition": "Un arbre de boîtes englobantes qui permet de trouver vite ce qu'un rayon touche. Le BLAS range les triangles d'un modèle ; le TLAS range les instances de modèles dans la scène.",
+      "vuDans": "Les structures d'accélération de DXR et Vulkan.",
+      "aDemander": "« Quels BLAS reconstruire, lesquels seulement réajuster, à chaque frame ? »"
+    },
+    {
+      "terme": "Radiance cache / irradiance cache",
+      "definition": "Garder en mémoire l'éclairage déjà calculé en certains points et le réutiliser pour les points voisins, au lieu de tout recalculer.",
+      "vuDans": "L'irradiance caching de Greg Ward (1988) ; le cache de radiance de Lumen.",
+      "aDemander": "« Où stocker l'éclairage indirect pour le réutiliser d'une frame à l'autre ? »"
+    },
+    {
+      "terme": "DDGI (dynamic diffuse GI probes)",
+      "definition": "Une grille de sondes mises à jour par des rayons à chaque image. Chaque sonde garde la lumière reçue et la distance aux surfaces, ce qui limite les fuites à travers les murs.",
+      "vuDans": "Majercik et al. (2019) ; RTXGI de NVIDIA.",
+      "aDemander": "« Place une grille de sondes DDGI et montre où la lumière fuit. »"
+    },
+    {
+      "terme": "Surfels",
+      "definition": "De petits disques posés sur les surfaces de la scène, qui accumulent l'éclairage indirect au fil des images.",
+      "vuDans": "« Global Illumination Based on Surfels », présenté par EA (SEED et Frostbite) au SIGGRAPH 2021.",
+      "aDemander": "« Compare sondes et surfels pour cette scène : mémoire, fuites, réactivité. »"
+    },
+    {
+      "terme": "Voxel GI",
+      "definition": "La scène est convertie en petits cubes porteurs de lumière, puis on lance des cônes à travers pour estimer l'éclairage indirect.",
+      "vuDans": "Le voxel cone tracing de Cyril Crassin (2011) ; SVOGI de CryEngine.",
+      "aDemander": "« Quelle résolution de voxels faut-il pour éviter les fuites dans les murs fins ? »"
+    },
+    {
+      "terme": "Screen-space GI (SSGI)",
+      "definition": "Estimer la lumière indirecte à partir de ce qui est déjà à l'écran. Peu coûteux, mais tout ce qui est hors champ ou caché n'éclaire plus.",
+      "vuDans": "Proposé en option dans la plupart des moteurs.",
+      "aDemander": "« Que devient l'éclairage quand la source du rebond sort de l'écran ? »"
+    },
+    {
+      "terme": "ReSTIR (DI / GI)",
+      "definition": "Chaque pixel garde un petit réservoir de bons échantillons de lumière et les partage avec ses voisins et avec l'image précédente. Des milliers de lumières deviennent abordables avec très peu de rayons.",
+      "vuDans": "Bitterli et al. (2020) ; RTXDI de NVIDIA ; Cyberpunk 2077.",
+      "aDemander": "« Applique ReSTIR à l'éclairage direct de cette scène à mille lumières. »"
+    },
+    {
+      "terme": "Importance sampling",
+      "definition": "Lancer plus de rayons dans les directions qui comptent le plus : vers les lumières fortes, ou selon la forme du reflet du matériau. Moins de bruit pour le même nombre de rayons.",
+      "vuDans": "Une base de tout traceur de chemins.",
+      "aDemander": "« Échantillonne selon la BRDF et les lumières, et combine les deux. »"
+    },
+    {
+      "terme": "Next-event estimation",
+      "definition": "À chaque rebond d'un chemin, lancer en plus un rayon directement vers une lumière, au lieu d'attendre d'en toucher une par hasard.",
+      "vuDans": "Technique standard du path tracing.",
+      "aDemander": "« Ajoute l'estimation du prochain événement à chaque rebond. »"
+    },
+    {
+      "terme": "Russian roulette",
+      "definition": "Arrêter au hasard les chemins qui contribuent peu, et renforcer d'autant ceux qui survivent. On économise du calcul sans fausser la moyenne.",
+      "vuDans": "Technique standard du path tracing.",
+      "aDemander": "« Après le troisième rebond, termine les chemins par roulette russe. »"
+    },
+    {
+      "terme": "Light probes / reflection probes",
+      "definition": "Des points de mesure placés dans la scène. Les sondes de lumière retiennent l'éclairage ambiant, les sondes de réflexion une image panoramique des alentours.",
+      "vuDans": "Les Light Probe Groups et Reflection Probes d'Unity.",
+      "aDemander": "« Où manque-t-il des sondes pour que les objets mobiles soient bien éclairés ? »"
+    },
+    {
+      "terme": "Image-based lighting (IBL)",
+      "definition": "Éclairer la scène par une image panoramique à grande dynamique de l'environnement.",
+      "vuDans": "Les HDRI de studio ; l'approximation « split sum » de Karis.",
+      "aDemander": "« Éclaire ce modèle avec trois HDRI différentes pour vérifier le matériau. »"
+    },
+    {
+      "terme": "Area lights",
+      "definition": "Des lumières qui ont une surface (rectangle, disque, tube) au lieu d'être un point. Leurs reflets et leurs ombres ont la bonne forme.",
+      "vuDans": "Les Linearly Transformed Cosines de Heitz et al. (2016).",
+      "aDemander": "« Remplace ces points lumineux par des rectangles de la taille réelle des luminaires. »"
+    },
+    {
+      "terme": "Photometric lights / IES profiles",
+      "definition": "Régler les lumières en unités réelles (lumens, candelas). Un profil IES est la répartition angulaire mesurée d'un vrai luminaire.",
+      "vuDans": "Le passage de Frostbite au PBR (Lagarde et de Rousiers, 2014).",
+      "aDemander": "« Donne à chaque lampe sa puissance en lumens et un profil IES. »"
+    },
+    {
+      "terme": "Light clustering / tiled lighting",
+      "definition": "Découper l'écran en tuiles, ou le volume de vue en cases, et noter pour chacune les lumières qui la touchent. Chaque pixel ne calcule que celles-là.",
+      "vuDans": "Forward+ ; le clustered shading d'Olsson et al. ; Doom (2016).",
+      "aDemander": "« Combien de lumières par cluster au pire, et où ? »"
+    },
+    {
+      "terme": "Emissive surfaces",
+      "definition": "Des surfaces qui émettent de la lumière : écrans, néons, lave. Elles n'éclairent ce qui les entoure que si l'éclairage global les prend en compte.",
+      "vuDans": "Les néons de Cyberpunk 2077.",
+      "aDemander": "« Ce néon éclaire-t-il vraiment le mur, ou est-il seulement brillant ? »"
+    },
+    {
+      "terme": "Caustics",
+      "definition": "Les motifs lumineux formés quand la lumière est concentrée par une surface courbe : le fond d'une piscine, l'ombre d'un verre.",
+      "vuDans": "Le photon mapping de Henrik Wann Jensen.",
+      "aDemander": "« Simule les caustiques du fond de l'eau par une texture animée projetée. »"
+    },
+    {
+      "terme": "Physically based sun and sky intensity",
+      "definition": "Donner au soleil et au ciel leurs vraies intensités : environ 100 000 lux en plein soleil, quelques centaines en intérieur. L'exposition de la caméra fait ensuite le travail.",
+      "vuDans": "Les valeurs de référence publiées par Frostbite.",
+      "aDemander": "« Règle le soleil à sa valeur physique et ajuste l'exposition, pas la lumière. »"
+    }
+  ]
+}

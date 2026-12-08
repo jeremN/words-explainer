@@ -1,0 +1,16 @@
+---
+/* Un schéma SVG. Les pointes de flèche ont un id propre à chaque figure, pour ne pas se marcher dessus. */
+import { figOf, slugify } from "../lib/lex.js";
+const { terme, caption = true, prefix = "" } = Astro.props;
+const fig = figOf(terme);
+const id = "f-" + prefix + slugify(terme);
+const marker = (s, c) =>
+  `<marker id="${id}-${s}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="${c}" d="M0 0L10 5L0 10z"/></marker>`;
+const inner = fig && `<defs>${marker("k", "mk")}${marker("a", "ma")}</defs>` + fig[1].replaceAll("#@-", "#" + id + "-");
+---
+{fig && (
+  <figure class="fig">
+    <svg viewBox={`0 0 520 ${fig[0]}`} role="img" aria-label={fig[2]} set:html={inner} />
+    {caption && <figcaption>{fig[2]}</figcaption>}
+  </figure>
+)}

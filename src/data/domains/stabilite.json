@@ -1,0 +1,79 @@
+{
+  "id": "stabilite",
+  "titre": "Stabilité d'image",
+  "resume": "Une image propre, et qui le reste quand elle bouge.",
+  "termes": [
+    {
+      "terme": "TAA (temporal anti-aliasing)",
+      "definition": "Lisser les bords en accumulant plusieurs images successives, chacune rendue avec un infime décalage de caméra.",
+      "vuDans": "Brian Karis (SIGGRAPH 2014).",
+      "aDemander": "« Règle le TAA : décalage en séquence de Halton, bornage de l'historique sur le voisinage. »"
+    },
+    {
+      "terme": "TAAU / temporal upscaling",
+      "definition": "Le même principe, utilisé pour reconstruire une image de haute résolution à partir de rendus plus petits.",
+      "vuDans": "DLSS 2, FSR 2, XeSS, le TSR d'Unreal.",
+      "aDemander": "« Rends à 67 % et reconstruis en 4K par upscaling temporel. »"
+    },
+    {
+      "terme": "MSAA / FXAA / SMAA",
+      "definition": "Trois anticrénelages. MSAA calcule plusieurs échantillons sur les bords des triangles ; FXAA et SMAA détectent les contours dans l'image finale et les adoucissent.",
+      "vuDans": "FXAA de Timothy Lottes ; SMAA de Jimenez et al. (2012).",
+      "aDemander": "« Quel anticrénelage convient à notre rendu, et que coûte chacun ? »"
+    },
+    {
+      "terme": "Ghosting",
+      "definition": "Les traînées laissées derrière un objet en mouvement, quand l'accumulation temporelle garde des images qui ne sont plus valables.",
+      "vuDans": "Le défaut le plus visible du TAA et des upscalers.",
+      "aDemander": "« D'où viennent ces traînées derrière le personnage ? Manque-t-il des vecteurs de mouvement ? »"
+    },
+    {
+      "terme": "Disocclusion",
+      "definition": "Une zone qui vient d'apparaître, parce que ce qui la cachait a bougé. Elle n'a aucun historique : l'image y est bruitée ou floue un instant.",
+      "vuDans": "Le bord d'un personnage qui se déplace devant un mur.",
+      "aDemander": "« Détecte les désocclusions et repars d'un historique vide à ces endroits. »"
+    },
+    {
+      "terme": "Motion vectors",
+      "definition": "Pour chaque pixel, son déplacement à l'écran depuis l'image précédente. Tout traitement temporel en dépend.",
+      "vuDans": "Le tampon de vélocité des moteurs.",
+      "aDemander": "« Quels objets n'écrivent pas de vecteurs de mouvement : particules, végétation, eau ? »"
+    },
+    {
+      "terme": "Denoising (SVGF / a-trous)",
+      "definition": "Nettoyer une image bruitée parce qu'on a lancé trop peu de rayons. On moyenne dans le temps et dans l'espace, sans traverser les contours.",
+      "vuDans": "SVGF de Schied et al. (2017).",
+      "aDemander": "« Débruite l'éclairage indirect en te guidant sur les normales et la profondeur. »"
+    },
+    {
+      "terme": "Specular aliasing",
+      "definition": "Le scintillement des reflets sur les détails fins : un point brillant qui apparaît et disparaît d'une image à l'autre.",
+      "vuDans": "La correction de Toksvig ; l'anticrénelage spéculaire géométrique.",
+      "aDemander": "« Augmente la rugosité selon la variation des normales pour calmer le scintillement. »"
+    },
+    {
+      "terme": "Mip mapping",
+      "definition": "Des versions de plus en plus petites de chaque texture, précalculées. Au loin, on lit la petite : pas de fourmillement, moins de mémoire lue.",
+      "vuDans": "Lance Williams (1983).",
+      "aDemander": "« Vérifie que toutes les textures ont leurs mips, interface comprise si elle est mise à l'échelle. »"
+    },
+    {
+      "terme": "Anisotropic filtering",
+      "definition": "Un filtrage de texture qui reste net sur les surfaces vues de biais, comme une route qui file vers l'horizon.",
+      "vuDans": "Le réglage 16x des options graphiques.",
+      "aDemander": "« Active le filtrage anisotrope 8x sur les sols et les routes. »"
+    },
+    {
+      "terme": "Temporal stability / flicker",
+      "definition": "Une image fixe doit rester fixe : pas de pixel qui clignote ni de bord qui frétille d'une image à l'autre.",
+      "vuDans": "Les défauts que seule la vidéo révèle, jamais la capture d'écran.",
+      "aDemander": "« Juge ce rendu en vidéo, caméra immobile puis en mouvement lent. »"
+    },
+    {
+      "terme": "Blue noise / dithering",
+      "definition": "Un bruit sans grosses taches, que l'œil tolère bien. On s'en sert pour répartir une erreur ou casser les bandes d'un dégradé.",
+      "vuDans": "Le rendu de INSIDE (Playdead, GDC 2016).",
+      "aDemander": "« Remplace le bruit blanc par du bruit bleu, décalé à chaque frame. »"
+    }
+  ]
+}

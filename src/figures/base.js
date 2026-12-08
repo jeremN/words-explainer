@@ -127,3 +127,5 @@ const FIG={
   +T(95,150,"cascade 1")+T(190,150,"cascade 2")+T(365,150,"cascade 3")+T(95,166,"précise","ta")+T(365,166,"grossière","tm"),
   `Le champ de la caméra est découpé en tranches. Chaque tranche a sa propre shadow map de même taille, donc de moins en moins fine avec la distance.`]
 };
+
+export { T, L, P, C, box, FIG };

@@ -1,0 +1,42 @@
+{
+  "id": "formal",
+  "titre": "Méthodes formelles",
+  "resume": "Techniques pour prouver qu'un programme fait ce qu'on attend.",
+  "termes": [
+    {
+      "terme": "Coinductive reasoning",
+      "fr": "raisonnement coinductif",
+      "definition": "Raisonner sur des objets infinis (flux, serveurs qui tournent sans fin) en montrant que chaque observation préserve la propriété, au lieu de partir d'un cas de base.",
+      "vuDans": "Les types CoInductive de Coq ; CompCert s'en sert pour les programmes qui ne terminent pas ; la bisimulation en est la forme classique.",
+      "aDemander": "« Prouve que ces deux flux sont bisimilaires par coinduction. »"
+    },
+    {
+      "terme": "Rely-guarantee reasoning",
+      "fr": "raisonnement rely-guarantee",
+      "definition": "Prouver chaque thread séparément : le rely décrit les interférences qu'il tolère des autres, le guarantee ce qu'il promet de ne pas faire lui-même.",
+      "vuDans": "Cliff Jones (1983) ; RGSep de Vafeiadis, qui le combine avec la logique de séparation.",
+      "aDemander": "« Écris le rely et le guarantee de chaque thread et vérifie qu'ils sont compatibles. »"
+    },
+    {
+      "terme": "Logical relations",
+      "fr": "relations logiques",
+      "definition": "Technique de preuve : définir une relation par récurrence sur les types, puis montrer que tout programme bien typé la respecte. Sert à prouver terminaison, équivalence de programmes ou sûreté.",
+      "vuDans": "Tait (1967) pour la normalisation ; RustBelt, qui prouve la sûreté de code Rust unsafe avec Iris.",
+      "aDemander": "« Prouve que ces deux implémentations du module sont équivalentes par une relation logique. »"
+    },
+    {
+      "terme": "Proof-carrying code",
+      "fr": "code porteur de preuve",
+      "definition": "Le code est livré avec une preuve vérifiable par machine qu'il respecte une politique de sécurité. L'hôte vérifie la preuve, ce qui est rapide, sans faire confiance à l'auteur.",
+      "vuDans": "Necula et Lee (1996) ; les StackMapTable du bytecode Java en sont une version légère.",
+      "aDemander": "« Le plugin doit embarquer un certificat que l'hôte vérifie avant de charger le code. »"
+    },
+    {
+      "terme": "Counterexample-guided abstraction refinement",
+      "fr": "CEGAR",
+      "definition": "Vérifier un modèle simplifié du programme ; si le contre-exemple trouvé n'existe pas dans le vrai programme, affiner le modèle juste assez pour l'éliminer, et recommencer.",
+      "vuDans": "Clarke et al. (2000) ; SLAM chez Microsoft pour les pilotes Windows, BLAST, CPAchecker.",
+      "aDemander": "« Ce contre-exemple est-il réel ou un artefact de l'abstraction ? Quel prédicat ajouter ? »"
+    }
+  ]
+}

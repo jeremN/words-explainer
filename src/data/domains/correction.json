@@ -1,0 +1,131 @@
+{
+  "id": "correction",
+  "titre": "Correction des systèmes",
+  "resume": "Dire précisément ce qui ne doit jamais arriver, et le vérifier.",
+  "termes": [
+    {
+      "terme": "Liveness",
+      "fr": "vivacité",
+      "definition": "Propriété du type « quelque chose de bon finit par arriver » : toute requête reçoit un jour une réponse. Son pendant, la sûreté (safety), dit « rien de mauvais n'arrive jamais ».",
+      "vuDans": "Lamport, puis Alpern et Schneider ; vérifiée en TLA+.",
+      "aDemander": "« Sépare les propriétés de sûreté et de vivacité, et dis sous quelle hypothèse d'équité la vivacité tient. »"
+    },
+    {
+      "terme": "Deadlock freedom",
+      "fr": "absence d'interblocage",
+      "definition": "Garantie que le système n'atteint jamais un état où chacun attend un autre et où plus rien ne bouge.",
+      "vuDans": "Le model checker TLC la vérifie par défaut ; l'ordre global d'acquisition des verrous l'assure en pratique.",
+      "aDemander": "« Prouve l'absence d'interblocage, ou donne-moi la trace qui y mène. »"
+    },
+    {
+      "terme": "Livelock",
+      "definition": "Les participants s'agitent et changent d'état sans arrêt, mais aucun n'avance. Comme deux personnes qui se cèdent le passage du même côté dans un couloir.",
+      "vuDans": "Deux threads qui relâchent et reprennent leurs verrous en miroir.",
+      "aDemander": "« Ajoute un délai aléatoire avant de réessayer pour casser la symétrie. »"
+    },
+    {
+      "terme": "Starvation",
+      "definition": "Le système avance globalement, mais un participant n'obtient jamais son tour.",
+      "vuDans": "Un flux constant de lecteurs qui empêche l'écrivain d'entrer.",
+      "aDemander": "« Ce verrou est-il équitable ? Un thread peut-il attendre indéfiniment ? »"
+    },
+    {
+      "terme": "Race conditions",
+      "definition": "Le résultat dépend de l'ordre, non maîtrisé, dans lequel deux exécutions touchent la même donnée.",
+      "vuDans": "ThreadSanitizer ; le détecteur de courses de Go.",
+      "aDemander": "« Lance les tests avec le détecteur de courses et corrige chaque accès partagé non protégé. »"
+    },
+    {
+      "terme": "Linearizability",
+      "fr": "linéarisabilité",
+      "definition": "Chaque opération concurrente semble prendre effet d'un seul coup, à un instant situé entre son appel et son retour. Vu de l'extérieur, le système se comporte comme une copie unique.",
+      "vuDans": "Herlihy et Wing (1990) ; la garantie qu'offre etcd.",
+      "aDemander": "« Cette file est-elle linéarisable ? Indique le point de linéarisation de chaque opération. »"
+    },
+    {
+      "terme": "Serializability",
+      "definition": "Le résultat de transactions concurrentes est le même que si elles avaient été exécutées une par une, dans un certain ordre.",
+      "vuDans": "Le niveau d'isolation SERIALIZABLE en SQL ; PostgreSQL.",
+      "aDemander": "« Quelles anomalies sont possibles à notre niveau d'isolation actuel ? »"
+    },
+    {
+      "terme": "Eventual consistency",
+      "definition": "Si les écritures s'arrêtent, toutes les copies finissent par contenir la même chose. Entre-temps, deux lecteurs peuvent voir des valeurs différentes.",
+      "vuDans": "Dynamo d'Amazon (2007) ; le DNS.",
+      "aDemander": "« Que voit un utilisateur qui lit juste après avoir écrit ? »"
+    },
+    {
+      "terme": "Idempotency",
+      "definition": "Refaire l'opération plusieurs fois a le même effet que la faire une fois. Indispensable dès qu'on réessaie après un échec réseau.",
+      "vuDans": "Les clés d'idempotence de l'API Stripe.",
+      "aDemander": "« Ajoute une clé d'idempotence à ce paiement pour qu'un double envoi ne débite qu'une fois. »"
+    },
+    {
+      "terme": "Atomicity",
+      "definition": "Tout ou rien : une opération en plusieurs étapes réussit entièrement ou ne laisse aucune trace.",
+      "vuDans": "Le A de ACID ; les transactions de base de données.",
+      "aDemander": "« Que reste-t-il si le processus meurt entre l'étape 2 et l'étape 3 ? »"
+    },
+    {
+      "terme": "Determinism",
+      "definition": "Les mêmes entrées donnent exactement le même résultat, sur toutes les machines. Les replays, le rollback et la simulation synchronisée en dépendent.",
+      "vuDans": "Age of Empires, qui n'échange que les commandes des joueurs.",
+      "aDemander": "« Enregistre les entrées, rejoue-les, et compare un hash de l'état à chaque frame. »"
+    },
+    {
+      "terme": "Fixed timestep",
+      "definition": "La simulation avance par pas de durée constante, indépendamment du framerate. Le rendu interpole entre deux états.",
+      "vuDans": "L'article « Fix Your Timestep! » de Glenn Fiedler.",
+      "aDemander": "« Simule à 60 Hz fixes avec un accumulateur et interpole l'affichage. »"
+    },
+    {
+      "terme": "Floating-point determinism",
+      "definition": "Les calculs en virgule flottante peuvent différer d'un processeur ou d'un compilateur à l'autre, ce qui casse le déterminisme entre machines.",
+      "vuDans": "Les articles de Bruce Dawson ; la virgule fixe comme solution radicale.",
+      "aDemander": "« Interdis fast-math, fixe les fonctions trigonométriques, ou passe la simulation en virgule fixe. »"
+    },
+    {
+      "terme": "Large-world coordinates / origin rebasing",
+      "definition": "Un nombre flottant simple perd en précision loin de zéro : à quelques kilomètres de l'origine, les objets tremblent. On recentre le monde sur le joueur ou on passe en double précision.",
+      "vuDans": "L'origine flottante de Kerbal Space Program ; les Large World Coordinates d'Unreal Engine 5.",
+      "aDemander": "« Recentre l'origine sur le joueur tous les 2 km, ou rends relativement à la caméra. »"
+    },
+    {
+      "terme": "Invariants",
+      "definition": "Une propriété qui doit rester vraie à tout moment : la somme des comptes ne change pas, la vie n'est jamais négative.",
+      "vuDans": "Les assertions dans le code ; les invariants d'une spécification TLA+.",
+      "aDemander": "« Écris les invariants de ce module et vérifie-les après chaque mutation en mode debug. »"
+    },
+    {
+      "terme": "Vacuously true",
+      "fr": "vrai par vacuité",
+      "definition": "Un énoncé « pour tout x, si A alors B » est vrai sans rien prouver quand A n'arrive jamais. Un test peut ainsi passer au vert pour de mauvaises raisons.",
+      "vuDans": "Un test qui boucle sur une liste vide.",
+      "aDemander": "« Vérifie que ce test ne passe pas par vacuité : montre un cas où la prémisse est vraie. »"
+    },
+    {
+      "terme": "Fuzzing",
+      "definition": "Bombarder un programme d'entrées aléatoires ou mutées pour provoquer des plantages que personne n'aurait pensé à tester.",
+      "vuDans": "AFL, libFuzzer, OSS-Fuzz.",
+      "aDemander": "« Écris une cible de fuzzing pour ce parseur et lance-la dix minutes. »"
+    },
+    {
+      "terme": "Property-based testing",
+      "definition": "Au lieu d'exemples choisis, on énonce une propriété vraie pour toute entrée. L'outil génère des centaines de cas et réduit le contre-exemple au plus simple.",
+      "vuDans": "QuickCheck (Claessen et Hughes, 2000) ; Hypothesis ; fast-check.",
+      "aDemander": "« Écris un test par propriétés : décoder(encoder(x)) redonne x pour tout x. »"
+    },
+    {
+      "terme": "Golden / snapshot tests",
+      "definition": "Comparer la sortie actuelle à une sortie de référence enregistrée. Toute différence doit être approuvée à la main.",
+      "vuDans": "Les snapshots de Jest.",
+      "aDemander": "« Ajoute des tests golden sur la sortie de l'export, avec un diff lisible en cas d'écart. »"
+    },
+    {
+      "terme": "Regression gates",
+      "definition": "Des seuils automatiques dans l'intégration continue qui bloquent une fusion si une mesure se dégrade : temps de frame, mémoire, taille du build.",
+      "vuDans": "Les budgets de performance en CI.",
+      "aDemander": "« Bloque la fusion si le temps de frame p99 augmente de plus de 5 % sur la scène de référence. »"
+    }
+  ]
+}

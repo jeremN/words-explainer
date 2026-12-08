@@ -1,0 +1,193 @@
+{
+  "id": "performance",
+  "titre": "Performance",
+  "resume": "Tenir le temps d'une image, à chaque image.",
+  "termes": [
+    {
+      "terme": "Frame budget",
+      "definition": "Le temps disponible pour produire une image : 16,7 ms à 60 images par seconde, 8,3 ms à 120. Il se répartit entre simulation, rendu, audio et le reste.",
+      "vuDans": "Les tableaux de budget par système des studios.",
+      "aDemander": "« Répartis les 16,7 ms entre les systèmes et signale tout dépassement. »"
+    },
+    {
+      "terme": "Frame pacing",
+      "definition": "La régularité avec laquelle les images arrivent à l'écran. Soixante images par seconde en moyenne, mais à intervalles inégaux, paraissent saccadées.",
+      "vuDans": "Les analyses de Digital Foundry ; la bibliothèque Frame Pacing d'Android.",
+      "aDemander": "« Trace l'intervalle entre présentations, pas seulement le framerate moyen. »"
+    },
+    {
+      "terme": "Percentile frame times (p99 / 1 % lows)",
+      "definition": "Mesurer les pires images plutôt que la moyenne. Le p99 est le temps que 99 % des images ne dépassent pas ; le « 1 % low » est le framerate des images les plus lentes.",
+      "vuDans": "Les bancs d'essai de cartes graphiques.",
+      "aDemander": "« Rapporte p50, p95 et p99 du temps de frame sur le parcours de test. »"
+    },
+    {
+      "terme": "Hitches / stutter",
+      "definition": "Une image isolée beaucoup plus longue que les autres. Causes habituelles : compilation de shader, chargement, ramasse-miettes.",
+      "vuDans": "Les saccades de compilation de shaders de nombreux jeux PC.",
+      "aDemander": "« Trouve toutes les frames de plus de 33 ms et dis ce qui tournait à ce moment. »"
+    },
+    {
+      "terme": "CPU-bound vs GPU-bound",
+      "definition": "Savoir lequel des deux limite le framerate. Test simple : baisser la résolution. Si rien ne change, c'est le processeur.",
+      "vuDans": "Premier réflexe de tout profilage.",
+      "aDemander": "« Sommes-nous limités par le CPU ou le GPU dans cette scène ? Prouve-le. »"
+    },
+    {
+      "terme": "Bandwidth-bound / fill-rate-bound",
+      "definition": "Le GPU est limité par le nombre de pixels qu'il doit écrire ou par le débit de sa mémoire, pas par la complexité des calculs.",
+      "vuDans": "Fréquent sur mobile, et avec beaucoup de transparences plein écran.",
+      "aDemander": "« Réduis la taille des cibles de rendu et le nombre de passes plein écran. »"
+    },
+    {
+      "terme": "Draw calls",
+      "definition": "Une commande demandant au GPU de dessiner un lot de triangles. Chacune coûte du temps processeur, quel que soit le nombre de triangles.",
+      "vuDans": "Le compteur de draw calls des outils de profilage.",
+      "aDemander": "« Combien de draw calls dans cette vue, et lesquels peut-on fusionner ? »"
+    },
+    {
+      "terme": "State changes",
+      "definition": "Changer de shader, de texture ou de mode de fusion entre deux dessins a un coût. On trie les objets pour en changer le moins possible.",
+      "vuDans": "Le tri des commandes par clé décrit par Christer Ericson.",
+      "aDemander": "« Trie les draws par shader puis par matériau avant de les soumettre. »"
+    },
+    {
+      "terme": "Instancing / batching",
+      "definition": "Dessiner de nombreuses copies d'un même objet en un seul appel, ou fusionner de petits objets en un seul lot.",
+      "vuDans": "L'instanciation GPU pour l'herbe et les arbres.",
+      "aDemander": "« Passe les rochers en instanciation : un appel par modèle, les transformations dans un buffer. »"
+    },
+    {
+      "terme": "GPU-driven rendering",
+      "definition": "Le GPU décide lui-même de ce qui est visible et le dessine. Le processeur n'envoie plus une commande par objet.",
+      "vuDans": "Assassin's Creed Unity (Haar et Aaltonen, SIGGRAPH 2015) ; Nanite.",
+      "aDemander": "« Déplace le culling dans un compute shader et dessine par appels indirects. »"
+    },
+    {
+      "terme": "Indirect draws",
+      "definition": "Les paramètres du dessin (combien de triangles, combien d'instances) sont lus dans un buffer sur le GPU au lieu d'être fournis par le processeur.",
+      "vuDans": "MultiDrawIndirect en OpenGL et Vulkan ; ExecuteIndirect en Direct3D 12.",
+      "aDemander": "« Écris la liste des objets visibles dans un buffer d'arguments indirects. »"
+    },
+    {
+      "terme": "LOD (level of detail)",
+      "definition": "Plusieurs versions d'un même objet, de moins en moins détaillées, choisies selon la distance ou la taille à l'écran.",
+      "vuDans": "Présent dans tous les moteurs.",
+      "aDemander": "« Génère trois LOD par modèle et règle les seuils sur la taille à l'écran. »"
+    },
+    {
+      "terme": "HLOD",
+      "definition": "LOD hiérarchique : au loin, un groupe entier d'objets est remplacé par un seul modèle fusionné avec une seule texture.",
+      "vuDans": "Le système HLOD d'Unreal, utilisé pour la carte de Fortnite.",
+      "aDemander": "« Fusionne chaque pâté de maisons en un HLOD au-delà de 300 m. »"
+    },
+    {
+      "terme": "Impostors",
+      "definition": "Remplacer un objet lointain par un simple rectangle affichant une image pré-rendue de l'objet, choisie selon l'angle de vue.",
+      "vuDans": "Les impostors octaédriques des arbres de Fortnite.",
+      "aDemander": "« Remplace les arbres au-delà de 200 m par des impostors octaédriques. »"
+    },
+    {
+      "terme": "Culling (frustum, occlusion, distance, small-object)",
+      "definition": "Ne pas dessiner ce qu'on ne voit pas : hors du champ de la caméra, caché derrière autre chose, trop loin, ou trop petit à l'écran.",
+      "vuDans": "Présent dans tous les moteurs.",
+      "aDemander": "« Combien d'objets sont soumis, et combien finissent réellement visibles ? »"
+    },
+    {
+      "terme": "Hierarchical Z-buffer (HZB)",
+      "definition": "Une pyramide de versions réduites du tampon de profondeur. Elle permet de tester en une lecture si la boîte d'un objet est entièrement cachée.",
+      "vuDans": "Greene et al. (1993) ; Assassin's Creed Unity ; Nanite.",
+      "aDemander": "« Construis un HZB à partir de la profondeur de la frame précédente et teste les boîtes englobantes dessus. »"
+    },
+    {
+      "terme": "Streaming",
+      "definition": "Charger et décharger textures, modèles et morceaux de niveau en continu selon la position du joueur, sans écran de chargement.",
+      "vuDans": "Les mondes ouverts ; le streaming de textures par niveau de mip.",
+      "aDemander": "« Que se passe-t-il si le joueur va plus vite que le streaming ? »"
+    },
+    {
+      "terme": "Asset compression (texture, mesh)",
+      "definition": "Pour les textures, des formats compressés que le GPU lit directement, sans décompression préalable. Pour la géométrie, des attributs quantifiés et un codage compact, décodés au chargement.",
+      "vuDans": "BC7 sur PC et consoles, ASTC sur mobile ; meshoptimizer pour la géométrie.",
+      "aDemander": "« Vérifie le format de chaque texture et signale celles qui ne sont pas compressées. »"
+    },
+    {
+      "terme": "Shader precompilation / pipeline cache",
+      "definition": "Compiler les shaders avant le jeu plutôt qu'à leur première apparition, moment où ils provoquent une saccade.",
+      "vuDans": "Le précache de pipelines d'Unreal ; le pré-cache de shaders du Steam Deck.",
+      "aDemander": "« Collecte tous les pipelines pendant les tests et compile-les à l'écran de chargement. »"
+    },
+    {
+      "terme": "Shader permutations",
+      "definition": "Chaque combinaison d'options d'un shader produit une variante compilée séparément. Le nombre de variantes explose vite.",
+      "vuDans": "Les mots-clés de shader d'Unity.",
+      "aDemander": "« Combien de variantes ce shader génère-t-il, et lesquelles sont réellement utilisées ? »"
+    },
+    {
+      "terme": "Register pressure / occupancy",
+      "definition": "Un shader qui garde beaucoup de valeurs en vie en même temps occupe plus de registres. Le GPU peut alors faire tourner moins de fils en parallèle, et masque moins bien ses temps d'attente mémoire.",
+      "vuDans": "Les statistiques de registres des outils d'analyse de shaders des fabricants de GPU.",
+      "aDemander": "« Ce shader est-il limité par son usage de registres ? Peut-on réduire les valeurs vivantes ? »"
+    },
+    {
+      "terme": "Async compute",
+      "definition": "Faire tourner des calculs généraux sur le GPU en parallèle du rendu, sur une file séparée, pour remplir ses temps morts.",
+      "vuDans": "Les files de calcul de Direct3D 12 et Vulkan.",
+      "aDemander": "« Quelles passes de calcul peuvent tourner pendant le rendu des ombres ? »"
+    },
+    {
+      "terme": "Time slicing / amortization",
+      "definition": "Étaler un travail coûteux sur plusieurs images au lieu de tout faire en une.",
+      "vuDans": "Mettre à jour une sonde d'éclairage sur huit par image.",
+      "aDemander": "« Étale cette mise à jour sur 8 frames avec un budget fixe par frame. »"
+    },
+    {
+      "terme": "Job system / multithreading",
+      "definition": "Découper le travail d'une image en petites tâches indépendantes, distribuées sur tous les cœurs du processeur.",
+      "vuDans": "Le système à fibres de Naughty Dog (GDC 2015) ; le Job System d'Unity.",
+      "aDemander": "« Quelles parties de la frame sont encore sur un seul thread ? »"
+    },
+    {
+      "terme": "Data-oriented design / cache locality",
+      "definition": "Organiser les données en tableaux contigus selon la façon dont on les parcourt. Le processeur passe son temps à calculer plutôt qu'à attendre la mémoire.",
+      "vuDans": "La conférence de Mike Acton à CppCon 2014 ; les architectures ECS.",
+      "aDemander": "« Transforme ce tableau d'objets en tableaux par champ pour la boucle de mise à jour. »"
+    },
+    {
+      "terme": "Memory pools / allocation-free frames",
+      "definition": "Réserver la mémoire à l'avance et la réutiliser. Aucune allocation pendant une image, donc ni ramasse-miettes ni fragmentation.",
+      "vuDans": "Les allocateurs linéaires vidés à chaque frame.",
+      "aDemander": "« Trouve toutes les allocations faites pendant une frame et supprime-les. »"
+    },
+    {
+      "terme": "Dynamic resolution / upscaling",
+      "definition": "Baisser la résolution de rendu quand la charge monte, puis reconstruire l'image à la taille de l'écran.",
+      "vuDans": "DLSS, FSR, XeSS ; le TSR d'Unreal.",
+      "aDemander": "« Ajoute une résolution dynamique pilotée par le temps GPU, entre 60 % et 100 %. »"
+    },
+    {
+      "terme": "Variable rate shading (VRS)",
+      "definition": "Calculer la couleur d'un seul pixel pour un bloc de deux ou quatre, dans les zones où l'œil ne verra pas la différence.",
+      "vuDans": "Direct3D 12 ; Gears 5.",
+      "aDemander": "« Applique un taux réduit dans les zones floues ou sombres de l'image. »"
+    },
+    {
+      "terme": "Profiling / GPU timers",
+      "definition": "Mesurer où va le temps avant d'optimiser. Côté GPU, des requêtes de temps placées autour de chaque passe.",
+      "vuDans": "Tracy, RenderDoc, PIX, Superluminal.",
+      "aDemander": "« Ajoute un marqueur de temps autour de chaque passe et affiche-les à l'écran. »"
+    },
+    {
+      "terme": "Overdraw",
+      "definition": "Un même pixel est calculé plusieurs fois parce que des surfaces se superposent. Les particules et le feuillage en sont les premiers responsables.",
+      "vuDans": "Les vues de débogage d'overdraw des moteurs.",
+      "aDemander": "« Affiche la vue d'overdraw et réduis les zones où un pixel est dessiné plus de quatre fois. »"
+    },
+    {
+      "terme": "Thermal throttling",
+      "definition": "Un téléphone ou un portable qui chauffe réduit sa puissance. La performance mesurée à froid ne tient pas vingt minutes plus tard.",
+      "vuDans": "Les tests de longue durée sur mobile.",
+      "aDemander": "« Mesure le framerate après 20 minutes de jeu, pas au démarrage. »"
+    }
+  ]
+}

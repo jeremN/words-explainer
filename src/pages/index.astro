@@ -1,0 +1,67 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Plate from "../components/Plate.astro";
+import Emblem from "../components/Emblem.astro";
+import { BY_ID, FAMILIES, ORDER, PLATES, DISTINCT, ROMAN, pad, plateCount, url } from "../lib/lex.js";
+const hero = PLATES.find((p) => p.terme.toLowerCase() === "coyote time") || PLATES[0];
+---
+<Layout label="Index">
+  <section class="hero">
+    <div>
+      <p class="kicker">Lexique dessiné<span class="dot"></span>jeux et systèmes</p>
+      <h1>Le mot <em>juste</em></h1>
+      <p class="lead">Connaître le nom exact d'une chose change ce qu'on peut demander. « Rends le saut plus agréable » devient « ajoute six frames de coyote time ».</p>
+      <ul class="stats">
+        <li><b data-n={DISTINCT}>{DISTINCT}</b>termes</li>
+        <li><b data-n={ORDER.length}>{ORDER.length}</b>domaines</li>
+        <li><b data-n={PLATES.length}>{PLATES.length}</b>planches</li>
+      </ul>
+      <div class="actions">
+        <button class="btn" id="rand" type="button" data-slugs={PLATES.map((p) => p.slug).join(",")} data-current={hero.slug}>Une planche au hasard</button>
+        <a class="btn ghost" href={url("planches/")}>Toutes les planches</a>
+      </div>
+      <p class="keys"><kbd>←</kbd> <kbd>→</kbd> domaine précédent / suivant · <kbd>/</kbd> chercher · <kbd>O</kbd> index · <kbd>P</kbd> planches · <kbd>T</kbd> thème</p>
+    </div>
+    <div id="hero-plate"><Plate plate={hero} /></div>
+  </section>
+
+  {FAMILIES.map((f, fi) => (
+    <section class="family">
+      <header>
+        <p class="kicker">Partie {ROMAN[fi]}<span class="dot"></span>{f.ids.filter((id) => BY_ID[id]).length} domaines</p>
+        <h2>{f.name}</h2>
+        <p>{f.sub}</p>
+      </header>
+      <div class="cards">
+        {f.ids.filter((id) => BY_ID[id]).map((id) => {
+          const d = BY_ID[id], np = plateCount(id);
+          return (
+            <a class="card" href={url(id + "/")}>
+              <span class="no">{pad(ORDER.indexOf(id) + 1)}</span>
+              <Emblem id={id} />
+              <strong>{d.titre}</strong>
+              <small>{d.termes.length} termes{np ? ` · ${np} planche${np > 1 ? "s" : ""}` : ""}</small>
+              <p>{d.resume}</p>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  ))}
+</Layout>
+
+<script>
+  /* « Une planche au hasard » : on va chercher le fragment HTML de la planche, déjà rendu au build */
+  const btn = document.getElementById("rand") as HTMLButtonElement;
+  const slot = document.getElementById("hero-plate")!;
+  const slugs = btn.dataset.slugs!.split(",");
+  btn.addEventListener("click", async () => {
+    let s: string;
+    do { s = slugs[Math.floor(Math.random() * slugs.length)]; } while (s === btn.dataset.current && slugs.length > 1);
+    const r = await fetch(`${document.body.dataset.base}planche/${s}/`);
+    if (!r.ok) return;
+    slot.innerHTML = await r.text();
+    slot.firstElementChild?.classList.add("in");
+    btn.dataset.current = s;
+  });
+</script>

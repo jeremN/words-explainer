@@ -1,0 +1,42 @@
+{
+  "id": "compilateurs",
+  "titre": "Compilateurs",
+  "resume": "Représenter, transformer et valider du code.",
+  "termes": [
+    {
+      "terme": "Sea-of-nodes IR",
+      "fr": "représentation sea-of-nodes",
+      "definition": "Représentation intermédiaire où données et contrôle vivent dans un seul graphe. Les nœuds n'ont pas d'ordre fixe, seulement des dépendances, ce qui facilite beaucoup d'optimisations.",
+      "vuDans": "Cliff Click ; HotSpot C2 et Graal. V8 l'a utilisée dans TurboFan, puis l'abandonne au profit de représentations à graphe de flot de contrôle (Turboshaft, Maglev).",
+      "aDemander": "« Faut-il un graphe sea-of-nodes ou un CFG classique pour mon IR, et pourquoi ? »"
+    },
+    {
+      "terme": "Equality saturation",
+      "fr": "saturation par égalités",
+      "definition": "Au lieu d'appliquer les réécritures dans un ordre choisi, on les applique toutes dans un e-graph qui conserve toutes les formes équivalentes, puis on extrait la meilleure.",
+      "vuDans": "Tate et al. (2009) ; la bibliothèque egg. Cranelift en utilise une variante allégée, les e-graphs acycliques, sans saturation complète.",
+      "aDemander": "« Implémente ces règles de simplification avec egg et extrais la forme la moins coûteuse. »"
+    },
+    {
+      "terme": "Translation validation",
+      "fr": "validation de traduction",
+      "definition": "Plutôt que prouver le compilateur une fois pour toutes, on vérifie après chaque compilation que la sortie est équivalente à l'entrée.",
+      "vuDans": "Pnueli et al. (1998) ; Alive2 pour les optimisations de LLVM ; l'allocation de registres de CompCert.",
+      "aDemander": "« Ajoute un validateur qui vérifie chaque passe au lieu de prouver l'optimiseur. »"
+    },
+    {
+      "terme": "Partial redundancy elimination",
+      "fr": "élimination des redondances partielles",
+      "definition": "Supprime un calcul qui est déjà fait sur certains chemins seulement, en l'insérant sur les chemins où il manquait. Elle englobe l'élimination de sous-expressions communes et la sortie d'invariants de boucle.",
+      "vuDans": "Morel et Renvoise (1979) ; Lazy Code Motion ; GVN-PRE dans GCC ; la passe GVN de LLVM.",
+      "aDemander": "« Cette expression est partiellement redondante : où insérer le calcul pour la supprimer ? »"
+    },
+    {
+      "terme": "Defunctionalization",
+      "fr": "défonctionnalisation",
+      "definition": "Remplacer les fonctions passées en valeur par un type de données (un cas par fonction) et une fonction apply qui les interprète. Le programme devient du premier ordre.",
+      "vuDans": "Reynolds (1972) ; le compilateur MLton ; en pratique, rendre des callbacks sérialisables ou transformer une récursion en pile explicite.",
+      "aDemander": "« Défonctionnalise ces continuations pour pouvoir les stocker en base et reprendre plus tard. »"
+    }
+  ]
+}

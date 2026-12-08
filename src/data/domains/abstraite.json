@@ -1,0 +1,35 @@
+{
+  "id": "abstraite",
+  "titre": "Interprétation abstraite",
+  "resume": "Analyser un programme sans l'exécuter, en approximant ses valeurs.",
+  "termes": [
+    {
+      "terme": "Galois connections",
+      "fr": "correspondances de Galois",
+      "definition": "Une paire de fonctions, abstraction et concrétisation, qui relie les ensembles réels de valeurs à leur résumé. Elle garantit que le résumé est sûr et qu'il existe une meilleure approximation.",
+      "vuDans": "Cousot et Cousot (1977 et 1979), articles fondateurs de l'interprétation abstraite.",
+      "aDemander": "« Définis α et γ pour ce domaine et vérifie que chaque opération abstraite est correcte. »"
+    },
+    {
+      "terme": "Widening operators",
+      "fr": "opérateurs d'élargissement",
+      "definition": "Opérateurs qui forcent l'analyse d'une boucle à converger en extrapolant : une borne qui grandit saute à l'infini. On perd de la précision, qu'un rétrécissement (narrowing) récupère en partie.",
+      "vuDans": "L'analyse d'intervalles de Cousot ; l'élargissement à seuils d'Astrée.",
+      "aDemander": "« L'analyse ne converge pas sur cette boucle : ajoute un élargissement à seuils. »"
+    },
+    {
+      "terme": "Octagon domains",
+      "fr": "domaine des octogones",
+      "definition": "Domaine numérique qui suit les contraintes de la forme ±x ± y ≤ c. Il capture des relations entre deux variables pour un coût cubique, entre les intervalles et les polyèdres.",
+      "vuDans": "Antoine Miné ; Astrée, utilisé pour les commandes de vol d'Airbus ; bibliothèque Apron.",
+      "aDemander": "« Les intervalles ne prouvent pas i < n : passe au domaine des octogones. »"
+    },
+    {
+      "terme": "Size-change termination",
+      "fr": "terminaison par changement de taille",
+      "definition": "Un programme termine si toute suite infinie d'appels ferait décroître sans fin une valeur qui ne peut pas décroître sans fin.",
+      "vuDans": "Lee, Jones et Ben-Amram (2001) ; le vérificateur de terminaison d'Agda, qui le combine avec foetus ; la méthode size_change d'Isabelle ; l'analyse CCG d'ACL2s, une technique voisine.",
+      "aDemander": "« Prouve la terminaison de ces fonctions mutuellement récursives par graphes de changement de taille. »"
+    }
+  ]
+}

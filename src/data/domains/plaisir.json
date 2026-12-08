@@ -1,0 +1,199 @@
+{
+  "id": "plaisir",
+  "titre": "Plaisir et motivation",
+  "resume": "Pourquoi on joue, pourquoi on continue, pourquoi on revient.",
+  "termes": [
+    {
+      "terme": "Core loop",
+      "definition": "La courte suite d'actions que le joueur répète minute après minute. Si elle n'est pas agréable seule, rien autour ne sauvera le jeu.",
+      "vuDans": "Diablo : tuer, ramasser, s'équiper, recommencer.",
+      "aDemander": "« Décris la boucle de base en trois verbes et dis ce qui la rend satisfaisante. »"
+    },
+    {
+      "terme": "Meta loop",
+      "definition": "La boucle longue qui relie les sessions entre elles : progression, déblocages, histoire qui avance.",
+      "vuDans": "Hades : chaque tentative fait avancer les relations et les améliorations permanentes.",
+      "aDemander": "« Qu'est-ce que le joueur garde après une partie perdue ? »"
+    },
+    {
+      "terme": "Flow",
+      "definition": "L'état de concentration totale qui apparaît quand le défi correspond au niveau de compétence. Trop facile, on s'ennuie ; trop dur, on s'angoisse.",
+      "vuDans": "Mihály Csíkszentmihályi ; la thèse de Jenova Chen et son jeu flOw.",
+      "aDemander": "« Où le joueur sort-il du flow dans ce niveau, par ennui ou par frustration ? »"
+    },
+    {
+      "terme": "Emergence",
+      "definition": "Des situations complexes que personne n'a écrites, nées de la rencontre de règles simples.",
+      "vuDans": "Le rocket jump de Quake ; Breath of the Wild.",
+      "aDemander": "« Quelles combinaisons de règles produisent des résultats que nous n'avons pas prévus ? »"
+    },
+    {
+      "terme": "Systemic design",
+      "definition": "Concevoir des systèmes généraux qui réagissent entre eux (feu, vent, électricité, IA) plutôt que des scripts au cas par cas.",
+      "vuDans": "Le « moteur de chimie » de Breath of the Wild (GDC 2017) ; les immersive sims comme Deus Ex.",
+      "aDemander": "« Le feu doit agir sur tout ce qui est inflammable, sans cas particulier. »"
+    },
+    {
+      "terme": "Affordance",
+      "definition": "Ce qu'un objet permet de faire, tel que sa forme le laisse percevoir : une poignée se tire, un rebord s'agrippe.",
+      "vuDans": "James Gibson, puis Don Norman dans « The Design of Everyday Things ».",
+      "aDemander": "« Les surfaces grimpables se distinguent-elles par leur forme seule ? »"
+    },
+    {
+      "terme": "Signifiers",
+      "definition": "L'indice visible qui montre où et comment agir, quand la forme ne suffit pas.",
+      "vuDans": "Le rouge de Mirror's Edge ; la peinture jaune sur les rebords.",
+      "aDemander": "« Choisis un seul code visuel pour tout ce qui est interactif et applique-le partout. »"
+    },
+    {
+      "terme": "Discoverability / secrets",
+      "definition": "La facilité à trouver ce qui est possible, et à l'inverse le plaisir de dénicher ce qui est caché exprès.",
+      "vuDans": "Les murs fissurés de Zelda ; les passages illusoires de Dark Souls.",
+      "aDemander": "« Place un secret par zone, signalé par un détail que seul un joueur attentif remarque. »"
+    },
+    {
+      "terme": "Variable reward",
+      "definition": "Une récompense imprévisible motive plus qu'une récompense fixe. À manier avec précaution : c'est aussi le ressort des machines à sous.",
+      "vuDans": "Le renforcement à ratio variable de Skinner ; le butin aléatoire.",
+      "aDemander": "« Où utilisons-nous une récompense aléatoire, et est-ce honnête envers le joueur ? »"
+    },
+    {
+      "terme": "Intrinsic vs extrinsic motivation",
+      "definition": "Jouer parce que l'activité plaît, ou pour une récompense extérieure (points, trophées). Trop de récompenses externes peuvent éteindre le plaisir propre.",
+      "vuDans": "La théorie de l'autodétermination de Deci et Ryan.",
+      "aDemander": "« Le joueur ferait-il cette activité sans la récompense ? »"
+    },
+    {
+      "terme": "Mastery curve",
+      "definition": "La progression de l'habileté du joueur lui-même, pas de son personnage. Facile à apprendre, long à maîtriser.",
+      "vuDans": "Rocket League ; les jeux de combat.",
+      "aDemander": "« Quelles techniques un joueur de 100 heures utilise-t-il qu'un débutant ignore ? »"
+    },
+    {
+      "terme": "Difficulty curve / pacing",
+      "definition": "L'évolution du défi dans le temps, et l'alternance de moments tendus et de respirations.",
+      "vuDans": "Le « directeur » de Left 4 Dead, qui règle l'intensité selon l'état des joueurs.",
+      "aDemander": "« Trace l'intensité du niveau minute par minute et ajoute un creux après chaque pic. »"
+    },
+    {
+      "terme": "Rubber-banding (difficulty)",
+      "definition": "Le jeu aide discrètement ceux qui sont en retard et freine ceux qui sont en tête, pour garder la partie serrée.",
+      "vuDans": "Mario Kart : meilleurs objets pour les derniers.",
+      "aDemander": "« Ajoute un rattrapage pour les derniers, assez léger pour ne pas punir le premier. »"
+    },
+    {
+      "terme": "Risk vs reward",
+      "definition": "Offrir plus de gain à qui accepte plus de danger. Le joueur règle lui-même sa difficulté.",
+      "vuDans": "Dark Souls : retourner chercher ses âmes ; Spelunky.",
+      "aDemander": "« Ajoute un chemin dangereux et optionnel avec une récompense à la hauteur. »"
+    },
+    {
+      "terme": "Meaningful choice",
+      "definition": "Un choix compte quand les options sont vraiment différentes, que le joueur en sait assez pour décider, et que la conséquence se voit.",
+      "vuDans": "Sid Meier : un jeu est une suite de décisions intéressantes.",
+      "aDemander": "« Y a-t-il une option toujours meilleure que les autres ? Si oui, le choix est faux. »"
+    },
+    {
+      "terme": "Player agency",
+      "definition": "Le sentiment que ses propres décisions changent ce qui se passe, et que le résultat lui appartient.",
+      "vuDans": "Les immersive sims ; les jeux à embranchements.",
+      "aDemander": "« Qu'est-ce que le joueur peut changer durablement dans ce monde ? »"
+    },
+    {
+      "terme": "Player expression",
+      "definition": "La marge laissée à un style personnel : plusieurs façons valables de jouer, de construire, de bouger.",
+      "vuDans": "Les combos de Tony Hawk's Pro Skater ; les constructions de Minecraft.",
+      "aDemander": "« Deux joueurs experts jouent-ils ce niveau de la même façon ? »"
+    },
+    {
+      "terme": "Sandbox / toybox",
+      "definition": "Un espace rempli d'outils et de jouets, sans objectif imposé. Le joueur se fixe ses propres buts.",
+      "vuDans": "Minecraft ; Garry's Mod.",
+      "aDemander": "« Quels jouets restent amusants sans aucune mission ? »"
+    },
+    {
+      "terme": "Environmental storytelling",
+      "definition": "Raconter par le décor : une table renversée, un squelette près d'une porte verrouillée. Le joueur reconstitue l'histoire.",
+      "vuDans": "Terme popularisé dans le jeu vidéo par Don Carson, ancien concepteur de parcs Disney (2000) ; BioShock.",
+      "aDemander": "« Chaque pièce doit laisser deviner ce qui s'y est passé, sans texte. »"
+    },
+    {
+      "terme": "Ambient life",
+      "definition": "Les animaux, passants et routines qui font vivre le monde sans servir directement le jeu.",
+      "vuDans": "Red Dead Redemption 2.",
+      "aDemander": "« Ajoute des oiseaux qui s'envolent à l'approche et des passants avec un emploi du temps. »"
+    },
+    {
+      "terme": "Points of interest density",
+      "definition": "Le nombre de choses intéressantes par distance parcourue. Trop peu, le monde est vide ; trop, il n'y a plus de voyage.",
+      "vuDans": "Skyrim ; Breath of the Wild.",
+      "aDemander": "« Depuis n'importe quel point, voit-on au moins deux destinations tentantes ? »"
+    },
+    {
+      "terme": "Weenies / landmarks (navigation magnets)",
+      "definition": "Un grand repère visible de loin qui attire le regard et les pas. Le mot « weenie » vient de Walt Disney, à propos du château de ses parcs.",
+      "vuDans": "La montagne de Journey ; l'Arbre-Monde d'Elden Ring.",
+      "aDemander": "« Place un repère visible de toute la carte qui indique la destination finale. »"
+    },
+    {
+      "terme": "Golden path",
+      "definition": "Le chemin principal prévu par les concepteurs pour aller du début à la fin. C'est lui qu'on teste et qu'on polit en premier.",
+      "vuDans": "Vocabulaire courant du level design.",
+      "aDemander": "« Le golden path est-il jouable de bout en bout sans détour obligatoire ? »"
+    },
+    {
+      "terme": "Breadcrumbing",
+      "definition": "Semer de petits indices ou objets à ramasser qui tirent le joueur dans la bonne direction.",
+      "vuDans": "Les pièces de Mario, alignées le long du bon chemin.",
+      "aDemander": "« Trace le chemin avec des ramassables plutôt qu'avec une flèche. »"
+    },
+    {
+      "terme": "Onboarding / first-time user experience (FTUE)",
+      "definition": "Les toutes premières minutes, où le joueur décide s'il reste. On y apprend l'essentiel sans noyer.",
+      "vuDans": "La conférence GDC de George Fan sur les tutoriels de Plants vs. Zombies.",
+      "aDemander": "« Qu'a appris et réussi le joueur après cinq minutes ? »"
+    },
+    {
+      "terme": "Teach by doing",
+      "definition": "Enseigner une mécanique par une situation construite pour ça, sans texte. Le joueur croit découvrir seul.",
+      "vuDans": "Le niveau 1-1 de Super Mario Bros. ; Portal.",
+      "aDemander": "« Remplace ce panneau de tutoriel par une salle où la seule issue est d'utiliser la mécanique. »"
+    },
+    {
+      "terme": "Diegetic UI",
+      "definition": "Une interface qui existe dans le monde du jeu et que le personnage pourrait voir lui aussi.",
+      "vuDans": "Dead Space : la jauge de vie sur le dos de la combinaison.",
+      "aDemander": "« Quelles informations du HUD peuvent passer sur le personnage ou l'arme ? »"
+    },
+    {
+      "terme": "Social presence",
+      "definition": "Sentir que d'autres joueurs existent, même sans leur parler ni les croiser vraiment.",
+      "vuDans": "Journey ; les messages et fantômes de Dark Souls ; Death Stranding.",
+      "aDemander": "« Montre des traces laissées par d'autres joueurs, sans chat ni matchmaking. »"
+    },
+    {
+      "terme": "Collections / completionism",
+      "definition": "Des ensembles à compléter. Une case vide appelle à être remplie, ce qui prolonge l'exploration.",
+      "vuDans": "Le Pokédex ; les noix Korogu de Zelda.",
+      "aDemander": "« Affiche la progression par zone, sans rendre le 100 % nécessaire pour finir. »"
+    },
+    {
+      "terme": "Daily rhythm / day-night routines",
+      "definition": "Un cycle jour-nuit et des habitudes qui changent ce qui est disponible selon l'heure. Le monde semble continuer sans le joueur.",
+      "vuDans": "Animal Crossing, calé sur l'heure réelle ; Majora's Mask ; Stardew Valley.",
+      "aDemander": "« Donne à chaque personnage un emploi du temps selon l'heure et la météo. »"
+    },
+    {
+      "terme": "Photo mode",
+      "definition": "Une pause avec caméra libre et réglages d'image. Les joueurs y font la promotion du jeu à ta place.",
+      "vuDans": "Horizon Zero Dawn ; Ghost of Tsushima.",
+      "aDemander": "« Ajoute un mode photo : caméra libre, focale, profondeur de champ, masquage du HUD. »"
+    },
+    {
+      "terme": "Replayability",
+      "definition": "Les raisons de relancer une partie : hasard des niveaux, choix de construction différents, embranchements.",
+      "vuDans": "Les roguelikes ; Slay the Spire.",
+      "aDemander": "« Qu'est-ce qui sera différent à la deuxième partie ? »"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "langages",
+  "titre": "Théorie des langages",
+  "resume": "Ce que signifie un programme et ce qu'un type garantit.",
+  "termes": [
+    {
+      "terme": "Full abstraction",
+      "fr": "abstraction complète",
+      "definition": "Une traduction ou une sémantique est pleinement abstraite si deux programmes indistinguables avant le restent après, et inversement. Rien ne fuit par la compilation.",
+      "vuDans": "Le problème de PCF, étudié par Plotkin et Milner (1977) ; la compilation sécurisée (Abadi, Patrignani).",
+      "aDemander": "« Le code compilé expose-t-il des différences invisibles dans le langage source ? »"
+    },
+    {
+      "terme": "Normalization by evaluation",
+      "fr": "normalisation par évaluation",
+      "definition": "Calculer la forme normale d'un terme en l'évaluant dans le langage hôte, puis en relisant la valeur obtenue sous forme de syntaxe.",
+      "vuDans": "Berger et Schwichtenberg (1991) ; les vérificateurs de types dépendants, comme l'elaboration-zoo d'András Kovács.",
+      "aDemander": "« Implémente la comparaison de types par NbE avec des fonctions eval et quote. »"
+    },
+    {
+      "terme": "Algebraic effects",
+      "fr": "effets algébriques",
+      "definition": "Les effets sont déclarés comme des opérations, et des handlers décident quoi en faire en recevant la suite du calcul. Exceptions, async et générateurs en sont des cas particuliers.",
+      "vuDans": "Plotkin et Power pour les effets algébriques, Plotkin et Pretnar (2009) pour les handlers ; OCaml 5, Koka, Eff.",
+      "aDemander": "« Modélise la journalisation et l'accès base comme des effets, avec un handler de test. »"
+    },
+    {
+      "terme": "Reynolds abstraction theorem",
+      "fr": "théorème d'abstraction de Reynolds (paramétricité)",
+      "definition": "Une fonction polymorphe ne peut pas inspecter le type qu'elle ignore, donc elle se comporte de la même façon pour tous. Son type seul impose des lois : une fonction de type ∀a. a → a ne peut être que l'identité.",
+      "vuDans": "Reynolds (1983) ; « Theorems for free! » de Wadler.",
+      "aDemander": "« Quelles propriétés gratuites découlent de la signature de cette fonction générique ? »"
+    },
+    {
+      "terme": "Game semantics",
+      "fr": "sémantique des jeux",
+      "definition": "Le sens d'un programme est une stratégie dans un dialogue entre le programme et son environnement : questions, réponses, coups joués à tour de rôle.",
+      "vuDans": "Abramsky, Jagadeesan et Malacaria, Hyland et Ong : premiers modèles pleinement abstraits de PCF.",
+      "aDemander": "« Décris l'interaction entre ce module et ses appelants comme un jeu : qui peut jouer quoi, quand ? »"
+    }
+  ]
+}
