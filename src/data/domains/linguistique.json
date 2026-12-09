@@ -1,0 +1,87 @@
+{
+  "id": "linguistique",
+  "titre": "Linguistique",
+  "resume": "Comment les langues sont construites, changent et s'apprennent.",
+  "termes": [
+    {
+      "terme": "Arbitraire du signe",
+      "en": "Arbitrariness of the sign",
+      "definition": "Principe formulé par Ferdinand de Saussure selon lequel il n'existe aucun lien naturel entre la forme sonore d'un mot et ce qu'il signifie. Rien dans l'animal n'appelle les sons de « chien » plutôt que ceux de « dog » ou de « Hund » : le lien tient à une convention partagée par les locuteurs. Les onomatopées sont une exception partielle, elles-mêmes différentes d'une langue à l'autre.",
+      "vuDans": "Le coq fait « cocorico » en français, « cock-a-doodle-doo » en anglais et « kikeriki » en allemand.",
+      "liens": [
+        { "vers": "Phonème", "pourquoi": "Les sons distinguent les mots sans porter de sens eux-mêmes." },
+        { "vers": "Loi phonétique", "pourquoi": "La forme d'un mot peut changer sans que son sens bouge." }
+      ]
+    },
+    {
+      "terme": "Phonème",
+      "en": "Phonemes",
+      "definition": "Un phonème est la plus petite unité de son qui permet, dans une langue donnée, de distinguer deux mots. En français, /p/ et /b/ sont deux phonèmes puisque « pain » et « bain » n'ont pas le même sens. Chaque langue fait son propre tri : le japonais ne distingue pas /r/ et /l/, et le français ignore la différence de longueur des voyelles qui compte en finnois.",
+      "vuDans": "Les paires comme « poisson » et « boisson », l'accent d'un adulte qui apprend une langue étrangère.",
+      "liens": [
+        { "vers": "Arbitraire du signe", "pourquoi": "Un phonème ne signifie rien, il sert seulement à différencier." },
+        { "vers": "Acquisition du langage", "pourquoi": "Le nourrisson se spécialise tôt dans les sons de sa langue." }
+      ]
+    },
+    {
+      "terme": "Arbre syntaxique",
+      "en": "Syntax trees",
+      "definition": "Un arbre syntaxique est un schéma qui représente la structure d'une phrase en montrant comment les mots se regroupent en constituants emboîtés. Il rend visible que la phrase n'est pas une simple suite de mots : dans « le chat de la voisine dort », c'est tout le groupe « le chat de la voisine » qui est sujet. Une phrase ambiguë reçoit ainsi deux arbres différents.",
+      "vuDans": "« Il observe l'homme avec des jumelles » a deux lectures, donc deux arbres. Les compilateurs en construisent aussi.",
+      "liens": [
+        { "vers": "Acquisition du langage", "pourquoi": "L'enfant applique des règles de structure, pas un simple ordre des mots." },
+        { "vers": "Implicature", "pourquoi": "La structure donne le sens littéral, le contexte ajoute le reste." }
+      ]
+    },
+    {
+      "terme": "Famille de langues",
+      "en": "Language families",
+      "definition": "Une famille de langues regroupe des langues issues d'une même langue ancêtre, dont elles se sont progressivement écartées. La parenté se démontre par des correspondances régulières entre les sons et la grammaire, non par de simples ressemblances de mots, qui peuvent venir d'emprunts. Le français, l'espagnol et le roumain descendent ainsi du latin, lui-même membre de la famille indo-européenne avec le hindi, le russe ou l'anglais.",
+      "vuDans": "Les mots « mère », « mother », « Mutter », « madre » et le sanskrit « mātar », hérités d'une même forme.",
+      "liens": [
+        { "vers": "Loi phonétique", "pourquoi": "Les correspondances régulières de sons prouvent la parenté." },
+        { "vers": "Colonialisme", "pourquoi": "Il a répandu quelques langues européennes sur tous les continents." }
+      ]
+    },
+    {
+      "terme": "Loi phonétique",
+      "en": "Regular sound change",
+      "definition": "Une loi phonétique décrit un changement de prononciation qui touche, dans une langue et à une époque données, tous les mots où un son apparaît dans les mêmes conditions. Cette régularité, posée en principe par les néogrammairiens au XIXe siècle, permet de reconstruire des langues disparues. Ainsi le /k/ latin devant /a/ donne régulièrement « ch » en français : cantare devient chanter, caballus cheval.",
+      "vuDans": "La loi de Grimm, qui relie le p latin de « pater » au f anglais de « father ».",
+      "liens": [
+        { "vers": "Famille de langues", "pourquoi": "Elle fournit la méthode pour établir qu'une parenté est réelle." },
+        { "vers": "Arbitraire du signe", "pourquoi": "Les sons évoluent librement parce que rien ne les lie au sens." }
+      ]
+    },
+    {
+      "terme": "Relativité linguistique",
+      "en": "Linguistic relativity",
+      "definition": "Hypothèse selon laquelle la langue qu'on parle influence la manière de percevoir et de penser le monde, associée aux noms de Sapir et de Whorf. Sa version forte, où la langue déterminerait la pensée, est aujourd'hui rejetée. Des expériences montrent en revanche des effets limités, par exemple sur la discrimination des couleurs ou l'orientation dans l'espace, dont l'ampleur reste débattue.",
+      "vuDans": "Les locuteurs du russe, qui a deux mots courants pour le bleu, distinguent un peu plus vite ces nuances.",
+      "liens": [
+        { "vers": "Arbitraire du signe", "pourquoi": "Chaque langue découpe le réel selon ses propres conventions." },
+        { "vers": "Couleurs complémentaires", "pourquoi": "La perception des couleurs sert de terrain d'essai à l'hypothèse." }
+      ]
+    },
+    {
+      "terme": "Acquisition du langage",
+      "en": "Language acquisition",
+      "definition": "Processus par lequel un enfant apprend sa langue maternelle sans enseignement explicite, par simple exposition et interaction. Il suit des étapes semblables d'une langue à l'autre, du babillage aux premiers mots puis aux phrases, et l'essentiel de la grammaire est en place vers quatre ou cinq ans. La part de capacités innées propres au langage et celle de l'apprentissage général restent débattues.",
+      "vuDans": "Un enfant qui dit « ils sontaient » ou « j'ai prendu » applique une règle qu'il n'a jamais entendue.",
+      "liens": [
+        { "vers": "Phonème", "pourquoi": "Le tri des sons pertinents est la première étape." },
+        { "vers": "Arbre syntaxique", "pourquoi": "L'enfant acquiert des structures, pas des listes de phrases." }
+      ]
+    },
+    {
+      "terme": "Implicature",
+      "en": "Implicature",
+      "definition": "Une implicature est ce qu'un locuteur fait comprendre sans le dire littéralement, et que l'auditeur déduit du contexte. Le philosophe Paul Grice l'explique par un principe de coopération : on suppose que l'autre dit ce qui est pertinent, vrai et suffisant. Répondre « certains étudiants ont réussi » laisse entendre que tous n'ont pas réussi, bien que la phrase ne le dise pas.",
+      "vuDans": "« Il y a un garage au coin » dit à un automobiliste en panne, l'ironie, les sous-entendus.",
+      "liens": [
+        { "vers": "Arbre syntaxique", "pourquoi": "Elle s'ajoute au sens littéral que la syntaxe construit." },
+        { "vers": "Formation du contrat", "pourquoi": "Les juges interprètent aussi ce que les parties ont laissé entendre." }
+      ]
+    }
+  ]
+}

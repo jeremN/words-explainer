@@ -2,13 +2,15 @@
 import { FAMILIES } from "../data/families.js";
 import { EMBLEM } from "../data/emblems.js";
 import { FIG } from "../figures/index.js";
+import { ANIM } from "../figures/anim.js";
+import { LIENS } from "../data/liens.js";
 
 const files = import.meta.glob("../data/domains/*.json", { eager: true });
 export const BY_ID = {};
 for (const m of Object.values(files)) { const d = m.default; BY_ID[d.id] = d; }
 
 export { FAMILIES, EMBLEM, FIG };
-export const ROMAN = ["I", "II", "III", "IV"];
+export const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 export const pad = (n) => String(n).padStart(2, "0");
 export const slugify = (s) =>
   s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -24,6 +26,7 @@ const FIGKEY = {};
 for (const k of Object.keys(FIG)) FIGKEY[k.toLowerCase()] = k;
 export const figOf = (terme) => FIG[FIGKEY[terme.toLowerCase()]];
 export const hasFig = (terme) => !!figOf(terme);
+export const animOf = (terme) => ANIM[terme.toLowerCase()];
 
 /* un slug par terme, unique dans sa page de domaine */
 for (const id of ORDER) {
@@ -41,3 +44,19 @@ export const PLATES = TERMS.filter(
   (t, i, a) => hasFig(t.terme) && a.findIndex((u) => u.terme.toLowerCase() === t.terme.toLowerCase()) === i
 );
 export const plateCount = (id) => BY_ID[id].termes.filter((t) => hasFig(t.terme)).length;
+
+/* idées liées : celles écrites dans la fiche (`liens`) ou dans data/liens.js, résolues vers leur page */
+const FIRST = {};
+for (const t of TERMS) FIRST[t.terme.toLowerCase()] ??= t;
+const missing = [];
+for (const t of TERMS) {
+  const raw = t.liens?.map((l) => [l.vers, l.pourquoi]) || LIENS[t.terme.toLowerCase()] || [];
+  t.voisins = raw.flatMap(([vers, pourquoi]) => {
+    const cible = FIRST[vers.toLowerCase()];
+    if (!cible) { missing.push(`${t.terme} → ${vers}`); return []; }
+    return [{ terme: cible.terme, dom: cible.dom, slug: cible.slug, domaine: BY_ID[cible.dom].titre, pourquoi }];
+  });
+}
+for (const k of Object.keys(LIENS)) if (!FIRST[k]) missing.push(`liens.js : « ${k} » n'est pas un terme`);
+for (const k of Object.keys(ANIM)) if (!hasFig(k)) missing.push(`anim.js : « ${k} » n'a pas de planche fixe`);
+if (missing.length) throw new Error("Renvois introuvables :\n" + missing.join("\n"));

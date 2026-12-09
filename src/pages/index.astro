@@ -2,13 +2,14 @@
 import Layout from "../layouts/Layout.astro";
 import Plate from "../components/Plate.astro";
 import Emblem from "../components/Emblem.astro";
+import Figure from "../components/Figure.astro";
 import { BY_ID, FAMILIES, ORDER, PLATES, DISTINCT, ROMAN, pad, plateCount, url } from "../lib/lex.js";
 const hero = PLATES.find((p) => p.terme.toLowerCase() === "coyote time") || PLATES[0];
 ---
 <Layout label="Index">
   <section class="hero">
     <div>
-      <p class="kicker">Lexique dessiné<span class="dot"></span>jeux et systèmes</p>
+      <p class="kicker">Lexique dessiné<span class="dot"></span>jeux, systèmes, sciences, idées</p>
       <h1>Le mot <em>juste</em></h1>
       <p class="lead">Connaître le nom exact d'une chose change ce qu'on peut demander. « Rends le saut plus agréable » devient « ajoute six frames de coyote time ».</p>
       <ul class="stats">
@@ -19,8 +20,9 @@ const hero = PLATES.find((p) => p.terme.toLowerCase() === "coyote time") || PLAT
       <div class="actions">
         <button class="btn" id="rand" type="button" data-slugs={PLATES.map((p) => p.slug).join(",")} data-current={hero.slug}>Une planche au hasard</button>
         <a class="btn ghost" href={url("planches/")}>Toutes les planches</a>
+        <a class="btn ghost" href={url("quiz/")}>Quiz</a>
       </div>
-      <p class="keys"><kbd>←</kbd> <kbd>→</kbd> domaine précédent / suivant · <kbd>/</kbd> chercher · <kbd>O</kbd> index · <kbd>P</kbd> planches · <kbd>T</kbd> thème</p>
+      <p class="keys"><kbd>←</kbd> <kbd>→</kbd> domaine précédent / suivant · <kbd>/</kbd> chercher · <kbd>O</kbd> index · <kbd>P</kbd> planches · <kbd>Q</kbd> quiz · <kbd>L</kbd> lire · <kbd>T</kbd> thème</p>
     </div>
     <div id="hero-plate"><Plate plate={hero} /></div>
   </section>
@@ -34,9 +36,10 @@ const hero = PLATES.find((p) => p.terme.toLowerCase() === "coyote time") || PLAT
       </header>
       <div class="cards">
         {f.ids.filter((id) => BY_ID[id]).map((id) => {
-          const d = BY_ID[id], np = plateCount(id);
+          const d = BY_ID[id], np = plateCount(id), first = PLATES.find((p) => p.dom === id);
           return (
             <a class="card" href={url(id + "/")}>
+              {first && <div class="thumb"><Figure terme={first.terme} caption={false} still prefix={"t-" + id + "-"} /></div>}
               <span class="no">{pad(ORDER.indexOf(id) + 1)}</span>
               <Emblem id={id} />
               <strong>{d.titre}</strong>
@@ -62,6 +65,7 @@ const hero = PLATES.find((p) => p.terme.toLowerCase() === "coyote time") || PLAT
     if (!r.ok) return;
     slot.innerHTML = await r.text();
     slot.firstElementChild?.classList.add("in");
+    (window as any).mjFigs?.(slot);
     btn.dataset.current = s;
   });
 </script>

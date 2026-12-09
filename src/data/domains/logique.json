@@ -1,0 +1,208 @@
+{
+  "id": "logique",
+  "titre": "Logique et sophismes",
+  "resume": "Ce qui rend un raisonnement solide, et les pièges qui le faussent.",
+  "termes": [
+    {
+      "terme": "Validité et solidité",
+      "en": "Validity and soundness",
+      "definition": "Un argument est valide quand sa conclusion découle nécessairement de ses prémisses, et solide quand il est valide et que ses prémisses sont en plus vraies. La validité ne concerne donc que la forme du raisonnement : un argument valide peut aboutir à une conclusion fausse si l'une de ses prémisses l'est. Seul un argument solide garantit la vérité de sa conclusion.",
+      "vuDans": "« Tous les poissons volent, la truite est un poisson, donc la truite vole » : valide, mais pas solide.",
+      "liens": [
+        { "vers": "Non sequitur", "pourquoi": "Le non sequitur est précisément un argument dont la forme n'est pas valide." },
+        { "vers": "Sophisme du sophisme", "pourquoi": "Un argument invalide peut malgré tout avoir une conclusion vraie." }
+      ]
+    },
+    {
+      "terme": "Argument ad hominem",
+      "en": "Ad hominem",
+      "definition": "L'argument ad hominem attaque la personne qui défend une idée au lieu de répondre à l'idée elle-même. Le caractère, le passé ou les intérêts de quelqu'un ne disent pourtant rien de la justesse de ce qu'il avance. Mettre en cause une personne reste légitime quand c'est sa fiabilité de témoin qui est en question, et non la logique de son raisonnement.",
+      "vuDans": "« Comment peut-on écouter ses conseils sur le budget, lui qui a fait faillite deux fois ? »",
+      "liens": [
+        { "vers": "Sophisme génétique", "pourquoi": "Les deux jugent une idée sur sa provenance plutôt que sur son contenu." }
+      ]
+    },
+    {
+      "terme": "Homme de paille",
+      "en": "Straw man",
+      "definition": "L'homme de paille consiste à déformer la position d'un adversaire pour la rendre plus facile à réfuter. On lui prête une version exagérée, simplifiée ou caricaturale de ce qu'il a dit, puis on démolit cette version. La réfutation semble réussie, alors que la thèse réellement défendue n'a pas été examinée.",
+      "vuDans": "« Vous voulez réduire la vitesse en ville ? Vous voulez donc interdire la voiture ! »",
+      "liens": [
+        { "vers": "Hareng rouge", "pourquoi": "Dans les deux cas, on répond à autre chose qu'à la question posée." }
+      ]
+    },
+    {
+      "terme": "Argument d'autorité",
+      "en": "Appeal to authority",
+      "definition": "L'argument d'autorité tient une affirmation pour vraie parce qu'une personne prestigieuse ou reconnue la soutient. Il devient fautif quand cette personne s'exprime hors de son domaine de compétence, ou quand son nom sert à remplacer les preuves. S'appuyer sur l'avis convergent des spécialistes d'un sujet reste raisonnable, sans que cela vaille démonstration.",
+      "vuDans": "« Un prix Nobel de physique l'a dit, donc ce régime alimentaire fonctionne forcément. »",
+      "liens": [
+        { "vers": "Appel à la popularité", "pourquoi": "L'un invoque le prestige d'une personne, l'autre le nombre de partisans." }
+      ]
+    },
+    {
+      "terme": "Faux dilemme",
+      "en": "False dilemma",
+      "definition": "Le faux dilemme présente deux options comme les seules possibles alors qu'il en existe d'autres. En écartant l'une, on semble contraint d'accepter l'autre. Le procédé efface les positions intermédiaires, les solutions combinées et la possibilité que les deux options soient fausses.",
+      "vuDans": "« Soit vous soutenez cette réforme, soit vous êtes contre le progrès. »",
+      "liens": [
+        { "vers": "Homme de paille", "pourquoi": "Les deux simplifient à l'excès les positions réellement en présence." }
+      ]
+    },
+    {
+      "terme": "Généralisation hâtive",
+      "en": "Hasty generalization",
+      "definition": "La généralisation hâtive tire une règle générale d'un nombre de cas trop petit ou mal choisi. Quelques exemples frappants, souvent tirés de l'expérience personnelle, sont pris pour représentatifs de tout un groupe. Une conclusion générale fiable demande un échantillon assez grand et constitué sans tri préalable.",
+      "vuDans": "« J'ai croisé deux touristes impolis de ce pays : ses habitants sont vraiment mal élevés. »",
+      "liens": [
+        { "vers": "Problème de l'induction", "pourquoi": "Même une généralisation prudente à partir de cas observés reste incertaine." },
+        { "vers": "Sophisme de composition", "pourquoi": "Les deux étendent abusivement ce qui vaut pour quelques éléments." }
+      ]
+    },
+    {
+      "terme": "Raisonnement circulaire",
+      "en": "Circular reasoning",
+      "definition": "Le raisonnement circulaire suppose déjà, dans ses prémisses, la conclusion qu'il prétend démontrer. L'argument tourne en rond : celui qui doute de la conclusion n'a aucune raison d'accepter le point de départ. Il passe souvent inaperçu parce que la même idée est reformulée avec d'autres mots. On l'appelle aussi pétition de principe.",
+      "vuDans": "« Ce livre dit la vérité, puisqu'il est écrit dedans qu'il ne contient que la vérité. »",
+      "liens": [
+        { "vers": "Validité et solidité", "pourquoi": "Un argument circulaire est valide en forme, mais ne prouve rien." }
+      ]
+    },
+    {
+      "terme": "Hareng rouge",
+      "en": "Red herring",
+      "definition": "Le hareng rouge est une diversion : on introduit un sujet sans rapport avec la question pour détourner l'attention. Le nouveau sujet est souvent vrai, intéressant ou chargé d'émotion, ce qui rend le changement de direction difficile à remarquer. La question de départ reste sans réponse.",
+      "vuDans": "« Vous me parlez de mes notes de frais, mais parlons plutôt du chômage qui inquiète les Français. »",
+      "liens": [
+        { "vers": "Appel à l'émotion", "pourquoi": "Une diversion efficace s'appuie souvent sur un sujet qui émeut." }
+      ]
+    },
+    {
+      "terme": "Appel à l'émotion",
+      "en": "Appeal to emotion",
+      "definition": "L'appel à l'émotion cherche à faire accepter une conclusion en suscitant la peur, la pitié, la colère ou la fierté plutôt qu'en donnant des raisons. L'émotion ressentie peut être sincère et justifiée sans rien établir sur la vérité de ce qui est affirmé. Évoquer des émotions n'est pas fautif en soi : le défaut apparaît quand elles tiennent lieu de preuve.",
+      "vuDans": "« Pensez à vos enfants : pouvez-vous vraiment prendre le risque de ne pas acheter cette alarme ? »",
+      "liens": [
+        { "vers": "Hareng rouge", "pourquoi": "L'émotion sert souvent à détourner l'attention de la question débattue." }
+      ]
+    },
+    {
+      "terme": "Appel à l'ignorance",
+      "en": "Appeal to ignorance",
+      "definition": "L'appel à l'ignorance conclut qu'une affirmation est vraie parce que personne n'a prouvé qu'elle est fausse, ou l'inverse. L'absence de preuve laisse pourtant la question ouverte. C'est à celui qui affirme d'apporter des éléments. L'absence de preuve ne devient un indice sérieux que si des recherches capables de trouver la chose ont été menées sans résultat.",
+      "vuDans": "« Personne n'a jamais démontré que les fantômes n'existent pas, donc ils existent. »",
+      "liens": [
+        { "vers": "Réfutabilité", "pourquoi": "Une thèse que rien ne peut contredire échappe à toute mise à l'épreuve." }
+      ]
+    },
+    {
+      "terme": "Fausse équivalence",
+      "en": "False equivalence",
+      "definition": "La fausse équivalence met sur le même plan deux choses qui ne se ressemblent que par un trait superficiel. Elle ignore les différences d'ampleur, de gravité ou de nature qui rendent la comparaison trompeuse. On la retrouve quand deux positions sont présentées comme également fondées alors que les preuves penchent nettement d'un côté.",
+      "vuDans": "« Lui a détourné des millions, mais toi tu as bien gardé un stylo du bureau : c'est pareil. »",
+      "liens": [
+        { "vers": "Équivoque", "pourquoi": "Les deux exploitent une ressemblance apparente qui masque une différence réelle." }
+      ]
+    },
+    {
+      "terme": "Fausse cause",
+      "en": "False cause",
+      "definition": "La fausse cause affirme qu'une chose en provoque une autre simplement parce qu'elles se suivent ou varient ensemble. Deux phénomènes liés peuvent dépendre d'un troisième facteur, se suivre par hasard, ou la causalité peut aller dans l'autre sens. Établir une cause demande d'écarter ces autres explications, par exemple en comparant avec un groupe témoin.",
+      "vuDans": "« J'ai mis mon maillot porte-bonheur et l'équipe a gagné : il nous fait gagner. »",
+      "liens": [
+        { "vers": "Généralisation hâtive", "pourquoi": "Les deux tirent une conclusion ferme de trop peu d'observations." }
+      ]
+    },
+    {
+      "terme": "Équivoque",
+      "en": "Equivocation",
+      "definition": "L'équivoque emploie un même mot dans deux sens différents au cours d'un seul raisonnement. L'argument semble s'enchaîner correctement, mais le lien entre ses étapes ne tient qu'à cette ressemblance de vocabulaire. Une fois chaque sens précisé, les prémisses ne parlent plus de la même chose et la conclusion ne suit plus.",
+      "vuDans": "« L'évolution n'est qu'une théorie, et une théorie, c'est juste une supposition. »",
+      "liens": [
+        { "vers": "Non sequitur", "pourquoi": "Une fois les deux sens distingués, la conclusion ne découle plus de rien." }
+      ]
+    },
+    {
+      "terme": "Sophisme génétique",
+      "en": "Genetic fallacy",
+      "definition": "Le sophisme génétique juge une idée d'après son origine plutôt que d'après ses mérites. Savoir d'où vient une affirmation, qui l'a formulée en premier ou dans quelles circonstances ne dit pas si elle est vraie. L'origine peut inviter à la prudence et à vérifier de plus près, mais elle ne remplace pas l'examen des arguments.",
+      "vuDans": "« Cette idée vient d'un parti que je déteste, elle est donc forcément mauvaise. »",
+      "liens": [
+        { "vers": "Argument ad hominem", "pourquoi": "L'attaque contre la personne en est le cas le plus fréquent." }
+      ]
+    },
+    {
+      "terme": "Appel à la popularité",
+      "en": "Appeal to popularity",
+      "definition": "L'appel à la popularité tient une affirmation pour vraie, ou une pratique pour bonne, parce que beaucoup de gens y adhèrent. Le nombre de partisans mesure la diffusion d'une idée, pas sa justesse : des croyances très répandues se sont révélées fausses. On le nomme aussi argument ad populum.",
+      "vuDans": "« Des millions de personnes utilisent ce produit, elles ne peuvent pas toutes se tromper. »",
+      "liens": [
+        { "vers": "Argument d'autorité", "pourquoi": "Les deux remplacent les preuves par la confiance accordée à d'autres." }
+      ]
+    },
+    {
+      "terme": "Plaidoyer spécial",
+      "en": "Special pleading",
+      "definition": "Le plaidoyer spécial consiste à réclamer une exception à une règle générale pour son propre cas, sans donner de raison valable. On applique un critère aux autres et on s'en dispense soi-même, ou on en dispense la thèse que l'on défend. Une exception est légitime seulement si une différence pertinente la justifie.",
+      "vuDans": "« Les autres doivent attendre leur tour, mais moi ce n'est pas pareil, je suis pressé. »",
+      "liens": [
+        { "vers": "Impératif catégorique", "pourquoi": "Le test kantien interdit justement de s'accorder une exception à soi-même." },
+        { "vers": "Réfutabilité", "pourquoi": "Ajouter des exceptions après coup met une thèse à l'abri de la réfutation." }
+      ]
+    },
+    {
+      "terme": "Non sequitur",
+      "en": "Non sequitur",
+      "definition": "Un non sequitur est un raisonnement dont la conclusion ne découle pas des prémisses. L'expression latine signifie « il ne s'ensuit pas ». Les prémisses peuvent être vraies et la conclusion aussi, mais rien ne relie logiquement les unes à l'autre. Au sens large, beaucoup de sophismes en sont des cas particuliers.",
+      "vuDans": "« Elle conduit une voiture de luxe, elle doit donc être très compétente dans son métier. »",
+      "liens": [
+        { "vers": "Validité et solidité", "pourquoi": "C'est le défaut de validité : la forme du raisonnement ne tient pas." }
+      ]
+    },
+    {
+      "terme": "Appel à la probabilité",
+      "en": "Appeal to probability",
+      "definition": "L'appel à la probabilité traite comme certain ce qui est seulement possible ou probable. Du fait qu'une chose peut arriver, on conclut qu'elle arrivera ou qu'elle est déjà arrivée. Le raisonnement saute l'étape qui compte : estimer à quel point l'événement est réellement probable.",
+      "vuDans": "« Il y a tellement de planètes dans l'univers que des extraterrestres nous ont forcément déjà rendu visite. »",
+      "liens": [
+        { "vers": "Oubli de la fréquence de base", "pourquoi": "Dans les deux cas, une probabilité est mal estimée puis prise pour acquise." }
+      ]
+    },
+    {
+      "terme": "Oubli de la fréquence de base",
+      "en": "Base rate fallacy",
+      "definition": "L'oubli de la fréquence de base consiste à juger une probabilité d'après un indice précis en négligeant la fréquence générale du phénomène. Pour une maladie rare, un test assez fiable donne plus de faux positifs que de vrais, parce que les personnes saines sont beaucoup plus nombreuses. Un résultat positif y indique donc souvent une probabilité d'être malade bien plus faible qu'on ne l'imagine.",
+      "vuDans": "« Le test est fiable à 95 % et il est positif, j'ai donc 95 % de risques d'être malade. »",
+      "liens": [
+        { "vers": "Généralisation hâtive", "pourquoi": "Un cas particulier frappant y prend aussi le pas sur les données d'ensemble." }
+      ]
+    },
+    {
+      "terme": "Sophisme de composition",
+      "en": "Fallacy of composition",
+      "definition": "Le sophisme de composition attribue au tout une propriété qui n'appartient qu'à ses parties. Ce qui est vrai de chaque élément pris seul ne l'est pas forcément de l'ensemble, car les éléments interagissent. En économie, par exemple, un ménage qui épargne davantage s'enrichit, mais si tous le font en même temps, la consommation baisse et les revenus de tous peuvent diminuer.",
+      "vuDans": "« Chaque joueur de cette équipe est excellent, donc l'équipe est excellente. »",
+      "liens": [
+        { "vers": "Sophisme de division", "pourquoi": "C'est l'erreur inverse : passer du tout aux parties." }
+      ]
+    },
+    {
+      "terme": "Sophisme de division",
+      "en": "Fallacy of division",
+      "definition": "Le sophisme de division attribue à chaque partie une propriété qui n'appartient qu'au tout. Une caractéristique d'un groupe, d'un objet ou d'une moyenne ne se retrouve pas nécessairement dans chacun de ses éléments. Une statistique qui décrit une population ne permet pas, à elle seule, de conclure sur un individu précis.",
+      "vuDans": "« Cette entreprise est très riche, donc chacun de ses salariés gagne bien sa vie. »",
+      "liens": [
+        { "vers": "Sophisme de composition", "pourquoi": "C'est l'erreur inverse : passer des parties au tout." }
+      ]
+    },
+    {
+      "terme": "Sophisme du sophisme",
+      "en": "Fallacy fallacy",
+      "definition": "Le sophisme du sophisme conclut qu'une affirmation est fausse parce que l'argument avancé pour la défendre est mauvais. Un raisonnement défectueux ne prouve pas sa conclusion, mais il ne la réfute pas non plus : une idée vraie peut être mal défendue. Repérer un sophisme autorise seulement à écarter l'argument, pas à trancher la question.",
+      "vuDans": "« Ton argument repose sur un appel à la popularité, donc ce que tu affirmes est faux. »",
+      "liens": [
+        { "vers": "Validité et solidité", "pourquoi": "La vérité d'une conclusion ne dépend pas de la qualité de l'argument." }
+      ]
+    }
+  ]
+}

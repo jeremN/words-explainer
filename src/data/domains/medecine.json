@@ -1,0 +1,227 @@
+{
+  "id": "medecine",
+  "titre": "Médecine",
+  "resume": "Comprendre les maladies, mesurer les traitements, décider dans l'incertitude.",
+  "termes": [
+    {
+      "terme": "Théorie microbienne",
+      "en": "Germ theory of disease",
+      "definition": "Théorie selon laquelle de nombreuses maladies sont causées par des micro-organismes qui pénètrent dans le corps et s'y multiplient. Établie dans la seconde moitié du XIXe siècle, notamment par Louis Pasteur et Robert Koch, elle a remplacé l'idée d'un « mauvais air » responsable des épidémies. Elle fonde l'hygiène, l'asepsie chirurgicale et la recherche d'un agent précis pour chaque infection.",
+      "vuDans": "Le lavage des mains à l'hôpital, la stérilisation des instruments, la pasteurisation du lait.",
+      "liens": [
+        {
+          "vers": "Résistance aux antibiotiques",
+          "pourquoi": "Les antibiotiques visent les bactéries que cette théorie a identifiées."
+        },
+        {
+          "vers": "Microbiote",
+          "pourquoi": "La plupart des microbes du corps ne rendent pas malade."
+        }
+      ]
+    },
+    {
+      "terme": "Vaccination et immunité collective",
+      "en": "Vaccination and herd immunity",
+      "definition": "La vaccination expose le système immunitaire à une forme inoffensive d'un microbe, ou à l'un de ses fragments, pour qu'il apprenne à le reconnaître. Quand une part suffisante de la population est immunisée, le microbe circule mal et les personnes non vaccinées sont protégées indirectement. Le seuil nécessaire dépend de la contagiosité : il est très élevé pour la rougeole.",
+      "vuDans": "L'éradication de la variole, et le retour de foyers de rougeole quand la couverture vaccinale baisse.",
+      "liens": [
+        {
+          "vers": "Mémoire immunitaire",
+          "pourquoi": "Le vaccin fonctionne parce que le corps garde le souvenir du microbe."
+        },
+        {
+          "vers": "Diffusion des innovations",
+          "pourquoi": "L'adoption d'un vaccin suit aussi des dynamiques sociales."
+        }
+      ]
+    },
+    {
+      "terme": "Résistance aux antibiotiques",
+      "en": "Antibiotic resistance",
+      "definition": "Capacité d'une bactérie à survivre à un antibiotique qui devrait la tuer ou bloquer sa croissance. Ce sont les bactéries qui deviennent résistantes, pas la personne traitée. Chaque usage d'antibiotique élimine les bactéries sensibles et laisse le champ libre aux rares résistantes, qui peuvent en outre transmettre leurs gènes de résistance à d'autres bactéries.",
+      "vuDans": "Le staphylocoque doré résistant à la méticilline à l'hôpital, les tuberculoses multirésistantes.",
+      "liens": [
+        {
+          "vers": "Sélection naturelle",
+          "pourquoi": "L'antibiotique trie les bactéries, les résistantes se multiplient."
+        },
+        {
+          "vers": "Théorie microbienne",
+          "pourquoi": "Elle menace l'un des grands acquis issus de cette théorie."
+        }
+      ]
+    },
+    {
+      "terme": "Effet placebo",
+      "en": "Placebo effect",
+      "definition": "Amélioration ressentie après un traitement sans principe actif, due à l'attente du patient et au contexte du soin. Il agit surtout sur des symptômes subjectifs comme la douleur ou la nausée, et ne fait pas régresser une tumeur ni une infection. Une partie de l'amélioration observée sous placebo vient aussi de l'évolution naturelle de la maladie.",
+      "vuDans": "Les comprimés sans substance active donnés au groupe témoin dans les essais de médicaments.",
+      "liens": [
+        {
+          "vers": "Essai contrôlé randomisé",
+          "pourquoi": "Le groupe placebo sert à isoler l'effet propre du traitement."
+        },
+        {
+          "vers": "Conditionnement classique",
+          "pourquoi": "L'association répétée entre soin et soulagement entretient l'effet."
+        }
+      ]
+    },
+    {
+      "terme": "Essai contrôlé randomisé",
+      "en": "Randomized controlled trial",
+      "definition": "Étude qui répartit les participants au hasard entre un groupe recevant le traitement testé et un groupe témoin, puis compare leurs résultats. Le tirage au sort rend les groupes comparables sur tous les plans, connus ou non, si bien qu'une différence peut être attribuée au traitement. Quand ni les patients ni les soignants ne savent qui reçoit quoi, l'essai est dit en double aveugle.",
+      "vuDans": "Les essais exigés avant l'autorisation d'un médicament, comme l'essai de la streptomycine contre la tuberculose en 1948.",
+      "liens": [
+        {
+          "vers": "Effet placebo",
+          "pourquoi": "Le groupe témoin permet de ne pas le confondre avec un effet réel."
+        },
+        {
+          "vers": "Biais de confirmation",
+          "pourquoi": "L'aveugle empêche de voir dans les résultats ce qu'on espère."
+        }
+      ]
+    },
+    {
+      "terme": "Relation dose-effet",
+      "en": "Dose–response",
+      "definition": "Lien entre la quantité d'une substance reçue par un organisme et l'ampleur de l'effet produit. En général l'effet augmente avec la dose jusqu'à un plateau, et toute substance devient toxique au-delà d'une certaine quantité, y compris l'eau. Observer qu'un effet croît avec la dose est aussi un argument pour penser que la substance en est bien la cause.",
+      "vuDans": "Le risque de cancer du poumon qui augmente avec le nombre de cigarettes fumées.",
+      "liens": [
+        {
+          "vers": "Marge thérapeutique",
+          "pourquoi": "Elle se lit entre la courbe de l'effet utile et celle de la toxicité."
+        },
+        {
+          "vers": "Enzymes",
+          "pourquoi": "L'effet plafonne quand toutes les molécules cibles sont occupées."
+        }
+      ]
+    },
+    {
+      "terme": "Cancer",
+      "en": "Cancer: uncontrolled cell growth",
+      "definition": "Ensemble de maladies dans lesquelles des cellules se multiplient sans contrôle, envahissent les tissus voisins et peuvent se disséminer ailleurs dans le corps. Elles naissent de l'accumulation de mutations dans les gènes qui règlent la division, la réparation de l'ADN et la mort des cellules. Il n'existe pas un cancer mais des centaines, qui diffèrent par leur origine et leur évolution.",
+      "vuDans": "Le lien entre tabac et cancer du poumon, ou les grains de beauté surveillés pour repérer un mélanome.",
+      "liens": [
+        {
+          "vers": "Mitose",
+          "pourquoi": "Le cancer est une division cellulaire qui échappe à ses freins."
+        },
+        {
+          "vers": "Sélection naturelle",
+          "pourquoi": "Dans une tumeur, les cellules qui prolifèrent le mieux prennent le dessus."
+        }
+      ]
+    },
+    {
+      "terme": "Inflammation",
+      "en": "Inflammation",
+      "definition": "Réaction de défense de l'organisme face à une blessure, une infection ou une irritation. Les vaisseaux se dilatent et deviennent plus perméables, ce qui amène des cellules immunitaires sur place et produit rougeur, chaleur, gonflement et douleur. Brève, elle favorise la guérison. Lorsqu'elle se prolonge sans raison, elle abîme les tissus qu'elle devait protéger.",
+      "vuDans": "La gorge rouge d'une angine, la cheville enflée après une entorse, les articulations dans l'arthrite.",
+      "liens": [
+        {
+          "vers": "Auto-immunité",
+          "pourquoi": "Elle provoque une inflammation chronique dirigée contre l'organisme."
+        },
+        {
+          "vers": "Coagulation sanguine",
+          "pourquoi": "Les deux réactions se déclenchent ensemble après une blessure."
+        }
+      ]
+    },
+    {
+      "terme": "Sensibilité et spécificité",
+      "en": "Sensitivity and specificity",
+      "definition": "Deux mesures de la qualité d'un test de dépistage ou de diagnostic. La sensibilité est la proportion de malades que le test détecte, la spécificité la proportion de non-malades qu'il déclare bien négatifs. Même un test très bon donne surtout des faux positifs quand la maladie recherchée est rare, ce qui surprend souvent patients et médecins.",
+      "vuDans": "L'interprétation d'une mammographie de dépistage ou d'un autotest pendant une épidémie.",
+      "liens": [
+        {
+          "vers": "Triage",
+          "pourquoi": "Trier, c'est aussi arbitrer entre cas manqués et fausses alertes."
+        }
+      ]
+    },
+    {
+      "terme": "Auto-immunité",
+      "en": "Autoimmunity",
+      "definition": "Réaction du système immunitaire contre des constituants normaux de l'organisme auquel il appartient. Les mécanismes qui éliminent d'ordinaire les lymphocytes capables d'attaquer le corps sont pris en défaut, sous l'effet combiné de facteurs génétiques et environnementaux encore mal compris. Selon la cible, la maladie touche un organe précis ou l'ensemble du corps.",
+      "vuDans": "Le diabète de type 1, la sclérose en plaques, la polyarthrite rhumatoïde.",
+      "liens": [
+        {
+          "vers": "Mémoire immunitaire",
+          "pourquoi": "La réaction persiste parce que le système se souvient de sa cible."
+        },
+        {
+          "vers": "Inflammation",
+          "pourquoi": "C'est par elle que l'attaque immunitaire abîme les tissus."
+        }
+      ]
+    },
+    {
+      "terme": "Triage",
+      "en": "Triage",
+      "definition": "Classement des patients selon l'urgence de leur état, afin de décider qui est soigné en premier quand tous ne peuvent pas l'être en même temps. Le critère est la gravité et le bénéfice attendu des soins, non l'ordre d'arrivée. Né dans la médecine militaire, il sert aujourd'hui aux urgences et lors des catastrophes.",
+      "vuDans": "L'infirmière d'accueil des urgences qui attribue un niveau de priorité à chaque arrivant.",
+      "liens": [
+        {
+          "vers": "Sensibilité et spécificité",
+          "pourquoi": "Une grille de tri se juge comme un test, sur ses erreurs."
+        },
+        {
+          "vers": "Normes sociales",
+          "pourquoi": "Il remplace la règle habituelle du premier arrivé, premier servi."
+        }
+      ]
+    },
+    {
+      "terme": "Coagulation sanguine",
+      "en": "Blood clotting",
+      "definition": "Transformation locale du sang liquide en un caillot solide qui bouche une brèche dans un vaisseau. Les plaquettes s'agglutinent d'abord sur la lésion, puis une suite de protéines s'activent l'une l'autre et produisent des filaments de fibrine qui consolident le bouchon. Un caillot formé à tort dans un vaisseau intact peut l'obstruer : c'est la thrombose.",
+      "vuDans": "La croûte sur une écorchure, l'hémophilie, les caillots en cause dans l'infarctus et l'AVC.",
+      "liens": [
+        {
+          "vers": "Enzymes",
+          "pourquoi": "La cascade est une suite d'enzymes qui s'activent en chaîne."
+        },
+        {
+          "vers": "Homéostasie",
+          "pourquoi": "Le sang doit rester fluide tout en colmatant les fuites."
+        }
+      ]
+    },
+    {
+      "terme": "Microbiote",
+      "en": "Microbiome",
+      "definition": "Ensemble des micro-organismes qui vivent sur et dans le corps, surtout dans l'intestin. Ces bactéries, virus et champignons aident à digérer certaines fibres, fabriquent des vitamines et occupent la place que pourraient prendre des microbes dangereux. Des liens avec l'obésité, l'immunité ou l'humeur sont très étudiés, mais beaucoup restent des corrélations dont la cause n'est pas établie.",
+      "vuDans": "Les troubles digestifs après une cure d'antibiotiques, la greffe de microbiote fécal contre certaines infections intestinales.",
+      "liens": [
+        {
+          "vers": "Symbiose",
+          "pourquoi": "L'hôte nourrit ses microbes, qui lui rendent des services."
+        },
+        {
+          "vers": "Résistance aux antibiotiques",
+          "pourquoi": "Les antibiotiques frappent aussi les bactéries utiles et sélectionnent des résistantes."
+        }
+      ]
+    },
+    {
+      "terme": "Marge thérapeutique",
+      "en": "Therapeutic window",
+      "definition": "Intervalle de doses ou de concentrations dans le sang entre lequel un médicament est efficace sans être toxique. En dessous il n'agit pas assez, au-dessus les effets indésirables l'emportent. Quand cet intervalle est étroit, de petites variations dues au poids, aux reins ou à un autre médicament suffisent à en faire sortir le patient.",
+      "vuDans": "Les dosages sanguins réguliers pour le lithium, la digoxine ou certains anticoagulants.",
+      "liens": [
+        {
+          "vers": "Relation dose-effet",
+          "pourquoi": "La marge sépare la dose utile de la dose toxique."
+        },
+        {
+          "vers": "Homéostasie",
+          "pourquoi": "L'organisme élimine le médicament à un rythme propre à chacun."
+        }
+      ]
+    }
+  ]
+}

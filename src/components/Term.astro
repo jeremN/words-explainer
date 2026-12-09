@@ -1,19 +1,30 @@
 ---
 import Figure from "./Figure.astro";
-import { pad } from "../lib/lex.js";
+import { pad, url } from "../lib/lex.js";
 const { term, index } = Astro.props;
+const sous = term.fr || term.en;
 ---
 <article class="term" id={term.slug}>
   <h3>
     <span class="no">{pad(index + 1)}</span>{term.terme}
-    {term.fr && <span class="fr">{term.fr}</span>}
+    {sous && <span class="fr">{sous}</span>}
   </h3>
   <div>
     <p>{term.definition}</p>
-    <Figure terme={term.terme} />
+    <Figure terme={term.terme} lire />
     <dl>
       {term.vuDans && <div><dt>Vu dans</dt><dd>{term.vuDans}</dd></div>}
-      <div><dt>À demander</dt><dd class="ask">{term.aDemander}</dd></div>
+      {term.aDemander && <div><dt>À demander</dt><dd class="ask">{term.aDemander}</dd></div>}
     </dl>
+    {term.voisins.length > 0 && (
+      <div class="voisins">
+        <p class="lire-t">Idées liées</p>
+        <ul>
+          {term.voisins.map((v) => (
+            <li><a href={url(`${v.dom}/#${v.slug}`)}><strong>{v.terme}</strong><small>{v.domaine}</small></a><span>{v.pourquoi}</span></li>
+          ))}
+        </ul>
+      </div>
+    )}
   </div>
 </article>

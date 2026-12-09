@@ -1,0 +1,231 @@
+{
+  "id": "informatique",
+  "titre": "Informatique",
+  "resume": "Les idées de base qui font fonctionner les ordinateurs et les réseaux.",
+  "termes": [
+    {
+      "terme": "Récursivité",
+      "en": "Recursion",
+      "definition": "Une définition ou une fonction est récursive quand elle fait appel à elle-même sur une version plus petite du même problème. Il lui faut un cas de base, assez simple pour être résolu directement, sans quoi les appels ne s'arrêtent jamais. La factorielle se définit ainsi : celle de n vaut n fois celle de n moins 1.",
+      "vuDans": "Le parcours des dossiers et sous-dossiers d'un disque, ou les poupées russes emboîtées.",
+      "liens": [
+        {
+          "vers": "Raisonnement par récurrence",
+          "pourquoi": "La récurrence prouve qu'une fonction récursive donne le bon résultat"
+        },
+        {
+          "vers": "Diviser pour régner",
+          "pourquoi": "Cette stratégie s'écrit naturellement de façon récursive"
+        }
+      ]
+    },
+    {
+      "terme": "Recherche dichotomique",
+      "en": "Binary search",
+      "definition": "La recherche dichotomique trouve un élément dans une liste triée en éliminant la moitié des candidats à chaque étape. On compare la cible à l'élément du milieu, puis on recommence dans la moitié où elle peut se trouver. Une vingtaine de comparaisons suffisent pour un million d'éléments. Sans tri préalable, la méthode ne fonctionne pas.",
+      "vuDans": "Chercher un mot dans un dictionnaire papier, ou deviner un nombre avec des réponses « plus » ou « moins ».",
+      "liens": [
+        {
+          "vers": "Complexité algorithmique",
+          "pourquoi": "Son coût croît comme le logarithme de la taille de la liste"
+        },
+        {
+          "vers": "Diviser pour régner",
+          "pourquoi": "Chaque étape réduit le problème à une moitié de lui-même"
+        }
+      ]
+    },
+    {
+      "terme": "Complexité algorithmique",
+      "en": "Big-O complexity",
+      "definition": "La complexité d'un algorithme décrit comment son temps de calcul ou sa mémoire augmente quand la taille des données grandit. La notation grand O en retient l'ordre de grandeur : O(n) si le coût est proportionnel à la taille, O(n²) s'il quadruple quand la taille double. Elle compare des méthodes, pas des machines, et ignore les facteurs constants.",
+      "vuDans": "Un tri naïf qui prend des heures sur un million de lignes, quand un tri efficace prend moins d'une seconde.",
+      "liens": [
+        {
+          "vers": "Croissance exponentielle",
+          "pourquoi": "Les algorithmes exponentiels sont impraticables dès que les données grossissent"
+        },
+        {
+          "vers": "Recherche dichotomique",
+          "pourquoi": "Exemple type de coût logarithmique, bien meilleur que linéaire"
+        }
+      ]
+    },
+    {
+      "terme": "Hachage",
+      "en": "Hashing",
+      "definition": "Le hachage transforme une donnée de taille quelconque en une empreinte courte de taille fixe, calculée par une fonction déterministe. La même entrée donne toujours la même empreinte, et une bonne fonction répartit les empreintes de façon uniforme. Deux entrées différentes peuvent tomber sur la même empreinte, une collision, que les fonctions cryptographiques rendent pratiquement impossible à provoquer.",
+      "vuDans": "Les tables de hachage des langages de programmation, le stockage des mots de passe, la vérification d'un fichier téléchargé.",
+      "liens": [
+        {
+          "vers": "Cache",
+          "pourquoi": "Une table de hachage permet de retrouver vite une entrée du cache"
+        },
+        {
+          "vers": "Chiffrement à clé publique",
+          "pourquoi": "Une signature numérique chiffre l'empreinte du message, non le message entier"
+        }
+      ]
+    },
+    {
+      "terme": "Chiffrement à clé publique",
+      "en": "Public-key encryption",
+      "definition": "Méthode de chiffrement qui utilise deux clés liées : une clé publique, que chacun peut connaître, pour chiffrer, et une clé privée, gardée secrète, pour déchiffrer. Deux personnes peuvent ainsi communiquer en secret sans s'être jamais rencontrées pour échanger un code. La sécurité repose sur des calculs faciles dans un sens et très coûteux dans l'autre.",
+      "vuDans": "Le cadenas HTTPS du navigateur, les messageries chiffrées et les signatures électroniques.",
+      "liens": [
+        {
+          "vers": "Nombres premiers",
+          "pourquoi": "Factoriser un produit de deux grands nombres premiers est hors de portée"
+        },
+        {
+          "vers": "Hachage",
+          "pourquoi": "Les deux techniques se combinent dans la signature numérique"
+        }
+      ]
+    },
+    {
+      "terme": "Commutation de paquets",
+      "en": "Packet switching",
+      "definition": "La commutation de paquets consiste à découper un message en petits blocs, les paquets, qui voyagent séparément sur le réseau et sont réassemblés à l'arrivée. Chaque paquet porte l'adresse du destinataire et peut emprunter un chemin différent. Les lignes sont ainsi partagées entre tous les utilisateurs, au lieu d'être réservées comme dans le téléphone d'autrefois.",
+      "vuDans": "Internet tout entier : une page web ou un appel vidéo arrive sous forme de milliers de paquets.",
+      "liens": [
+        {
+          "vers": "Redondance",
+          "pourquoi": "Un paquet contourne une liaison en panne grâce aux chemins multiples"
+        },
+        {
+          "vers": "Goulot d'étranglement",
+          "pourquoi": "Le lien le plus lent du trajet limite le débit de bout en bout"
+        }
+      ]
+    },
+    {
+      "terme": "Couches d'abstraction",
+      "en": "Abstraction layers",
+      "definition": "Une couche d'abstraction cache les détails d'un système derrière une interface simple, sur laquelle on peut construire sans savoir ce qui se passe en dessous. L'informatique empile ces couches : transistors, processeur, système d'exploitation, langage, application. Chacune ne parle qu'à ses voisines. Le revers est qu'un défaut d'une couche basse finit parfois par se manifester plus haut.",
+      "vuDans": "Enregistrer un fichier sans rien savoir du disque, ou le modèle en couches des protocoles d'Internet.",
+      "liens": [
+        {
+          "vers": "Modularité",
+          "pourquoi": "Chaque couche est un module remplaçable derrière son interface"
+        },
+        {
+          "vers": "Machine de Turing",
+          "pourquoi": "Sous toutes les couches, un ordinateur ne fait pas plus qu'elle"
+        }
+      ]
+    },
+    {
+      "terme": "Problème de l'arrêt",
+      "en": "The halting problem",
+      "definition": "Le problème de l'arrêt demande s'il existe un programme capable de dire, pour n'importe quel programme et n'importe quelle entrée, si l'exécution finira ou tournera sans fin. Alan Turing a démontré en 1936 que non. Ce n'est pas une question de puissance des machines : supposer qu'un tel programme existe mène à une contradiction logique.",
+      "vuDans": "Aucun outil ne peut garantir en toute généralité qu'un logiciel ne se figera jamais dans une boucle infinie.",
+      "liens": [
+        {
+          "vers": "Machine de Turing",
+          "pourquoi": "Turing a défini sa machine pour formuler et trancher ce problème"
+        },
+        {
+          "vers": "Théorèmes d'incomplétude de Gödel",
+          "pourquoi": "Les deux résultats montrent des limites internes aux systèmes formels"
+        }
+      ]
+    },
+    {
+      "terme": "Machine de Turing",
+      "en": "Turing machine",
+      "definition": "La machine de Turing est un modèle mathématique d'ordinateur réduit à l'essentiel : un ruban illimité divisé en cases, une tête qui lit et écrit un symbole à la fois, et une table de règles. Malgré cette simplicité, elle peut exécuter tout calcul réalisable par un ordinateur actuel, seulement plus lentement. Elle sert à définir ce que calculer veut dire.",
+      "vuDans": "Un langage est dit « Turing-complet » quand il peut simuler cette machine, comme presque tous les langages de programmation.",
+      "liens": [
+        {
+          "vers": "Problème de l'arrêt",
+          "pourquoi": "C'est la limite la plus célèbre de ce que la machine peut calculer"
+        },
+        {
+          "vers": "Complexité algorithmique",
+          "pourquoi": "On mesure le coût d'un calcul en nombre de pas de la machine"
+        }
+      ]
+    },
+    {
+      "terme": "Réseau de neurones",
+      "en": "Neural networks",
+      "definition": "Un réseau de neurones artificiels est un programme formé de nombreuses unités de calcul simples, reliées par des connexions dont les poids sont des nombres réglables. Il n'est pas programmé règle par règle : il apprend en ajustant ces poids pour réduire ses erreurs sur des exemples. L'analogie avec le cerveau est lointaine, et son fonctionnement interne reste difficile à interpréter.",
+      "vuDans": "La reconnaissance d'images et de la parole, la traduction automatique, les assistants conversationnels.",
+      "liens": [
+        {
+          "vers": "Rétroaction",
+          "pourquoi": "L'apprentissage corrige les poids à partir de l'erreur mesurée en sortie"
+        },
+        {
+          "vers": "Signal et bruit",
+          "pourquoi": "Un réseau trop ajusté à ses exemples finit par en apprendre le bruit"
+        }
+      ]
+    },
+    {
+      "terme": "Diviser pour régner",
+      "en": "Divide and conquer",
+      "definition": "Stratégie de conception d'algorithmes qui découpe un problème en sous-problèmes plus petits du même type, les résout séparément, puis combine leurs solutions. Elle est efficace quand le découpage et la recombinaison coûtent peu. Le tri fusion en est l'exemple classique : on coupe la liste en deux, on trie chaque moitié, puis on fusionne les deux moitiés triées.",
+      "vuDans": "Le tri fusion et le tri rapide, ou la répartition d'un gros calcul entre plusieurs machines.",
+      "liens": [
+        {
+          "vers": "Récursivité",
+          "pourquoi": "Les sous-problèmes sont traités par le même procédé, appliqué à lui-même"
+        },
+        {
+          "vers": "Modularité",
+          "pourquoi": "Même idée en conception : découper pour maîtriser la complexité"
+        }
+      ]
+    },
+    {
+      "terme": "Cache",
+      "en": "Caching",
+      "definition": "Un cache est une mémoire rapide où l'on garde une copie de données coûteuses à obtenir, pour les resservir sans les recalculer ni les retélécharger. Il fonctionne parce que ce qui vient de servir a de bonnes chances de resservir bientôt. La difficulté est de savoir quand une copie est périmée et doit être rafraîchie.",
+      "vuDans": "Le cache du navigateur web, la mémoire cache d'un processeur, les serveurs relais des sites de vidéo.",
+      "liens": [
+        {
+          "vers": "Hachage",
+          "pourquoi": "Le cache retrouve une entrée grâce à l'empreinte de sa clé"
+        },
+        {
+          "vers": "Goulot d'étranglement",
+          "pourquoi": "Un cache soulage l'étape la plus lente d'un système"
+        }
+      ]
+    },
+    {
+      "terme": "Interblocage",
+      "en": "Deadlock",
+      "definition": "Un interblocage survient quand plusieurs tâches s'attendent mutuellement : chacune détient une ressource et réclame celle que détient une autre, si bien qu'aucune ne peut avancer. Le blocage est définitif tant que rien d'extérieur n'intervient. On l'évite par exemple en imposant à toutes les tâches de demander les ressources dans le même ordre.",
+      "vuDans": "Le problème du dîner des philosophes, ou un carrefour où quatre voitures se cèdent mutuellement le passage.",
+      "liens": [
+        {
+          "vers": "Problème de l'arrêt",
+          "pourquoi": "Un programme bloqué ne termine jamais, sans qu'on puisse toujours le prévoir"
+        },
+        {
+          "vers": "Goulot d'étranglement",
+          "pourquoi": "Les deux naissent du partage de ressources limitées"
+        }
+      ]
+    },
+    {
+      "terme": "Compression de données",
+      "en": "Compression",
+      "definition": "La compression réduit la taille d'un fichier en le codant de façon plus économe. Sans perte, elle exploite les répétitions et les régularités, et l'original se reconstitue à l'identique. Avec perte, elle supprime en plus des détails que l'œil ou l'oreille perçoit peu. Des données déjà sans régularité, comme du bruit aléatoire, ne se compressent pas.",
+      "vuDans": "Les archives ZIP pour la compression sans perte, les images JPEG et la musique MP3 pour la compression avec perte.",
+      "liens": [
+        {
+          "vers": "Signal et bruit",
+          "pourquoi": "La compression avec perte garde le signal utile et sacrifie le reste"
+        },
+        {
+          "vers": "Redondance",
+          "pourquoi": "Compresser retire la redondance, alors que la fiabilité en ajoute"
+        }
+      ]
+    }
+  ]
+}

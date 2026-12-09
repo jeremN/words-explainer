@@ -14,7 +14,7 @@ const prev = ORDER[i - 1], next = ORDER[i + 1];
 <Layout title={d.titre} description={`${d.resume} ${d.termes.length} termes expliqués en une phrase.`} current={id}>
   <p class="kicker"><a class="crumb" href={url()}>← Index</a><span class="dot"></span>Partie {ROMAN[FAMILIES.indexOf(fam)]} · {fam.name}<span class="dot"></span>Feuille {pad(i + 1)} sur {ORDER.length}</p>
   <header class="dom-head"><h1>{d.titre}</h1><Emblem id={id} /><p>{d.resume}</p></header>
-  <p class="dom-meta"><span class="chip on">{d.termes.length} termes</span><span class="chip">{np} planche{np > 1 ? "s" : ""}</span></p>
+  <p class="dom-meta"><span class="chip on">{d.termes.length} termes</span>{np > 0 && <span class="chip">{np} planche{np > 1 ? "s" : ""}</span>}</p>
   {d.termes.map((t, k) => <Term term={t} index={k} />)}
   <nav class="pager" aria-label="Domaines voisins">
     {prev ? <a class="btn ghost" href={url(prev + "/")}>← {BY_ID[prev].titre}</a> : <span></span>}

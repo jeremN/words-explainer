@@ -1,0 +1,147 @@
+{
+  "id": "histoire",
+  "titre": "Histoire",
+  "resume": "Les grandes transformations qui ont façonné les sociétés humaines.",
+  "termes": [
+    {
+      "terme": "Révolution néolithique",
+      "en": "Agricultural revolution",
+      "definition": "Passage, étalé sur des millénaires, de sociétés de chasseurs-cueilleurs à des sociétés qui cultivent des plantes et élèvent des animaux. Il commence il y a environ 11 000 ans au Proche-Orient et se produit indépendamment dans plusieurs régions du monde. L'agriculture nourrit plus de monde sur moins d'espace et permet villages, stocks et hiérarchies, au prix d'un travail plus lourd et de nouvelles maladies.",
+      "vuDans": "Le blé et l'orge domestiqués dans le Croissant fertile, le riz en Chine, le maïs en Mésoamérique.",
+      "liens": [
+        { "vers": "Invention de l'écriture", "pourquoi": "Les surplus agricoles créent le besoin de compter et d'enregistrer." },
+        { "vers": "Révolution industrielle", "pourquoi": "L'autre grande rupture dans la manière de produire." }
+      ]
+    },
+    {
+      "terme": "Route de la soie",
+      "en": "Trade networks and the Silk Road",
+      "definition": "La route de la soie est le réseau de pistes caravanières et de voies maritimes qui relie la Chine à la Méditerranée de l'Antiquité à la fin du Moyen Âge. Peu de marchands la parcourent en entier : les biens passent de main en main, d'oasis en port. Avec la soie et les épices circulent aussi des religions, des techniques comme le papier et des maladies.",
+      "vuDans": "Samarcande et ses caravansérails, le récit de Marco Polo, le bouddhisme passé de l'Inde à la Chine.",
+      "liens": [
+        { "vers": "Peste noire", "pourquoi": "L'épidémie suit les routes commerciales d'Asie vers l'Europe." },
+        { "vers": "Mondialisation", "pourquoi": "Une forme ancienne de mise en relation de régions lointaines." }
+      ]
+    },
+    {
+      "terme": "Imprimerie",
+      "en": "Printing press and the spread of ideas",
+      "definition": "L'imprimerie à caractères mobiles métalliques, mise au point par Gutenberg à Mayence vers 1450 alors que d'autres procédés d'impression existent déjà en Asie orientale, permet de reproduire un texte en centaines d'exemplaires identiques. Le livre devient bien moins cher et plus rapide à produire qu'une copie manuscrite. Les idées circulent alors plus vite que les autorités ne peuvent les contrôler, ce qui sert la Réforme puis les sciences.",
+      "vuDans": "La Bible de Gutenberg, les thèses de Luther diffusées dans toute l'Allemagne en quelques semaines.",
+      "liens": [
+        { "vers": "Révolution scientifique", "pourquoi": "Les savants peuvent lire, comparer et corriger les mêmes textes." },
+        { "vers": "Liberté d'expression", "pourquoi": "L'imprimé pose la question de la censure à grande échelle." }
+      ]
+    },
+    {
+      "terme": "Échange colombien",
+      "en": "Columbian exchange",
+      "definition": "Transfert massif de plantes, d'animaux, de microbes et de populations entre l'Ancien et le Nouveau Monde après le premier voyage de Colomb en 1492. L'Europe, l'Afrique et l'Asie reçoivent la pomme de terre, le maïs et la tomate, les Amériques le blé, le cheval et le bétail. Les maladies venues d'Europe, variole en tête, tuent une grande partie des populations amérindiennes, qui n'y avaient jamais été exposées.",
+      "vuDans": "La tomate dans la cuisine italienne, le piment en Asie, le cheval des Indiens des Plaines.",
+      "liens": [
+        { "vers": "Colonialisme", "pourquoi": "Les épidémies facilitent la conquête européenne des Amériques." },
+        { "vers": "Peste noire", "pourquoi": "Deux cas où les échanges lointains propagent des épidémies." }
+      ]
+    },
+    {
+      "terme": "Révolution industrielle",
+      "en": "Industrial revolution",
+      "definition": "Transformation qui, partie de Grande-Bretagne à la fin du XVIIIe siècle, fait passer la production de l'atelier artisanal à l'usine mécanisée. Elle repose sur le charbon, la machine à vapeur et la mécanisation du textile, puis sur le chemin de fer. Pour la première fois, la production augmente durablement plus vite que la population, au prix de conditions de travail très dures et d'un exode vers les villes.",
+      "vuDans": "Les filatures de coton de Manchester, les bassins miniers du nord de la France, les premiers chemins de fer.",
+      "liens": [
+        { "vers": "Destruction créatrice", "pourquoi": "Les machines ruinent des métiers anciens et en créent d'autres." },
+        { "vers": "Révolution néolithique", "pourquoi": "Deux changements du mode de production aux effets démographiques majeurs." }
+      ]
+    },
+    {
+      "terme": "Surextension impériale",
+      "en": "Imperial overstretch",
+      "definition": "Thèse selon laquelle une grande puissance décline quand ses engagements militaires et territoriaux dépassent ce que son économie peut financer. L'historien Paul Kennedy la formule en 1987 à partir de cas comme l'Espagne des Habsbourg et l'Empire britannique. Elle éclaire certains déclins sans les expliquer tous, et les historiens discutent son application à chaque cas.",
+      "vuDans": "L'Espagne du XVIIe siècle ruinée par ses guerres, l'URSS épuisée par la course aux armements.",
+      "liens": [
+        { "vers": "Rendements décroissants", "pourquoi": "Chaque territoire ajouté rapporte moins et coûte plus à tenir." },
+        { "vers": "Colonialisme", "pourquoi": "Les empires coloniaux exigent des dépenses militaires lointaines et durables." }
+      ]
+    },
+    {
+      "terme": "Révolution",
+      "en": "How revolutions happen",
+      "definition": "Une révolution est le renversement rapide d'un régime politique par une mobilisation de masse, suivi d'une transformation des institutions. Les historiens relèvent des conditions récurrentes : un État en crise financière, des élites divisées, un mécontentement populaire large et un événement déclencheur. Elle éclaterait souvent non au pire de la misère, mais quand une période d'amélioration est brutalement interrompue, thèse qui reste discutée.",
+      "vuDans": "La France de 1789, la Russie de 1917, l'Iran de 1979.",
+      "liens": [
+        { "vers": "Lumières", "pourquoi": "Leurs idées nourrissent la contestation de l'Ancien Régime en 1789." },
+        { "vers": "Souveraineté", "pourquoi": "Elle fait passer le pouvoir suprême du roi à la nation." }
+      ]
+    },
+    {
+      "terme": "Dissuasion nucléaire",
+      "en": "Nuclear deterrence and the Cold War",
+      "definition": "Stratégie qui consiste à empêcher une attaque en garantissant à l'agresseur des représailles nucléaires qu'il ne pourrait pas supporter. Pendant la guerre froide, États-Unis et URSS conservent chacun de quoi détruire l'autre même après avoir été frappés les premiers, situation dite de destruction mutuelle assurée. Aucune guerre directe n'oppose les deux blocs, mais les historiens débattent de la part qu'y ont prise la dissuasion et la chance.",
+      "vuDans": "La crise des missiles de Cuba en 1962, les sous-marins lanceurs d'engins en patrouille permanente.",
+      "liens": [
+        { "vers": "Dilemme du prisonnier", "pourquoi": "La théorie des jeux sert à modéliser la course aux armements." },
+        { "vers": "Surextension impériale", "pourquoi": "L'effort d'armement pèse lourdement sur l'économie soviétique." }
+      ]
+    },
+    {
+      "terme": "Invention de l'écriture",
+      "en": "Invention of writing",
+      "definition": "L'écriture est un système de signes durables qui note la langue, apparu en Mésopotamie vers 3300 avant notre ère. Elle naît de la comptabilité : les premières tablettes d'Uruk enregistrent des quantités de grain et de bétail. Elle est inventée indépendamment en Chine et en Mésoamérique, peut-être aussi en Égypte, et permet de conserver lois, savoirs et récits au-delà de la mémoire humaine.",
+      "vuDans": "Les tablettes cunéiformes sumériennes, les hiéroglyphes égyptiens, le code de Hammurabi gravé sur une stèle.",
+      "liens": [
+        { "vers": "Révolution néolithique", "pourquoi": "Elle apparaît dans des sociétés agricoles qui gèrent des stocks." },
+        { "vers": "Phonème", "pourquoi": "Les alphabets notent les sons distinctifs plutôt que les mots." }
+      ]
+    },
+    {
+      "terme": "Peste noire",
+      "en": "Black Death",
+      "definition": "Pandémie de peste qui tue entre un tiers et la moitié de la population européenne de 1347 à 1352. Causée par la bactérie Yersinia pestis, elle arrive d'Asie par les routes commerciales et les ports de la Méditerranée. La pénurie de main-d'œuvre qui suit fait monter les salaires et affaiblit le servage en Europe occidentale.",
+      "vuDans": "Les charniers médiévaux fouillés par les archéologues, le Décaméron de Boccace, la quarantaine imposée dans les ports.",
+      "liens": [
+        { "vers": "Route de la soie", "pourquoi": "Les routes du commerce sont aussi celles de la contagion." },
+        { "vers": "Offre et demande", "pourquoi": "Les travailleurs devenus rares obtiennent de meilleurs salaires." }
+      ]
+    },
+    {
+      "terme": "Révolution scientifique",
+      "en": "Scientific Revolution",
+      "definition": "Période des XVIe et XVIIe siècles où l'Europe adopte une nouvelle manière d'étudier la nature, fondée sur l'observation, l'expérience et les mathématiques plutôt que sur l'autorité des textes anciens. On la fait aller de Copernic, qui place le Soleil au centre en 1543, à Newton, qui unifie mécanique terrestre et céleste en 1687. Certains historiens préfèrent y voir une évolution graduelle plutôt qu'une rupture.",
+      "vuDans": "La lunette de Galilée pointée vers Jupiter, les lois de Kepler, les premières académies des sciences.",
+      "liens": [
+        { "vers": "Imprimerie", "pourquoi": "Elle diffuse vite observations, tables et traités entre savants." },
+        { "vers": "Lumières", "pourquoi": "Elles étendent la méthode de la raison à la société." }
+      ]
+    },
+    {
+      "terme": "Lumières",
+      "en": "Enlightenment",
+      "definition": "Mouvement intellectuel européen du XVIIIe siècle qui veut soumettre à l'examen de la raison les croyances, les institutions et les pouvoirs établis. Ses auteurs défendent la tolérance religieuse, la liberté de penser, le progrès des connaissances et un pouvoir limité par le droit. Le mouvement n'est pas homogène : beaucoup de ses figures restent attachées à la monarchie, et leurs positions sur l'esclavage ou la colonisation divergent.",
+      "vuDans": "L'Encyclopédie de Diderot et d'Alembert, Voltaire et l'affaire Calas, la Déclaration des droits de l'homme de 1789.",
+      "liens": [
+        { "vers": "Révolution scientifique", "pourquoi": "Le succès des sciences inspire la confiance dans la raison." },
+        { "vers": "Séparation des pouvoirs", "pourquoi": "Montesquieu en fait la garantie de la liberté politique." }
+      ]
+    },
+    {
+      "terme": "Colonialisme",
+      "en": "Colonialism",
+      "definition": "Domination politique et exploitation économique d'un territoire et de sa population par une puissance étrangère. Du XVIe au XXe siècle, des États européens surtout, puis le Japon et les États-Unis, contrôlent ainsi une grande partie du monde, par la conquête, le peuplement ou l'administration indirecte. Les frontières, les langues officielles et les inégalités économiques actuelles de nombreux pays en portent encore la trace.",
+      "vuDans": "La conférence de Berlin de 1884-1885 sur l'Afrique, l'Inde britannique, l'Algérie française.",
+      "liens": [
+        { "vers": "Échange colombien", "pourquoi": "La colonisation des Amériques en est le cadre et le moteur." },
+        { "vers": "Souveraineté", "pourquoi": "Les décolonisations se font au nom de la souveraineté des peuples." }
+      ]
+    },
+    {
+      "terme": "Mondialisation",
+      "en": "Globalization",
+      "definition": "La mondialisation est l'intégration croissante des économies et des sociétés par les échanges de biens, de capitaux, de personnes et d'informations à l'échelle de la planète. Elle progresse par vagues, à la fin du XIXe siècle puis après 1945, portée par la baisse des coûts de transport et de communication. Elle n'est pas irréversible : les deux guerres mondiales et la crise des années 1930 l'ont fait reculer.",
+      "vuDans": "Le porte-conteneurs, un téléphone conçu en Californie et assemblé en Asie avec des composants de dix pays.",
+      "liens": [
+        { "vers": "Avantage comparatif", "pourquoi": "La théorie explique la spécialisation des pays dans l'échange." },
+        { "vers": "Route de la soie", "pourquoi": "Les réseaux marchands anciens en sont les lointains précurseurs." }
+      ]
+    }
+  ]
+}

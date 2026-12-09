@@ -8,7 +8,7 @@ const prev = i > 0 ? ORDER[i - 1] : null;
 const next = i < 0 ? ORDER[0] : ORDER[i + 1];
 const fam = current && familyOf(current);
 const page = Astro.url.pathname;
-const desc = description || "Lexique dessiné de 358 termes d'expert, du game feel aux méthodes formelles : un mot, son sens, un système réel qui l'emploie, ce qu'il permet de demander.";
+const desc = description || "Lexique dessiné : plus de 600 termes et concepts, du game feel à la philosophie, expliqués en quelques phrases avec des schémas animés.";
 const fullTitle = title ? `${title} · Le mot juste` : "Le mot juste";
 ---
 <!DOCTYPE html>
@@ -40,6 +40,8 @@ const fullTitle = title ? `${title} · Le mot juste` : "Le mot juste";
   <nav class="seg" aria-label="Navigation principale">
     <a href={url()} id="nav-index" aria-current={label === "Index" ? "page" : undefined}>Index</a>
     <a href={url("planches/")} id="nav-planches" aria-current={label === "Planches" ? "page" : undefined}>Planches</a>
+    <a href={url("quiz/")} id="nav-quiz" aria-current={label === "Quiz" ? "page" : undefined}>Quiz</a>
+    <a href={url("lire/")} id="nav-lire" aria-current={label === "Lire" ? "page" : undefined}>Lire</a>
   </nav>
   <label for="q" hidden>Chercher un terme</label>
   <input id="q" type="search" placeholder="Chercher : quorum, saut, reflet…" autocomplete="off">
@@ -65,7 +67,7 @@ const fullTitle = title ? `${title} · Le mot juste` : "Le mot juste";
   <span id="sheet">{i >= 0 ? `Feuille ${pad(i + 1)} / ${ORDER.length}` : label}</span>
   <a class="tb" id="btn-next" href={next ? url(next + "/") : undefined} aria-disabled={next ? undefined : "true"} aria-label="Domaine suivant">→</a>
 </nav>
-<footer><div class="wrap"><p>Définitions rédigées par Claude, puis relues et recoupées par recherche web. Les valeurs chiffrées des demandes types (frames, pourcentages, distances) sont des ordres de grandeur, pas des réglages recommandés. Méthode inspirée du skill <code>reframe</code> de pstack : un mot, son sens, un système réel qui l'emploie, ce qu'il permet de demander.</p></div></footer>
+<footer><div class="wrap"><p>Définitions rédigées par Claude. Celles de jeu, de rendu et de systèmes (parties I à IV) ont été recoupées par recherche web ; celles de sciences et d'idées (parties V à VII) pas encore. Les valeurs chiffrées des demandes types (frames, pourcentages, distances) sont des ordres de grandeur, pas des réglages recommandés. Méthode inspirée du skill <code>reframe</code> de pstack : un mot, son sens, un système réel qui l'emploie, ce qu'il permet de demander. Le choix des concepts de sciences et d'idées, les planches animées et le quiz s'inspirent d'Ideoglyph ; les textes sont originaux.</p></div></footer>
 
 <script>
   const base = document.body.dataset.base!;
@@ -86,8 +88,29 @@ const fullTitle = title ? `${title} · Le mot juste` : "Le mot juste";
     });
   }
 
+  /* planches animées : Pause / Rejouer, et arrêt sur une image parlante si les animations sont coupées */
+  const freeze = (svg: SVGSVGElement) => { svg.pauseAnimations(); svg.setCurrentTime(+(svg.dataset.still || 0)); };
+  (window as any).mjFigs = (rootEl: ParentNode) => {
+    if (!reduce) return;
+    rootEl.querySelectorAll<SVGSVGElement>(".fig.anim svg[data-still]").forEach((svg) => {
+      freeze(svg);
+      svg.parentElement!.querySelector('[data-act="pause"]')?.replaceChildren("Lire");
+      svg.parentElement!.querySelector('[data-act="pause"]')?.setAttribute("aria-pressed", "true");
+    });
+  };
+  (window as any).mjFigs(document);
+  document.addEventListener("click", (ev) => {
+    const b = (ev.target as HTMLElement).closest<HTMLButtonElement>(".fig-ctl button");
+    if (!b) return;
+    const svg = b.closest(".fig")!.querySelector<SVGSVGElement>("svg[data-still]")!;
+    const pauseBtn = b.parentElement!.querySelector<HTMLButtonElement>('[data-act="pause"]')!;
+    const setPaused = (p: boolean) => { p ? svg.pauseAnimations() : svg.unpauseAnimations(); pauseBtn.setAttribute("aria-pressed", String(p)); pauseBtn.textContent = p ? "Lire" : "Pause"; };
+    if (b.dataset.act === "replay") { svg.setCurrentTime(0); setPaused(false); }
+    else setPaused(!svg.animationsPaused());
+  });
+
   /* recherche : l'index est chargé à la première frappe, les résultats remplacent la page le temps de la saisie */
-  type Hit = { t: string; fr: string; d: string; e: string; dom: string; domName: string; slug: string; fig: boolean };
+  type Hit = { t: string; fr: string; fam: string; d: string; e: string; dom: string; domName: string; slug: string; fig: boolean };
   let index: Promise<Hit[]> | null = null;
   const load = () => (index ??= fetch(base + "search.json").then((r) => r.json()));
   async function search() {
@@ -136,6 +159,8 @@ const fullTitle = title ? `${title} · Le mot juste` : "Le mot juste";
     else if (k === "/") { ev.preventDefault(); q.focus(); }
     else if (k === "o") go("nav-index");
     else if (k === "p") go("nav-planches");
+    else if (k === "q") go("nav-quiz");
+    else if (k === "l") go("nav-lire");
     else if (k === "t") toggleTheme();
   });
 

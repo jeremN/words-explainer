@@ -1,8 +1,8 @@
 # Le mot juste
 
-Lexique dessiné de 358 termes d'expert, rangés en 28 domaines et quatre familles (Jouer, Rendre, Faire tenir, Prouver), avec 86 schémas.
+Lexique dessiné : plus de 600 termes et concepts rangés en 47 domaines et sept familles, du game feel à la philosophie, avec 86 schémas dont 12 animés, un quiz et des renvois entre idées voisines.
 
-Pour chaque terme : son sens en une phrase, un système réel qui l'emploie, et ce qu'il permet de demander. Le format vient du skill `reframe` de pstack.
+Les quatre premières familles (Jouer, Rendre, Faire tenir, Prouver) couvrent le jeu vidéo, le rendu et les systèmes : pour chaque terme, son sens, un système réel qui l'emploie, et ce qu'il permet de demander. Le format vient du skill `reframe` de pstack. Les trois suivantes (Observer, Vivre ensemble, Raisonner) couvrent les sciences et les idées ; le choix de ces concepts, les planches animées et le quiz s'inspirent d'[Ideoglyph](https://ideoglyph.io), avec des textes originaux.
 
 Site : https://jeremn.github.io/words-explainer/
 
@@ -26,11 +26,12 @@ L'adresse et le sous-dossier sont déclarés dans `astro.config.mjs` (`site` et 
 ## Organisation
 
 - `src/data/domains/*.json` : les termes, un fichier par domaine.
-- `src/data/families.js` : les quatre familles et l'ordre des domaines.
-- `src/figures/` : les schémas, en SVG écrit à la main (`base.js` contient aussi les aides de dessin).
-- `src/lib/lex.js` : assemble domaines, termes et planches au moment du build.
-- `src/pages/` : l'accueil, une page par domaine (`[domaine].astro`), la galerie des planches, l'index de recherche (`search.json.js`) et les fragments de planche chargés par l'accueil.
-- `src/layouts/Layout.astro` : l'habillage commun, la recherche et les raccourcis clavier.
+- `src/data/families.js` : les familles et l'ordre des domaines. Un domaine absent de cette liste n'est pas publié.
+- `src/data/liens.js` : les « idées liées » des termes de jeu et de systèmes.
+- `src/figures/` : les schémas, en SVG écrit à la main. `base.js` et `index.js` contiennent les planches fixes, `anim.js` leurs versions animées.
+- `src/lib/lex.js` : assemble domaines, termes, planches et renvois au moment du build.
+- `src/pages/` : l'accueil, une page par domaine (`[domaine].astro`), la galerie, le quiz, le mode d'emploi des planches (`lire.astro`), l'index de recherche (`search.json.js`) et les fragments de planche (`planche/[slug].astro`).
+- `src/layouts/Layout.astro` : l'habillage commun, la recherche, les commandes des planches et les raccourcis clavier.
 - `src/styles/global.css` : tous les styles.
 
 ## Ajouter un terme
@@ -43,12 +44,20 @@ Dans le fichier JSON du domaine, ajouter un objet à `termes` :
   "fr": "temps du coyote",
   "definition": "…",
   "vuDans": "…",
-  "aDemander": "« … »"
+  "aDemander": "« … »",
+  "liens": [{ "vers": "Jump buffering", "pourquoi": "L'autre tolérance du saut" }]
 }
 ```
 
-`fr` et `vuDans` sont facultatifs. Pour donner un schéma au terme, ajouter dans `src/figures/index.js` une entrée dont la clé est son nom en minuscules.
+Seuls `terme` et `definition` sont obligatoires. `fr` (ou `en`) s'affiche sous le titre. `liens` renvoie vers d'autres termes par leur nom exact : le build échoue si un nom ne correspond à rien, ce qui évite les liens morts.
+
+## Ajouter une planche
+
+- Planche fixe : dans `src/figures/index.js`, une entrée dont la clé est le nom du terme en minuscules, de la forme `[hauteur, svg, légende]`. Le dessin se fait dans un repère de 520 de large, avec les aides `T`, `L`, `P`, `C`, `box`.
+- Version animée : dans `src/figures/anim.js`, une entrée de même clé avec `h`, `dur`, `still`, `body`, `lire` et `legende`. Les animations sont en SMIL (`<animate>`, `<animateMotion>`), sans JavaScript.
+
+Les conventions de dessin sont décrites sur la page « Lire » du site.
 
 ## Fiabilité
 
-Les définitions ont été rédigées par Claude, puis recoupées par recherche web. Les valeurs chiffrées des demandes types sont des ordres de grandeur, pas des réglages recommandés.
+Les définitions ont été rédigées par Claude. Celles des quatre premières familles ont été recoupées par recherche web ; celles des trois dernières (sciences et idées) ne l'ont pas encore été. Les valeurs chiffrées des demandes types sont des ordres de grandeur, pas des réglages recommandés.

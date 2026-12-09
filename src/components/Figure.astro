@@ -1,16 +1,42 @@
 ---
-/* Un schéma SVG. Les pointes de flèche ont un id propre à chaque figure, pour ne pas se marcher dessus. */
-import { figOf, slugify } from "../lib/lex.js";
-const { terme, caption = true, prefix = "" } = Astro.props;
+/* Un schéma SVG. Version animée si elle existe (sauf `still`), avec ses commandes Pause / Rejouer.
+   Les pointes de flèche ont un id propre à chaque figure, pour ne pas se marcher dessus. */
+import { figOf, animOf, slugify } from "../lib/lex.js";
+const { terme, caption = true, prefix = "", still = false, lire = false } = Astro.props;
 const fig = figOf(terme);
+const anim = !still && animOf(terme);
 const id = "f-" + prefix + slugify(terme);
 const marker = (s, c) =>
   `<marker id="${id}-${s}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="${c}" d="M0 0L10 5L0 10z"/></marker>`;
-const inner = fig && `<defs>${marker("k", "mk")}${marker("a", "ma")}</defs>` + fig[1].replaceAll("#@-", "#" + id + "-");
+const body = anim ? anim.body : fig && fig[1];
+const inner = fig && `<defs>${marker("k", "mk")}${marker("a", "ma")}</defs>` + body.replaceAll("#@-", "#" + id + "-");
+const swatch = {
+  accent: `<path class="s a" d="M2 9H22"/>`, trait: `<path class="s" d="M2 9H22"/>`, pointille: `<path class="s d" d="M2 9H22"/>`,
+  epais: `<path class="s w" d="M2 9H22"/>`, zone: `<rect class="as" x="3" y="2" width="18" height="14"/>`,
+  point: `<circle class="af" cx="12" cy="9" r="5"/>`, plein: `<rect class="f" x="5" y="2" width="14" height="14"/>`,
+  anneau: `<circle class="s a" cx="12" cy="9" r="6"/>`, cases: `<rect class="n" x="2" y="3" width="9" height="12"/><rect class="n" x="13" y="3" width="9" height="12"/>`,
+};
 ---
 {fig && (
-  <figure class="fig">
-    <svg viewBox={`0 0 520 ${fig[0]}`} role="img" aria-label={fig[2]} set:html={inner} />
+  <figure class:list={["fig", { anim }]}>
+    <svg viewBox={`0 0 520 ${anim ? anim.h : fig[0]}`} role="img" aria-label={fig[2]} data-still={anim ? anim.still : undefined} set:html={inner} />
+    {anim && (
+      <div class="fig-ctl">
+        <button type="button" data-act="pause" aria-pressed="false">Pause</button>
+        <button type="button" data-act="replay">Rejouer</button>
+      </div>
+    )}
     {caption && <figcaption>{fig[2]}</figcaption>}
+    {lire && anim && (
+      <div class="lire">
+        <p class="lire-t">Lire la planche</p>
+        <p>{anim.lire}</p>
+        <dl>
+          {anim.legende.map(([type, nom, sens]) => (
+            <div><dt><svg viewBox="0 0 24 18" aria-hidden="true" set:html={swatch[type]} />{nom}</dt><dd>{sens}</dd></div>
+          ))}
+        </dl>
+      </div>
+    )}
   </figure>
 )}

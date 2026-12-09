@@ -1,0 +1,146 @@
+{
+  "id": "terre",
+  "titre": "Sciences de la Terre",
+  "resume": "Comment fonctionne la planète : roches, océans, atmosphère et climat.",
+  "termes": [
+    {
+      "terme": "Tectonique des plaques",
+      "en": "Plate tectonics",
+      "definition": "L'enveloppe rigide de la Terre est découpée en plaques qui se déplacent de quelques centimètres par an sur une couche plus déformable du manteau. Elles s'écartent au niveau des dorsales océaniques, où se crée du plancher neuf, et se rapprochent ailleurs, où l'une plonge sous l'autre ou bien où des montagnes se soulèvent. La plupart des séismes et des volcans se situent à leurs frontières.",
+      "vuDans": "La ceinture de feu du Pacifique, l'Himalaya, l'Islande posée sur la dorsale atlantique.",
+      "liens": [
+        { "vers": "Séismes et rebond élastique", "pourquoi": "Le mouvement des plaques accumule la contrainte libérée par les séismes." },
+        { "vers": "Cycle des roches", "pourquoi": "Les plaques enfouissent, fondent et font remonter les roches." }
+      ]
+    },
+    {
+      "terme": "Séismes et rebond élastique",
+      "en": "Earthquakes and elastic rebound",
+      "definition": "Un séisme est la rupture brutale de roches le long d'une faille. Entre deux séismes, les blocs de part et d'autre restent bloqués par le frottement pendant que les plaques continuent d'avancer, et la roche se déforme comme un ressort. Quand la contrainte dépasse la résistance de la faille, les blocs glissent d'un coup et l'énergie accumulée part sous forme d'ondes sismiques.",
+      "vuDans": "La faille de San Andreas, étudiée après le séisme de San Francisco de 1906, et le séisme de Tohoku en 2011.",
+      "liens": [
+        { "vers": "Tectonique des plaques", "pourquoi": "Les failles actives se concentrent aux frontières des plaques." },
+        { "vers": "Conservation de l'énergie", "pourquoi": "L'énergie élastique stockée devient ondes, chaleur et déplacement du sol." }
+      ]
+    },
+    {
+      "terme": "Cycle des roches",
+      "en": "Rock cycle",
+      "definition": "Les roches se transforment sans cesse d'un type à un autre, sans ordre imposé : chaque type peut mener aux deux autres. Un magma qui refroidit donne une roche magmatique, dont les débris, arrachés en surface, se déposent et se soudent en roche sédimentaire. Enfouie, chauffée et comprimée, une roche devient métamorphique, et si elle fond, elle redevient magma.",
+      "vuDans": "Le granite, le calcaire et le marbre, ce dernier étant un calcaire transformé par la chaleur et la pression.",
+      "liens": [
+        { "vers": "Altération et érosion", "pourquoi": "L'érosion fournit les débris qui deviendront des roches sédimentaires." },
+        { "vers": "Tectonique des plaques", "pourquoi": "L'enfouissement et la remontée des roches dépendent du mouvement des plaques." }
+      ]
+    },
+    {
+      "terme": "Cycle de l'eau",
+      "en": "Water cycle",
+      "definition": "L'eau circule en permanence entre les océans, l'atmosphère, les continents et les êtres vivants. Chauffée par le Soleil, elle s'évapore, se condense en nuages, retombe en pluie ou en neige, puis ruisselle, s'infiltre dans le sol ou est restituée à l'air par les plantes. La quantité totale d'eau sur Terre reste à peu près constante, seule sa répartition change.",
+      "vuDans": "La rosée du matin, les nappes phréatiques, les fleuves alimentés par la fonte des neiges.",
+      "liens": [
+        { "vers": "États de la matière", "pourquoi": "Le cycle repose sur les changements d'état de l'eau." },
+        { "vers": "Altération et érosion", "pourquoi": "L'eau qui ruisselle est le principal agent d'érosion." }
+      ]
+    },
+    {
+      "terme": "Effet de serre",
+      "en": "Greenhouse effect",
+      "definition": "Certains gaz de l'atmosphère laissent passer la lumière du Soleil mais absorbent une partie du rayonnement infrarouge que la Terre réémet, ce qui réchauffe la surface. Le phénomène est naturel : sans lui, la température moyenne serait d'environ −18 °C. Les émissions humaines de dioxyde de carbone et de méthane le renforcent, ce qui cause le réchauffement actuel, phénomène distinct du trou dans la couche d'ozone.",
+      "vuDans": "Vénus et sa surface brûlante, les nuits plus douces sous un ciel couvert, les rapports du GIEC.",
+      "liens": [
+        { "vers": "Cycle du carbone", "pourquoi": "Le cycle du carbone règle la quantité de dioxyde de carbone dans l'air." },
+        { "vers": "Couche d'ozone", "pourquoi": "Deux phénomènes atmosphériques distincts que l'on confond souvent." }
+      ]
+    },
+    {
+      "terme": "Cycle du carbone",
+      "en": "Carbon cycle",
+      "definition": "Le carbone circule entre l'atmosphère, les océans, les êtres vivants, les sols et les roches. Les plantes le captent par la photosynthèse, la respiration et la décomposition le rendent à l'air, les océans en dissolvent une part, et des échanges bien plus lents le piègent dans les roches calcaires et les combustibles fossiles. Brûler ces combustibles renvoie en quelques décennies un carbone enfoui depuis des millions d'années.",
+      "vuDans": "La courbe de Keeling mesurée à Mauna Loa, avec ses oscillations saisonnières et sa hausse continue.",
+      "liens": [
+        { "vers": "Effet de serre", "pourquoi": "Plus de carbone dans l'atmosphère renforce l'effet de serre." },
+        { "vers": "Acides et bases", "pourquoi": "Le dioxyde de carbone dissous acidifie l'eau des océans." }
+      ]
+    },
+    {
+      "terme": "Circulation thermohaline",
+      "en": "Ocean circulation (global conveyor belt)",
+      "definition": "Un vaste système de courants relie tous les océans, en surface comme en profondeur, et redistribue la chaleur à l'échelle du globe. Dans les régions polaires, l'eau refroidie et rendue plus salée par la formation de la banquise devient plus dense et plonge. Elle circule lentement au fond, remonte ailleurs et revient en surface, avec l'aide des vents, un trajet complet prenant de l'ordre du millier d'années.",
+      "vuDans": "Le climat doux de l'Europe de l'Ouest, lié en partie à la chaleur apportée par l'Atlantique Nord.",
+      "liens": [
+        { "vers": "Force de Coriolis", "pourquoi": "La rotation de la Terre dévie les courants et forme les grands gyres." },
+        { "vers": "Glaciations", "pourquoi": "Des changements de cette circulation accompagnent les bascules climatiques passées." }
+      ]
+    },
+    {
+      "terme": "Saisons et inclinaison de l'axe terrestre",
+      "en": "Why we have seasons (axial tilt)",
+      "definition": "Les saisons viennent de l'inclinaison de l'axe de rotation de la Terre, d'environ 23,4 degrés par rapport à son orbite. Selon le moment de l'année, un hémisphère est penché vers le Soleil : les rayons y arrivent plus à la verticale et les jours y sont plus longs. La distance au Soleil n'en est pas la cause : la Terre en est même au plus près début janvier.",
+      "vuDans": "Noël en plein été en Australie, le soleil de minuit au nord du cercle polaire, les solstices et équinoxes.",
+      "liens": [
+        { "vers": "Lois de Kepler", "pourquoi": "L'orbite elliptique fait varier la distance au Soleil, sans causer les saisons." },
+        { "vers": "Glaciations", "pourquoi": "Les lentes variations de l'inclinaison rythment les périodes glaciaires." }
+      ]
+    },
+    {
+      "terme": "Altération et érosion",
+      "en": "Weathering and erosion",
+      "definition": "L'altération est la désagrégation des roches sur place, sous l'effet de l'eau, du gel, des variations de température, de réactions chimiques ou des êtres vivants. L'érosion est l'enlèvement et le transport des débris par l'eau, le vent, la glace ou la gravité. Les deux agissent ensemble pour user les reliefs et fournissent la matière des sols et des sédiments.",
+      "vuDans": "Le Grand Canyon creusé par le Colorado, les vallées glaciaires en U, les statues de calcaire rongées par la pluie.",
+      "liens": [
+        { "vers": "Cycle des roches", "pourquoi": "Les sédiments produits deviennent à terme de nouvelles roches." },
+        { "vers": "Acides et bases", "pourquoi": "L'eau de pluie légèrement acide dissout lentement le calcaire." }
+      ]
+    },
+    {
+      "terme": "Volcanisme de point chaud",
+      "en": "Hotspot volcanoes",
+      "definition": "Certains volcans se trouvent loin des frontières de plaques, au-dessus d'une zone du manteau anormalement chaude qui produit du magma pendant des millions d'années. Comme la plaque se déplace au-dessus de cette source à peu près fixe, les volcans s'éteignent l'un après l'autre et forment une chaîne alignée, du plus ancien au plus récent. L'origine profonde de ces points chauds, souvent attribuée à des panaches du manteau, reste discutée.",
+      "vuDans": "L'archipel d'Hawaï, l'île de La Réunion et son piton de la Fournaise, Yellowstone.",
+      "liens": [
+        { "vers": "Tectonique des plaques", "pourquoi": "L'alignement des îles enregistre le déplacement de la plaque." }
+      ]
+    },
+    {
+      "terme": "Force de Coriolis",
+      "en": "Coriolis effect",
+      "definition": "Parce que la Terre tourne, tout ce qui se déplace sur de grandes distances à sa surface est dévié : vers la droite dans l'hémisphère nord, vers la gauche dans l'hémisphère sud. Ce n'est pas une force au sens strict mais un effet apparent lié à la rotation du sol sous le mobile. Il est négligeable à petite échelle et ne décide pas du sens de vidange d'un lavabo.",
+      "vuDans": "Le sens de rotation des cyclones, opposé d'un hémisphère à l'autre, les alizés, le pendule de Foucault.",
+      "liens": [
+        { "vers": "Inertie", "pourquoi": "Le mobile va tout droit par inertie, c'est le sol qui tourne." },
+        { "vers": "Circulation thermohaline", "pourquoi": "La déviation de Coriolis oriente les grands courants océaniques." }
+      ]
+    },
+    {
+      "terme": "Glaciations",
+      "en": "Ice ages",
+      "definition": "Une glaciation est une longue période froide pendant laquelle de vastes calottes de glace recouvrent une partie des continents. Depuis plus de deux millions d'années, périodes glaciaires et périodes plus douces alternent, au rythme de lentes variations de l'orbite et de l'axe de la Terre, les cycles de Milankovitch. Ces variations sont faibles : elles sont amplifiées par les gaz à effet de serre et par la glace, qui renvoie la lumière.",
+      "vuDans": "Les carottes de glace de l'Antarctique, les moraines et lacs alpins, le niveau des mers alors bien plus bas.",
+      "liens": [
+        { "vers": "Saisons et inclinaison de l'axe terrestre", "pourquoi": "Les variations de l'inclinaison modifient l'ensoleillement d'été des hautes latitudes." },
+        { "vers": "Effet de serre", "pourquoi": "Le dioxyde de carbone amplifie les refroidissements et réchauffements." }
+      ]
+    },
+    {
+      "terme": "Temps profond",
+      "en": "Deep time",
+      "definition": "Le temps profond désigne l'échelle des durées géologiques, qui se compte en millions et en milliards d'années, très au-delà de l'expérience humaine : la Terre a environ 4,5 milliards d'années. Des processus imperceptibles à l'échelle d'une vie, comme l'érosion ou la dérive des continents, suffisent sur de telles durées à édifier et à raser des chaînes de montagnes. L'idée s'est imposée à partir de la fin du XVIIIe siècle.",
+      "vuDans": "Les strates du Grand Canyon, les fossiles, l'histoire de la Terre ramenée à une année où l'humanité arrive le 31 décembre au soir.",
+      "liens": [
+        { "vers": "Demi-vie", "pourquoi": "La radioactivité fournit les horloges qui datent les roches." },
+        { "vers": "Voir loin, c'est voir le passé", "pourquoi": "L'astronomie affronte les mêmes durées, lues dans la lumière." }
+      ]
+    },
+    {
+      "terme": "Couche d'ozone",
+      "en": "Ozone layer",
+      "definition": "La couche d'ozone est une région de la stratosphère, entre 15 et 35 kilomètres d'altitude environ, où l'ozone est plus concentré qu'ailleurs. Ce gaz, formé de trois atomes d'oxygène, absorbe la plus grande partie des ultraviolets nocifs du Soleil. Des composés chlorés d'origine industrielle, les CFC, l'ont amincie, surtout au-dessus de l'Antarctique, et elle se reconstitue lentement depuis leur interdiction par le protocole de Montréal, signé en 1987.",
+      "vuDans": "Le « trou » saisonnier au-dessus de l'Antarctique, et les anciens gaz des aérosols et réfrigérateurs.",
+      "liens": [
+        { "vers": "Effet de serre", "pourquoi": "Souvent confondus, ils relèvent pourtant de mécanismes différents." },
+        { "vers": "Catalyseur", "pourquoi": "Un atome de chlore détruit l'ozone en chaîne sans être consommé." }
+      ]
+    }
+  ]
+}

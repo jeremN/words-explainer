@@ -188,3 +188,53 @@ footer p{max-width:72ch;margin:0;border-top:1px solid var(--line);padding-top:16
 .plate:target{outline:2px solid var(--accent);outline-offset:3px}
 @keyframes flash{from{background:var(--accent-soft)}to{background:transparent}}
 [hidden]{display:none!important}
+
+/* planches animées : commandes, « lire la planche », idées liées */
+.fig-ctl{display:flex;gap:0;margin-top:-1px}
+.fig-ctl button{font:500 .7rem/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:.6em .9em;background:var(--surface);border:1px solid var(--line);cursor:pointer}
+.fig-ctl button+button{border-left:0}
+.fig-ctl button:hover{box-shadow:inset 0 -2px 0 var(--accent)}
+.fig-ctl button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plate .fig-ctl{margin-top:8px}
+.lire-t{font:500 .68rem var(--mono)!important;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 6px!important}
+.lire{margin-top:12px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);box-shadow:inset 3px 0 0 var(--accent)}
+.lire p{font-size:.95rem!important;margin:0 0 10px!important;max-width:none!important}
+.lire dl{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px;font-size:.88rem}
+.lire dl>div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px;align-items:baseline}
+.lire dt{display:flex;align-items:center;gap:8px;font:500 .74rem var(--mono)!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink)!important;margin:0!important}
+.lire dt svg{width:24px;height:18px;flex:none;border:0;background:none}
+.voisins{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.voisins ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.voisins li{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:4px 16px;align-items:baseline;font-size:.92rem}
+.voisins a{text-decoration:none;border-bottom:1px solid var(--line)}
+.voisins a:hover{color:var(--accent);border-color:var(--accent)}
+.voisins strong{font-weight:600}
+.voisins small{font:500 .66rem var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-left:8px}
+.voisins span{color:var(--muted)}
+/* vignette de planche dans les cartes de l'index */
+.card .thumb{grid-column:1/-1;margin:0 0 12px;max-width:none}
+.card .thumb svg{width:100%;height:auto;fill:initial;stroke:initial;stroke-width:initial;color:var(--ink);grid-row:auto;border:1px solid var(--line);background:var(--surface)}
+.card:hover .thumb svg{color:var(--ink)}
+.thumb text{display:none}
+/* quiz */
+.quiz-stage{max-width:620px;margin-top:26px}
+.quiz-stage:not(.done) .plate>*:not(.fig){display:none}
+.quiz-stage:not(.done):not(.hints) .fig text{opacity:0}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:620px;margin-top:14px}
+.choices button{font:600 1.15rem/1.1 var(--display);letter-spacing:.02em;text-transform:uppercase;text-align:left;padding:14px 16px;background:var(--surface);border:1px solid var(--ink);cursor:pointer}
+.choices button:hover:not(:disabled){box-shadow:inset 0 -3px 0 var(--accent)}
+.choices button.ok{background:var(--ink);color:var(--bg)}
+.choices button.ko{border-color:var(--accent);color:var(--accent);text-decoration:line-through}
+.choices button:disabled{cursor:default}
+.quiz-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:620px;margin-top:14px}
+.quiz-bar .chip{background:var(--bg)}
+/* page « lire » */
+.conv{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0;border-left:1px solid var(--line);margin-top:30px;border-top:1px solid var(--ink)}
+.conv>div{border:1px solid var(--line);border-width:0 1px 1px 0;padding:18px 16px}
+.conv svg{display:block;width:100%;height:auto;color:var(--ink);background:var(--surface);border:1px solid var(--line);margin-bottom:12px}
+.conv h3{font:600 1.4rem/1.05 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0 0 4px}
+.conv p{margin:0;font-size:.94rem;color:var(--muted)}
+.prose{max-width:62ch;font-size:1.06rem}
+.prose h2{font-size:2.2rem;margin:48px 0 10px}
+@media (max-width:760px){.lire dl>div,.voisins li{grid-template-columns:minmax(0,1fr);gap:2px}.choices{grid-template-columns:minmax(0,1fr)}}
+.lire .lire-t,.voisins .lire-t{font-size:.68rem!important;margin-bottom:6px!important}

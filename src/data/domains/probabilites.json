@@ -1,0 +1,211 @@
+{
+  "id": "probabilites",
+  "titre": "Probabilités",
+  "resume": "Les outils pour mesurer l'incertain et raisonner avec le hasard.",
+  "termes": [
+    {
+      "terme": "Règles de calcul des probabilités",
+      "en": "Probability rules",
+      "definition": "Une probabilité est un nombre entre 0 et 1 qui mesure la chance qu'un événement se produise, et quelques règles suffisent à les combiner. Les probabilités de toutes les issues possibles totalisent 1. Celles de deux événements incompatibles s'additionnent, et celles de deux événements indépendants se multiplient pour obtenir la chance qu'ils arrivent tous deux.",
+      "vuDans": "Avec un dé, la chance d'obtenir un 5 ou un 6 vaut 1/6 + 1/6, et celle d'un double six 1/36.",
+      "liens": [
+        {
+          "vers": "Dénombrement",
+          "pourquoi": "Quand les issues sont équiprobables, calculer une probabilité revient à compter"
+        },
+        {
+          "vers": "Probabilité conditionnelle",
+          "pourquoi": "Elle prend le relais quand les événements ne sont pas indépendants"
+        }
+      ]
+    },
+    {
+      "terme": "Dénombrement",
+      "en": "Counting",
+      "definition": "Le dénombrement regroupe les méthodes pour compter des possibilités sans les énumérer une à une. On multiplie le nombre de choix à chaque étape, et on distingue les cas où l'ordre compte (arrangements, permutations) de ceux où il ne compte pas (combinaisons). Ces nombres grandissent très vite : 10 objets peuvent déjà se ranger de plus de trois millions de façons.",
+      "vuDans": "Le calcul des chances au Loto, ou le nombre de mots de passe possibles pour une longueur donnée.",
+      "liens": [
+        {
+          "vers": "Règles de calcul des probabilités",
+          "pourquoi": "Compter les cas favorables et les cas possibles donne la probabilité"
+        },
+        {
+          "vers": "Croissance exponentielle",
+          "pourquoi": "Le nombre de combinaisons explose avec la taille du problème"
+        }
+      ]
+    },
+    {
+      "terme": "Probabilité conditionnelle",
+      "en": "Conditional probability",
+      "definition": "La probabilité conditionnelle est la chance qu'un événement se produise sachant qu'un autre s'est déjà produit. Une information nouvelle restreint les cas possibles et modifie donc la probabilité. L'erreur classique consiste à inverser les deux : la probabilité d'avoir de la fièvre quand on a la grippe n'est pas celle d'avoir la grippe quand on a de la fièvre.",
+      "vuDans": "Le problème de Monty Hall, où l'ouverture d'une porte par l'animateur change les chances des portes restantes.",
+      "liens": [
+        {
+          "vers": "Théorème de Bayes",
+          "pourquoi": "Il permet de passer d'une probabilité conditionnelle à son inverse"
+        }
+      ]
+    },
+    {
+      "terme": "Théorème de Bayes",
+      "en": "Bayes' theorem",
+      "definition": "Formule qui indique comment réviser la probabilité d'une hypothèse à la lumière d'une observation nouvelle. Elle combine la probabilité qu'on attribuait à l'hypothèse avant l'observation et la chance de faire cette observation si l'hypothèse est vraie. Elle montre qu'un indice, même fiable, pèse peu quand l'hypothèse était très improbable au départ.",
+      "vuDans": "Un test de dépistage positif pour une maladie rare : la plupart des résultats positifs peuvent être de fausses alertes.",
+      "liens": [
+        {
+          "vers": "Probabilité conditionnelle",
+          "pourquoi": "Le théorème relie une probabilité conditionnelle à la probabilité inverse"
+        },
+        {
+          "vers": "Signal et bruit",
+          "pourquoi": "Réviser une croyance revient à peser un indice face aux fausses alertes"
+        }
+      ]
+    },
+    {
+      "terme": "Variable aléatoire",
+      "en": "Random variables",
+      "definition": "Une variable aléatoire est une quantité dont la valeur dépend du résultat d'une expérience soumise au hasard. Elle associe un nombre à chaque issue possible : la somme de deux dés, le nombre de clients dans une journée, la durée de vie d'une ampoule. Elle permet de traiter le hasard avec les outils habituels du calcul.",
+      "vuDans": "Le gain d'un joueur à la roulette, ou la taille d'une personne tirée au sort dans une population.",
+      "liens": [
+        {
+          "vers": "Loi de probabilité",
+          "pourquoi": "La loi dit quelles valeurs la variable prend et avec quelles chances"
+        },
+        {
+          "vers": "Espérance",
+          "pourquoi": "L'espérance résume la variable par sa valeur moyenne"
+        }
+      ]
+    },
+    {
+      "terme": "Espérance",
+      "en": "Expected value",
+      "definition": "L'espérance d'une variable aléatoire est la moyenne de ses valeurs possibles, chacune pondérée par sa probabilité. C'est la valeur moyenne qu'on obtiendrait en répétant l'expérience un très grand nombre de fois. Elle ne correspond pas forcément à un résultat possible : l'espérance d'un dé est 3,5. Elle ne dit rien non plus du risque autour de cette moyenne.",
+      "vuDans": "À la roulette européenne, miser sur un numéro fait perdre en moyenne un trente-septième de la mise.",
+      "liens": [
+        {
+          "vers": "Loi des grands nombres",
+          "pourquoi": "Elle garantit que la moyenne observée se rapproche de l'espérance"
+        },
+        {
+          "vers": "Convexité",
+          "pourquoi": "Appliquer une fonction courbe à l'espérance ne donne pas l'espérance du résultat"
+        }
+      ]
+    },
+    {
+      "terme": "Loi de probabilité",
+      "en": "Probability distributions",
+      "definition": "La loi de probabilité d'une variable aléatoire décrit les valeurs qu'elle peut prendre et la probabilité de chacune, ou de chaque intervalle quand les valeurs sont continues. On la représente souvent par un histogramme ou une courbe. Quelques lois reviennent partout : uniforme pour un dé, binomiale pour un nombre de succès, de Poisson pour des événements rares.",
+      "vuDans": "La répartition des notes à un examen, ou le nombre d'appels reçus par heure dans un centre de secours.",
+      "liens": [
+        {
+          "vers": "Variable aléatoire",
+          "pourquoi": "La loi est la description complète du comportement de la variable"
+        },
+        {
+          "vers": "Loi normale et théorème central limite",
+          "pourquoi": "La loi normale est la plus répandue de ces lois"
+        }
+      ]
+    },
+    {
+      "terme": "Loi normale et théorème central limite",
+      "en": "Normal distribution and the central limit theorem",
+      "definition": "La loi normale est la répartition en forme de cloche, symétrique autour de la moyenne, où les valeurs très éloignées sont rarissimes. Le théorème central limite explique sa fréquence : la somme d'un grand nombre de petits effets aléatoires indépendants, de variance finie, suit à peu près cette loi, quelle que soit la loi de chacun.",
+      "vuDans": "La taille des adultes d'une population, les erreurs de mesure, ou la planche de Galton où des billes forment une cloche.",
+      "liens": [
+        {
+          "vers": "Queues épaisses",
+          "pourquoi": "Les lois à queues épaisses échappent à ce théorème ou convergent très lentement"
+        },
+        {
+          "vers": "Loi des grands nombres",
+          "pourquoi": "Le théorème précise comment la moyenne fluctue autour de l'espérance"
+        }
+      ]
+    },
+    {
+      "terme": "Loi des grands nombres",
+      "en": "The law of large numbers",
+      "definition": "Théorème qui affirme que la moyenne des résultats d'une expérience aléatoire répétée se rapproche de l'espérance à mesure que le nombre de répétitions augmente. Le hasard ne compense rien pour autant : après dix piles de suite, face n'est pas plus probable. Les écarts passés sont simplement dilués dans la masse des tirages suivants.",
+      "vuDans": "Les casinos et les assureurs, dont les résultats sont prévisibles sur des millions de paris ou de contrats.",
+      "liens": [
+        {
+          "vers": "Espérance",
+          "pourquoi": "C'est la valeur vers laquelle tend la moyenne des tirages"
+        },
+        {
+          "vers": "Limite",
+          "pourquoi": "La loi énonce une convergence quand le nombre de tirages tend vers l'infini"
+        }
+      ]
+    },
+    {
+      "terme": "Régression vers la moyenne",
+      "en": "Regression to the mean",
+      "definition": "Phénomène statistique par lequel une mesure exceptionnellement haute ou basse est en général suivie d'une mesure plus proche de la moyenne. Un résultat extrême doit souvent une part de son écart à la chance, qui ne se répète pas. Il n'y a là aucune force de rappel, et y voir l'effet d'une action menée entre les deux mesures est une erreur fréquente.",
+      "vuDans": "Galton observant que les enfants de parents très grands sont en moyenne grands, mais moins que leurs parents.",
+      "liens": [
+        {
+          "vers": "Corrélation et causalité",
+          "pourquoi": "On attribue à tort ce retour naturel à une intervention"
+        },
+        {
+          "vers": "Variable aléatoire",
+          "pourquoi": "Elle apparaît dès qu'une mesure contient une part de hasard"
+        }
+      ]
+    },
+    {
+      "terme": "Queues épaisses",
+      "en": "Fat tails",
+      "definition": "Une loi de probabilité a des queues épaisses quand les valeurs extrêmes y sont beaucoup plus probables que dans une loi normale. Quelques événements rares et énormes pèsent alors l'essentiel du total, et la moyenne observée sur le passé renseigne mal sur l'avenir. Appliquer à ces phénomènes les outils de la courbe en cloche conduit à sous-estimer gravement les risques.",
+      "vuDans": "Les krachs boursiers, la taille des villes, les ventes de livres ou les dégâts des catastrophes naturelles.",
+      "liens": [
+        {
+          "vers": "Loi normale et théorème central limite",
+          "pourquoi": "La loi normale sert de référence pour juger l'épaisseur des queues"
+        },
+        {
+          "vers": "Coefficient de sécurité",
+          "pourquoi": "Les extrêmes mal estimés justifient de garder des marges"
+        }
+      ]
+    },
+    {
+      "terme": "Convexité",
+      "en": "Convexity",
+      "definition": "Une fonction est convexe quand sa courbe est tournée vers le haut : chaque pas supplémentaire rapporte plus que le précédent. Face à une entrée incertaine, le résultat moyen dépasse alors le résultat obtenu avec l'entrée moyenne, ce qu'énonce l'inégalité de Jensen. Une situation convexe gagne donc à la variabilité, alors qu'une situation concave y perd.",
+      "vuDans": "Une option financière, dont la perte est limitée à son prix alors que le gain possible ne l'est pas.",
+      "liens": [
+        {
+          "vers": "Espérance",
+          "pourquoi": "L'inégalité de Jensen compare l'espérance du résultat au résultat de l'espérance"
+        },
+        {
+          "vers": "Queues épaisses",
+          "pourquoi": "L'effet de la courbure est maximal quand les écarts extrêmes sont fréquents"
+        }
+      ]
+    },
+    {
+      "terme": "Probabilité négative",
+      "en": "Negative probability",
+      "definition": "Une probabilité négative est un nombre inférieur à zéro qui apparaît dans certains calculs intermédiaires, alors qu'aucun événement observable ne peut avoir une telle probabilité. On parle plutôt de quasi-probabilité. Dirac et Feynman ont défendu son usage comme artifice comptable, comparable à un solde négatif : légitime tant que les résultats finaux mesurables restent entre 0 et 1.",
+      "vuDans": "La fonction de Wigner en physique quantique, dont les zones négatives signalent un comportement sans équivalent classique.",
+      "liens": [
+        {
+          "vers": "Règles de calcul des probabilités",
+          "pourquoi": "Elle enfreint la règle qui borne toute probabilité entre 0 et 1"
+        },
+        {
+          "vers": "Loi de probabilité",
+          "pourquoi": "Une quasi-probabilité généralise la loi en autorisant des valeurs négatives"
+        }
+      ]
+    }
+  ]
+}

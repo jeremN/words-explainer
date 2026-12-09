@@ -1,0 +1,164 @@
+{
+  "id": "economie",
+  "titre": "Économie",
+  "resume": "Comment les sociétés produisent, échangent et se partagent des ressources rares.",
+  "termes": [
+    {
+      "terme": "Offre et demande",
+      "en": "Supply and demand",
+      "definition": "Mécanisme par lequel le prix d'un bien s'ajuste jusqu'à ce que la quantité proposée par les vendeurs égale celle que veulent les acheteurs. Quand un bien se raréfie ou devient plus recherché, son prix monte, ce qui décourage une partie des acheteurs et attire de nouveaux vendeurs. Le modèle décrit bien les marchés concurrentiels, moins ceux où un acteur fixe seul les prix.",
+      "vuDans": "Le prix des fraises qui chute en pleine saison, celui des billets de train aux départs en vacances.",
+      "liens": [
+        { "vers": "Élasticité-prix", "pourquoi": "Elle mesure la force de la réaction des quantités aux prix." },
+        { "vers": "Monopole", "pourquoi": "Cas où le vendeur échappe à la pression de la concurrence." }
+      ]
+    },
+    {
+      "terme": "Intérêts composés",
+      "en": "Compound interest",
+      "definition": "Les intérêts composés sont des intérêts calculés sur le capital de départ augmenté des intérêts déjà gagnés. La somme ne croît donc pas d'un montant fixe chaque année mais d'un pourcentage fixe, ce qui donne une croissance exponentielle. À 5 % par an, 1 000 euros deviennent environ 4 300 euros en trente ans, contre 2 500 avec des intérêts simples.",
+      "vuDans": "Un livret d'épargne laissé intact pendant des décennies, ou une dette de carte de crédit qui enfle.",
+      "liens": [
+        { "vers": "Inflation", "pourquoi": "La hausse des prix se cumule elle aussi d'année en année." }
+      ]
+    },
+    {
+      "terme": "Coût d'opportunité",
+      "en": "Opportunity cost",
+      "definition": "Le coût d'opportunité d'un choix est la valeur de la meilleure option à laquelle on renonce en le faisant. Il ne se limite pas à l'argent dépensé : une heure ou un euro utilisé ici n'est plus disponible ailleurs. Une activité gratuite a donc quand même un coût, celui de ce qu'on aurait pu faire à la place.",
+      "vuDans": "Des études longues coûtent les frais d'inscription, mais aussi les salaires non perçus pendant ces années.",
+      "liens": [
+        { "vers": "Avantage comparatif", "pourquoi": "Il se calcule en comparant les coûts d'opportunité de chacun." }
+      ]
+    },
+    {
+      "terme": "Avantage comparatif",
+      "en": "Comparative advantage",
+      "definition": "Un pays ou une personne détient un avantage comparatif dans l'activité qu'il réalise en sacrifiant le moins d'autres productions. David Ricardo montre en 1817 que deux pays gagnent à échanger même si l'un est plus efficace que l'autre dans tous les domaines, pourvu que chacun se spécialise là où son désavantage est le plus faible. Ce gain global ne dit rien de sa répartition entre les habitants.",
+      "vuDans": "L'exemple de Ricardo, drap anglais contre vin portugais, ou une chirurgienne qui confie sa comptabilité à un comptable.",
+      "liens": [
+        { "vers": "Coût d'opportunité", "pourquoi": "L'avantage se définit par le plus faible coût d'opportunité." },
+        { "vers": "Mondialisation", "pourquoi": "Il fournit l'argument classique en faveur de l'ouverture des échanges." }
+      ]
+    },
+    {
+      "terme": "Inflation",
+      "en": "Inflation",
+      "definition": "L'inflation est la hausse générale et durable des prix, qui revient à une perte de pouvoir d'achat de la monnaie. On la mesure par l'évolution du prix d'un panier de biens et de services représentatif. Elle n'est pas la hausse d'un seul prix, et une inflation qui ralentit signifie que les prix montent moins vite, non qu'ils baissent.",
+      "vuDans": "L'indice des prix à la consommation publié chaque mois par l'Insee, l'hyperinflation allemande de 1923.",
+      "liens": [
+        { "vers": "Banque centrale", "pourquoi": "Elle a pour mission principale de contenir la hausse des prix." },
+        { "vers": "Intérêts composés", "pourquoi": "Un taux d'intérêt ne vaut qu'une fois l'inflation déduite." }
+      ]
+    },
+    {
+      "terme": "Rendements décroissants",
+      "en": "Diminishing returns",
+      "definition": "Loi selon laquelle, lorsqu'on augmente un seul facteur de production en gardant les autres fixes, chaque unité ajoutée finit par rapporter moins que la précédente. Un dixième ouvrier sur le même champ ajoute moins de récolte que le deuxième. La production totale continue d'augmenter, c'est le gain supplémentaire qui diminue.",
+      "vuDans": "L'engrais ajouté sur une même parcelle, la dixième heure de révision la veille d'un examen.",
+      "liens": [
+        { "vers": "Offre et demande", "pourquoi": "Ils expliquent pourquoi produire davantage coûte de plus en plus cher." },
+        { "vers": "Surextension impériale", "pourquoi": "Chaque conquête supplémentaire rapporte moins qu'elle ne coûte à défendre." }
+      ]
+    },
+    {
+      "terme": "Dilemme du prisonnier",
+      "en": "Prisoner's dilemma",
+      "definition": "Situation de théorie des jeux où deux acteurs, en suivant chacun son intérêt, aboutissent à un résultat pire pour les deux que s'ils avaient coopéré. Deux complices interrogés séparément ont chacun intérêt à dénoncer l'autre, quoi que fasse celui-ci, et finissent tous deux lourdement condamnés. Quand le jeu se répète, la coopération devient possible car chacun peut punir la trahison au tour suivant.",
+      "vuDans": "La course aux armements entre deux puissances, la guerre des prix entre deux stations-service voisines.",
+      "liens": [
+        { "vers": "Tragédie des biens communs", "pourquoi": "La même logique s'étend à un grand nombre de joueurs." },
+        { "vers": "Dissuasion nucléaire", "pourquoi": "Deux puissances rivales s'arment faute de pouvoir se faire confiance." }
+      ]
+    },
+    {
+      "terme": "Tragédie des biens communs",
+      "en": "Tragedy of the commons",
+      "definition": "Surexploitation d'une ressource partagée et en accès libre, qui survient parce que chaque utilisateur garde pour lui le bénéfice de ce qu'il prélève alors que le coût est réparti entre tous. Le biologiste Garrett Hardin popularise l'idée en 1968 avec l'image d'un pâturage commun. Elinor Ostrom a montré depuis que des communautés parviennent souvent à gérer durablement de telles ressources par leurs propres règles.",
+      "vuDans": "La surpêche en haute mer, l'épuisement des nappes phréatiques, les émissions de gaz à effet de serre.",
+      "liens": [
+        { "vers": "Externalité", "pourquoi": "Chaque prélèvement impose aux autres un coût que personne ne paie." },
+        { "vers": "Droit de propriété", "pourquoi": "Attribuer des droits sur la ressource est l'une des réponses possibles." }
+      ]
+    },
+    {
+      "terme": "Effet de réseau",
+      "en": "Network effects",
+      "definition": "Il y a effet de réseau quand un produit ou un service prend de la valeur pour chaque utilisateur à mesure que le nombre d'utilisateurs augmente. Un téléphone seul ne sert à rien, un téléphone relié à des millions d'autres devient indispensable. Ces effets favorisent le premier acteur qui atteint une taille critique et compliquent l'entrée de concurrents, même meilleurs.",
+      "vuDans": "Messageries instantanées, réseaux sociaux, places de marché en ligne, cartes bancaires acceptées partout.",
+      "liens": [
+        { "vers": "Monopole", "pourquoi": "Ils poussent un marché à se concentrer autour d'un seul acteur." }
+      ]
+    },
+    {
+      "terme": "Aléa moral",
+      "en": "Moral hazard",
+      "definition": "L'aléa moral désigne la tendance à prendre plus de risques quand quelqu'un d'autre en supporte les conséquences. Il apparaît après la signature d'un contrat, lorsque l'une des parties ne peut pas observer le comportement de l'autre. Les franchises d'assurance servent à le limiter, en laissant à l'assuré une part de la perte.",
+      "vuDans": "Les banques jugées trop grosses pour faire faillite lors de la crise de 2008, le conducteur très bien assuré.",
+      "liens": [
+        { "vers": "Marché des lemons", "pourquoi": "Autre effet d'une information inégale, cette fois avant le contrat." },
+        { "vers": "Banque centrale", "pourquoi": "Son rôle de prêteur en dernier ressort peut encourager l'imprudence des banques." }
+      ]
+    },
+    {
+      "terme": "Externalité",
+      "en": "Externalities",
+      "definition": "Une externalité est un effet qu'une activité produit sur des tiers sans que cet effet passe par un prix. Elle peut être négative, comme la pollution d'une usine subie par les riverains, ou positive, comme la vaccination qui protège aussi les non-vaccinés. Le marché produit alors trop des premières et pas assez des secondes, ce qui justifie taxes, subventions ou réglementations.",
+      "vuDans": "La taxe carbone, le bruit d'un aéroport, les abeilles d'un apiculteur qui pollinisent le verger voisin.",
+      "liens": [
+        { "vers": "Tragédie des biens communs", "pourquoi": "Elle résulte d'externalités négatives que chacun impose à tous." },
+        { "vers": "Négligence", "pourquoi": "Le droit oblige à réparer certains dommages causés à des tiers." }
+      ]
+    },
+    {
+      "terme": "Élasticité-prix",
+      "en": "Price elasticity",
+      "definition": "L'élasticité-prix mesure de combien la quantité demandée varie quand le prix change de 1 %. Une demande est dite élastique si elle réagit fortement, comme pour un produit qui a des substituts proches, et inélastique si elle réagit peu, comme pour un bien dont on ne peut guère se passer. Elle indique à un vendeur si une hausse de prix augmentera ou réduira ses recettes.",
+      "vuDans": "Le carburant, acheté presque autant quand son prix monte, à l'inverse d'une marque de yaourt parmi d'autres.",
+      "liens": [
+        { "vers": "Offre et demande", "pourquoi": "Elle chiffre la pente de la demande face aux prix." },
+        { "vers": "Monopole", "pourquoi": "Une demande peu élastique permet au vendeur unique de monter ses prix." }
+      ]
+    },
+    {
+      "terme": "Monopole",
+      "en": "Monopoly",
+      "definition": "Un monopole est un marché où un seul vendeur fait face à tous les acheteurs, sans concurrent proche. Libre de fixer son prix, il vend en général moins et plus cher que ne le feraient des entreprises en concurrence. Certains monopoles sont dits naturels, quand les coûts fixes sont tels qu'un seul réseau suffit, d'autres viennent d'un brevet ou d'une décision de l'État.",
+      "vuDans": "Le réseau ferré ou électrique, un médicament sous brevet, les procès antitrust contre Standard Oil ou Microsoft.",
+      "liens": [
+        { "vers": "Effet de réseau", "pourquoi": "Il explique la domination durable de certaines plateformes numériques." },
+        { "vers": "Destruction créatrice", "pourquoi": "L'innovation finit souvent par renverser les positions dominantes." }
+      ]
+    },
+    {
+      "terme": "Marché des lemons",
+      "en": "Market for lemons",
+      "definition": "Modèle de George Akerlof (1970) montrant qu'un marché peut se dégrader, voire disparaître, quand le vendeur connaît mieux que l'acheteur la qualité du bien. Faute de distinguer les bonnes voitures d'occasion des mauvaises, les « lemons » en argot américain, l'acheteur n'offre qu'un prix moyen. Les vendeurs de bonnes voitures se retirent, la qualité moyenne baisse et le prix avec elle.",
+      "vuDans": "Voitures d'occasion, assurance santé. Garanties, labels et contrôles techniques existent pour y répondre.",
+      "liens": [
+        { "vers": "Aléa moral", "pourquoi": "Les deux naissent d'une information inégale entre les parties." },
+        { "vers": "Formation du contrat", "pourquoi": "Le droit sanctionne le vendeur qui dissimule un défaut connu." }
+      ]
+    },
+    {
+      "terme": "Destruction créatrice",
+      "en": "Creative destruction",
+      "definition": "Processus par lequel l'innovation fait disparaître des entreprises, des métiers et des techniques anciens en même temps qu'elle en crée de nouveaux. Joseph Schumpeter, qui forge l'expression en 1942, y voit le moteur du capitalisme : la concurrence décisive vient du produit nouveau, non du prix plus bas. Les gains sont diffus et durables, les pertes concentrées sur ceux dont l'activité disparaît.",
+      "vuDans": "L'automobile remplaçant les voitures à cheval, la photo numérique emportant Kodak, le streaming et les vidéoclubs.",
+      "liens": [
+        { "vers": "Révolution industrielle", "pourquoi": "Elle en donne l'exemple historique le plus massif." },
+        { "vers": "Monopole", "pourquoi": "Une position dominante reste exposée à l'arrivée d'une technique nouvelle." }
+      ]
+    },
+    {
+      "terme": "Banque centrale",
+      "en": "Central banking",
+      "definition": "Une banque centrale est l'institution publique qui émet la monnaie d'un pays ou d'une zone et conduit sa politique monétaire. Elle fixe les taux auxquels les banques se refinancent, ce qui renchérit ou allège le crédit dans toute l'économie, avec pour objectif principal la stabilité des prix. En cas de panique, elle prête aux banques en dernier ressort.",
+      "vuDans": "Les annonces de taux de la Banque centrale européenne ou de la Réserve fédérale américaine.",
+      "liens": [
+        { "vers": "Inflation", "pourquoi": "Elle relève ses taux pour freiner la hausse des prix." },
+        { "vers": "Aléa moral", "pourquoi": "Secourir les banques peut les inciter à prendre trop de risques." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "astronomie",
+  "titre": "Astronomie",
+  "resume": "Ce que l'on sait des astres et de l'Univers, et comment.",
+  "termes": [
+    {
+      "terme": "Expansion de l'Univers",
+      "en": "Expanding universe",
+      "definition": "Les distances entre les galaxies lointaines augmentent avec le temps, et d'autant plus vite que ces galaxies sont éloignées. Ce n'est pas une explosion dans un espace préexistant : c'est l'espace lui-même qui s'étire, sans centre ni bord, et les objets liés par la gravité, comme une galaxie ou le Système solaire, ne grossissent pas. Les observations indiquent que cette expansion s'accélère.",
+      "vuDans": "Le décalage vers le rouge de la lumière des galaxies, mesuré par Hubble dans les années 1920.",
+      "liens": [
+        { "vers": "Effet Doppler", "pourquoi": "Le décalage vers le rouge ressemble à un effet Doppler lumineux." },
+        { "vers": "Voir loin, c'est voir le passé", "pourquoi": "La lumière des galaxies lointaines a voyagé pendant que l'espace s'étirait." }
+      ]
+    },
+    {
+      "terme": "Cycle de vie des étoiles",
+      "en": "Life cycle of stars",
+      "definition": "Une étoile naît de l'effondrement d'un nuage de gaz, brille tant que la fusion nucléaire dans son cœur compense sa propre gravité, puis meurt quand le combustible manque. Sa masse de départ décide de tout : une étoile comme le Soleil finit en naine blanche, une étoile très massive explose en supernova et laisse une étoile à neutrons ou un trou noir. Les plus massives vivent le moins longtemps.",
+      "vuDans": "La nébuleuse d'Orion où naissent des étoiles, la nébuleuse du Crabe, reste d'une supernova vue en 1054.",
+      "liens": [
+        { "vers": "Trou noir", "pourquoi": "Le cœur des étoiles les plus massives s'effondre en trou noir." },
+        { "vers": "Effet tunnel", "pourquoi": "La fusion au cœur des étoiles repose sur l'effet tunnel." }
+      ]
+    },
+    {
+      "terme": "Trou noir",
+      "en": "Black holes",
+      "definition": "Un trou noir est une région de l'espace où la gravité est si intense que rien, pas même la lumière, ne peut en sortir une fois franchie une limite appelée horizon des événements. Il ne se comporte pas comme un aspirateur : à bonne distance, il attire comme n'importe quel astre de même masse. On le repère par ses effets sur la matière et les étoiles voisines.",
+      "vuDans": "Sagittarius A* au centre de la Voie lactée, et l'image de l'ombre du trou noir de la galaxie M87 publiée en 2019.",
+      "liens": [
+        { "vers": "Gravité comme courbure de l'espace-temps", "pourquoi": "La relativité générale prédit les trous noirs comme courbure extrême." },
+        { "vers": "Cycle de vie des étoiles", "pourquoi": "Beaucoup de trous noirs sont les restes d'étoiles massives." }
+      ]
+    },
+    {
+      "terme": "Lois de Kepler",
+      "en": "Kepler's laws",
+      "definition": "Trois lois, que Newton a ensuite expliquées par la gravitation, décrivent le mouvement des planètes autour du Soleil. Les orbites sont des ellipses dont le Soleil occupe un foyer, et une planète va plus vite quand elle en est proche, de sorte que la ligne qui les relie balaie des aires égales en des temps égaux. Enfin, plus l'orbite est grande, plus l'année est longue, selon une relation précise.",
+      "vuDans": "Le calcul des orbites de satellites, la durée de l'année de chaque planète, la pesée des étoiles doubles.",
+      "liens": [
+        { "vers": "Matière noire", "pourquoi": "Les étoiles des galaxies tournent plus vite que ces lois ne l'annoncent." },
+        { "vers": "Transit d'exoplanète", "pourquoi": "La période des transits donne la taille de l'orbite par la troisième loi." }
+      ]
+    },
+    {
+      "terme": "Marées",
+      "en": "Tides",
+      "definition": "Les marées sont la montée et la descente périodiques du niveau de la mer, causées par l'attraction de la Lune et, dans une moindre mesure, du Soleil. La Lune attire plus fortement la face de la Terre tournée vers elle que la face opposée, ce qui étire les océans en deux bourrelets. La rotation de la Terre fait passer chaque côte sous ces bourrelets, d'où en général deux marées hautes par jour.",
+      "vuDans": "La baie du Mont-Saint-Michel, les grandes marées de pleine et de nouvelle lune, l'usine marémotrice de la Rance.",
+      "liens": [
+        { "vers": "Résonance", "pourquoi": "La forme de certaines baies amplifie la marée par résonance." },
+        { "vers": "Trou noir", "pourquoi": "Les mêmes forces de marée déchirent une étoile passant trop près." }
+      ]
+    },
+    {
+      "terme": "Matière noire",
+      "en": "Dark matter",
+      "definition": "La matière noire est une matière hypothétique qui n'émet ni n'absorbe de lumière et ne se manifeste que par sa gravité. Les étoiles tournent trop vite dans les galaxies et les amas dévient trop la lumière pour la seule matière visible. Ses effets gravitationnels sont bien établis, mais sa nature reste inconnue : aucune particule n'a été détectée, et certains chercheurs préfèrent modifier les lois de la gravité.",
+      "vuDans": "Les courbes de rotation des galaxies étudiées par Vera Rubin, et l'amas de la Balle.",
+      "liens": [
+        { "vers": "Lois de Kepler", "pourquoi": "L'écart entre vitesses observées et vitesses attendues trahit une masse cachée." },
+        { "vers": "Gravité comme courbure de l'espace-temps", "pourquoi": "La déviation de la lumière par les amas révèle leur masse totale." }
+      ]
+    },
+    {
+      "terme": "Transit d'exoplanète",
+      "en": "Exoplanet transits",
+      "definition": "Quand une planète passe devant son étoile vue depuis la Terre, elle en masque une petite partie et la luminosité de l'étoile baisse légèrement, à intervalles réguliers. La profondeur de cette baisse donne la taille de la planète, et l'intervalle entre deux passages donne la durée de son année. La méthode ne fonctionne que si l'orbite est vue presque par la tranche.",
+      "vuDans": "Les télescopes spatiaux Kepler et TESS, et le système de sept planètes TRAPPIST-1.",
+      "liens": [
+        { "vers": "Lois de Kepler", "pourquoi": "La période mesurée donne la distance de la planète à son étoile." },
+        { "vers": "Effet Doppler", "pourquoi": "La méthode des vitesses radiales complète le transit en donnant la masse." }
+      ]
+    },
+    {
+      "terme": "Voir loin, c'est voir le passé",
+      "en": "Looking back in time",
+      "definition": "La lumière voyage à une vitesse finie, environ 300 000 kilomètres par seconde, si bien qu'on voit chaque astre tel qu'il était quand sa lumière est partie. Le Soleil apparaît tel qu'il était il y a environ huit minutes, la galaxie d'Andromède telle qu'elle était il y a plus de deux millions d'années. Observer très loin revient donc à observer un Univers plus jeune.",
+      "vuDans": "Les champs profonds des télescopes Hubble et James Webb, et le fond diffus cosmologique.",
+      "liens": [
+        { "vers": "Expansion de l'Univers", "pourquoi": "Les galaxies les plus lointaines montrent l'Univers jeune et plus dense." },
+        { "vers": "Temps profond", "pourquoi": "Le ciel, comme les roches, donne accès à des durées immenses." }
+      ]
+    }
+  ]
+}

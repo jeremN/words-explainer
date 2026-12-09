@@ -1,0 +1,159 @@
+{
+  "id": "mathematiques",
+  "titre": "Mathématiques",
+  "resume": "Raisonner avec rigueur sur les nombres, les formes et l'infini.",
+  "termes": [
+    {
+      "terme": "Théorèmes d'incomplétude de Gödel",
+      "en": "Incompleteness",
+      "definition": "Résultat de logique démontré par Kurt Gödel en 1931 : tout système d'axiomes cohérent et assez riche pour décrire l'arithmétique contient des énoncés vrais qu'il ne peut pas démontrer. Un tel système ne peut pas non plus prouver sa propre cohérence. Cela ne signifie pas que les mathématiques sont douteuses, seulement qu'aucune liste de règles ne les épuise.",
+      "vuDans": "La fin du programme de Hilbert, qui espérait fonder toutes les mathématiques sur un système complet et prouvé cohérent.",
+      "liens": [
+        {
+          "vers": "Problème de l'arrêt",
+          "pourquoi": "Turing obtient en informatique une limite analogue par un argument voisin"
+        }
+      ]
+    },
+    {
+      "terme": "Infini dénombrable",
+      "en": "Countable infinity (Hilbert's hotel)",
+      "definition": "Un ensemble infini est dénombrable quand on peut numéroter ses éléments un par un avec les entiers 1, 2, 3, sans en oublier. Les entiers pairs ou les fractions le sont, alors que les nombres réels ne le sont pas, comme l'a montré Cantor. Il existe donc des infinis de tailles différentes.",
+      "vuDans": "L'hôtel de Hilbert : complet avec une infinité de chambres, il loge un nouveau client en décalant chacun d'une chambre.",
+      "liens": [
+        {
+          "vers": "Nombres premiers",
+          "pourquoi": "Les nombres premiers forment un ensemble infini et dénombrable"
+        },
+        {
+          "vers": "Limite",
+          "pourquoi": "Les deux notions donnent un sens rigoureux à l'infini"
+        }
+      ]
+    },
+    {
+      "terme": "Limite",
+      "en": "Limits",
+      "definition": "La limite est la valeur dont une suite ou une fonction s'approche d'aussi près qu'on veut, sans forcément l'atteindre. La somme 1/2 + 1/4 + 1/8 et ainsi de suite a pour limite 1 : chaque terme ajouté réduit l'écart de moitié. Cette notion fonde la dérivée et l'intégrale, donc tout le calcul des vitesses et des aires.",
+      "vuDans": "Le paradoxe d'Achille et de la tortue, résolu par une somme infinie de durées dont le total est fini.",
+      "liens": [
+        {
+          "vers": "Loi des grands nombres",
+          "pourquoi": "La moyenne observée a pour limite l'espérance quand les tirages s'accumulent"
+        }
+      ]
+    },
+    {
+      "terme": "Raisonnement par récurrence",
+      "en": "Proof by induction",
+      "definition": "Méthode de démonstration qui établit une propriété pour tous les entiers en deux étapes. On vérifie d'abord qu'elle est vraie au départ, puis on montre que si elle est vraie pour un entier, elle l'est pour le suivant. Malgré son nom anglais d'induction, c'est une déduction rigoureuse et non une généralisation à partir d'exemples.",
+      "vuDans": "L'image de la file de dominos : le premier tombe, et chaque domino qui tombe renverse le suivant.",
+      "liens": [
+        {
+          "vers": "Récursivité",
+          "pourquoi": "Une fonction récursive se justifie par un raisonnement par récurrence"
+        }
+      ]
+    },
+    {
+      "terme": "Corrélation et causalité",
+      "en": "Correlation is not causation",
+      "definition": "Deux grandeurs corrélées varient ensemble, ce qui ne prouve pas que l'une cause l'autre. Le lien peut venir d'un troisième facteur qui agit sur les deux, d'une causalité dans le sens inverse ou du simple hasard. Pour établir une cause, il faut en général une expérience contrôlée, où l'on fait varier un seul facteur.",
+      "vuDans": "Les ventes de glaces et les noyades augmentent ensemble en été, toutes deux à cause de la chaleur.",
+      "liens": [
+        {
+          "vers": "Biais du survivant",
+          "pourquoi": "Autre piège courant dans l'interprétation de données observées"
+        },
+        {
+          "vers": "Régression vers la moyenne",
+          "pourquoi": "Elle fait croire à un effet causal là où il n'y en a pas"
+        }
+      ]
+    },
+    {
+      "terme": "Biais du survivant",
+      "en": "Survivorship bias",
+      "definition": "Erreur de raisonnement qui consiste à tirer des conclusions à partir des seuls cas qui ont franchi une sélection, en oubliant ceux qui ont été éliminés. Les échecs ne laissent souvent aucune trace visible, si bien que l'échantillon observé donne une image trop favorable. Il faut donc se demander quelles données manquent et pourquoi.",
+      "vuDans": "Abraham Wald conseillant de blinder les bombardiers là où les avions revenus de mission n'avaient pas d'impacts.",
+      "liens": [
+        {
+          "vers": "Corrélation et causalité",
+          "pourquoi": "Dans les deux cas, les données disponibles suggèrent une fausse explication"
+        }
+      ]
+    },
+    {
+      "terme": "Nombres premiers",
+      "en": "Prime numbers",
+      "definition": "Un nombre premier est un entier supérieur à 1 qui n'est divisible que par 1 et par lui-même, comme 2, 3, 5, 7 ou 11. Tout entier supérieur à 1 s'écrit d'une seule façon comme produit de nombres premiers. Il en existe une infinité, comme Euclide l'a démontré, mais leur répartition reste en partie mystérieuse.",
+      "vuDans": "La sécurité des paiements en ligne, qui repose sur la difficulté de retrouver deux grands nombres premiers à partir de leur produit.",
+      "liens": [
+        {
+          "vers": "Chiffrement à clé publique",
+          "pourquoi": "Le système RSA s'appuie sur le produit de deux grands nombres premiers"
+        }
+      ]
+    },
+    {
+      "terme": "Croissance exponentielle",
+      "en": "Exponential growth",
+      "definition": "Une grandeur croît de façon exponentielle quand elle est multipliée par un même facteur à intervalles réguliers, par exemple quand elle double chaque semaine. Son augmentation est donc proportionnelle à sa taille du moment. L'intuition la sous-estime presque toujours : les débuts paraissent lents, puis les valeurs deviennent énormes en peu d'étapes.",
+      "vuDans": "Les intérêts composés d'un placement, ou le début d'une épidémie quand chaque malade en contamine plusieurs.",
+      "liens": [
+        {
+          "vers": "Complexité algorithmique",
+          "pourquoi": "Un algorithme en temps exponentiel devient vite inutilisable"
+        },
+        {
+          "vers": "Limite",
+          "pourquoi": "Aucune croissance réelle ne reste exponentielle indéfiniment, elle finit par plafonner"
+        }
+      ]
+    },
+    {
+      "terme": "Théorème de Pythagore",
+      "en": "Pythagorean theorem",
+      "definition": "Dans un triangle rectangle, le carré de la longueur du plus grand côté, l'hypoténuse, est égal à la somme des carrés des deux autres côtés. Un triangle de côtés 3, 4 et 5 est ainsi rectangle, car 9 + 16 = 25. La relation sert à calculer une distance en ligne droite à partir de deux écarts perpendiculaires.",
+      "vuDans": "La corde à treize nœuds des bâtisseurs pour tracer un angle droit, ou le calcul de la diagonale d'un écran.",
+      "liens": [
+        {
+          "vers": "Raisonnement par récurrence",
+          "pourquoi": "Deux exemples classiques de démonstration valable pour une infinité de cas"
+        }
+      ]
+    },
+    {
+      "terme": "Fractale",
+      "en": "Fractals (self-similarity)",
+      "definition": "Une fractale est une forme dont les détails ressemblent à l'ensemble, quelle que soit l'échelle à laquelle on la regarde. Cette propriété s'appelle l'autosimilarité. Ces objets, nommés par Benoît Mandelbrot, sont souvent produits par une règle simple répétée indéfiniment, et leur longueur ou leur surface peut dépendre de la finesse de la mesure.",
+      "vuDans": "Le chou romanesco, les fougères, ou la côte bretonne dont la longueur augmente quand on la mesure plus finement.",
+      "liens": [
+        {
+          "vers": "Récursivité",
+          "pourquoi": "Une fractale se construit en appliquant une règle à son propre résultat"
+        },
+        {
+          "vers": "Théorie du chaos",
+          "pourquoi": "Les systèmes chaotiques dessinent souvent des figures fractales"
+        }
+      ]
+    },
+    {
+      "terme": "Théorie du chaos",
+      "en": "Chaos (sensitive dependence)",
+      "definition": "Un système chaotique obéit à des lois parfaitement déterminées, mais un écart infime dans son état de départ grandit très vite et change complètement son évolution. C'est la sensibilité aux conditions initiales. Comme aucune mesure n'est infiniment précise, la prévision à long terme devient impossible en pratique. Chaos ne veut donc pas dire hasard.",
+      "vuDans": "La météo, difficile à prévoir au-delà d'une à deux semaines, et l'effet papillon décrit par Edward Lorenz.",
+      "liens": [
+        {
+          "vers": "Croissance exponentielle",
+          "pourquoi": "L'écart entre deux trajectoires voisines croît de façon exponentielle"
+        },
+        {
+          "vers": "Fractale",
+          "pourquoi": "Les attracteurs des systèmes chaotiques ont une structure fractale"
+        }
+      ]
+    }
+  ]
+}

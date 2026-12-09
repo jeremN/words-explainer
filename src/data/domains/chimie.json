@@ -1,0 +1,144 @@
+{
+  "id": "chimie",
+  "titre": "Chimie",
+  "resume": "Comment les atomes s'assemblent, se séparent et se transforment.",
+  "termes": [
+    {
+      "terme": "Couches électroniques",
+      "en": "Electron shells",
+      "definition": "Les électrons d'un atome se répartissent en niveaux d'énergie successifs, appelés couches, dont chacun ne peut accueillir qu'un nombre limité d'électrons. Ce sont les électrons de la couche la plus externe, dits de valence, qui décident du comportement chimique de l'atome. L'image de petites orbites circulaires est une simplification : il s'agit de régions où l'électron a de fortes chances de se trouver.",
+      "vuDans": "Les couleurs des feux d'artifice et des tubes au néon, propres à chaque élément.",
+      "liens": [
+        { "vers": "Tendances périodiques", "pourquoi": "Le remplissage des couches explique l'organisation du tableau périodique." },
+        { "vers": "Liaison chimique", "pourquoi": "Les liaisons se forment par les électrons de la couche externe." }
+      ]
+    },
+    {
+      "terme": "Liaison chimique",
+      "en": "Chemical bonding",
+      "definition": "Une liaison chimique est l'attraction qui maintient des atomes ensemble dans une molécule ou un solide, parce que l'ensemble a moins d'énergie que les atomes séparés. Dans une liaison covalente, des atomes mettent des électrons en commun, alors que dans une liaison ionique un atome en cède à un autre et les ions de charges opposées s'attirent. Dans un métal, des électrons circulent entre tous les atomes.",
+      "vuDans": "L'eau (covalente), le sel de table (ionique), le cuivre des fils électriques (métallique).",
+      "liens": [
+        { "vers": "Couches électroniques", "pourquoi": "Les atomes se lient en complétant ou vidant leur couche externe." },
+        { "vers": "Énergie d'activation", "pourquoi": "Réagir demande d'abord de fragiliser des liaisons existantes." }
+      ]
+    },
+    {
+      "terme": "Énergie d'activation",
+      "en": "Activation energy",
+      "definition": "L'énergie d'activation est la quantité minimale d'énergie que des molécules doivent posséder pour qu'une réaction chimique ait lieu entre elles. Elle forme une barrière à franchir, même quand la réaction libère globalement de l'énergie. Plus la température est élevée, plus il y a de molécules capables de la franchir, et plus la réaction est rapide.",
+      "vuDans": "L'allumette qu'il faut frotter, le bois qui ne brûle pas sans étincelle, les aliments conservés au froid.",
+      "liens": [
+        { "vers": "Catalyseur", "pourquoi": "Un catalyseur offre un chemin dont la barrière est plus basse." },
+        { "vers": "Effet tunnel", "pourquoi": "En physique quantique, une barrière d'énergie peut parfois être traversée." }
+      ]
+    },
+    {
+      "terme": "Catalyseur",
+      "en": "Catalysts",
+      "definition": "Un catalyseur est une substance qui accélère une réaction chimique sans être consommée par elle : on le retrouve intact à la fin. Il agit en proposant un autre chemin réactionnel, dont l'énergie d'activation est plus faible, et ne change ni le résultat final ni la position de l'équilibre, seulement la vitesse à laquelle on l'atteint. Les enzymes sont les catalyseurs du vivant.",
+      "vuDans": "Le pot catalytique des voitures, les enzymes de la digestion, la synthèse industrielle de l'ammoniac.",
+      "liens": [
+        { "vers": "Énergie d'activation", "pourquoi": "Le catalyseur agit en abaissant cette barrière d'énergie." },
+        { "vers": "Équilibre chimique", "pourquoi": "Il fait atteindre l'équilibre plus vite sans le déplacer." }
+      ]
+    },
+    {
+      "terme": "Équilibre chimique",
+      "en": "Chemical equilibrium",
+      "definition": "Une réaction réversible atteint l'équilibre quand la transformation des réactifs en produits et la transformation inverse se font à la même vitesse. Les quantités de chaque substance ne changent plus, alors que les deux réactions continuent à l'échelle des molécules. Si l'on modifie la température, la pression ou une concentration, l'équilibre se déplace dans le sens qui atténue ce changement : c'est le principe de Le Chatelier.",
+      "vuDans": "Une bouteille d'eau gazeuse fermée, le transport de l'oxygène par l'hémoglobine, le procédé Haber-Bosch.",
+      "liens": [
+        { "vers": "Enthalpie libre", "pourquoi": "À l'équilibre, l'enthalpie libre du mélange est à son minimum." },
+        { "vers": "Acides et bases", "pourquoi": "La force d'un acide faible se décrit par un équilibre." }
+      ]
+    },
+    {
+      "terme": "États de la matière",
+      "en": "Phases of matter",
+      "definition": "Une même substance peut exister sous forme solide, liquide ou gazeuse selon la température et la pression, le plasma, gaz ionisé, formant un quatrième état. Dans un solide, les particules vibrent autour de positions fixes, dans un liquide elles restent au contact mais glissent les unes sur les autres, dans un gaz elles sont éloignées et se déplacent librement. Changer d'état ne modifie pas les molécules, seulement leur agencement.",
+      "vuDans": "La glace, l'eau et la vapeur, la neige carbonique qui passe directement à l'état gazeux, la foudre.",
+      "liens": [
+        { "vers": "Cycle de l'eau", "pourquoi": "L'eau y passe sans cesse d'un état à l'autre." },
+        { "vers": "Entropie", "pourquoi": "Fondre ou s'évaporer augmente l'entropie de la substance." }
+      ]
+    },
+    {
+      "terme": "Acides et bases",
+      "en": "Acids and bases",
+      "definition": "Dans la définition la plus courante, un acide est une espèce chimique capable de céder un ion hydrogène, et une base une espèce capable d'en capter un. Le pH mesure l'acidité d'une solution aqueuse : inférieur à 7 elle est acide, supérieur à 7 elle est basique, à 25 °C. L'échelle est logarithmique, de sorte qu'une unité de pH en moins correspond à une acidité dix fois plus forte.",
+      "vuDans": "Le vinaigre et le jus de citron, la soude des déboucheurs, le bicarbonate, l'acidification des océans.",
+      "liens": [
+        { "vers": "Équilibre chimique", "pourquoi": "Acides et bases faibles ne réagissent que partiellement avec l'eau." },
+        { "vers": "Cycle du carbone", "pourquoi": "Le dioxyde de carbone dissous rend l'eau de mer plus acide." }
+      ]
+    },
+    {
+      "terme": "Oxydoréduction",
+      "en": "Oxidation and reduction",
+      "definition": "Une réaction d'oxydoréduction est un transfert d'électrons entre deux espèces chimiques. Celle qui perd des électrons est oxydée, celle qui en gagne est réduite, l'un n'allant jamais sans l'autre, et malgré le nom l'oxygène n'est pas forcément en jeu. En séparant les deux demi-réactions et en faisant passer les électrons par un fil, on obtient un courant électrique.",
+      "vuDans": "La rouille du fer, les piles et batteries, la combustion, la respiration des cellules.",
+      "liens": [
+        { "vers": "Liaison chimique", "pourquoi": "Dans les deux cas, tout se joue sur les électrons externes." },
+        { "vers": "Altération et érosion", "pourquoi": "L'oxydation du fer est une forme d'altération chimique des roches." }
+      ]
+    },
+    {
+      "terme": "Tendances périodiques",
+      "en": "Periodic trends",
+      "definition": "Les propriétés des éléments varient de façon régulière le long des lignes et des colonnes du tableau périodique. La taille des atomes diminue en général de gauche à droite d'une ligne et augmente de haut en bas d'une colonne, tandis que l'électronégativité, la tendance à attirer les électrons d'une liaison, suit le mouvement inverse. Les éléments d'une même colonne se ressemblent parce qu'ils ont le même nombre d'électrons de valence.",
+      "vuDans": "Le tableau de Mendeleïev, qui avait prévu des éléments encore inconnus, et la réactivité croissante du lithium au césium.",
+      "liens": [
+        { "vers": "Couches électroniques", "pourquoi": "Ces régularités viennent du remplissage progressif des couches." }
+      ]
+    },
+    {
+      "terme": "Mole",
+      "en": "Mole",
+      "definition": "La mole est l'unité qui sert à compter les atomes et les molécules par paquets d'environ 6,022 × 10²³ entités, le nombre d'Avogadro. Ce nombre est choisi pour que la masse d'une mole, en grammes, ait à peu près la valeur de la masse atomique ou moléculaire : une mole d'eau pèse environ 18 grammes. Elle relie ainsi ce qu'on pèse à ce qui réagit.",
+      "vuDans": "Les concentrations en moles par litre des analyses de sang et des protocoles de laboratoire.",
+      "liens": [
+        { "vers": "Équilibre chimique", "pourquoi": "Les proportions d'une réaction se comptent en moles, pas en grammes." }
+      ]
+    },
+    {
+      "terme": "Qui se ressemble s'assemble",
+      "en": "Like dissolves like",
+      "definition": "Règle pratique de solubilité : une substance se dissout bien dans un solvant dont les molécules lui ressemblent par leur polarité. Les composés polaires ou ioniques, comme le sel et le sucre, se dissolvent dans l'eau, elle-même polaire, et les composés apolaires, comme les graisses, dans des solvants apolaires. C'est une approximation utile, pas une loi, et elle a des exceptions.",
+      "vuDans": "L'huile et le vinaigre qui se séparent, le savon qui emporte le gras, le nettoyage à sec.",
+      "liens": [
+        { "vers": "Liaison chimique", "pourquoi": "La polarité d'une molécule dépend du partage inégal des électrons." },
+        { "vers": "Enthalpie libre", "pourquoi": "Un mélange se fait s'il abaisse l'enthalpie libre de l'ensemble." }
+      ]
+    },
+    {
+      "terme": "Chiralité",
+      "en": "Chirality",
+      "definition": "Une molécule est chirale quand elle ne peut pas être superposée à son image dans un miroir, comme une main droite et une main gauche. Les deux formes, appelées énantiomères, ont la même composition et presque les mêmes propriétés physiques, mais elles interagissent différemment avec d'autres molécules chirales. Or le vivant est lui-même chiral, si bien que deux énantiomères peuvent avoir des effets biologiques très différents.",
+      "vuDans": "La carvone, à l'odeur de menthe ou de carvi selon la forme, et l'affaire de la thalidomide.",
+      "liens": [
+        { "vers": "Catalyseur", "pourquoi": "Les enzymes, chirales, ne reconnaissent souvent qu'un seul des deux énantiomères." }
+      ]
+    },
+    {
+      "terme": "Enthalpie libre",
+      "en": "Free energy",
+      "definition": "L'enthalpie libre, ou énergie de Gibbs, est une grandeur qui indique si une transformation peut se produire spontanément à température et pression constantes : c'est le cas quand elle diminue. Elle met en balance la chaleur échangée et la variation d'entropie, pondérée par la température. Une réaction qui absorbe de la chaleur peut donc être spontanée si elle augmente assez l'entropie, et spontané ne veut pas dire rapide.",
+      "vuDans": "La glace qui fond au-dessus de 0 °C, les poches de froid instantané, l'énergie fournie aux cellules par l'ATP.",
+      "liens": [
+        { "vers": "Entropie", "pourquoi": "L'entropie est l'un des deux termes qui composent l'enthalpie libre." },
+        { "vers": "Énergie d'activation", "pourquoi": "L'une dit si la réaction est possible, l'autre si elle est rapide." }
+      ]
+    },
+    {
+      "terme": "Polymères",
+      "en": "Polymers",
+      "definition": "Un polymère est une très grande molécule formée par l'enchaînement d'un grand nombre de petites unités semblables, les monomères. La longueur des chaînes, leur enchevêtrement et les liaisons entre elles donnent au matériau ses propriétés : souplesse, élasticité, résistance. Les polymères ne se limitent pas aux plastiques, car l'ADN, les protéines, la cellulose et l'amidon en sont aussi.",
+      "vuDans": "Les bouteilles en PET, le nylon, le caoutchouc, le bois et le coton.",
+      "liens": [
+        { "vers": "Liaison chimique", "pourquoi": "Les monomères sont reliés entre eux par des liaisons covalentes." },
+        { "vers": "Chiralité", "pourquoi": "Les polymères du vivant sont faits de monomères d'une seule chiralité." }
+      ]
+    }
+  ]
+}

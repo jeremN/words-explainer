@@ -1,0 +1,135 @@
+{
+  "id": "sociologie",
+  "titre": "Sociologie",
+  "resume": "Comment la vie en société façonne les individus, et inversement.",
+  "termes": [
+    {
+      "terme": "Socialisation",
+      "en": "Socialization",
+      "definition": "Processus par lequel une personne apprend et fait siennes les manières d'agir, de penser et de sentir de son milieu. Elle commence dans la famille, se poursuit à l'école, entre pairs et au travail, et dure toute la vie. Ce qui est ainsi appris finit par paraître naturel, au point qu'on ne le perçoit plus comme appris.",
+      "vuDans": "Les goûts alimentaires, l'accent, la façon de se tenir à table ou de s'adresser à un supérieur.",
+      "liens": [
+        {
+          "vers": "Normes sociales",
+          "pourquoi": "C'est par elle que les normes sont transmises et intériorisées."
+        },
+        {
+          "vers": "Attachement",
+          "pourquoi": "Les premiers liens affectifs en sont le point de départ."
+        }
+      ]
+    },
+    {
+      "terme": "Normes sociales",
+      "en": "Social norms",
+      "definition": "Règles, souvent non écrites, qui indiquent ce qu'il convient de faire dans un groupe donné. Leur respect est obtenu par des sanctions, qui vont du regard désapprobateur à l'exclusion, et par l'approbation accordée à ceux qui s'y plient. Elles varient d'une société et d'une époque à l'autre, et l'on en mesure surtout la force quand quelqu'un les enfreint.",
+      "vuDans": "La distance gardée dans un ascenseur, le pourboire, la file d'attente que personne ne surveille.",
+      "liens": [
+        {
+          "vers": "Conformisme et preuve sociale",
+          "pourquoi": "La pression du groupe est ce qui les fait respecter."
+        },
+        {
+          "vers": "Socialisation",
+          "pourquoi": "Les normes s'acquièrent au cours de la socialisation."
+        }
+      ]
+    },
+    {
+      "terme": "Stratification sociale",
+      "en": "Social stratification",
+      "definition": "Répartition des membres d'une société en groupes hiérarchisés qui n'ont pas le même accès aux richesses, au pouvoir et au prestige. Selon les sociétés, elle prend la forme de castes, d'ordres ou de classes, plus ou moins fermés. Ces positions tendent à se transmettre d'une génération à l'autre, dans une mesure qu'étudie la mobilité sociale.",
+      "vuDans": "Les écarts d'espérance de vie entre cadres et ouvriers, la reproduction des élites dans les grandes écoles.",
+      "liens": [
+        {
+          "vers": "Capital social",
+          "pourquoi": "Les relations utiles sont inégalement réparties selon la position occupée."
+        },
+        {
+          "vers": "Socialisation",
+          "pourquoi": "Chaque milieu transmet des manières d'être qui le distinguent."
+        }
+      ]
+    },
+    {
+      "terme": "Force des liens faibles",
+      "en": "Strength of weak ties",
+      "definition": "Thèse selon laquelle les simples connaissances apportent plus d'informations nouvelles que les proches. Les amis intimes se connaissent entre eux et partagent les mêmes informations, alors qu'une relation lointaine fait le pont vers d'autres cercles. Mark Granovetter l'a formulée en 1973 en étudiant la façon dont des cadres avaient trouvé leur emploi.",
+      "vuDans": "L'offre d'emploi apprise par un ancien collègue perdu de vue, le fonctionnement des réseaux professionnels en ligne.",
+      "liens": [
+        {
+          "vers": "Capital social",
+          "pourquoi": "Les liens faibles sont une des ressources qui le composent."
+        },
+        {
+          "vers": "Diffusion des innovations",
+          "pourquoi": "Les nouveautés passent d'un groupe à l'autre par ces ponts."
+        }
+      ]
+    },
+    {
+      "terme": "Prophétie autoréalisatrice",
+      "en": "Self-fulfilling prophecy",
+      "definition": "Croyance d'abord fausse qui devient vraie parce que ceux qui y adhèrent agissent en conséquence. Robert Merton, qui a nommé le phénomène en 1948, prenait l'exemple d'une banque saine : la rumeur de sa faillite pousse les clients à retirer leur argent, ce qui la ruine effectivement. La prédiction n'était donc pas juste, elle a créé sa propre confirmation.",
+      "vuDans": "Les paniques bancaires, les pénuries provoquées par la peur de manquer, les attentes d'un enseignant envers un élève.",
+      "liens": [
+        {
+          "vers": "Biais de confirmation",
+          "pourquoi": "Le résultat semble ensuite prouver que la croyance était fondée."
+        },
+        {
+          "vers": "Impuissance apprise",
+          "pourquoi": "S'attendre à l'échec conduit à renoncer, ce qui le produit."
+        }
+      ]
+    },
+    {
+      "terme": "Diffusion des innovations",
+      "en": "Diffusion of innovations",
+      "definition": "Manière dont une idée, une pratique ou un objet nouveau se répand dans une population au fil du temps. Quelques pionniers l'adoptent d'abord, puis la majorité suit par imitation, et enfin les retardataires, ce qui donne une courbe en S. Dans le modèle d'Everett Rogers, l'avantage perçu, la simplicité et la possibilité d'essayer accélèrent l'adoption.",
+      "vuDans": "La généralisation du smartphone, ou celle du maïs hybride chez les agriculteurs de l'Iowa.",
+      "liens": [
+        {
+          "vers": "Force des liens faibles",
+          "pourquoi": "Ce sont eux qui portent la nouveauté d'un cercle à l'autre."
+        },
+        {
+          "vers": "Conformisme et preuve sociale",
+          "pourquoi": "La majorité adopte quand elle voit les autres adopter."
+        }
+      ]
+    },
+    {
+      "terme": "Capital social",
+      "en": "Social capital",
+      "definition": "Ensemble des ressources qu'une personne ou un groupe tire de son réseau de relations : informations, recommandations, entraide, confiance. Pierre Bourdieu y voit un atout individuel inégalement réparti, qui s'ajoute au capital économique et culturel. Robert Putnam en fait plutôt une propriété collective, mesurée par la vie associative et la confiance entre habitants.",
+      "vuDans": "Le stage obtenu « par relations », les anciens élèves d'une école, l'entraide entre voisins après une catastrophe.",
+      "liens": [
+        {
+          "vers": "Force des liens faibles",
+          "pourquoi": "Elle précise quelles relations rapportent des informations nouvelles."
+        },
+        {
+          "vers": "Stratification sociale",
+          "pourquoi": "Il contribue à maintenir les positions d'une génération à l'autre."
+        }
+      ]
+    },
+    {
+      "terme": "Structure et agentivité",
+      "en": "Structure and agency",
+      "definition": "Débat central de la sociologie sur la part des contraintes sociales et celle de la liberté individuelle dans ce que font les gens. La structure désigne les règles, les institutions et les inégalités qui s'imposent à chacun, l'agentivité la capacité d'agir et de choisir. La plupart des théories actuelles refusent de trancher et décrivent des structures que les individus reproduisent ou transforment en agissant.",
+      "vuDans": "Expliquer un échec scolaire par l'origine sociale, par les choix de l'élève, ou par les deux.",
+      "liens": [
+        {
+          "vers": "Erreur fondamentale d'attribution",
+          "pourquoi": "Le sens commun surestime l'individu et néglige la situation."
+        },
+        {
+          "vers": "Socialisation",
+          "pourquoi": "Elle explique comment les contraintes deviennent des dispositions personnelles."
+        }
+      ]
+    }
+  ]
+}

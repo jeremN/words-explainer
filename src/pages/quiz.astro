@@ -1,0 +1,68 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { PLATES } from "../lib/lex.js";
+---
+<Layout title="Quiz" description="Une planche sans son titre : retrouvez le terme qu'elle illustre." label="Quiz">
+  <header class="view-head">
+    <p class="kicker">Entraînement<span class="dot"></span>{PLATES.length} planches</p>
+    <h1>Quiz</h1>
+    <p class="lead">Une planche, sans son titre ni ses étiquettes. Quel terme illustre-t-elle ?</p>
+  </header>
+  <div class="quiz-stage" id="stage" aria-live="polite"></div>
+  <div class="choices" id="choices"></div>
+  <div class="quiz-bar">
+    <button class="btn ghost" id="hint" type="button">Afficher les étiquettes</button>
+    <button class="btn" id="next" type="button" hidden>Planche suivante</button>
+    <span class="chip" id="serie">Série : 0 / 0</span>
+    <span class="chip" id="vues">Reconnues : 0 / {PLATES.length}</span>
+  </div>
+  <noscript><p class="empty">Le quiz a besoin de JavaScript.</p></noscript>
+</Layout>
+
+<script>
+  type Row = { t: string; dom: string; domName: string; fam: string; slug: string; fig: boolean };
+  const base = document.body.dataset.base!;
+  const stage = document.getElementById("stage")!, choices = document.getElementById("choices")!;
+  const hint = document.getElementById("hint")!, next = document.getElementById("next")!;
+  const serie = document.getElementById("serie")!, vues = document.getElementById("vues")!;
+  const KEY = "mj-quiz";
+  let known: Record<string, number> = {};
+  try { known = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  let ok = 0, total = 0, last = "", plates: Row[] = [];
+  const shuffle = <T,>(a: T[]) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const score = () => { serie.textContent = `Série : ${ok} / ${total}`; vues.textContent = `Reconnues : ${plates.filter((p) => known[p.slug]).length} / ${plates.length}`; };
+
+  async function round() {
+    /* on privilégie les planches pas encore reconnues */
+    const fresh = plates.filter((p) => !known[p.slug] && p.slug !== last);
+    const pool = fresh.length ? fresh : plates.filter((p) => p.slug !== last);
+    const q = pool[Math.floor(Math.random() * pool.length)];
+    last = q.slug;
+    const near = shuffle(plates.filter((p) => p.fam === q.fam && p.slug !== q.slug)).slice(0, 3);
+    const opts = shuffle([q, ...near]);
+    const html = await fetch(`${base}planche/${q.slug}/`).then((r) => r.text());
+    stage.className = "quiz-stage"; stage.innerHTML = html;
+    (window as any).mjFigs?.(stage);
+    next.hidden = true; hint.hidden = false;
+    choices.innerHTML = "";
+    for (const o of opts) {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = o.t;
+      b.addEventListener("click", () => {
+        const good = o.slug === q.slug;
+        total++; if (good) { ok++; known[q.slug] = (known[q.slug] || 0) + 1; try { localStorage.setItem(KEY, JSON.stringify(known)); } catch (e) {} }
+        [...choices.children].forEach((c, i) => { (c as HTMLButtonElement).disabled = true; if (opts[i].slug === q.slug) c.classList.add("ok"); });
+        if (!good) b.classList.add("ko");
+        stage.classList.add("done"); next.hidden = false; hint.hidden = true; score(); next.focus();
+      });
+      choices.append(b);
+    }
+  }
+  hint.addEventListener("click", () => stage.classList.add("hints"));
+  next.addEventListener("click", round);
+  fetch(base + "search.json").then((r) => r.json()).then((rows: Row[]) => {
+    const seen = new Set<string>();
+    plates = rows.filter((r) => r.fig && !seen.has(r.t.toLowerCase()) && seen.add(r.t.toLowerCase()));
+    score(); round();
+  });
+</script>

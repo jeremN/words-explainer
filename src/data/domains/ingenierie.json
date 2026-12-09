@@ -1,0 +1,135 @@
+{
+  "id": "ingenierie",
+  "titre": "Ingénierie",
+  "resume": "Les principes qui rendent les machines et les ouvrages fiables.",
+  "termes": [
+    {
+      "terme": "Rétroaction",
+      "en": "Feedback control",
+      "definition": "La régulation par rétroaction consiste à mesurer en continu le résultat d'un système, à le comparer à la valeur visée et à corriger la commande en fonction de l'écart. Le système compense ainsi de lui-même les perturbations imprévues. Une correction trop forte ou trop tardive produit l'effet inverse : des oscillations, voire une instabilité.",
+      "vuDans": "Le thermostat d'un chauffage, le régulateur de vitesse d'une voiture, le régulateur à boules des machines à vapeur.",
+      "liens": [
+        {
+          "vers": "Signal et bruit",
+          "pourquoi": "Une mesure bruitée fait corriger des écarts qui n'existent pas"
+        },
+        {
+          "vers": "Théorie du chaos",
+          "pourquoi": "Une boucle mal réglée peut rendre un système imprévisible"
+        }
+      ]
+    },
+    {
+      "terme": "Coefficient de sécurité",
+      "en": "Factor of safety",
+      "definition": "Le coefficient de sécurité est le rapport entre la charge qu'un élément peut supporter avant de céder et la charge maximale prévue en service. Un coefficient de 2 signifie que la pièce résiste au double de ce qu'on lui demandera. Cette marge couvre les incertitudes sur les matériaux, la fabrication, l'usure et les sollicitations réelles.",
+      "vuDans": "Les câbles d'ascenseur, dimensionnés pour porter plusieurs fois le poids de la cabine pleine.",
+      "liens": [
+        {
+          "vers": "Redondance",
+          "pourquoi": "Deux façons complémentaires de se protéger contre la défaillance"
+        },
+        {
+          "vers": "Queues épaisses",
+          "pourquoi": "La marge doit tenir compte de charges extrêmes rares mais possibles"
+        }
+      ]
+    },
+    {
+      "terme": "Redondance",
+      "en": "Redundancy",
+      "definition": "La redondance consiste à doubler ou tripler les éléments critiques d'un système pour qu'il continue de fonctionner si l'un d'eux tombe en panne. Elle n'est efficace que si les défaillances sont indépendantes : deux pompes alimentées par le même câble tombent ensemble. Elle se paie en poids, en coût et en complexité.",
+      "vuDans": "Les circuits hydrauliques multiples d'un avion de ligne, ou les disques durs en miroir d'un serveur.",
+      "liens": [
+        {
+          "vers": "Règles de calcul des probabilités",
+          "pourquoi": "Les probabilités de pannes indépendantes se multiplient, d'où le gain de fiabilité"
+        },
+        {
+          "vers": "Coefficient de sécurité",
+          "pourquoi": "La redondance protège de la panne, la marge protège de la surcharge"
+        }
+      ]
+    },
+    {
+      "terme": "Chemin des charges",
+      "en": "Load paths",
+      "definition": "Le chemin des charges est le trajet que suivent les forces à travers une structure, depuis leur point d'application jusqu'aux appuis ou au sol. Dans un bâtiment, le poids passe des planchers aux poutres, puis aux poteaux et aux fondations. Chaque élément du trajet doit résister à ce qu'il transmet, et une interruption du chemin peut entraîner un effondrement.",
+      "vuDans": "Les arcs-boutants des cathédrales gothiques, qui reportent la poussée des voûtes vers des piliers extérieurs.",
+      "liens": [
+        {
+          "vers": "Redondance",
+          "pourquoi": "Plusieurs chemins possibles évitent qu'une rupture locale fasse tout tomber"
+        },
+        {
+          "vers": "Goulot d'étranglement",
+          "pourquoi": "L'élément le plus faible du trajet fixe la résistance de l'ensemble"
+        }
+      ]
+    },
+    {
+      "terme": "Goulot d'étranglement",
+      "en": "Bottlenecks",
+      "definition": "Un goulot d'étranglement est l'étape d'un processus dont la capacité est la plus faible, et qui limite donc le débit de l'ensemble. Améliorer une autre étape ne change rien au résultat et ne fait que déplacer des files d'attente. Une fois le goulot élargi, une autre étape devient à son tour la plus lente.",
+      "vuDans": "Le rétrécissement d'une autoroute de trois à deux voies, ou le poste le plus lent d'une chaîne de montage.",
+      "liens": [
+        {
+          "vers": "Cache",
+          "pourquoi": "Mettre en cache est un moyen courant de contourner l'étape lente"
+        },
+        {
+          "vers": "Chemin des charges",
+          "pourquoi": "Même logique du maillon faible, appliquée aux forces"
+        }
+      ]
+    },
+    {
+      "terme": "Modularité",
+      "en": "Modularity",
+      "definition": "La modularité consiste à construire un système à partir de blocs séparés, les modules, qui communiquent par des interfaces définies à l'avance. Chaque module peut alors être conçu, testé, réparé ou remplacé sans toucher aux autres. La contrepartie est que les interfaces figent certains choix et qu'un ensemble modulaire est rarement le plus compact ou le plus performant.",
+      "vuDans": "Les conteneurs maritimes standardisés, les composants interchangeables d'un ordinateur de bureau, les briques de construction.",
+      "liens": [
+        {
+          "vers": "Couches d'abstraction",
+          "pourquoi": "L'interface d'un module cache son fonctionnement interne"
+        },
+        {
+          "vers": "Diviser pour régner",
+          "pourquoi": "Découper un système en modules, c'est découper le problème de conception"
+        }
+      ]
+    },
+    {
+      "terme": "Signal et bruit",
+      "en": "Signal and noise",
+      "definition": "Le signal est la partie d'une mesure ou d'une transmission qui porte l'information recherchée, et le bruit désigne les fluctuations parasites qui s'y ajoutent. Leur proportion, le rapport signal sur bruit, détermine ce qu'on peut distinguer. Amplifier ne suffit pas, car on amplifie aussi le bruit. Il faut filtrer, ou répéter la mesure et faire la moyenne.",
+      "vuDans": "Le souffle d'une radio mal réglée, le grain d'une photo prise de nuit, une conversation dans un restaurant bruyant.",
+      "liens": [
+        {
+          "vers": "Loi des grands nombres",
+          "pourquoi": "Moyenner des mesures répétées fait ressortir le signal"
+        },
+        {
+          "vers": "Théorème de Bayes",
+          "pourquoi": "Il quantifie ce qu'un indice bruité apprend réellement"
+        }
+      ]
+    },
+    {
+      "terme": "Rendement d'un moteur thermique",
+      "en": "Heat engine efficiency",
+      "definition": "Le rendement d'un moteur thermique est la part de la chaleur reçue qu'il convertit en travail mécanique. Elle est toujours inférieure à 1, car le moteur doit rejeter de la chaleur vers une source froide. Sadi Carnot a montré que le maximum possible dépend seulement des températures des sources chaude et froide. Aucun perfectionnement technique ne permet de le dépasser.",
+      "vuDans": "Un moteur de voiture, qui dissipe la plus grande partie de l'énergie du carburant en chaleur par l'échappement et le radiateur.",
+      "liens": [
+        {
+          "vers": "Goulot d'étranglement",
+          "pourquoi": "Une limite physique que l'amélioration des autres pièces ne lève pas"
+        },
+        {
+          "vers": "Coefficient de sécurité",
+          "pourquoi": "Deux grandeurs sans unité qui encadrent la conception d'une machine"
+        }
+      ]
+    }
+  ]
+}

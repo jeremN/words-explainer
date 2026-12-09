@@ -1,0 +1,87 @@
+{
+  "id": "arts",
+  "titre": "Arts et musique",
+  "resume": "Les principes qui organisent les sons et les images.",
+  "termes": [
+    {
+      "terme": "Consonance et dissonance",
+      "en": "Consonance and dissonance",
+      "definition": "La consonance est l'impression de stabilité et de fusion que donnent certaines notes jouées ensemble, la dissonance l'impression de frottement ou d'instabilité. Les intervalles les plus consonants correspondent à des rapports de fréquences simples, comme l'octave (2 pour 1) ou la quinte (3 pour 2). La frontière entre les deux dépend toutefois de l'époque et de la culture, et un même accord peut passer de l'une à l'autre.",
+      "vuDans": "Une quinte à vide sur une guitare, face à deux touches voisines du piano enfoncées ensemble.",
+      "liens": [
+        { "vers": "Tension et résolution", "pourquoi": "La dissonance crée la tension que la consonance vient résoudre." },
+        { "vers": "Contrepoint", "pourquoi": "Ses règles disent comment amener et quitter les dissonances." }
+      ]
+    },
+    {
+      "terme": "Tension et résolution",
+      "en": "Tension and resolution",
+      "definition": "Mécanisme par lequel la musique crée une attente, par un accord instable ou une mélodie suspendue, puis la satisfait en revenant à un point de repos. Dans la musique tonale, l'accord de dominante appelle ainsi l'accord de tonique, et l'enchaînement des deux conclut la plupart des phrases. Retarder ou esquiver la résolution est l'un des principaux moyens de maintenir l'attention de l'auditeur.",
+      "vuDans": "L'avant-dernier accord d'une chanson, qui laisse en suspens si l'on s'arrête là.",
+      "liens": [
+        { "vers": "Consonance et dissonance", "pourquoi": "Les accords instables tirent leur effet de la dissonance." },
+        { "vers": "Rythme et mesure", "pourquoi": "La résolution tombe le plus souvent sur un temps fort." }
+      ]
+    },
+    {
+      "terme": "Rythme et mesure",
+      "en": "Rhythm and meter",
+      "definition": "Le rythme est l'organisation des durées des sons et des silences, la mesure le cadre régulier de temps forts et faibles dans lequel il s'inscrit. La mesure à trois temps de la valse et celle à quatre temps d'une marche fixent la pulsation qu'on bat du pied. Le rythme joue avec ce cadre, notamment par la syncope, qui accentue un temps faible.",
+      "vuDans": "Le « un, deux, trois » de la valse, le contretemps du reggae, le chiffrage 4/4 en début de partition.",
+      "liens": [
+        { "vers": "Tension et résolution", "pourquoi": "Une syncope crée une attente que le temps fort résout." },
+        { "vers": "Thème et variations", "pourquoi": "Changer le rythme est une façon courante de varier un thème." }
+      ]
+    },
+    {
+      "terme": "Thème et variations",
+      "en": "Theme and variation",
+      "definition": "Forme musicale qui présente une mélodie simple, le thème, puis la reprend plusieurs fois en la transformant. Chaque variation modifie un élément, rythme, harmonie, ornementation, mode ou tempo, tout en laissant le thème reconnaissable. Le procédé repose sur l'équilibre entre ce que l'auditeur retrouve et ce qui le surprend, et dépasse la musique classique : les improvisations de jazz sur un standard en relèvent.",
+      "vuDans": "Les Variations Goldberg de Bach, les variations de Mozart sur « Ah ! vous dirai-je, maman ».",
+      "liens": [
+        { "vers": "Rythme et mesure", "pourquoi": "Le rythme est l'un des paramètres que les variations transforment." },
+        { "vers": "Contrepoint", "pourquoi": "Une variation peut traiter le thème en canon ou en fugue." }
+      ]
+    },
+    {
+      "terme": "Contrepoint",
+      "en": "Counterpoint",
+      "definition": "Le contrepoint est l'art de superposer plusieurs lignes mélodiques indépendantes qui sonnent bien ensemble. Chaque voix garde son propre dessin et son propre rythme, à la différence d'une mélodie simplement accompagnée d'accords. Des règles encadrent les intervalles formés entre les voix à chaque instant et la manière d'amener et de quitter les dissonances.",
+      "vuDans": "Un canon comme « Frère Jacques » chanté en décalé, les fugues de Bach.",
+      "liens": [
+        { "vers": "Consonance et dissonance", "pourquoi": "Les voix se rencontrent sur des intervalles plus ou moins stables." },
+        { "vers": "Thème et variations", "pourquoi": "Deux manières de tirer beaucoup de musique d'une seule mélodie." }
+      ]
+    },
+    {
+      "terme": "Perspective linéaire",
+      "en": "Linear perspective",
+      "definition": "Méthode géométrique qui donne l'illusion de la profondeur sur une surface plane en faisant converger les lignes parallèles vers un ou plusieurs points de fuite situés sur la ligne d'horizon. Les objets y rapetissent à mesure qu'ils s'éloignent. Mise au point à Florence au début du XVe siècle par Brunelleschi et codifiée par Alberti en 1435, elle correspond à la vue d'un œil unique et immobile.",
+      "vuDans": "« La Cène » de Léonard de Vinci, des rails qui semblent se rejoindre à l'horizon.",
+      "liens": [
+        { "vers": "Espace négatif", "pourquoi": "Deux outils pour organiser la surface plane d'une image." },
+        { "vers": "Révolution scientifique", "pourquoi": "Même pari que la géométrie peut décrire le monde visible." }
+      ]
+    },
+    {
+      "terme": "Couleurs complémentaires",
+      "en": "Complementary colours",
+      "definition": "Deux couleurs sont complémentaires quand elles se font face sur le cercle chromatique et se neutralisent en gris ou en blanc une fois mélangées. Placées côte à côte, elles se renforcent au contraire mutuellement, effet décrit par le chimiste Chevreul au XIXe siècle. Les paires dépendent du système retenu : rouge et vert, bleu et orange, jaune et violet pour les peintres, rouge et cyan pour la lumière des écrans.",
+      "vuDans": "Les oranges et les bleus de Van Gogh, les affiches de films en orange et bleu-vert.",
+      "liens": [
+        { "vers": "Espace négatif", "pourquoi": "Le contraste entre figure et fond passe aussi par la couleur." },
+        { "vers": "Relativité linguistique", "pourquoi": "Le découpage des couleurs en catégories varie selon les langues." }
+      ]
+    },
+    {
+      "terme": "Espace négatif",
+      "en": "Negative space",
+      "definition": "L'espace négatif est la zone vide qui entoure et sépare les sujets d'une image. Il n'est pas un simple reste : sa forme et sa taille participent à la composition, isolent le sujet et peuvent dessiner elles-mêmes une figure. Apprendre à dessiner les vides plutôt que les objets est un exercice classique pour corriger les proportions.",
+      "vuDans": "Le vase de Rubin, où l'on voit deux profils ou un vase, la flèche cachée du logo FedEx.",
+      "liens": [
+        { "vers": "Perspective linéaire", "pourquoi": "Les vides entre les objets suivent eux aussi la perspective." },
+        { "vers": "Couleurs complémentaires", "pourquoi": "Un fond de couleur opposée fait ressortir la figure." }
+      ]
+    }
+  ]
+}

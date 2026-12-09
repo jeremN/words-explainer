@@ -1,0 +1,139 @@
+{
+  "id": "philosophie",
+  "titre": "Philosophie",
+  "resume": "Les grandes idées sur le savoir, la morale et l'existence.",
+  "termes": [
+    {
+      "terme": "Allégorie de la caverne",
+      "en": "Plato's allegory of the cave",
+      "definition": "L'allégorie de la caverne est un récit de Platon où des prisonniers enchaînés depuis toujours prennent des ombres projetées sur un mur pour la réalité. L'un d'eux, libéré, découvre péniblement le monde extérieur, puis n'est pas cru à son retour. Le récit, placé dans la République, illustre l'écart entre les apparences et la connaissance véritable, et la difficulté d'y accéder.",
+      "vuDans": "Le livre VII de la République. Le film Matrix en reprend l'idée d'un monde d'apparences.",
+      "liens": [
+        { "vers": "Cogito ergo sum", "pourquoi": "Descartes se demande lui aussi si les apparences peuvent tromper entièrement." }
+      ]
+    },
+    {
+      "terme": "Bateau de Thésée",
+      "en": "Ship of Theseus",
+      "definition": "Le bateau de Thésée est une expérience de pensée sur l'identité : elle demande si un navire dont on remplace peu à peu chaque planche reste le même navire. Une variante imagine qu'on reconstruit un second bateau avec les planches d'origine. Aucune réponse ne fait consensus. Le cas oblige à préciser si l'identité tient à la matière, à la forme ou à la continuité.",
+      "vuDans": "Rapporté par Plutarque. Se pose aussi pour un corps dont les cellules se renouvellent.",
+      "liens": [
+        { "vers": "Problème corps-esprit", "pourquoi": "L'identité d'une personne pose la même question de matière et de continuité." }
+      ]
+    },
+    {
+      "terme": "Cogito ergo sum",
+      "en": "Cogito, ergo sum",
+      "definition": "« Je pense, donc je suis » est la première certitude que Descartes obtient après avoir décidé de douter de tout. Même si les sens trompent et si tout n'est qu'illusion, le fait de douter suppose quelqu'un qui doute. La formule établit seulement l'existence d'un sujet qui pense, pas celle du corps ni du monde extérieur.",
+      "vuDans": "Le Discours de la méthode (1637), puis les Méditations métaphysiques, où l'argument est développé.",
+      "liens": [
+        { "vers": "Problème corps-esprit", "pourquoi": "Descartes en tire la distinction entre la pensée et le corps." }
+      ]
+    },
+    {
+      "terme": "Rasoir d'Occam",
+      "en": "Occam's razor",
+      "definition": "Le rasoir d'Occam recommande, entre plusieurs explications qui rendent aussi bien compte des faits, de préférer celle qui fait le moins de suppositions. Il porte le nom de Guillaume d'Occam, philosophe du XIVe siècle. C'est une règle de méthode et non une preuve : l'explication la plus simple n'est pas toujours la vraie, elle est seulement celle qu'il faut examiner d'abord.",
+      "vuDans": "Le médecin qui, devant une toux en hiver, envisage un rhume avant une maladie rare.",
+      "liens": [
+        { "vers": "Réfutabilité", "pourquoi": "Deux critères utilisés pour départager des théories scientifiques concurrentes." },
+        { "vers": "Appel à la probabilité", "pourquoi": "Préférer l'hypothèse simple ne la rend pas certaine pour autant." }
+      ]
+    },
+    {
+      "terme": "Problème de l'induction",
+      "en": "Problem of induction",
+      "definition": "Le problème de l'induction est la difficulté de justifier le passage de cas observés à une loi générale ou à une prévision. Hume remarque, au XVIIIe siècle, que rien ne garantit logiquement que l'avenir ressemblera au passé : s'appuyer sur le fait que cela a toujours marché suppose déjà ce qu'on veut prouver. L'induction reste indispensable en pratique, mais ses conclusions ne sont jamais certaines.",
+      "vuDans": "Tous les cygnes observés en Europe étaient blancs, jusqu'à la découverte de cygnes noirs en Australie.",
+      "liens": [
+        { "vers": "Raisonnement circulaire", "pourquoi": "Justifier l'induction par ses succès passés, c'est raisonner en cercle." },
+        { "vers": "Réfutabilité", "pourquoi": "Popper propose la réfutation pour contourner l'impossibilité de vérifier une loi." }
+      ]
+    },
+    {
+      "terme": "Contrat social",
+      "en": "Social contract",
+      "definition": "Le contrat social est l'idée que l'autorité politique tire sa légitimité d'un accord entre les membres d'une société, et non de la force ou d'un droit divin. Chacun renonce à une part de liberté en échange de sécurité et de règles communes. Hobbes, Locke et Rousseau en donnent des versions très différentes. Ce contrat est une hypothèse de raisonnement, pas un événement historique.",
+      "vuDans": "Du contrat social de Rousseau (1762). Les constitutions qui fondent le pouvoir sur le consentement du peuple.",
+      "liens": [
+        { "vers": "Voile d'ignorance", "pourquoi": "Rawls renouvelle l'idée de contrat en imaginant des contractants impartiaux." }
+      ]
+    },
+    {
+      "terme": "Utilitarisme",
+      "en": "Utilitarianism",
+      "definition": "L'utilitarisme est une doctrine morale qui juge une action d'après ses conséquences : la meilleure est celle qui produit le plus de bien-être pour l'ensemble des personnes concernées. Chaque individu y compte autant qu'un autre. Formulé par Bentham puis par John Stuart Mill, il se voit souvent reprocher de permettre le sacrifice de quelques-uns au profit du plus grand nombre.",
+      "vuDans": "Le dilemme du tramway. Les calculs coût-bénéfice en santé publique.",
+      "liens": [
+        { "vers": "Impératif catégorique", "pourquoi": "La morale de Kant juge le principe de l'action, pas ses résultats." }
+      ]
+    },
+    {
+      "terme": "Libre arbitre et déterminisme",
+      "en": "Free will and determinism",
+      "definition": "Le libre arbitre est la capacité de choisir par soi-même, alors que le déterminisme soutient que tout événement, y compris une décision, résulte de causes antérieures. La question est de savoir si les deux peuvent coexister. Les compatibilistes répondent oui, en définissant la liberté comme le fait d'agir selon ses propres raisons sans contrainte. Le débat reste ouvert.",
+      "vuDans": "Les débats sur la responsabilité pénale. Les expériences de Libet sur le moment de la décision.",
+      "liens": [
+        { "vers": "Existentialisme", "pourquoi": "L'existentialisme affirme une liberté radicale que le déterminisme conteste." },
+        { "vers": "Problème corps-esprit", "pourquoi": "Si l'esprit n'est que le cerveau, ses choix suivent les lois physiques." }
+      ]
+    },
+    {
+      "terme": "Impératif catégorique",
+      "en": "Categorical imperative",
+      "definition": "L'impératif catégorique est le principe moral de Kant : n'agir que selon une règle dont on peut vouloir qu'elle devienne une loi pour tous. Il commande sans condition, quels que soient les désirs ou les résultats attendus. Une autre formulation demande de ne jamais traiter une personne seulement comme un moyen, mais toujours aussi comme une fin.",
+      "vuDans": "Le test courant « et si tout le monde faisait pareil », appliqué au mensonge ou à la fraude.",
+      "liens": [
+        { "vers": "Utilitarisme", "pourquoi": "Deux morales opposées : le devoir d'un côté, les conséquences de l'autre." },
+        { "vers": "Plaidoyer spécial", "pourquoi": "S'accorder une exception est exactement ce que la règle universelle exclut." }
+      ]
+    },
+    {
+      "terme": "Réfutabilité",
+      "en": "Falsifiability",
+      "definition": "La réfutabilité est la propriété d'une théorie qui peut être contredite par une observation ou une expérience. Pour Karl Popper, c'est ce qui distingue une théorie scientifique : elle prend le risque d'annoncer ce qui ne doit pas se produire. Une théorie compatible avec n'importe quel résultat n'apprend rien. Ce critère est encore discuté par les philosophes des sciences.",
+      "vuDans": "La relativité générale, qui prédisait la déviation de la lumière près du Soleil, vérifiée lors de l'éclipse de 1919.",
+      "liens": [
+        { "vers": "Problème de l'induction", "pourquoi": "Aucune série d'observations ne prouve une loi, une seule peut la réfuter." },
+        { "vers": "Appel à l'ignorance", "pourquoi": "Une thèse impossible à réfuter n'est pas pour autant démontrée." }
+      ]
+    },
+    {
+      "terme": "Problème corps-esprit",
+      "en": "Mind-body problem",
+      "definition": "Le problème corps-esprit porte sur le rapport entre la vie mentale, comme les pensées et les sensations, et le corps, en particulier le cerveau. Le dualisme en fait deux réalités distinctes et doit alors expliquer comment elles agissent l'une sur l'autre. Le physicalisme ramène l'esprit à l'activité cérébrale et doit expliquer l'expérience vécue. La question n'est pas tranchée.",
+      "vuDans": "Les discussions sur la conscience des machines. L'effet d'une anesthésie ou d'une lésion cérébrale sur la pensée.",
+      "liens": [
+        { "vers": "Cogito ergo sum", "pourquoi": "Le dualisme moderne naît de la séparation cartésienne entre pensée et corps." }
+      ]
+    },
+    {
+      "terme": "Loi de Hume",
+      "en": "Is-ought gap",
+      "definition": "La loi de Hume affirme qu'on ne peut pas déduire ce qui doit être à partir de la seule description de ce qui est. Pour conclure à un devoir, un raisonnement a besoin d'au moins une prémisse qui exprime déjà une valeur. Des faits peuvent éclairer un choix moral, mais ils ne le dictent pas à eux seuls.",
+      "vuDans": "« C'est naturel, donc c'est bien » : un passage du fait à la valeur sans justification.",
+      "liens": [
+        { "vers": "Non sequitur", "pourquoi": "Sans prémisse de valeur, la conclusion morale ne découle pas des faits." }
+      ]
+    },
+    {
+      "terme": "Existentialisme",
+      "en": "Existentialism",
+      "definition": "L'existentialisme est un courant philosophique pour lequel l'être humain n'a pas de nature fixée d'avance et se définit par ses choix. Sartre le résume par la formule « l'existence précède l'essence ». Cette liberté entraîne une responsabilité entière, source d'angoisse, et se réfugier derrière les circonstances ou son rôle social relève pour lui de la mauvaise foi.",
+      "vuDans": "La conférence de Sartre L'existentialisme est un humanisme (1945). Les essais de Simone de Beauvoir.",
+      "liens": [
+        { "vers": "Libre arbitre et déterminisme", "pourquoi": "Il suppose une liberté de choisir que le déterminisme met en doute." }
+      ]
+    },
+    {
+      "terme": "Voile d'ignorance",
+      "en": "Veil of ignorance",
+      "definition": "Le voile d'ignorance est une expérience de pensée de John Rawls : choisir les règles d'une société sans savoir quelle place on y occupera. Ignorant sa richesse, son sexe, ses talents ou ses convictions, personne ne peut favoriser son propre cas. Rawls en conclut que l'on garantirait des libertés égales et n'accepterait que les inégalités qui profitent aussi aux plus défavorisés.",
+      "vuDans": "Théorie de la justice (1971). La règle du partage : l'un coupe le gâteau, l'autre choisit sa part.",
+      "liens": [
+        { "vers": "Contrat social", "pourquoi": "C'est une version moderne du contrat, conclu dans des conditions d'impartialité." },
+        { "vers": "Plaidoyer spécial", "pourquoi": "Le voile empêche de tailler les règles en faveur de sa propre situation." }
+      ]
+    }
+  ]
+}

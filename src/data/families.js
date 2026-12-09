@@ -3,5 +3,8 @@ export const FAMILIES = [
   { name:"Jouer", sub:"Ce que le joueur ressent, comprend et retient.", ids:["game-feel","plaisir","reactivite","interface","audio","production"] },
   { name:"Rendre", sub:"Fabriquer l'image, et tenir le temps d'une frame.", ids:["performance","lumiere","ombres","materiaux","reflets","ciel","camera","stabilite","geometrie","nature"] },
   { name:"Faire tenir", sub:"Réseau, état, exploitation : des systèmes qui restent justes.", ids:["multijoueur","correction","concurrence","architecture","execution","exploitation","securite"] },
-  { name:"Prouver", sub:"Les mots de la théorie, pour dire exactement ce qu'un programme garantit.", ids:["formal","automates","compilateurs","langages","abstraite"] }
+  { name:"Prouver", sub:"Les mots de la théorie, pour dire exactement ce qu'un programme garantit.", ids:["formal","automates","compilateurs","langages","abstraite"] },
+  { name:"Observer", sub:"La matière, le ciel, la Terre et le vivant.", ids:["physique","astronomie","chimie","terre","biologie","medecine"] },
+  { name:"Vivre ensemble", sub:"Ce qui se passe dans une tête, puis entre beaucoup de têtes.", ids:["psychologie","sociologie","economie","droit","histoire","linguistique","arts"] },
+  { name:"Raisonner", sub:"Compter, parier, calculer, construire, argumenter, douter.", ids:["mathematiques","probabilites","informatique","ingenierie","logique","philosophie"] }
 ];

@@ -1,0 +1,263 @@
+{
+  "id": "psychologie",
+  "titre": "Psychologie",
+  "resume": "Comment on apprend, juge, décide et réagit à la présence des autres.",
+  "termes": [
+    {
+      "terme": "Dissonance cognitive",
+      "en": "Cognitive dissonance",
+      "definition": "Inconfort ressenti quand deux de ses croyances se contredisent, ou quand un acte contredit ce que l'on pense. Pour le réduire, on modifie le plus souvent ses idées plutôt que son comportement, en trouvant après coup de bonnes raisons à ce que l'on a fait. La théorie a été proposée par Leon Festinger en 1957.",
+      "vuDans": "Le fumeur qui minimise les risques du tabac, ou l'acheteur qui vante un achat qu'il regrette à moitié.",
+      "liens": [
+        {
+          "vers": "Biais de confirmation",
+          "pourquoi": "On trie ensuite les informations pour protéger la croyance retenue."
+        },
+        {
+          "vers": "Biais des coûts irrécupérables",
+          "pourquoi": "Abandonner obligerait à admettre que l'effort passé était vain."
+        }
+      ]
+    },
+    {
+      "terme": "Biais de confirmation",
+      "en": "Confirmation bias",
+      "definition": "Tendance à chercher, retenir et interpréter les informations de façon à conforter ce que l'on croit déjà. Les éléments favorables sont acceptés sans examen, les éléments contraires sont scrutés ou oubliés. Ce biais touche aussi les personnes instruites et les experts, et il opère sans intention de tromper.",
+      "vuDans": "La tâche « 2-4-6 » de Peter Wason, ou le fil d'actualité qui ne montre que des avis proches des siens.",
+      "liens": [
+        {
+          "vers": "Dissonance cognitive",
+          "pourquoi": "Écarter les faits gênants évite l'inconfort de la contradiction."
+        },
+        {
+          "vers": "Essai contrôlé randomisé",
+          "pourquoi": "Une méthode conçue pour neutraliser ce biais chez les chercheurs."
+        }
+      ]
+    },
+    {
+      "terme": "Conditionnement classique",
+      "en": "Classical conditioning",
+      "definition": "Apprentissage par lequel un signal neutre finit par déclencher une réaction parce qu'il a été associé de façon répétée à un événement qui la provoque naturellement. Ivan Pavlov l'a montré avec des chiens qui salivaient au seul signal annonçant la nourriture. La réaction apprise est involontaire, et elle s'éteint peu à peu si le signal n'est plus suivi de l'événement.",
+      "vuDans": "La nausée devant un aliment qui a rendu malade une fois, l'appréhension au bruit de la fraise du dentiste.",
+      "liens": [
+        {
+          "vers": "Conditionnement opérant",
+          "pourquoi": "L'autre grande forme d'apprentissage associatif, fondée sur les conséquences."
+        },
+        {
+          "vers": "Effet placebo",
+          "pourquoi": "Le rituel du soin peut devenir un signal de soulagement."
+        }
+      ]
+    },
+    {
+      "terme": "Conditionnement opérant",
+      "en": "Operant conditioning",
+      "definition": "Apprentissage dans lequel la fréquence d'un comportement change selon ses conséquences. Un comportement suivi d'une récompense, ou de la fin d'une situation désagréable, devient plus fréquent, et un comportement puni devient plus rare. B. F. Skinner a montré que des récompenses imprévisibles produisent les comportements les plus tenaces.",
+      "vuDans": "Le dressage d'un chien à la friandise, les machines à sous, les notifications d'un téléphone.",
+      "liens": [
+        {
+          "vers": "Conditionnement classique",
+          "pourquoi": "Ici l'animal agit, là il réagit à un signal."
+        },
+        {
+          "vers": "Impuissance apprise",
+          "pourquoi": "Ce qui s'apprend quand aucune action ne change les conséquences."
+        }
+      ]
+    },
+    {
+      "terme": "Aversion à la perte",
+      "en": "Loss aversion",
+      "definition": "Tendance à ressentir une perte plus fortement qu'un gain de même montant. Perdre cent euros affecte davantage que n'en réjouit le fait d'en gagner cent, ce qui pousse à refuser des paris pourtant avantageux. Décrite par Daniel Kahneman et Amos Tversky, elle est bien établie pour les enjeux importants, mais son ampleur pour les petites sommes est discutée.",
+      "vuDans": "L'investisseur qui garde une action en baisse pour ne pas « acter » sa perte, les offres d'essai gratuit.",
+      "liens": [
+        {
+          "vers": "Biais des coûts irrécupérables",
+          "pourquoi": "Renoncer revient à enregistrer une perte, ce qu'on cherche à éviter."
+        },
+        {
+          "vers": "Ancrage",
+          "pourquoi": "Un gain ou une perte se juge par rapport à un point de référence."
+        }
+      ]
+    },
+    {
+      "terme": "Ancrage",
+      "en": "Anchoring",
+      "definition": "Influence exercée par un premier chiffre rencontré sur les estimations qui suivent. On part de ce repère et on s'en écarte trop peu, même quand il est arbitraire ou sans rapport avec la question. L'effet a été observé chez des professionnels dans leur propre domaine, et savoir qu'il existe ne suffit pas à l'annuler.",
+      "vuDans": "Le prix barré à côté du prix soldé, la première offre dans une négociation salariale.",
+      "liens": [
+        {
+          "vers": "Aversion à la perte",
+          "pourquoi": "L'ancre fixe le point de référence qui sépare gain et perte."
+        },
+        {
+          "vers": "Heuristique de disponibilité",
+          "pourquoi": "Deux raccourcis de jugement décrits par Kahneman et Tversky."
+        }
+      ]
+    },
+    {
+      "terme": "Mémoire de travail",
+      "en": "Working memory limits",
+      "definition": "Système qui garde à l'esprit quelques informations pendant qu'on les utilise, par exemple un numéro le temps de le composer. Sa capacité est très limitée : George Miller l'estimait en 1956 à environ sept éléments, et les travaux plus récents la situent plutôt autour de quatre. Regrouper les éléments en blocs qui ont un sens permet d'en retenir davantage.",
+      "vuDans": "Les numéros de téléphone donnés par paires, le calcul mental qui déraille quand quelqu'un parle.",
+      "liens": [
+        {
+          "vers": "Effet d'espacement",
+          "pourquoi": "Pour durer, l'information doit passer en mémoire à long terme."
+        },
+        {
+          "vers": "Heuristique de disponibilité",
+          "pourquoi": "Faute de place, on juge avec le peu qui vient à l'esprit."
+        }
+      ]
+    },
+    {
+      "terme": "Conformisme et preuve sociale",
+      "en": "Conformity and social proof",
+      "definition": "Tendance à aligner ses jugements et ses actes sur ceux du groupe. On s'y conforme pour être accepté, ou parce que l'on suppose que les autres savent mieux, ce que l'on appelle la preuve sociale. Dans les expériences de Solomon Asch, une partie des participants donnaient une réponse visiblement fausse lorsque tous les autres la donnaient avant eux.",
+      "vuDans": "Les rires enregistrés, les avis en ligne, la file d'attente devant un restaurant plutôt que devant son voisin vide.",
+      "liens": [
+        {
+          "vers": "Normes sociales",
+          "pourquoi": "Le conformisme est le mécanisme qui fait respecter les normes."
+        },
+        {
+          "vers": "Effet du témoin",
+          "pourquoi": "Chacun lit dans l'inaction des autres qu'il n'y a rien à faire."
+        }
+      ]
+    },
+    {
+      "terme": "Habituation",
+      "en": "Habituation",
+      "definition": "Diminution progressive de la réaction à un stimulus qui se répète sans conséquence. C'est la forme d'apprentissage la plus simple, présente jusque chez les animaux les plus rudimentaires, et elle permet de réserver l'attention à ce qui est nouveau. Elle se distingue de la fatigue des sens : un changement du stimulus suffit à faire revenir la réaction.",
+      "vuDans": "Le tic-tac d'une horloge ou le bruit de la circulation qu'on cesse d'entendre chez soi.",
+      "liens": [
+        {
+          "vers": "Potentiel d'action",
+          "pourquoi": "Elle correspond à une transmission affaiblie entre neurones."
+        },
+        {
+          "vers": "Conditionnement classique",
+          "pourquoi": "Autre apprentissage élémentaire, mais par association de deux stimuli."
+        }
+      ]
+    },
+    {
+      "terme": "Effet du témoin",
+      "en": "Bystander effect",
+      "definition": "Phénomène par lequel une personne a moins de chances d'aider quelqu'un en difficulté quand d'autres témoins sont présents. Chacun se sent moins responsable et prend le calme des autres pour un signe qu'il n'y a pas d'urgence. Étudié par John Darley et Bibb Latané après le meurtre de Kitty Genovese en 1964, dont le récit initial exagérait la passivité des voisins.",
+      "vuDans": "Un malaise dans une rue passante où personne ne s'arrête, d'où le conseil de désigner quelqu'un nommément.",
+      "liens": [
+        {
+          "vers": "Conformisme et preuve sociale",
+          "pourquoi": "On règle son comportement sur celui des autres témoins."
+        },
+        {
+          "vers": "Normes sociales",
+          "pourquoi": "La situation ne dit pas clairement quelle règle s'applique."
+        }
+      ]
+    },
+    {
+      "terme": "Heuristique de disponibilité",
+      "en": "Availability heuristic",
+      "definition": "Raccourci mental qui consiste à estimer la fréquence d'un événement d'après la facilité avec laquelle des exemples viennent à l'esprit. Ce qui est récent, spectaculaire ou très médiatisé paraît donc plus probable qu'il ne l'est, et les risques discrets sont sous-estimés. Le raccourci est souvent utile, car ce qui est fréquent se rappelle en effet facilement.",
+      "vuDans": "La peur de l'avion après un accident très couvert, alors que la route tue bien davantage.",
+      "liens": [
+        {
+          "vers": "Ancrage",
+          "pourquoi": "Autre raccourci qui fausse les estimations chiffrées."
+        },
+        {
+          "vers": "Biais de confirmation",
+          "pourquoi": "Les exemples qui confortent une croyance reviennent plus facilement."
+        }
+      ]
+    },
+    {
+      "terme": "Biais des coûts irrécupérables",
+      "en": "Sunk cost fallacy",
+      "definition": "Erreur qui consiste à poursuivre une action parce qu'on y a déjà investi de l'argent, du temps ou des efforts qu'on ne peut plus récupérer. Seuls les coûts et les bénéfices à venir devraient compter dans la décision, puisque le passé est le même quel que soit le choix. S'arrêter donne pourtant le sentiment d'avoir gaspillé.",
+      "vuDans": "Rester jusqu'au bout d'un mauvais film parce que la place est payée, ou le programme du Concorde.",
+      "liens": [
+        {
+          "vers": "Aversion à la perte",
+          "pourquoi": "Arrêter transforme une dépense en perte reconnue."
+        },
+        {
+          "vers": "Dissonance cognitive",
+          "pourquoi": "Continuer permet de se dire que le choix initial était bon."
+        }
+      ]
+    },
+    {
+      "terme": "Attachement",
+      "en": "Attachment",
+      "definition": "Lien affectif durable qu'un jeune enfant noue avec les personnes qui prennent soin de lui, et qui lui sert de base de sécurité pour explorer le monde. Selon la théorie de John Bowlby, la qualité de ces premières relations façonne la manière d'aborder les relations ultérieures. Cette influence est réelle mais non déterminante, et le style d'attachement peut évoluer.",
+      "vuDans": "La « situation étrange » de Mary Ainsworth, où l'on observe un enfant brièvement séparé de son parent.",
+      "liens": [
+        {
+          "vers": "Socialisation",
+          "pourquoi": "La relation aux proches est le premier cadre où elle s'exerce."
+        },
+        {
+          "vers": "Impuissance apprise",
+          "pourquoi": "Deux cas où l'expérience précoce façonne les attentes envers le monde."
+        }
+      ]
+    },
+    {
+      "terme": "Impuissance apprise",
+      "en": "Learned helplessness",
+      "definition": "État de passivité qui s'installe après une exposition répétée à des situations pénibles sur lesquelles on n'a aucune prise. L'individu cesse alors d'essayer, même quand une issue devient possible. Martin Seligman l'a décrite chez le chien dans les années 1960 et y a vu un modèle de la dépression, ce qui est plausible mais n'en explique pas tous les aspects.",
+      "vuDans": "L'élève persuadé d'être « nul en maths » qui n'essaie plus, même devant un exercice à sa portée.",
+      "liens": [
+        {
+          "vers": "Conditionnement opérant",
+          "pourquoi": "Elle apparaît quand les actes n'ont plus d'effet sur les conséquences."
+        },
+        {
+          "vers": "Prophétie autoréalisatrice",
+          "pourquoi": "Croire l'échec certain conduit à ne rien tenter, donc à échouer."
+        }
+      ]
+    },
+    {
+      "terme": "Effet d'espacement",
+      "en": "Spacing effect",
+      "definition": "Constat qu'on retient mieux une information en la révisant à plusieurs reprises espacées dans le temps qu'en une seule longue séance, à durée totale égale. Le bachotage donne une impression de maîtrise mais l'oubli est rapide. Observé dès les travaux d'Hermann Ebbinghaus à la fin du XIXe siècle, c'est l'un des résultats les plus solides de la psychologie de l'apprentissage.",
+      "vuDans": "Les applications de cartes mémoire qui reprogramment chaque carte à intervalles croissants.",
+      "liens": [
+        {
+          "vers": "Mémoire de travail",
+          "pourquoi": "La répétition espacée consolide ce que celle-ci ne garde qu'un instant."
+        },
+        {
+          "vers": "Habituation",
+          "pourquoi": "Un contenu répété sans pause retient de moins en moins l'attention."
+        }
+      ]
+    },
+    {
+      "terme": "Erreur fondamentale d'attribution",
+      "en": "Fundamental attribution error",
+      "definition": "Tendance à expliquer le comportement des autres par leur caractère plutôt que par la situation où ils se trouvent. Un conducteur qui grille un feu est jugé imprudent, alors qu'on invoque l'urgence ou la distraction pour soi-même. L'effet varie selon les cultures et semble plus marqué dans les sociétés individualistes, ce qui rend le qualificatif « fondamentale » discutable.",
+      "vuDans": "Juger un candidat froid ou incompétent à un entretien sans tenir compte du trac.",
+      "liens": [
+        {
+          "vers": "Structure et agentivité",
+          "pourquoi": "Le même débat entre poids de l'individu et poids du contexte."
+        },
+        {
+          "vers": "Heuristique de disponibilité",
+          "pourquoi": "La personne se voit, les contraintes qu'elle subit se voient mal."
+        }
+      ]
+    }
+  ]
+}

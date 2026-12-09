@@ -1,0 +1,147 @@
+{
+  "id": "droit",
+  "titre": "Droit",
+  "resume": "Les règles qui encadrent le pouvoir, les contrats et les procès.",
+  "termes": [
+    {
+      "terme": "État de droit",
+      "en": "Rule of law",
+      "definition": "Principe selon lequel tous, gouvernants compris, sont soumis à des règles de droit connues à l'avance et appliquées par des juges indépendants. Il s'oppose à l'arbitraire, où le pouvoir décide au cas par cas. La tradition anglaise du rule of law insiste sur l'égalité de tous devant les tribunaux ordinaires, quand la notion française met plutôt l'accent sur la hiérarchie des normes, de la Constitution au règlement.",
+      "vuDans": "Un ministre condamné par un tribunal, un décret du gouvernement annulé par le Conseil d'État.",
+      "liens": [
+        { "vers": "Séparation des pouvoirs", "pourquoi": "Des juges indépendants supposent des pouvoirs réellement distincts." },
+        { "vers": "Procédure régulière", "pourquoi": "Elle applique le principe à chaque personne face à l'État." }
+      ]
+    },
+    {
+      "terme": "Séparation des pouvoirs",
+      "en": "Separation of powers (checks and balances)",
+      "definition": "Organisation de l'État qui confie à des organes distincts le pouvoir de faire la loi, celui de l'exécuter et celui de juger, afin qu'aucun ne domine. Théorisée par Montesquieu en 1748, elle prend aux États-Unis la forme de freins et contrepoids, chaque pouvoir disposant de moyens de bloquer les autres. Le régime français est plus souple : le gouvernement y est responsable devant l'Assemblée nationale, qui peut le renverser.",
+      "vuDans": "Le veto du président américain, la confirmation des juges par le Sénat, la motion de censure en France.",
+      "liens": [
+        { "vers": "Contrôle de constitutionnalité", "pourquoi": "Le juge y sert de contrepoids au législateur." },
+        { "vers": "Lumières", "pourquoi": "L'idée vient des philosophes du XVIIIe siècle, Montesquieu en tête." }
+      ]
+    },
+    {
+      "terme": "Règle du précédent",
+      "en": "Precedent (stare decisis)",
+      "definition": "En common law, la règle du précédent oblige un juge à trancher comme l'ont fait les juridictions supérieures dans les affaires semblables déjà jugées. Les décisions passées deviennent ainsi une source de droit à part entière, ce qui rend la justice prévisible. En France, le juge applique la loi et n'est pas lié par les décisions antérieures, même si la jurisprudence de la Cour de cassation est largement suivie.",
+      "vuDans": "Les arrêts de la Cour suprême américaine, cités et discutés pendant des décennies dans les jugements ultérieurs.",
+      "liens": [
+        { "vers": "État de droit", "pourquoi": "Juger de même les cas semblables rend le droit prévisible." },
+        { "vers": "Contrôle de constitutionnalité", "pourquoi": "Aux États-Unis, ce contrôle repose lui-même sur un précédent de 1803." }
+      ]
+    },
+    {
+      "terme": "Présomption d'innocence et charge de la preuve",
+      "en": "Presumption of innocence and the burden of proof",
+      "definition": "Toute personne poursuivie est tenue pour innocente tant que sa culpabilité n'a pas été établie par un tribunal. C'est donc à l'accusation de prouver les faits, et non à l'accusé de démontrer qu'il n'a rien fait. Les pays de common law exigent une preuve au-delà de tout doute raisonnable, le droit français parle d'intime conviction du juge, et dans les deux cas le doute profite à l'accusé.",
+      "vuDans": "Un acquittement faute de preuves suffisantes, qui ne signifie pas que l'innocence a été démontrée.",
+      "liens": [
+        { "vers": "Procédure régulière", "pourquoi": "Elle compte parmi les garanties d'un procès équitable." },
+        { "vers": "Élément moral de l'infraction", "pourquoi": "L'accusation doit prouver l'intention autant que l'acte." }
+      ]
+    },
+    {
+      "terme": "Formation du contrat",
+      "en": "What makes a contract (offer, acceptance, consideration)",
+      "definition": "En common law, un contrat naît de trois éléments : une offre, son acceptation et une contrepartie, appelée consideration, que chaque partie fournit à l'autre. Une promesse faite sans rien recevoir en échange n'y est en principe pas exécutoire. Le droit français n'exige pas de contrepartie de ce type : il demande le consentement des parties, leur capacité de contracter et un contenu licite et certain.",
+      "vuDans": "Cliquer sur « J'accepte » en ligne, ou acheter une baguette, contrat conclu sans un mot écrit.",
+      "liens": [
+        { "vers": "Droit de propriété", "pourquoi": "Le contrat est le moyen ordinaire de transférer un bien." },
+        { "vers": "Marché des lemons", "pourquoi": "Un consentement mal informé fausse l'échange entre vendeur et acheteur." }
+      ]
+    },
+    {
+      "terme": "Procédure régulière",
+      "en": "Due process",
+      "definition": "Le due process, ou procédure régulière, est la garantie que l'État ne peut priver personne de sa vie, de sa liberté ou de ses biens sans respecter une procédure équitable. Inscrit dans la Constitution américaine, il implique d'être informé des charges, entendu et jugé par un tribunal impartial. Le droit français parle plutôt de droit à un procès équitable et de droits de la défense.",
+      "vuDans": "Le droit à un avocat, l'obligation de motiver une décision, l'annulation d'une procédure pour vice de forme.",
+      "liens": [
+        { "vers": "État de droit", "pourquoi": "L'État doit suivre ses propres règles avant de contraindre quelqu'un." },
+        { "vers": "Présomption d'innocence et charge de la preuve", "pourquoi": "Elle fait partie des garanties dues à tout accusé." }
+      ]
+    },
+    {
+      "terme": "Contrôle de constitutionnalité",
+      "en": "Judicial review",
+      "definition": "Pouvoir reconnu à un juge d'écarter ou d'annuler une loi contraire à la Constitution. Aux États-Unis, tout tribunal peut l'exercer à l'occasion d'un procès depuis l'arrêt Marbury v. Madison de 1803. En France, il est réservé au Conseil constitutionnel, saisi avant la promulgation de la loi ou, depuis 2010, par une question prioritaire de constitutionnalité posée au cours d'un procès.",
+      "vuDans": "Une loi censurée par le Conseil constitutionnel, l'arrêt de la Cour suprême américaine contre la ségrégation scolaire.",
+      "liens": [
+        { "vers": "Séparation des pouvoirs", "pourquoi": "Il donne au juge un moyen de limiter le législateur." },
+        { "vers": "État de droit", "pourquoi": "La loi elle-même doit respecter une norme supérieure." }
+      ]
+    },
+    {
+      "terme": "Droit de propriété",
+      "en": "Property rights",
+      "definition": "Le droit de propriété est le pouvoir, reconnu et protégé par la loi, d'user d'un bien, d'en tirer les revenus, de le céder et d'en exclure autrui. La common law le conçoit comme un faisceau de droits qui peuvent être répartis entre plusieurs personnes, alors que le Code civil français le définit comme un droit unitaire sur la chose. Il connaît partout des limites, de l'urbanisme à l'expropriation indemnisée.",
+      "vuDans": "Le cadastre, un titre de propriété signé chez le notaire, un brevet, une servitude de passage.",
+      "liens": [
+        { "vers": "Tragédie des biens communs", "pourquoi": "Une ressource sans propriétaire ni règles risque la surexploitation." },
+        { "vers": "Formation du contrat", "pourquoi": "Vendre ou louer un bien passe par un contrat." }
+      ]
+    },
+    {
+      "terme": "Élément moral de l'infraction",
+      "en": "Mens rea",
+      "definition": "La mens rea, ou élément moral, est l'état d'esprit coupable qui doit accompagner l'acte pour qu'il y ait infraction. Le même geste n'est pas jugé de la même façon selon qu'il est voulu, accompli en connaissance du risque ou simplement imprudent. Le droit français retient le même principe : il n'y a pas de crime ou de délit sans intention de le commettre, sauf lorsque la loi punit expressément l'imprudence.",
+      "vuDans": "La différence entre meurtre, violences mortelles sans intention de tuer et homicide involontaire après un même décès.",
+      "liens": [
+        { "vers": "Négligence", "pourquoi": "L'imprudence est le degré le plus faible de la faute." },
+        { "vers": "Présomption d'innocence et charge de la preuve", "pourquoi": "L'intention doit être prouvée par l'accusation, pas supposée." }
+      ]
+    },
+    {
+      "terme": "Négligence",
+      "en": "Negligence",
+      "definition": "En common law, la négligence est la faute civile de celui qui cause un dommage en ne prenant pas les précautions qu'une personne raisonnable aurait prises. La victime doit établir un devoir de prudence à son égard, sa violation, un dommage et le lien entre les deux. Le droit français ne passe pas par un devoir préalable : toute faute, même d'imprudence, oblige à réparer le dommage causé.",
+      "vuDans": "L'arrêt britannique Donoghue v Stevenson (1932), né d'un escargot trouvé dans une bouteille de bière de gingembre.",
+      "liens": [
+        { "vers": "Élément moral de l'infraction", "pourquoi": "La faute s'apprécie ici sans intention de nuire." },
+        { "vers": "Externalité", "pourquoi": "La réparation fait payer à l'auteur le coût imposé à autrui." }
+      ]
+    },
+    {
+      "terme": "Procédures accusatoire et inquisitoire",
+      "en": "Adversarial and inquisitorial systems",
+      "definition": "Ce sont les deux grands modèles de procès. Dans le modèle accusatoire, celui des pays de common law, les parties rassemblent les preuves et s'affrontent devant un juge arbitre, souvent assisté d'un jury, alors que dans le modèle inquisitoire le juge dirige lui-même la recherche de la vérité. La procédure pénale française est mixte : enquête ou instruction de type inquisitoire, puis audience publique et contradictoire.",
+      "vuDans": "Le contre-interrogatoire des films américains, face au juge d'instruction français qui enquête à charge et à décharge.",
+      "liens": [
+        { "vers": "Procédure régulière", "pourquoi": "Chaque modèle organise à sa manière les droits de la défense." },
+        { "vers": "Présomption d'innocence et charge de la preuve", "pourquoi": "Les deux modèles répartissent différemment la recherche des preuves." }
+      ]
+    },
+    {
+      "terme": "Liberté d'expression",
+      "en": "Freedom of expression",
+      "definition": "Droit de dire, d'écrire et de diffuser ses opinions sans censure préalable ni sanction de l'État. Aucun pays ne la tient pour absolue, mais les limites varient. Le Premier amendement américain protège jusqu'aux propos haineux tant qu'ils n'incitent pas à une violence imminente, alors que le droit français punit notamment la diffamation, l'injure, la provocation à la haine et la négation des crimes contre l'humanité.",
+      "vuDans": "La loi française de 1881 sur la liberté de la presse, les débats sur la modération des réseaux sociaux.",
+      "liens": [
+        { "vers": "Imprimerie", "pourquoi": "La censure et sa contestation naissent avec le livre imprimé." },
+        { "vers": "Lumières", "pourquoi": "Ses penseurs en font une condition du progrès des connaissances." }
+      ]
+    },
+    {
+      "terme": "Souveraineté",
+      "en": "Sovereignty",
+      "definition": "La souveraineté est le pouvoir suprême d'un État de décider sur son territoire sans dépendre d'aucune autorité supérieure. Vers l'extérieur, elle fonde l'égalité juridique des États et le principe de non-ingérence. Vers l'intérieur, elle désigne qui a le dernier mot : le Parlement dans la tradition britannique, la nation ou le peuple dans la tradition française.",
+      "vuDans": "Les traités de Westphalie de 1648, les débats sur les compétences transférées à l'Union européenne.",
+      "liens": [
+        { "vers": "Colonialisme", "pourquoi": "La colonisation prive un peuple du pouvoir de se gouverner." },
+        { "vers": "Mondialisation", "pourquoi": "L'interdépendance économique réduit en pratique la marge des États." }
+      ]
+    },
+    {
+      "terme": "Non bis in idem",
+      "en": "Double jeopardy",
+      "definition": "Règle qui interdit de poursuivre ou de punir une personne deux fois pour les mêmes faits une fois qu'elle a été définitivement jugée. Aux États-Unis, où elle s'appelle double jeopardy, un acquittement par un jury est définitif et l'accusation ne peut pas faire appel. En France, le parquet peut faire appel d'un acquittement, et la règle ne joue qu'une fois les voies de recours épuisées.",
+      "vuDans": "Un accusé acquitté qui avoue ensuite sans pouvoir être rejugé, ressort classique des films judiciaires américains.",
+      "liens": [
+        { "vers": "Procédure régulière", "pourquoi": "Elle protège contre l'acharnement de l'État après un jugement." },
+        { "vers": "Règle du précédent", "pourquoi": "Deux façons de donner une autorité durable à la chose jugée." }
+      ]
+    }
+  ]
+}

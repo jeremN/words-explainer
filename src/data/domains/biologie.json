@@ -1,0 +1,243 @@
+{
+  "id": "biologie",
+  "titre": "Biologie",
+  "resume": "Comment le vivant se construit, se régule, se reproduit et évolue.",
+  "termes": [
+    {
+      "terme": "Sélection naturelle",
+      "en": "Natural selection",
+      "definition": "Mécanisme par lequel les individus dont les caractères héréditaires favorisent la survie et la reproduction laissent plus de descendants que les autres. De génération en génération, ces caractères deviennent plus fréquents dans la population. Elle ne poursuit aucun but et ne produit pas des êtres meilleurs dans l'absolu, seulement mieux ajustés à leur milieu du moment.",
+      "vuDans": "Les pinsons des Galápagos, dont la taille du bec suit les graines disponibles d'une saison à l'autre.",
+      "liens": [
+        {
+          "vers": "Dérive génétique",
+          "pourquoi": "L'autre moteur de l'évolution, dû au hasard et non à l'avantage."
+        },
+        {
+          "vers": "Résistance aux antibiotiques",
+          "pourquoi": "Un cas de sélection naturelle observable en quelques années."
+        }
+      ]
+    },
+    {
+      "terme": "Homéostasie",
+      "en": "Homeostasis",
+      "definition": "Capacité d'un organisme à maintenir ses conditions internes dans des limites étroites malgré les variations de l'extérieur. Des capteurs détectent un écart, par exemple une température trop haute, et déclenchent une réponse qui le corrige : c'est une boucle de rétroaction négative. L'équilibre obtenu n'est pas un repos mais un ajustement permanent qui consomme de l'énergie.",
+      "vuDans": "La température du corps qui reste proche de 37 °C, ou la glycémie réglée par l'insuline et le glucagon.",
+      "liens": [
+        {
+          "vers": "Osmose",
+          "pourquoi": "L'équilibre en eau des cellules fait partie des grandeurs régulées."
+        },
+        {
+          "vers": "Inflammation",
+          "pourquoi": "Une réponse qui vise à rétablir l'état normal d'un tissu."
+        }
+      ]
+    },
+    {
+      "terme": "Réplication de l'ADN",
+      "en": "DNA replication",
+      "definition": "Copie complète de l'ADN d'une cellule avant qu'elle ne se divise. La double hélice s'ouvre et chaque brin sert de modèle à un brin neuf, si bien que chaque molécule obtenue contient un brin ancien et un brin nouveau. Des enzymes relisent et corrigent la copie, mais quelques erreurs subsistent : ce sont des mutations.",
+      "vuDans": "L'expérience de Meselson et Stahl en 1958, et la PCR qui imite ce mécanisme en laboratoire.",
+      "liens": [
+        {
+          "vers": "Mitose",
+          "pourquoi": "La copie de l'ADN précède toujours le partage entre cellules filles."
+        },
+        {
+          "vers": "Cancer",
+          "pourquoi": "Les erreurs de copie non réparées peuvent dérégler la division cellulaire."
+        }
+      ]
+    },
+    {
+      "terme": "Mitose",
+      "en": "Cell division (mitosis)",
+      "definition": "Division d'une cellule en deux cellules filles génétiquement identiques à la cellule de départ. Les chromosomes, copiés au préalable, se condensent, s'alignent au centre de la cellule, puis chaque copie est tirée vers un pôle opposé avant que la cellule ne se sépare en deux. C'est ainsi qu'un organisme grandit et renouvelle ses tissus.",
+      "vuDans": "La cicatrisation d'une plaie, le renouvellement de la peau, la croissance d'une racine observée au microscope en classe.",
+      "liens": [
+        {
+          "vers": "Réplication de l'ADN",
+          "pourquoi": "Elle fournit les deux jeux de chromosomes à répartir."
+        },
+        {
+          "vers": "Cancer",
+          "pourquoi": "Une mitose qui n'obéit plus aux signaux d'arrêt."
+        }
+      ]
+    },
+    {
+      "terme": "Dérive génétique",
+      "en": "Genetic drift",
+      "definition": "Variation au hasard de la fréquence des variantes d'un gène d'une génération à la suivante. Comme seuls certains individus se reproduisent, et pas toujours pour des raisons liées à leurs gènes, des variantes peuvent se répandre ou disparaître sans procurer d'avantage ni de désavantage. L'effet est d'autant plus fort que la population est petite.",
+      "vuDans": "Les populations insulaires fondées par quelques individus, ou les guépards, très peu diversifiés génétiquement.",
+      "liens": [
+        {
+          "vers": "Sélection naturelle",
+          "pourquoi": "Les deux mécanismes modifient ensemble les populations, l'un sans direction."
+        }
+      ]
+    },
+    {
+      "terme": "Cycles proie-prédateur",
+      "en": "Predator–prey cycles",
+      "definition": "Oscillations décalées des effectifs d'un prédateur et de sa proie. Quand les proies abondent, les prédateurs se multiplient, puis leur pression fait chuter les proies, ce qui les affame à leur tour et permet aux proies de repartir. Le modèle de Lotka et Volterra décrit ce mécanisme, mais dans la nature la nourriture des proies et le climat interviennent aussi.",
+      "vuDans": "Les effectifs de lynx et de lièvres du Canada, reconstitués à partir des registres de vente de fourrures.",
+      "liens": [
+        {
+          "vers": "Espèce clé de voûte",
+          "pourquoi": "Un prédateur peut régler bien plus que le nombre de ses proies."
+        },
+        {
+          "vers": "Homéostasie",
+          "pourquoi": "Deux systèmes stabilisés par une rétroaction négative."
+        }
+      ]
+    },
+    {
+      "terme": "Symbiose",
+      "en": "Symbiosis (mutualism)",
+      "definition": "Association étroite et durable entre deux espèces différentes. Au sens courant, le mot désigne le mutualisme, où chaque partenaire tire un bénéfice de l'autre, par exemple un abri contre de la nourriture. Les biologistes l'emploient souvent dans un sens plus large, qui inclut aussi les associations où un seul partenaire profite, voire le parasitisme.",
+      "vuDans": "Les lichens, les coraux et leurs algues, les champignons liés aux racines des arbres.",
+      "liens": [
+        {
+          "vers": "Microbiote",
+          "pourquoi": "Les microbes de l'intestin vivent en association avec leur hôte."
+        },
+        {
+          "vers": "Photosynthèse",
+          "pourquoi": "Dans le lichen ou le corail, l'algue fournit les sucres."
+        }
+      ]
+    },
+    {
+      "terme": "Mémoire immunitaire",
+      "en": "Immune memory",
+      "definition": "Capacité du système immunitaire à réagir plus vite et plus fort à un microbe qu'il a déjà rencontré. Après une première infection, une partie des lymphocytes qui ont reconnu l'intrus persistent pendant des années sous forme de cellules mémoire. Lors d'un nouveau contact, elles se multiplient rapidement et la maladie est souvent évitée ou atténuée.",
+      "vuDans": "La varicelle, que l'on n'attrape en général qu'une fois, et le principe même des rappels de vaccin.",
+      "liens": [
+        {
+          "vers": "Vaccination et immunité collective",
+          "pourquoi": "Le vaccin crée cette mémoire sans passer par la maladie."
+        },
+        {
+          "vers": "Auto-immunité",
+          "pourquoi": "Le même système de reconnaissance, tourné par erreur contre l'organisme."
+        }
+      ]
+    },
+    {
+      "terme": "Potentiel d'action",
+      "en": "Action potential",
+      "definition": "Brève inversion de la tension électrique de la membrane d'un neurone, qui se propage le long de sa fibre : c'est l'influx nerveux. Elle se déclenche seulement si la stimulation dépasse un seuil, et son amplitude est alors toujours la même. L'intensité d'un signal est donc codée par la fréquence des impulsions, non par leur taille.",
+      "vuDans": "L'activité électrique du cœur lue sur un électrocardiogramme, et les travaux de Hodgkin et Huxley sur l'axone géant du calmar.",
+      "liens": [
+        {
+          "vers": "Habituation",
+          "pourquoi": "À force de répétition, la réponse des neurones à un stimulus s'affaiblit."
+        },
+        {
+          "vers": "Osmose",
+          "pourquoi": "Les deux reposent sur des différences de concentration de part et d'autre d'une membrane."
+        }
+      ]
+    },
+    {
+      "terme": "Photosynthèse",
+      "en": "Photosynthesis",
+      "definition": "Processus par lequel les plantes, les algues et certaines bactéries fabriquent des sucres à partir de dioxyde de carbone et d'eau, grâce à l'énergie de la lumière. La chlorophylle capte cette lumière, et de l'oxygène est rejeté comme sous-produit. La matière d'un arbre vient donc surtout de l'air et de l'eau, très peu du sol.",
+      "vuDans": "L'oxygène de l'atmosphère, le bois, et à l'origine presque toute la nourriture consommée par les animaux.",
+      "liens": [
+        {
+          "vers": "Enzymes",
+          "pourquoi": "Chaque étape de la fabrication des sucres est assurée par une enzyme."
+        },
+        {
+          "vers": "Succession écologique",
+          "pourquoi": "Les premiers occupants d'un sol nu sont des organismes photosynthétiques."
+        }
+      ]
+    },
+    {
+      "terme": "Dogme central de la biologie moléculaire",
+      "en": "Central dogma",
+      "definition": "Règle selon laquelle l'information génétique circule de l'ADN vers l'ARN, puis de l'ARN vers les protéines, et jamais d'une protéine vers un acide nucléique. Formulée par Francis Crick, elle n'interdit pas le passage de l'ARN vers l'ADN, que pratiquent certains virus. Le mot « dogme » est trompeur : il s'agit d'une hypothèse confirmée par l'expérience.",
+      "vuDans": "Les vaccins à ARN messager, qui font fabriquer une protéine virale par les cellules.",
+      "liens": [
+        {
+          "vers": "Réplication de l'ADN",
+          "pourquoi": "L'autre transfert d'information, de l'ADN vers l'ADN."
+        },
+        {
+          "vers": "Enzymes",
+          "pourquoi": "La plupart des enzymes sont des protéines produites par cette chaîne."
+        }
+      ]
+    },
+    {
+      "terme": "Osmose",
+      "en": "Osmosis",
+      "definition": "Déplacement de l'eau à travers une membrane qui la laisse passer mais retient les substances dissoutes. L'eau va du côté le moins concentré vers le côté le plus concentré, ce qui tend à égaliser les concentrations. Une cellule plongée dans de l'eau pure gonfle donc, et une cellule plongée dans une eau très salée se vide.",
+      "vuDans": "Le cornichon qui se ratatine en saumure, la salade qui flétrit une fois salée, le dessalement par osmose inverse.",
+      "liens": [
+        {
+          "vers": "Homéostasie",
+          "pourquoi": "Les reins ajustent en permanence la concentration du sang."
+        },
+        {
+          "vers": "Potentiel d'action",
+          "pourquoi": "Dans les deux cas, une membrane sépare des milieux de concentrations différentes."
+        }
+      ]
+    },
+    {
+      "terme": "Enzymes",
+      "en": "Enzymes",
+      "definition": "Molécules, presque toujours des protéines, qui accélèrent une réaction chimique précise dans le vivant sans être consommées par elle. Chaque enzyme possède un site dont la forme convient à sa molécule cible et abaisse l'énergie nécessaire pour la transformer. Leur activité dépend de la température et de l'acidité, et la chaleur finit par les déformer.",
+      "vuDans": "L'amylase de la salive qui commence à digérer l'amidon, la lactase, les enzymes des lessives.",
+      "liens": [
+        {
+          "vers": "Dogme central de la biologie moléculaire",
+          "pourquoi": "Un gène contient le plan de fabrication d'une enzyme."
+        },
+        {
+          "vers": "Relation dose-effet",
+          "pourquoi": "Beaucoup de médicaments agissent en bloquant une enzyme, selon leur concentration."
+        }
+      ]
+    },
+    {
+      "terme": "Succession écologique",
+      "en": "Ecological succession",
+      "definition": "Remplacement progressif des communautés d'êtres vivants qui occupent un lieu au fil du temps. Sur un sol nu ou perturbé s'installent d'abord des espèces pionnières, qui modifient le milieu et le rendent favorable à d'autres, lesquelles finissent par les supplanter. L'idée d'un stade final unique et stable est aujourd'hui nuancée, car les perturbations relancent sans cesse le processus.",
+      "vuDans": "Une friche qui devient broussaille puis forêt, ou la recolonisation des pentes du mont Saint Helens après 1980.",
+      "liens": [
+        {
+          "vers": "Photosynthèse",
+          "pourquoi": "Lichens et mousses pionniers produisent la première matière organique."
+        },
+        {
+          "vers": "Espèce clé de voûte",
+          "pourquoi": "Certaines espèces orientent la communauté qui s'installe."
+        }
+      ]
+    },
+    {
+      "terme": "Espèce clé de voûte",
+      "en": "Keystone species",
+      "definition": "Espèce dont l'effet sur son écosystème est bien plus grand que ne le laisserait attendre son abondance. Sa disparition entraîne une réorganisation en cascade de la communauté, souvent avec une perte de diversité. La notion vient de Robert Paine, qui a retiré des étoiles de mer d'une côte rocheuse et vu les moules envahir tout l'espace.",
+      "vuDans": "Les loutres de mer, qui mangent les oursins et protègent ainsi les forêts d'algues géantes.",
+      "liens": [
+        {
+          "vers": "Cycles proie-prédateur",
+          "pourquoi": "L'effet passe souvent par la pression exercée sur une proie."
+        },
+        {
+          "vers": "Succession écologique",
+          "pourquoi": "Retirer l'espèce fait basculer la communauté vers un autre état."
+        }
+      ]
+    }
+  ]
+}

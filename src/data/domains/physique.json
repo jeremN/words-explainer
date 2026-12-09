@@ -1,0 +1,180 @@
+{
+  "id": "physique",
+  "titre": "Physique",
+  "resume": "Les lois qui régissent la matière, l'énergie, l'espace et le temps.",
+  "termes": [
+    {
+      "terme": "Superposition quantique",
+      "en": "Superposition",
+      "definition": "Un système quantique peut se trouver dans une combinaison de plusieurs états à la fois, tant qu'il n'est pas mesuré. La mesure ne donne qu'un seul résultat, avec une probabilité fixée par cette combinaison. Cela ne veut pas dire que l'objet est simplement dans un état inconnu : les états combinés produisent des effets mesurables, comme des interférences.",
+      "vuDans": "Le chat de Schrödinger, expérience de pensée, et les qubits des ordinateurs quantiques.",
+      "liens": [
+        { "vers": "Interférence", "pourquoi": "Les états superposés se combinent comme des ondes qui interfèrent." },
+        { "vers": "Intrication quantique", "pourquoi": "L'intrication est une superposition partagée entre plusieurs particules." }
+      ]
+    },
+    {
+      "terme": "Théorie des cordes",
+      "en": "String theory",
+      "definition": "Cadre théorique dans lequel les particules élémentaires ne sont pas des points mais de minuscules cordes vibrantes, chaque mode de vibration correspondant à une particule différente. Elle cherche à réunir la gravitation et la physique quantique dans une même description et exige des dimensions d'espace supplémentaires. Aucune expérience ne l'a confirmée à ce jour, et son statut reste débattu.",
+      "vuDans": "Les ouvrages de vulgarisation sur la « théorie du tout » et les débats sur ce qui fait une théorie testable.",
+      "liens": [
+        { "vers": "Gravité comme courbure de l'espace-temps", "pourquoi": "Elle tente de concilier la relativité générale avec la physique quantique." }
+      ]
+    },
+    {
+      "terme": "Entropie",
+      "en": "Entropy",
+      "definition": "L'entropie mesure le nombre de façons microscopiques d'arranger un système sans changer son aspect global. Dans un système isolé, elle ne peut qu'augmenter ou rester constante : c'est le deuxième principe de la thermodynamique, qui explique pourquoi la chaleur passe spontanément du chaud vers le froid. On la résume souvent par le mot « désordre », ce qui est commode mais approximatif.",
+      "vuDans": "Un café qui refroidit dans une pièce, un glaçon qui fond, le rendement limité des moteurs thermiques.",
+      "liens": [
+        { "vers": "Enthalpie libre", "pourquoi": "L'enthalpie libre combine énergie et entropie pour prévoir une réaction." },
+        { "vers": "Conservation de l'énergie", "pourquoi": "L'énergie se conserve, mais l'entropie dit ce qui en reste utilisable." }
+      ]
+    },
+    {
+      "terme": "Intrication quantique",
+      "en": "Entanglement",
+      "definition": "Deux particules intriquées forment un seul système quantique : les résultats de mesures faites sur l'une sont corrélés à ceux obtenus sur l'autre, quelle que soit la distance qui les sépare. Ces corrélations sont plus fortes que ce que permet toute explication par des propriétés fixées à l'avance. Elles ne permettent pourtant pas d'envoyer une information plus vite que la lumière.",
+      "vuDans": "Les expériences d'Alain Aspect sur des paires de photons, et la cryptographie quantique.",
+      "liens": [
+        { "vers": "Superposition quantique", "pourquoi": "Un état intriqué est une superposition qui concerne plusieurs particules ensemble." }
+      ]
+    },
+    {
+      "terme": "Inertie",
+      "en": "Inertia",
+      "definition": "L'inertie est la tendance d'un corps à conserver son état de mouvement : au repos il reste au repos, en mouvement il continue en ligne droite à vitesse constante tant qu'aucune force ne s'exerce sur lui. Plus la masse est grande, plus il est difficile de modifier ce mouvement. L'idée courante qu'il faut une force pour entretenir un mouvement vient des frottements.",
+      "vuDans": "Le corps projeté vers l'avant quand un bus freine, la ceinture de sécurité, une sonde qui file dans le vide moteurs éteints.",
+      "liens": [
+        { "vers": "Conservation de la quantité de mouvement", "pourquoi": "Sans force extérieure, la quantité de mouvement d'un corps reste inchangée." }
+      ]
+    },
+    {
+      "terme": "Conservation de l'énergie",
+      "en": "Conservation of energy",
+      "definition": "L'énergie totale d'un système isolé reste constante : elle ne se crée ni ne disparaît, elle change seulement de forme ou passe d'un objet à un autre. L'énergie de mouvement devient chaleur, l'énergie chimique devient électricité, et ainsi de suite. Quand on dit qu'on « consomme » de l'énergie, on la convertit en réalité en une forme moins utilisable, souvent de la chaleur.",
+      "vuDans": "Un pendule qui échange hauteur et vitesse, un barrage hydroélectrique, les freins qui chauffent.",
+      "liens": [
+        { "vers": "Entropie", "pourquoi": "L'entropie explique pourquoi l'énergie conservée devient moins utilisable." },
+        { "vers": "Induction électromagnétique", "pourquoi": "Un alternateur convertit de l'énergie mécanique en énergie électrique." }
+      ]
+    },
+    {
+      "terme": "Dilatation du temps",
+      "en": "Time dilation",
+      "definition": "Le temps ne s'écoule pas au même rythme pour tous les observateurs : une horloge en mouvement rapide par rapport à un observateur, ou placée dans un champ de gravité plus intense, bat plus lentement de son point de vue. L'effet, prévu par la relativité d'Einstein, est infime aux vitesses courantes mais se mesure avec des horloges atomiques. Chacun perçoit toujours son propre temps comme normal.",
+      "vuDans": "Les horloges des satellites GPS, corrigées en permanence, et les muons qui atteignent le sol malgré leur courte durée de vie.",
+      "liens": [
+        { "vers": "Gravité comme courbure de l'espace-temps", "pourquoi": "La gravité ralentit le temps parce qu'elle déforme l'espace-temps." },
+        { "vers": "Trou noir", "pourquoi": "Près d'un trou noir, le ralentissement du temps devient extrême." }
+      ]
+    },
+    {
+      "terme": "Principe d'incertitude",
+      "en": "Uncertainty principle",
+      "definition": "Certaines paires de grandeurs, comme la position et la quantité de mouvement d'une particule, ne peuvent pas être toutes deux définies avec une précision arbitraire. Plus l'une est précise, plus l'autre est dispersée. Formulée par Heisenberg en 1927, cette limite ne tient pas à la maladresse des instruments : elle vient de la nature ondulatoire des objets quantiques.",
+      "vuDans": "La taille des atomes, qui ne s'effondrent pas sur leur noyau, et l'élargissement d'un faisceau passé par une fente étroite.",
+      "liens": [
+        { "vers": "Dualité onde-corpuscule", "pourquoi": "Une onde ne peut avoir à la fois position et longueur d'onde précises." }
+      ]
+    },
+    {
+      "terme": "Dualité onde-corpuscule",
+      "en": "Wave–particle duality",
+      "definition": "La lumière et la matière présentent, selon l'expérience, un comportement d'onde ou de particule. Un électron se propage comme une onde, capable d'interférer avec elle-même, mais il est toujours détecté en un point précis, comme un grain. Ni l'image de l'onde ni celle de la bille ne suffit : ce sont deux descriptions partielles d'un même objet quantique.",
+      "vuDans": "L'expérience des fentes de Young réalisée électron par électron, et le microscope électronique.",
+      "liens": [
+        { "vers": "Interférence", "pourquoi": "Les franges d'interférence révèlent le caractère ondulatoire des particules." },
+        { "vers": "Principe d'incertitude", "pourquoi": "L'incertitude découle directement de ce comportement ondulatoire." }
+      ]
+    },
+    {
+      "terme": "Résonance",
+      "en": "Resonance",
+      "definition": "Un système qui peut osciller répond très fortement quand on l'excite à sa fréquence propre, celle à laquelle il vibre naturellement. Chaque petite poussée arrive alors au bon moment et s'ajoute aux précédentes, si bien que l'amplitude grandit jusqu'à être limitée par les frottements. Le phénomène concerne aussi bien les objets mécaniques que les circuits électriques et les atomes.",
+      "vuDans": "Une balançoire poussée en rythme, la caisse d'une guitare, le réglage d'un poste de radio, l'IRM.",
+      "liens": [
+        { "vers": "Marées", "pourquoi": "Certaines baies amplifient la marée parce qu'elles entrent en résonance." }
+      ]
+    },
+    {
+      "terme": "Gravité comme courbure de l'espace-temps",
+      "en": "Gravity as curved spacetime",
+      "definition": "Dans la relativité générale d'Einstein, publiée en 1915, la gravité n'est pas une force qui tire les objets : la masse et l'énergie déforment l'espace-temps, et les corps suivent les trajectoires les plus directes dans cette géométrie courbée. Une planète tourne autour du Soleil parce que l'espace-temps y est incurvé. La lumière elle-même est déviée, bien qu'elle n'ait pas de masse.",
+      "vuDans": "La déviation de la lumière des étoiles observée pendant l'éclipse de 1919, les lentilles gravitationnelles, les ondes gravitationnelles.",
+      "liens": [
+        { "vers": "Trou noir", "pourquoi": "Un trou noir est une région où cette courbure devient extrême." },
+        { "vers": "Dilatation du temps", "pourquoi": "La courbure touche aussi le temps, qui ralentit près des masses." }
+      ]
+    },
+    {
+      "terme": "Effet tunnel",
+      "en": "Quantum tunneling",
+      "definition": "Une particule quantique a une probabilité non nulle de franchir une barrière d'énergie qu'elle ne pourrait pas passer selon la physique classique, faute d'énergie suffisante. Son onde ne s'arrête pas net à la barrière mais s'y atténue, et il en reste une part de l'autre côté si la barrière est assez mince. La probabilité chute très vite quand la barrière s'épaissit ou que la particule est lourde.",
+      "vuDans": "La fusion des noyaux au cœur du Soleil, la radioactivité alpha, le microscope à effet tunnel, la mémoire flash.",
+      "liens": [
+        { "vers": "Dualité onde-corpuscule", "pourquoi": "C'est l'aspect ondulatoire de la particule qui lui permet de traverser." },
+        { "vers": "Cycle de vie des étoiles", "pourquoi": "Sans effet tunnel, la fusion ne démarrerait pas dans les étoiles." }
+      ]
+    },
+    {
+      "terme": "Action et réaction",
+      "en": "Action and reaction",
+      "definition": "Quand un corps exerce une force sur un autre, le second exerce sur le premier une force de même intensité et de sens opposé : c'est la troisième loi de Newton. Les deux forces s'appliquent à des objets différents, donc elles ne s'annulent pas. Elles sont simultanées, et le mot « réaction » ne désigne pas une réponse qui viendrait après coup.",
+      "vuDans": "Une fusée propulsée par les gaz qu'elle éjecte, le recul d'une arme, la marche qui pousse le sol vers l'arrière.",
+      "liens": [
+        { "vers": "Conservation de la quantité de mouvement", "pourquoi": "Des forces égales et opposées laissent la quantité de mouvement totale inchangée." }
+      ]
+    },
+    {
+      "terme": "Conservation de la quantité de mouvement",
+      "en": "Conservation of momentum",
+      "definition": "La quantité de mouvement d'un objet est le produit de sa masse par sa vitesse, avec une direction. Pour un ensemble d'objets qui ne subit aucune force extérieure, la somme de ces quantités reste la même avant et après toute interaction, choc ou explosion. Ce que l'un gagne dans une direction, les autres le perdent.",
+      "vuDans": "Les boules de billard, le pendule de Newton, le patineur qui recule en lançant un objet.",
+      "liens": [
+        { "vers": "Action et réaction", "pourquoi": "La troisième loi de Newton garantit cette conservation lors d'un choc." },
+        { "vers": "Inertie", "pourquoi": "L'inertie est le cas d'un corps seul dont le mouvement se conserve." }
+      ]
+    },
+    {
+      "terme": "Induction électromagnétique",
+      "en": "Electromagnetic induction",
+      "definition": "Un champ magnétique qui varie à travers un circuit y fait apparaître une tension, donc un courant si le circuit est fermé. Ce n'est pas la présence de l'aimant qui compte mais le changement : un aimant immobile près d'une bobine ne produit rien. Découvert par Faraday en 1831, le phénomène est à la base de presque toute la production d'électricité.",
+      "vuDans": "Les alternateurs des centrales, les transformateurs, les plaques de cuisson à induction, la recharge sans fil.",
+      "liens": [
+        { "vers": "Conservation de l'énergie", "pourquoi": "Le courant induit s'oppose au mouvement, donc l'énergie n'est pas gratuite." }
+      ]
+    },
+    {
+      "terme": "Effet Doppler",
+      "en": "Doppler effect",
+      "definition": "La fréquence d'une onde perçue par un observateur change quand la source et l'observateur se rapprochent ou s'éloignent l'un de l'autre. En approche, les fronts d'onde arrivent plus serrés et la fréquence monte, en éloignement elle baisse, alors que la source émet toujours la même fréquence. L'effet vaut pour le son comme pour la lumière.",
+      "vuDans": "La sirène d'ambulance qui devient plus grave en passant, les radars routiers, l'échographie des flux sanguins.",
+      "liens": [
+        { "vers": "Expansion de l'Univers", "pourquoi": "Le décalage vers le rouge des galaxies s'interprète de façon analogue." },
+        { "vers": "Transit d'exoplanète", "pourquoi": "Le décalage Doppler d'une étoile sert aussi à détecter des planètes." }
+      ]
+    },
+    {
+      "terme": "Demi-vie",
+      "en": "Half-life",
+      "definition": "La demi-vie est le temps au bout duquel la moitié des noyaux d'un échantillon radioactif s'est désintégrée : après deux demi-vies il en reste un quart, après trois un huitième. Elle est fixe pour chaque isotope, de la fraction de seconde aux milliards d'années. Elle ne dit pas quand un noyau donné se désintégrera, car chaque désintégration est aléatoire.",
+      "vuDans": "La datation au carbone 14, la gestion des déchets nucléaires, les traceurs utilisés en imagerie médicale.",
+      "liens": [
+        { "vers": "Temps profond", "pourquoi": "Les demi-vies servent d'horloges pour dater les roches anciennes." },
+        { "vers": "Effet tunnel", "pourquoi": "La désintégration alpha se produit par effet tunnel hors du noyau." }
+      ]
+    },
+    {
+      "terme": "Interférence",
+      "en": "Interference",
+      "definition": "Quand deux ondes se rencontrent, leurs amplitudes s'additionnent point par point. Là où les crêtes coïncident, l'onde résultante est renforcée, et là où une crête rencontre un creux, elle s'affaiblit ou s'annule. Il en résulte des motifs stables de zones fortes et faibles, à condition que les deux ondes gardent entre elles un décalage régulier.",
+      "vuDans": "Les couleurs d'une bulle de savon, les casques à réduction de bruit, les franges des fentes de Young.",
+      "liens": [
+        { "vers": "Dualité onde-corpuscule", "pourquoi": "Des particules isolées forment elles aussi des figures d'interférence." },
+        { "vers": "Résonance", "pourquoi": "Des ondes renvoyées qui se renforcent créent les fréquences propres d'un système." }
+      ]
+    }
+  ]
+}

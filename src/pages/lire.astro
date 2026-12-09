@@ -1,0 +1,40 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Plate from "../components/Plate.astro";
+import { PLATES, url } from "../lib/lex.js";
+const exemple = PLATES.find((p) => p.terme.toLowerCase() === "jump buffering");
+const formes = [
+  ["Trait plein", "Ce qui existe : un objet, une ligne de temps, un trajet réellement suivi.", `<path class="s" d="M20 40H180"/>`],
+  ["Orange", "Ce dont parle la planche. Il n'y a qu'une couleur, et elle désigne toujours le sujet.", `<path class="s a w3" d="M20 40H180"/><circle class="af" cx="100" cy="40" r="7"/>`],
+  ["Zone orangée", "Une fenêtre : une durée ou une étendue pendant laquelle quelque chose est permis ou en cours.", `<rect class="as" x="60" y="14" width="80" height="52"/><path class="s" d="M20 66H180"/>`],
+  ["Pointillé", "Ce qui n'a pas lieu, ce qui aurait pu arriver, ou un simple repère (un bord, un écart, un délai).", `<path class="s d" d="M20 28H180M100 10V70"/>`],
+  ["Trait épais", "Quelque chose de solide ou qui dure : le sol, une plateforme, un traitement en cours.", `<path class="s w" d="M20 52H180"/>`],
+  ["Flèche", "Un sens : le temps qui passe, une cause vers son effet, un message qui voyage.", `<path class="s" d="M20 40H170"/><path class="mk" d="M170 34l12 6-12 6z"/>`],
+  ["Point", "Une chose ou un instant : un personnage, un paquet réseau, un événement.", `<circle class="n" cx="60" cy="40" r="9"/><circle class="f" cx="110" cy="40" r="5"/><circle class="af" cx="150" cy="40" r="5"/>`],
+  ["Cases", "Des images successives. Une case pleine est l'image qui compte ; des cases orangées, celles où il se passe quelque chose de spécial.", `<rect class="n" x="30" y="24" width="30" height="30"/><rect class="f" x="66" y="24" width="30" height="30"/><rect class="hs" x="102" y="24" width="30" height="30"/><rect class="n" x="138" y="24" width="30" height="30"/>`],
+  ["Texte gris", "Une étiquette de repère. Le texte orange nomme le sujet, le texte foncé nomme le reste.", `<text x="100" y="34" text-anchor="middle" class="tm">repère</text><text x="100" y="56" text-anchor="middle" class="ta">sujet</text>`],
+];
+---
+<Layout title="Lire les planches" description="Les conventions de dessin du lexique : ce que veulent dire le trait, l'orange, le pointillé et les zones." label="Lire">
+  <header class="view-head">
+    <p class="kicker">Mode d'emploi<span class="dot"></span>{formes.length} conventions</p>
+    <h1>Lire les planches</h1>
+    <p class="lead">Toutes les planches sont dessinées avec les mêmes éléments, et chacun veut toujours dire la même chose. Une fois ces conventions connues, on lit le dessin avant le texte.</p>
+  </header>
+  <div class="conv fig">
+    {formes.map(([nom, sens, svg]) => (
+      <div><svg viewBox="0 0 200 80" aria-hidden="true" set:html={svg} /><h3>{nom}</h3><p>{sens}</p></div>
+    ))}
+  </div>
+  <div class="prose">
+    <h2>Les planches animées</h2>
+    <p>Certaines planches bougent, parce que l'idée tient au déroulement : un saut accepté trop tard, un paquet qui fait l'aller-retour, un jeu qui se fige quatre images. Elles tournent en boucle. <strong>Pause</strong> arrête sur l'image en cours, <strong>Rejouer</strong> repart du début.</p>
+    <p>Sous chacune, l'encadré « Lire la planche » raconte ce qu'on voit dans l'ordre, puis donne le sens de chaque élément. Si le système demande de réduire les animations, les planches s'affichent à l'arrêt, sur leur image la plus parlante.</p>
+    <h2>Un exemple</h2>
+  </div>
+  <div style="max-width:560px;margin-top:16px">{exemple && <Plate plate={exemple} prefix="l-" />}</div>
+  <div class="prose">
+    <h2>S'entraîner</h2>
+    <p>Le <a href={url("quiz/")}>quiz</a> montre une planche sans son titre : à vous de retrouver le terme. C'est le moyen le plus rapide de vérifier qu'on lit le dessin et pas seulement la légende.</p>
+  </div>
+</Layout>
