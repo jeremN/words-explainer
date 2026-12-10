@@ -28,6 +28,8 @@ export const EMBLEM = {
   "compilateurs":`<rect x="6" y="8" width="14" height="10"/><rect x="28" y="30" width="14" height="10"/><path d="M20 13h8v17"/>`,
   "langages":`<path d="M12 8h6l16 34M22 22L12 42"/>`,
   "abstraite":`<path d="M17 6h14l11 11v14L31 42H17L6 31V17z"/><circle cx="20" cy="27" r="1.5"/><circle cx="28" cy="20" r="1.5"/>`,
+  "bases-3d":`<path d="M24 5l17 10v18L24 43 7 33V15zM24 24l17-9M24 24L7 15M24 24v19"/>`,
+  "systemes-jeu":`<circle cx="24" cy="24" r="7"/><path d="M24 5v7M24 36v7M5 24h7M36 24h7M11 11l5 5M32 32l5 5M37 11l-5 5M11 37l5-5"/>`,
   "physique":`<circle cx="24" cy="24" r="4"/><ellipse cx="24" cy="24" rx="18" ry="7"/><ellipse cx="24" cy="24" rx="18" ry="7" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="18" ry="7" transform="rotate(120 24 24)"/>`,
   "astronomie":`<circle cx="24" cy="24" r="9"/><ellipse cx="24" cy="24" rx="20" ry="6" transform="rotate(-20 24 24)"/>`,
   "chimie":`<path d="M19 6h10M21 6v12L9 40h30L27 18V6M15 30h18"/>`,

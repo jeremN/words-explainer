@@ -227,6 +227,27 @@
       "definition": "Conserver la vitesse acquise à travers les transitions : saut, glissade, course sur un mur. Le joueur est récompensé d'enchaîner.",
       "vuDans": "Titanfall 2 ; le bunny hopping de Quake ; Sonic.",
       "aDemander": "« Ne remets jamais la vitesse horizontale à zéro lors d'un saut ou d'une glissade. »"
+    },
+    {
+      "terme": "Delta time",
+      "fr": "temps écoulé depuis la dernière image",
+      "definition": "Durée de l'image précédente, par laquelle on multiplie toute vitesse pour que le jeu avance au même rythme quel que soit le nombre d'images par seconde. Si on l'oublie, le personnage va deux fois plus vite à 120 images par seconde qu'à 60.",
+      "vuDans": "Time.deltaTime dans Unity ; les vieux jeux PC devenus injouables sur des machines plus rapides.",
+      "aDemander": "« Multiplie tous les déplacements par delta time, et plafonne-le à 1/30 s pour éviter les bonds après un à-coup. »"
+    },
+    {
+      "terme": "Camera deadzone",
+      "fr": "zone morte de caméra",
+      "definition": "Rectangle au centre de l'écran dans lequel le personnage peut bouger sans que la caméra le suive. Elle ne se déplace que lorsqu'il en touche le bord, ce qui supprime les petits mouvements d'image à chaque pas.",
+      "vuDans": "Les jeux de plateforme 2D comme Super Mario World ; le réglage Dead Zone de Cinemachine dans Unity.",
+      "aDemander": "« Ajoute une zone morte de 20 % de la largeur de l'écran : la caméra ne suit que lorsque le joueur en sort. »"
+    },
+    {
+      "terme": "Invincibility frames (i-frames)",
+      "fr": "frames d'invincibilité",
+      "definition": "Courte période pendant laquelle le personnage ne peut pas subir de dégâts. Après un coup reçu, elle évite d'en encaisser plusieurs d'affilée. Pendant une esquive, elle récompense le bon timing en laissant traverser l'attaque.",
+      "vuDans": "La roulade de Dark Souls ; le clignotement de Mario après un coup.",
+      "aDemander": "« Donne 12 frames d'invincibilité au début de la roulade et 1 s après chaque coup reçu, avec un clignotement du sprite. »"
     }
   ]
 }

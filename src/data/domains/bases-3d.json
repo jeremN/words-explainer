@@ -1,0 +1,49 @@
+{
+  "id": "bases-3d",
+  "titre": "Bases de la 3D",
+  "resume": "Les briques que tout moteur 3D manipule, avant même d'éclairer.",
+  "termes": [
+    {
+      "terme": "Raycasting",
+      "fr": "lancer de rayon",
+      "definition": "Envoyer une demi-droite invisible depuis un point dans une direction, et récupérer le premier objet touché avec le point d'impact, la distance et la normale de la surface. C'est l'outil de base pour tirer, viser à la souris, tester une ligne de vue ou savoir si le personnage a les pieds au sol.",
+      "vuDans": "Les armes « hitscan » des jeux de tir, où la balle touche à l'instant du tir ; Physics.Raycast dans Unity.",
+      "aDemander": "« Détecte le sol par un raycast vers le bas, 0,1 unité sous les pieds, en ignorant le calque du joueur. »"
+    },
+    {
+      "terme": "Normals",
+      "fr": "normales",
+      "definition": "Vecteur de longueur 1, perpendiculaire à une surface, qui indique de quel côté elle regarde. L'éclairage le compare à la direction de la lumière pour décider si la face est claire ou sombre. Le gameplay s'en sert pour faire rebondir un objet ou pour distinguer un sol d'un mur.",
+      "vuDans": "L'éclairage diffus (loi de Lambert) ; la normale de contact que renvoie tout moteur physique à chaque collision.",
+      "aDemander": "« Traite une surface comme un sol praticable si sa normale fait moins de 45° avec la verticale, sinon comme un mur. »"
+    },
+    {
+      "terme": "Fragment shader",
+      "fr": "shader de fragment, pixel shader",
+      "definition": "Petit programme que la carte graphique exécute pour chaque pixel couvert par un triangle, et qui décide de sa couleur finale. Il tourne des millions de fois par image : c'est là que se font textures, éclairage et effets, et là que le coût explose quand on le charge trop.",
+      "vuDans": "Les langages GLSL et HLSL ; Shadertoy, où toute l'image est produite par un seul fragment shader.",
+      "aDemander": "« Fais l'effet de dissolution dans le fragment shader, avec une texture de bruit et un seuil animé, sans toucher à la géométrie. »"
+    },
+    {
+      "terme": "Billboarding",
+      "fr": "panneau face caméra",
+      "definition": "Orienter un simple plan pour qu'il fasse toujours face à la caméra, ce qui donne l'illusion d'un objet en volume avec une seule image. Une variante ne le fait tourner qu'autour de l'axe vertical, pour que les arbres ou les personnages restent debout.",
+      "vuDans": "Les ennemis de Doom (1993), les particules, les barres de vie au-dessus des personnages.",
+      "aDemander": "« Affiche les barres de vie en billboard face caméra, et les arbres lointains en billboard contraint à l'axe vertical. »"
+    },
+    {
+      "terme": "Quaternions",
+      "fr": "",
+      "definition": "Façon de représenter une rotation 3D avec quatre nombres. Elle évite le blocage de cardan des angles d'Euler, où deux axes s'alignent et un degré de liberté disparaît, et elle s'interpole proprement entre deux orientations. On ne les lit pas à la main : on les compose et on les interpole.",
+      "vuDans": "Les rotations d'Unity, d'Unreal et de Godot sont stockées ainsi ; William Rowan Hamilton les a décrits en 1843.",
+      "aDemander": "« Stocke l'orientation en quaternion et interpole avec slerp, n'additionne pas des angles d'Euler. »"
+    },
+    {
+      "terme": "Z-fighting",
+      "fr": "conflit de profondeur",
+      "definition": "Scintillement entre deux surfaces presque à la même profondeur. La précision du tampon de profondeur ne suffit plus à décider laquelle est devant, et le choix change d'un pixel à l'autre et d'une image à l'autre. Le défaut s'aggrave avec la distance et quand le plan proche de la caméra est réglé trop près.",
+      "vuDans": "Une décalcomanie posée à plat sur un mur, une route sur un terrain vue de loin.",
+      "aDemander": "« Supprime le z-fighting des décalcomanies avec un depth bias, et repousse le plan proche de la caméra à 0,1. »"
+    }
+  ]
+}

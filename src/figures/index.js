@@ -282,4 +282,49 @@ Object.assign(FIG,{
   `Un repère dépasse de tout le reste. Le joueur sait où aller sans qu'on le lui dise.`]
 });
 
+/* Troisième série : bases de la 3D et systèmes de jeu. */
+const cell=(c,r,cls)=>R(100+40*c,15+30*r,40,30,cls);
+Object.assign(FIG,{
+"raycasting":[134,
+  L(340,20,400,120,"w","")+L(60,90,374,90,"a","a")+L(382,90,480,90,"d lm","")+C(60,90,5,"f")+C(382,90,5,"af")+L(382,90,341,115)
+  +T(60,112,"origine","tm")+T(210,80,"rayon","ta")+T(398,74,"point d'impact","","start")+T(330,130,"normale","tm","end")+T(480,108,"portée max","tm","end")+T(352,14,"mur","tm","end"),
+  `Le rayon part d'un point, s'arrête au premier obstacle et renvoie le point d'impact et la normale.`],
+"normals":[136,
+  P("M40 110 H200 L300 60 H480","w","")+L(120,104,120,66,"a","a")+L(250,82,230,48,"a","a")+L(390,54,390,18,"a","a")
+  +T(120,128,"sol : praticable","tm")+T(268,104,"pente","tm","start")+T(404,34,"normale","ta","start")+T(40,22,"toujours perpendiculaire","tm","start")+T(40,38,"à la surface","tm","start"),
+  `Chaque face a sa flèche. Verticale : c'est un sol. Trop penchée : c'est un mur.`],
+"hitbox and hurtbox":[140,
+  R(120,40,50,84,"n")+R(112,32,66,100,"s d")+L(170,66,222,60,"w3","")+R(200,44,70,34,"hs")+R(258,44,44,80,"n")+R(250,36,60,96,"s d")
+  +T(145,22,"hurtbox","tm")+T(226,36,"hitbox","ta")+T(280,22,"hurtbox","tm")+T(330,66,"recouvrement = touché","ta","start")+T(330,108,"pointillé : vulnérable","tm","start"),
+  `La zone orangée frappe, les zones pointillées encaissent. Le coup porte quand elles se recouvrent.`],
+"a* pathfinding":[150,
+  [[1,0],[2,0],[1,2],[1,3],[4,0],[5,0],[5,2],[5,3]].map(([c,r])=>cell(c,r,"as")).join("")
+  +Array.from({length:32},(_,i)=>cell(i%8,Math.floor(i/8),"s lm")).join("")+[[3,0],[3,1],[3,2]].map(([c,r])=>cell(c,r,"f")).join("")
+  +P("M120 60 H200 V120 H280 V60 H352","a w3","a")+C(120,60,6,"f")+C(360,60,6,"af")
+  +T(88,64,"départ","tm","end")+T(432,64,"arrivée","ta","start")+T(88,34,"mur","tm","end")+L(92,30,214,30,"lm","")+T(260,146,"cases orangées : explorées puis abandonnées","tm"),
+  `La recherche part du départ, contourne le mur et garde le chemin le plus court vers l'arrivée.`],
+"tunneling":[124,
+  L(260,16,260,92,"w","")+C(190,54,9,"n")+C(330,54,9,"n")+L(202,54,316,54,"d a","a")
+  +T(190,84,"image n","tm")+T(330,84,"image n+1","tm")+T(260,112,"mur jamais chevauché : aucune collision","ta"),
+  `Entre deux images, la balle saute par-dessus le mur. Aucun test ne la voit dedans.`],
+"spatial partitioning":[140,
+  R(260,50,100,36,"as")+Array.from({length:12},(_,i)=>R(60+100*(i%4),14+36*Math.floor(i/4),100,36,"s lm")).join("")
+  +[[90,30],[130,104],[200,64],[240,26],[410,34],[440,100],[392,70],[180,110],[84,74],[330,104]].map(([x,y])=>C(x,y,4,"f")).join("")
+  +C(300,66,5,"af")+C(336,58,4,"f")+C(282,78,4,"f")+T(260,136,"seuls les voisins de case sont testés","ta"),
+  `Les objets sont rangés par case. Pour le point orange, on ne regarde que sa case, pas toute la scène.`],
+"camera deadzone":[132,
+  R(110,12,300,96,"n")+R(200,36,120,48,"s d")+C(246,62,6,"f")+L(256,62,312,62,"a","a")
+  +T(260,30,"zone morte","tm")+T(420,64,"écran","tm","start")+T(260,126,"la caméra ne bouge que si le joueur sort de la zone","tm"),
+  `Dans le rectangle pointillé, le joueur se déplace sans entraîner la caméra.`],
+"object pooling":[132,
+  R(40,30,180,70,"n")+R(300,30,180,70,"n")+[0,1,2,3,4,5].map(i=>C(75+38*(i%4)+(i>3?19:0),52+26*Math.floor(i/4),8,"n")).join("")+[0,1,2].map(i=>C(350+40*i,65,8,"af")).join("")
+  +P("M130 26 Q260 -8 388 26","a","a")+P("M390 104 Q260 138 132 104","","k")
+  +T(130,118,"réserve","tm")+T(390,118,"en jeu","ta")+T(260,20,"emprunter","ta")+T(260,112,"rendre","tm"),
+  `Les objets font l'aller-retour entre la réserve et la scène. Rien n'est créé ni détruit en cours de partie.`],
+"delta time":[134,
+  L(110,40,500,40,"lm","")+L(110,90,500,90,"lm","")+ticks([110,240,370,500],40)+ticks([110,175,240,305,370,435,500],90)
+  +C(500,40,6,"af")+C(500,90,6,"af")+T(20,44,"30 i/s","","start")+T(20,94,"60 i/s","","start")+T(305,126,"pas × delta : même distance par seconde","ta"),
+  `Deux fois moins d'images, mais des pas deux fois plus grands : les deux arrivent au même endroit.`]
+});
+
 export { FIG };

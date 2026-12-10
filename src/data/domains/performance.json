@@ -188,6 +188,20 @@
       "definition": "Un téléphone ou un portable qui chauffe réduit sa puissance. La performance mesurée à froid ne tient pas vingt minutes plus tard.",
       "vuDans": "Les tests de longue durée sur mobile.",
       "aDemander": "« Mesure le framerate après 20 minutes de jeu, pas au démarrage. »"
+    },
+    {
+      "terme": "Texture atlas",
+      "fr": "atlas de textures",
+      "definition": "Regrouper beaucoup de petites images dans une seule grande texture, pour dessiner des objets différents sans changer de texture, donc en moins de draw calls. Le piège : les images voisines bavent l'une sur l'autre au filtrage, d'où la marge qu'on laisse entre elles.",
+      "vuDans": "Les planches de sprites des jeux 2D ; l'atlas de blocs de Minecraft.",
+      "aDemander": "« Regroupe les sprites de l'interface dans un atlas, avec 2 pixels de marge entre eux pour éviter les bavures. »"
+    },
+    {
+      "terme": "Chunk streaming",
+      "fr": "chargement par morceaux",
+      "definition": "Découper le monde en morceaux et ne garder en mémoire que ceux qui entourent le joueur. Ceux qui approchent sont chargés en tâche de fond, ceux qui s'éloignent sont libérés.",
+      "vuDans": "Les chunks de 16 blocs de côté de Minecraft ; World Partition dans Unreal Engine 5.",
+      "aDemander": "« Découpe le monde en chunks de 32 m, charge-les en tâche de fond dans un rayon de 3 chunks et ne les décharge qu'au-delà de 5, pour éviter le va-et-vient. »"
     }
   ]
 }

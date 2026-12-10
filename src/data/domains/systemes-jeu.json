@@ -1,0 +1,70 @@
+{
+  "id": "systemes-jeu",
+  "titre": "Systèmes de jeu",
+  "resume": "Les mécaniques sous le capot que presque tous les jeux réutilisent.",
+  "termes": [
+    {
+      "terme": "Object pooling",
+      "fr": "réserve d'objets",
+      "definition": "Créer à l'avance un stock d'objets (balles, particules, ennemis) et les réutiliser, au lieu d'en créer et d'en détruire sans cesse. On évite les allocations de mémoire en pleine action, donc les à-coups du ramasse-miettes.",
+      "vuDans": "Les projectiles d'un shoot'em up ; la classe ObjectPool d'Unity.",
+      "aDemander": "« Mets les projectiles dans un pool de 200, désactive-les à l'impact au lieu de les détruire, et agrandis le pool s'il est vide. »"
+    },
+    {
+      "terme": "Finite state machine (FSM)",
+      "fr": "automate fini, machine à états",
+      "definition": "Décrire un comportement par une liste d'états exclusifs (au sol, en saut, en chute, en attaque) et les transitions permises entre eux. Un seul état est actif à la fois : les combinaisons absurdes deviennent impossibles, au lieu d'être rattrapées par des booléens qui se croisent.",
+      "vuDans": "Les contrôleurs d'animation comme l'Animator d'Unity ; les fantômes de Pac-Man, qui alternent poursuite, dispersion et fuite.",
+      "aDemander": "« Réécris le contrôleur du joueur en machine à états : repos, course, saut, chute, dash, avec la liste explicite des transitions. »"
+    },
+    {
+      "terme": "Hitbox and hurtbox",
+      "fr": "boîte de frappe et boîte de dégâts",
+      "definition": "Deux volumes invisibles distincts. La hitbox est la zone qui inflige des dégâts (une lame, un poing), la hurtbox celle qui peut en recevoir (le corps). Un coup porte quand une hitbox recouvre une hurtbox adverse. Les séparer permet de régler l'équité d'un combat sans toucher aux graphismes.",
+      "vuDans": "Les jeux de combat comme Street Fighter, dont les joueurs étudient les boîtes image par image.",
+      "aDemander": "« Sépare hitbox et hurtbox : la hitbox n'est active que pendant les frames 4 à 7 de l'attaque, la hurtbox est un peu plus petite que le sprite. »"
+    },
+    {
+      "terme": "A* pathfinding",
+      "fr": "recherche de chemin A*",
+      "definition": "Algorithme qui trouve le plus court chemin dans un graphe en explorant d'abord les cases les plus prometteuses, grâce à une estimation de la distance restante appelée heuristique. Si cette estimation ne surestime jamais, le chemin trouvé est le plus court possible.",
+      "vuDans": "Le déplacement des unités dans les jeux de stratégie ; l'algorithme a été publié en 1968 par Hart, Nilsson et Raphael.",
+      "aDemander": "« Calcule les chemins avec A* sur la grille, heuristique de Manhattan, et ne recalcule que lorsqu'un obstacle change. »"
+    },
+    {
+      "terme": "Particle system",
+      "fr": "système de particules",
+      "definition": "Gérer d'un bloc des centaines ou des milliers de petits éléments éphémères (étincelles, fumée, pluie). Chacun a une position, une vitesse et une durée de vie, et tous sortent d'un émetteur qui suit quelques règles simples.",
+      "vuDans": "L'effet Genesis de Star Trek II, pour lequel William Reeves a décrit la technique en 1983 ; Niagara dans Unreal, VFX Graph dans Unity.",
+      "aDemander": "« Ajoute un système de particules à l'impact : 20 étincelles, durée 0,4 s, vitesse aléatoire dans un cône, gravité, fondu de sortie. »"
+    },
+    {
+      "terme": "Steering behaviors",
+      "fr": "comportements de pilotage",
+      "definition": "Petites règles qui produisent chacune une force (aller vers, fuir, éviter, se séparer, s'aligner) et qu'on additionne pour obtenir un déplacement fluide et crédible, sans chemin calculé à l'avance.",
+      "vuDans": "Les boids de Craig Reynolds (1987), puis son article de 1999 sur les comportements de pilotage pour personnages autonomes.",
+      "aDemander": "« Déplace les ennemis par steering : seek vers le joueur plus séparation entre eux, avec une force totale plafonnée. »"
+    },
+    {
+      "terme": "Tunneling",
+      "fr": "traversée de collision",
+      "definition": "Un objet rapide traverse un obstacle mince parce qu'entre deux images il passe d'un côté à l'autre sans jamais le chevaucher. Les remèdes sont la détection continue, qui balaie le trajet entier, ou des pas de simulation plus courts.",
+      "vuDans": "Les balles qui traversent les murs ; l'option Continuous Collision Detection des moteurs physiques.",
+      "aDemander": "« Active la détection de collision continue pour les projectiles, ou remplace-les par un raycast entre l'ancienne et la nouvelle position. »"
+    },
+    {
+      "terme": "Seeded noise",
+      "fr": "bruit à graine",
+      "definition": "Fonction pseudo-aléatoire lisse, comme le bruit de Perlin ou le simplex, pilotée par une graine : la même graine redonne toujours le même résultat. On peut ainsi générer terrains, grottes et variations sans rien stocker, et partager un monde entier par un simple nombre.",
+      "vuDans": "Les graines de monde de Minecraft ; le bruit de Ken Perlin, publié en 1985.",
+      "aDemander": "« Génère le relief avec un bruit simplex à 4 octaves piloté par une graine, pour que la même graine redonne le même monde. »"
+    },
+    {
+      "terme": "Spatial partitioning",
+      "fr": "partition de l'espace",
+      "definition": "Ranger les objets dans une structure qui suit leur position (grille, quadtree, octree) pour ne tester que les voisins proches, au lieu de comparer chaque objet à tous les autres. Le nombre de tests cesse de croître comme le carré du nombre d'objets.",
+      "vuDans": "La phase large (broadphase) des moteurs physiques ; les requêtes « qui est à moins de 10 mètres ? » d'une IA.",
+      "aDemander": "« Range les entités dans une grille spatiale de cases de 64 unités et ne teste les collisions qu'avec les cases voisines. »"
+    }
+  ]
+}

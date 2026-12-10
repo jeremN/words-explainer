@@ -1,8 +1,8 @@
 # Le mot juste
 
-Lexique dessiné : plus de 600 termes et concepts rangés en 47 domaines et sept familles, du game feel à la philosophie, avec 86 schémas dont 12 animés, un quiz et des renvois entre idées voisines.
+Lexique dessiné : plus de 600 termes et concepts rangés en 49 domaines et sept familles, du game feel à la philosophie, avec 95 schémas dont 12 animés, un quiz et des renvois entre idées voisines.
 
-Les quatre premières familles (Jouer, Rendre, Faire tenir, Prouver) couvrent le jeu vidéo, le rendu et les systèmes : pour chaque terme, son sens, un système réel qui l'emploie, et ce qu'il permet de demander. Le format vient du skill `reframe` de pstack. Les trois suivantes (Observer, Vivre ensemble, Raisonner) couvrent les sciences et les idées ; le choix de ces concepts, les planches animées et le quiz s'inspirent d'[Ideoglyph](https://ideoglyph.io), avec des textes originaux.
+Les quatre premières familles (Jouer, Rendre, Faire tenir, Prouver) couvrent le jeu vidéo, le rendu et les systèmes : pour chaque terme, son sens, un système réel qui l'emploie, et ce qu'il permet de demander. Le format vient du skill `reframe` de pstack. Les trois suivantes (Observer, Vivre ensemble, Raisonner) couvrent les sciences et les idées ; le choix de ces concepts, les planches animées et le quiz s'inspirent d'[Ideoglyph](https://ideoglyph.io), avec des textes originaux. Une vingtaine de termes de jeu (raycasting, hitbox, A*…) reprennent la liste de [gamedev-cheatsheet.com](https://gamedev-cheatsheet.com), là aussi réécrits.
 
 Site : https://jeremn.github.io/words-explainer/
 
@@ -60,4 +60,4 @@ Les conventions de dessin sont décrites sur la page « Lire » du site.
 
 ## Fiabilité
 
-Les définitions ont été rédigées par Claude. Celles des quatre premières familles ont été recoupées par recherche web ; celles des trois dernières (sciences et idées) ne l'ont pas encore été. Les valeurs chiffrées des demandes types sont des ordres de grandeur, pas des réglages recommandés.
+Les définitions ont été rédigées par Claude. Celles des quatre premières familles ont été recoupées par recherche web ; celles des trois dernières (sciences et idées) et les vingt termes repris de gamedev-cheatsheet.com ne l'ont pas encore été. Les valeurs chiffrées des demandes types sont des ordres de grandeur, pas des réglages recommandés.
