@@ -1,0 +1,126 @@
+{
+  "id": "schemas",
+  "titre": "Schémas et visualisation",
+  "resume": "Choisir la forme d'un schéma d'après ce qu'il doit faire comprendre.",
+  "termes": [
+    {
+      "terme": "2x2 matrix",
+      "fr": "matrice deux par deux",
+      "definition": "Deux axes, quatre cases : placer des éléments selon deux critères pour voir d'un coup ceux qui comptent.",
+      "vuDans": "La matrice d'Eisenhower (urgent / important) ; la matrice effort / impact.",
+      "aDemander": "« Place les 12 idées sur une matrice effort / impact et nomme chaque quadrant. »"
+    },
+    {
+      "terme": "Swimlane diagram",
+      "fr": "diagramme en couloirs",
+      "definition": "Un flux découpé en bandes, une par acteur. On voit qui fait quoi, et chaque passage de relais entre deux couloirs.",
+      "vuDans": "Les pools et lanes de BPMN ; les cartes de processus.",
+      "aDemander": "« Dessine le parcours de remboursement en couloirs : client, support, comptabilité, banque. »"
+    },
+    {
+      "terme": "Funnel",
+      "fr": "entonnoir",
+      "definition": "Des étapes successives qui perdent des participants à chaque passage. La forme montre où l'on en perd le plus.",
+      "vuDans": "Les entonnoirs de conversion de PostHog ou Mixpanel.",
+      "aDemander": "« Montre l'inscription en entonnoir : visite, formulaire, e-mail confirmé, premier projet, avec le taux à chaque étape. »"
+    },
+    {
+      "terme": "Sankey diagram",
+      "fr": "diagramme de Sankey",
+      "definition": "Des flux dont l'épaisseur est proportionnelle à la quantité, qui se séparent et se rejoignent entre des étapes.",
+      "vuDans": "Le diagramme du rendement d'une machine à vapeur de Matthew Sankey (1898) ; les flux de budget.",
+      "aDemander": "« Montre la répartition du trafic en Sankey : source, page d'arrivée, résultat. »"
+    },
+    {
+      "terme": "Hub and spoke",
+      "fr": "étoile",
+      "definition": "Un élément central relié à tous les autres, qui ne sont pas reliés entre eux.",
+      "vuDans": "Les réseaux aériens ; un orchestrateur et ses services.",
+      "aDemander": "« Dessine l'orchestrateur au centre et les agents en étoile autour, flèches dans les deux sens. »"
+    },
+    {
+      "terme": "Timeline / Gantt chart",
+      "fr": "frise et diagramme de Gantt",
+      "definition": "La frise place des événements sur un axe du temps. Le Gantt montre des tâches comme des barres, avec leurs durées et leurs dépendances.",
+      "vuDans": "Les plannings de projet ; Henry Gantt dans les années 1910.",
+      "aDemander": "« Fais un Gantt de la migration : 6 tâches, dépendances en flèches, chemin critique surligné. »"
+    },
+    {
+      "terme": "Decision tree",
+      "fr": "arbre de décision",
+      "definition": "Une suite de questions dont chaque réponse mène à une branche, jusqu'à une conclusion.",
+      "vuDans": "Les guides de dépannage ; les protocoles de tri.",
+      "aDemander": "« Écris le choix de la base de données sous forme d'arbre à oui / non, au plus 4 niveaux. »"
+    },
+    {
+      "terme": "Layered stack",
+      "fr": "pile de couches",
+      "definition": "Des couches empilées où chacune s'appuie sur celle du dessous et sert celle du dessus.",
+      "vuDans": "Le modèle OSI ; les schémas d'architecture front, API, données.",
+      "aDemander": "« Montre l'architecture en pile de 4 couches, avec pour chacune ce qu'elle expose à la couche du dessus. »"
+    },
+    {
+      "terme": "Sequence diagram",
+      "fr": "diagramme de séquence",
+      "definition": "Des acteurs en colonnes et des messages en flèches horizontales, lus de haut en bas dans l'ordre du temps.",
+      "vuDans": "UML ; les sequenceDiagram de Mermaid.",
+      "aDemander": "« Dessine le flux OAuth en diagramme de séquence : navigateur, app, fournisseur, API. »"
+    },
+    {
+      "terme": "C4 model",
+      "fr": "modèle C4",
+      "definition": "Quatre niveaux de zoom pour décrire un logiciel : contexte, conteneurs, composants, code. Chaque schéma n'a qu'un niveau.",
+      "vuDans": "Proposé par Simon Brown ; Structurizr.",
+      "aDemander": "« Fais le schéma C4 de niveau 2 (conteneurs) du système, rien de plus détaillé. »"
+    },
+    {
+      "terme": "Small multiples",
+      "fr": "petits multiples",
+      "definition": "Une grille de petits graphiques identiques, un par catégorie, aux mêmes axes. La comparaison se fait à l'œil.",
+      "vuDans": "Popularisés par Edward Tufte ; les facettes de ggplot2 et d'Observable Plot.",
+      "aDemander": "« Un petit graphique par région, mêmes échelles, plutôt qu'un seul graphique à 12 courbes. »"
+    },
+    {
+      "terme": "Sparkline",
+      "fr": "sparkline",
+      "definition": "Une courbe minuscule, sans axes, insérée dans un texte ou une cellule pour montrer une tendance d'un coup d'œil.",
+      "vuDans": "Proposées par Edward Tufte ; les tableaux de bord et les cours de bourse.",
+      "aDemander": "« Ajoute une sparkline des 30 derniers jours à côté de chaque indicateur. »"
+    },
+    {
+      "terme": "Data-ink ratio",
+      "fr": "ratio données-encre",
+      "definition": "La part de l'encre d'un graphique qui représente vraiment des données. Tout le reste (grilles chargées, cadres, effets 3D) se réduit.",
+      "vuDans": "« The Visual Display of Quantitative Information » d'Edward Tufte (1983).",
+      "aDemander": "« Retire la grille, les bordures et la légende ; étiquette les courbes directement. »"
+    },
+    {
+      "terme": "Slopegraph",
+      "fr": "graphique de pente",
+      "definition": "Deux colonnes de valeurs (avant, après) reliées par des segments. La pente montre qui monte et qui descend.",
+      "vuDans": "Edward Tufte ; les comparaisons de classements entre deux années.",
+      "aDemander": "« Compare les parts de marché 2025 et 2026 en slopegraph. »"
+    },
+    {
+      "terme": "Treemap",
+      "fr": "carte proportionnelle",
+      "definition": "Des rectangles imbriqués dont la surface est proportionnelle à une valeur, pour montrer une hiérarchie et ses proportions.",
+      "vuDans": "Inventée par Ben Shneiderman au début des années 1990 ; les visualiseurs d'espace disque comme WinDirStat.",
+      "aDemander": "« Montre la taille du bundle JavaScript en treemap, par paquet. »"
+    },
+    {
+      "terme": "Euler vs Venn diagram",
+      "fr": "diagramme d'Euler et de Venn",
+      "definition": "Un diagramme de Venn dessine toutes les intersections possibles, même vides. Un diagramme d'Euler ne montre que celles qui existent vraiment.",
+      "vuDans": "Les schémas de recoupement de publics.",
+      "aDemander": "« Fais un diagramme d'Euler : ne dessine pas l'intersection des trois, elle est vide. »"
+    },
+    {
+      "terme": "Direct labelling",
+      "fr": "étiquetage direct",
+      "definition": "Écrire le nom de chaque série au bout de sa courbe ou sur sa barre, plutôt que dans une légende séparée qu'il faut aller lire.",
+      "vuDans": "Les graphiques du Financial Times et du New York Times.",
+      "aDemander": "« Supprime la légende et écris chaque nom au bout de sa courbe, dans sa couleur. »"
+    }
+  ]
+}

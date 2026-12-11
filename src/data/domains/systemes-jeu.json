@@ -65,6 +65,111 @@
       "definition": "Ranger les objets dans une structure qui suit leur position (grille, quadtree, octree) pour ne tester que les voisins proches, au lieu de comparer chaque objet à tous les autres. Le nombre de tests cesse de croître comme le carré du nombre d'objets.",
       "vuDans": "La phase large (broadphase) des moteurs physiques ; les requêtes « qui est à moins de 10 mètres ? » d'une IA.",
       "aDemander": "« Range les entités dans une grille spatiale de cases de 64 unités et ne teste les collisions qu'avec les cases voisines. »"
+    },
+    {
+      "terme": "Game loop",
+      "fr": "boucle de jeu",
+      "definition": "La boucle qui tourne tant que le jeu est ouvert : lire les entrées, mettre à jour le monde, dessiner l'image, recommencer.",
+      "vuDans": "Le livre « Game Programming Patterns » de Robert Nystrom ; _process et _physics_process dans Godot.",
+      "aDemander": "« Sépare clairement entrées, mise à jour et rendu dans la boucle, et dis ce qui tourne à pas fixe. »"
+    },
+    {
+      "terme": "Entity Component System (ECS)",
+      "fr": "système entité-composant",
+      "definition": "Les entités ne sont que des identifiants, les composants que des données, et les systèmes parcourent toutes les entités qui ont certains composants. On compose au lieu d'hériter.",
+      "vuDans": "Bevy ; Unity DOTS ; flecs.",
+      "aDemander": "« Modélise les projectiles en ECS : Position, Vélocité, Durée de vie, et un système par comportement. »"
+    },
+    {
+      "terme": "Behavior tree",
+      "fr": "arbre de comportement",
+      "definition": "Une IA décrite en arbre de tâches : des séquences, des sélecteurs qui essaient des options dans l'ordre, des conditions. Plus lisible qu'une grande machine à états.",
+      "vuDans": "Popularisé par Halo 2 (Damian Isla, GDC 2005) ; le Behavior Tree d'Unreal.",
+      "aDemander": "« Écris l'IA du garde en arbre : si joueur vu, poursuivre ; sinon si bruit, enquêter ; sinon patrouiller. »"
+    },
+    {
+      "terme": "Hierarchical state machine",
+      "fr": "machine à états hiérarchique",
+      "definition": "Des états qui contiennent des sous-états. « Au sol » contient marcher, courir, s'accroupir ; une transition vers « en l'air » vaut pour tous.",
+      "vuDans": "Les statecharts de David Harel (1987) ; les contrôleurs de personnage.",
+      "aDemander": "« Organise les états du personnage en hiérarchie : Au sol, En l'air, Nage, chacun avec ses sous-états. »"
+    },
+    {
+      "terme": "Utility AI",
+      "fr": "IA par utilité",
+      "definition": "Chaque action possible reçoit un score calculé selon la situation (faim, danger, distance) ; l'IA choisit la mieux notée. Les comportements varient sans écrire chaque cas.",
+      "vuDans": "Les besoins des Sims ; les travaux de Dave Mark.",
+      "aDemander": "« Fais choisir les villageois par score d'utilité entre manger, dormir et travailler, avec des courbes réglables. »"
+    },
+    {
+      "terme": "GOAP (goal-oriented action planning)",
+      "fr": "planification par objectifs",
+      "definition": "L'IA reçoit un but et une liste d'actions avec préconditions et effets, puis planifie elle-même la suite d'actions qui y mène.",
+      "vuDans": "F.E.A.R. (Monolith, 2005), décrit par Jeff Orkin.",
+      "aDemander": "« L'ennemi a pour but « joueur à couvert neutralisé » ; laisse le planificateur choisir entre flanquer et grenade. »"
+    },
+    {
+      "terme": "Navigation mesh (navmesh)",
+      "fr": "maillage de navigation",
+      "definition": "Un ensemble de polygones qui décrit les zones où l'on peut marcher. Les personnages planifient leurs chemins dessus plutôt que sur une grille.",
+      "vuDans": "Recast et Detour de Mikko Mononen ; les NavMesh d'Unity, Unreal et Godot.",
+      "aDemander": "« Génère un navmesh pour des agents de 0,5 m de rayon, avec pente maximale de 35°. »"
+    },
+    {
+      "terme": "Flow field pathfinding",
+      "fr": "champ de flux",
+      "definition": "Calculer une seule fois, pour toute la carte, la direction à prendre depuis chaque case vers la destination. Des centaines d'unités le suivent sans calcul individuel.",
+      "vuDans": "Supreme Commander 2 ; les jeux de stratégie et de survie à grandes foules.",
+      "aDemander": "« Pour 500 unités vers la même cible, remplace les A* individuels par un champ de flux. »"
+    },
+    {
+      "terme": "Wave Function Collapse",
+      "fr": "effondrement de fonction d'onde",
+      "definition": "Une génération par contraintes : chaque case commence avec toutes les tuiles possibles, puis on fixe la plus contrainte et on propage les incompatibilités aux voisines.",
+      "vuDans": "L'algorithme de Maxim Gumin (2016) ; Townscaper d'Oskar Stålberg.",
+      "aDemander": "« Génère le village en WFC à partir de 20 tuiles et de leurs règles de voisinage. »"
+    },
+    {
+      "terme": "Tweening",
+      "fr": "interpolation programmée",
+      "definition": "Animer une valeur d'un point A à un point B sur une durée avec une courbe d'easing, par une ligne de code plutôt qu'une animation dessinée.",
+      "vuDans": "DOTween (Unity), Tween de Godot, Tween.js.",
+      "aDemander": "« Fais rebondir la pièce ramassée avec un tween : échelle 1 → 1,4 → 0 en 0,3 s. »"
+    },
+    {
+      "terme": "Event bus (signals)",
+      "fr": "bus d'événements",
+      "definition": "Les systèmes s'envoient des messages (« ennemi mort ») sans se connaître : chacun écoute ce qui l'intéresse.",
+      "vuDans": "Les signaux de Godot ; le patron Observer.",
+      "aDemander": "« Le score, le son et les succès écoutent « enemy_died » ; l'ennemi ne connaît aucun d'eux. »"
+    },
+    {
+      "terme": "Collision layers / masks",
+      "fr": "couches et masques de collision",
+      "definition": "Chaque objet appartient à des couches et déclare avec lesquelles il entre en collision. Les balles du joueur traversent le joueur, pas les ennemis.",
+      "vuDans": "collision_layer et collision_mask dans Godot ; les Layers d'Unity.",
+      "aDemander": "« Mets les projectiles alliés sur leur propre couche et retire-la du masque du joueur. »"
+    },
+    {
+      "terme": "Nearest-neighbour filtering",
+      "fr": "filtrage au plus proche voisin",
+      "definition": "Agrandir une texture en recopiant le pixel le plus proche au lieu de mélanger les voisins. Indispensable pour garder le pixel art net.",
+      "vuDans": "Filter Mode Point dans Unity, Nearest dans Godot ; image-rendering: pixelated sur le web.",
+      "aDemander": "« Filtrage nearest sur toutes les textures, sans mipmaps ni compression. »"
+    },
+    {
+      "terme": "Integer scaling",
+      "fr": "mise à l'échelle entière",
+      "definition": "Agrandir l'image d'un facteur entier (2x, 3x), avec des bandes noires si besoin. Un facteur comme 1,5 rend certains pixels plus larges que d'autres.",
+      "vuDans": "Les jeux en pixel art sur écrans de toutes tailles ; les émulateurs.",
+      "aDemander": "« Résolution de base 320×180, facteur entier le plus grand qui tient à l'écran, letterbox autour. »"
+    },
+    {
+      "terme": "Sub-pixel positions",
+      "fr": "positions sous-pixel",
+      "definition": "Garder les positions en décimales dans la logique, et n'arrondir qu'au moment de dessiner. Sinon les mouvements lents bégaient ou s'arrêtent.",
+      "vuDans": "Celeste ; la plupart des moteurs de pixel art.",
+      "aDemander": "« Stocke les positions en flottants, arrondis seulement au rendu, et arrondis la caméra de la même façon. »"
     }
   ]
 }

@@ -1,8 +1,10 @@
-/* Les quatre familles et l'ordre des domaines. */
+/* Les familles et l'ordre des domaines. */
 export const FAMILIES = [
   { name:"Jouer", sub:"Ce que le joueur ressent, comprend et retient.", ids:["game-feel","plaisir","reactivite","systemes-jeu","interface","audio","production"] },
-  { name:"Rendre", sub:"Fabriquer l'image, et tenir le temps d'une frame.", ids:["bases-3d","performance","lumiere","ombres","materiaux","reflets","ciel","camera","stabilite","geometrie","nature"] },
+  { name:"Montrer", sub:"Mouvement, composants, gestes et cadrage : ce que l'écran donne à voir.", ids:["motion","defilement","composants","gestes","finitions","lois-ux","cinema","schemas"] },
+  { name:"Rendre", sub:"Fabriquer l'image, et tenir le temps d'une frame.", ids:["bases-3d","performance","gpu","lumiere","ombres","materiaux","reflets","ciel","camera","stabilite","geometrie","nature"] },
   { name:"Faire tenir", sub:"Réseau, état, exploitation : des systèmes qui restent justes.", ids:["multijoueur","correction","concurrence","architecture","execution","exploitation","securite"] },
+  { name:"Déléguer", sub:"Les mots pour cadrer, outiller et vérifier le travail d'un agent.", ids:["pilotage","verif-agent"] },
   { name:"Prouver", sub:"Les mots de la théorie, pour dire exactement ce qu'un programme garantit.", ids:["formal","automates","compilateurs","langages","abstraite"] },
   { name:"Observer", sub:"La matière, le ciel, la Terre et le vivant.", ids:["physique","astronomie","chimie","terre","biologie","medecine"] },
   { name:"Vivre ensemble", sub:"Ce qui se passe dans une tête, puis entre beaucoup de têtes.", ids:["psychologie","sociologie","economie","droit","histoire","linguistique","arts"] },

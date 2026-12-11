@@ -327,4 +327,85 @@ Object.assign(FIG,{
   `Deux fois moins d'images, mais des pas deux fois plus grands : les deux arrivent au même endroit.`]
 });
 
+/* Troisième série : interface, défilement, cadre, GPU, agents. */
+const AX=(x0,y0,x1,y1)=>L(x0,y0,x1,y0,"","")+L(x0,y0,x0,y1,"","");
+
+Object.assign(FIG,{
+"spring animation (stiffness, damping, mass)":[150,
+  AX(40,125,500,15)+L(40,45,500,45,"d lm","")+T(498,38,"cible","tm","end")
+  +P("M40 125 C140 45 220 45 480 45","d","")+T(330,66,"easing : sans dépasser","tm","start")
+  +P("M40 125 C80 10 120 15 160 52 S220 38 260 47 S330 43 480 45","a","")+T(140,24,"ressort : dépasse puis se pose","ta","start")
+  +T(498,142,"temps →","tm","end"),
+  `Une courbe d'easing a une durée fixe ; un ressort trouve sa durée tout seul et peut dépasser la cible avant de s'y poser.`],
+"stagger":[150,
+  [0,1,2,3,4].map(i=>R(110+i*34,12+i*22,190,16,"hs")+T(100,24+i*22,"élément "+(i+1),"tm","end")).join("")
+  +L(110,128,470,128,"","")+L(110,122,110,134,"","")+L(144,122,144,134,"a","")+T(127,146,"décalage","ta")+T(470,146,"temps →","tm","end"),
+  `Chaque élément démarre un peu après le précédent : l'œil lit la liste dans l'ordre.`],
+"parallax scrolling":[140,
+  R(30,20,140,100,"n")+T(100,14,"fenêtre","tm")
+  +L(220,36,290,36,"","k")+T(300,40,"fond : 0,2","tm","start")
+  +L(220,70,400,70,"a","a")+T(410,74,"milieu : 0,5","ta","start")
+  +L(220,104,500,104,"","k")+T(500,124,"premier plan : 1","tm","end"),
+  `Pour un même défilement, chaque couche parcourt une distance différente : le fond bouge le moins.`],
+"scroll-linked animation (scrub)":[150,
+  AX(40,120,230,20)+P("M40 120 H110 V30 H230","d","")+L(110,20,110,128,"lm","")+T(135,140,"déclenchée","tm")
+  +AX(290,120,480,20)+L(290,120,480,30,"a","")+T(385,140,"liée","ta")
+  +T(46,16,"avancement","tm","start")+T(230,112,"défilement →","tm","end")+T(480,112,"défilement →","tm","end"),
+  `L'animation déclenchée se lance au seuil et se joue à sa vitesse ; l'animation liée avance et recule avec la page.`],
+"concentric border radius":[150,
+  R(40,20,200,110,"n",28)+R(52,32,176,86,"hs",16)+T(140,80,"16 = 28 − 12","ta")+T(140,146,"concentrique","tm")
+  +R(280,20,200,110,"n",28)+R(292,32,176,86,"n",28)+T(380,80,"28 dans 28","tm")+T(380,146,"coins qui se pincent","tm"),
+  `À gauche, le rayon intérieur vaut le rayon extérieur moins la marge ; à droite, le même rayon partout fait paraître la marge irrégulière dans les coins.`],
+"safe triangle (submenu aim)":[160,
+  R(30,20,170,120,"n")+[0,1,2,3].map(i=>T(46,46+i*28,["Ouvrir","Partager ▸","Copier","Supprimer"][i],i===1?"":"tm","start")).join("")
+  +R(300,48,180,100,"n")+T(316,74,"E-mail","","start")+T(316,102,"Lien","","start")+T(316,130,"Message","","start")
+  +PG("150,66 300,48 300,148")+C(150,66,4,"af")+P("M150 66 L290 120","a d","a")
+  +T(212,40,"zone de sécurité","ta","start"),
+  `Tant que le curseur reste dans le triangle qui mène au sous-menu, celui-ci reste ouvert, même au-dessus de « Copier ».`],
+"momentum (velocity hand-off)":[150,
+  AX(40,120,500,15)+P("M40 120 L200 40","","")+C(200,40,4,"f")+T(196,28,"relâché","","end")
+  +P("M200 40 Q320 60 480 120","a","")+T(240,28,"garde la vitesse du doigt","ta","start")
+  +P("M200 120 Q260 60 300 70 Q380 90 480 120","d","")+T(250,138,"repart de zéro : à-coup","tm")
+  +T(46,16,"vitesse","tm","start")+T(498,138,"temps →","tm","end"),
+  `Au relâché, l'animation hérite de la vitesse du geste. Repartir de zéro crée une cassure visible.`],
+"rule of thirds / leading lines":[170,
+  R(60,15,400,145,"n")+L(193,15,193,160,"lm d","")+L(327,15,327,160,"lm d","")+L(60,63,460,63,"lm d","")+L(60,112,460,112,"lm d","")
+  +P("M60 160 L327 63","a","")+P("M180 160 L327 63","a","")+C(327,63,9,"af")+T(345,55,"sujet","ta","start"),
+  `Le sujet sur un croisement des tiers, et les lignes de la scène qui y conduisent l'œil.`],
+"dolly zoom (vertigo effect)":[150,
+  R(30,20,210,110,"n")+P("M40 120 L80 92 L110 104 L150 86 L190 100 L230 90","","")+C(135,72,10,"f")+L(135,82,135,120,"","")
+  +T(135,144,"caméra proche, grand angle","tm")
+  +R(280,20,210,110,"n")+P("M285 120 L330 40 L380 90 L430 30 L485 110","a","")+C(385,72,10,"f")+L(385,82,385,120,"","")
+  +T(385,144,"caméra loin, téléobjectif","tm"),
+  `Le personnage garde la même taille ; c'est le décor qui s'étire derrière lui.`],
+"j-cut / l-cut":[160,
+  T(20,34,"image","tm","start")+R(80,20,180,22,"n")+R(260,20,220,22,"hs")+T(170,35,"plan A","")+T(370,35,"plan B","ta")
+  +T(20,66,"son","tm","start")+R(80,52,130,22,"n")+R(210,52,270,22,"hs")+T(145,67,"son A","")+T(345,67,"son B","ta")
+  +L(210,86,260,86,"a","")+T(235,100,"en J : on entend B avant de le voir","ta")
+  +T(20,130,"en L : l'inverse, le son de A déborde sur l'image de B","tm","start"),
+  `La coupe du son et celle de l'image ne tombent pas au même moment.`],
+"warp divergence":[170,
+  [0,1,2,3,4,5,6,7].map(i=>T(30,30+i*16,"t"+i,"tm","end")
+    +(i<4?R(40,20+i*16,160,12,"hs"):R(40,20+i*16,160,12,"n"))
+    +(i<4?R(210,20+i*16,160,12,"n"):R(210,20+i*16,160,12,"hs"))).join("")
+  +T(120,160,"branche if : t0 à t3","ta")+T(290,160,"branche else : t4 à t7","ta")+T(440,90,"deux passes","tm"),
+  `Les huit threads d'un même paquet prennent deux branches : le GPU joue l'une, puis l'autre, avec la moitié des threads au repos à chaque fois.`],
+"roofline model":[160,
+  AX(50,135,490,15)+P("M50 135 L250 40 L490 40","a","")+L(250,30,250,140,"lm d","")
+  +C(120,112,5,"f")+T(130,124,"addition de vecteurs","tm","start")+C(400,52,5,"f")+T(400,70,"produit de matrices","tm")
+  +T(52,50,"limité par la mémoire","ta","start")+T(380,30,"limité par le calcul","ta")
+  +T(490,152,"intensité arithmétique →","tm","end")+T(56,22,"perf.","tm","start"),
+  `Sous la pente, le calcul attend la mémoire ; sous le plafond, il utilise toute la puissance disponible.`],
+"2x2 matrix":[170,
+  L(260,15,260,155,"","")+L(60,85,460,85,"","")+R(60,15,200,70,"hs")
+  +T(160,54,"à faire d'abord","ta")+T(360,54,"projets de fond","tm")+T(160,124,"petits gains","tm")+T(360,124,"à oublier","tm")
+  +T(260,170,"effort faible ← → effort fort","tm")+T(470,20,"impact fort","tm","end"),
+  `Deux critères, quatre cases : la case surlignée regroupe ce qui rapporte le plus pour le moins d'effort.`],
+"peak-end rule":[150,
+  AX(40,125,500,15)+P("M40 90 C90 80 120 100 160 95 S220 30 240 30 S300 90 340 88 S420 70 470 55","","")
+  +C(240,30,6,"af")+T(240,20,"pic","ta")+C(470,55,6,"af")+T(470,45,"fin","ta")
+  +T(46,16,"ressenti","tm","start")+T(498,142,"durée de l'expérience →","tm","end"),
+  `Le souvenir retient surtout le moment le plus fort et la fin ; le reste pèse peu.`]
+});
+
 export { FIG };

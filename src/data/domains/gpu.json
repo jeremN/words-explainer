@@ -1,0 +1,98 @@
+{
+  "id": "gpu",
+  "titre": "Calcul GPU",
+  "resume": "Comment le GPU exécute vraiment le travail, et pourquoi il cale.",
+  "termes": [
+    {
+      "terme": "SIMT / warp",
+      "fr": "SIMT et warp",
+      "definition": "Le GPU exécute les threads par paquets qui suivent la même instruction au même moment : 32 threads (un warp) chez NVIDIA, 32 ou 64 (un wavefront) chez AMD.",
+      "vuDans": "Le modèle de programmation CUDA ; le GPU Glossary de Modal.",
+      "aDemander": "« Dimensionne les groupes de travail en multiples de 32 et explique pourquoi. »"
+    },
+    {
+      "terme": "Warp divergence",
+      "fr": "divergence de warp",
+      "definition": "Quand les threads d'un même warp prennent des branches différentes d'un if, le GPU exécute les deux branches l'une après l'autre, en masquant les threads inactifs.",
+      "vuDans": "Nsight Compute, qui la mesure ; les shaders avec beaucoup de branches par pixel.",
+      "aDemander": "« Réorganise le shader pour que les pixels voisins prennent la même branche, ou remplace le if par un mélange. »"
+    },
+    {
+      "terme": "Memory coalescing",
+      "fr": "accès mémoire coalescés",
+      "definition": "Quand les threads voisins lisent des adresses voisines, le GPU les regroupe en peu de transactions. Des accès éparpillés multiplient le trafic mémoire.",
+      "vuDans": "Les guides d'optimisation CUDA ; les structures de tableaux plutôt que tableaux de structures.",
+      "aDemander": "« Passe le tampon de particules en structure de tableaux pour que les lectures soient coalescées. »"
+    },
+    {
+      "terme": "Shared memory / bank conflicts",
+      "fr": "mémoire partagée et conflits de banc",
+      "definition": "La mémoire partagée d'un groupe de threads est très rapide mais découpée en bancs. Si plusieurs threads visent le même banc en même temps, leurs accès passent un par un.",
+      "vuDans": "__shared__ en CUDA, var<workgroup> en WGSL ; l'astuce du padding d'une colonne dans les transpositions.",
+      "aDemander": "« Ajoute une colonne de padding au tableau partagé pour supprimer les conflits de banc. »"
+    },
+    {
+      "terme": "Roofline model",
+      "fr": "modèle roofline",
+      "definition": "Un graphique qui situe un calcul selon son intensité arithmétique : sous la pente, il est limité par la bande passante mémoire ; sous le plafond, par la puissance de calcul.",
+      "vuDans": "Samuel Williams, Andrew Waterman et David Patterson (2009) ; la vue Roofline de Nsight Compute.",
+      "aDemander": "« Place ce noyau sur un roofline : est-il limité par la mémoire ou par le calcul ? »"
+    },
+    {
+      "terme": "Arithmetic intensity",
+      "fr": "intensité arithmétique",
+      "definition": "Le nombre d'opérations faites par octet lu en mémoire. Faible, le calcul attend la mémoire ; élevée, il peut utiliser toute la puissance de calcul.",
+      "vuDans": "Les multiplications de matrices, très intenses ; les additions de vecteurs, très peu.",
+      "aDemander": "« Calcule l'intensité arithmétique de cette passe et dis si la fusionner avec la suivante aiderait. »"
+    },
+    {
+      "terme": "Latency hiding",
+      "fr": "masquage de latence",
+      "definition": "Pendant qu'un warp attend la mémoire, le GPU en exécute un autre. Il faut donc assez de travail en vol pour que les attentes passent inaperçues.",
+      "vuDans": "L'occupation des multiprocesseurs ; les profils où les unités de calcul attendent.",
+      "aDemander": "« Le noyau attend la mémoire : augmente le parallélisme disponible plutôt que d'optimiser les calculs. »"
+    },
+    {
+      "terme": "Kernel fusion",
+      "fr": "fusion de noyaux",
+      "definition": "Réunir plusieurs passes en une seule pour garder les résultats intermédiaires dans les registres ou la mémoire partagée au lieu de les écrire en mémoire globale.",
+      "vuDans": "FlashAttention ; torch.compile ; les post-traitements combinés en une passe.",
+      "aDemander": "« Fusionne le flou, la correction de couleur et le grain en un seul compute shader. »"
+    },
+    {
+      "terme": "Compute shader / workgroups",
+      "fr": "compute shader et groupes de travail",
+      "definition": "Un programme GPU qui n'est pas attaché au dessin. On le lance sur une grille de groupes de travail ; les threads d'un même groupe partagent mémoire et synchronisation.",
+      "vuDans": "@compute et @workgroup_size en WGSL (WebGPU) ; les simulations de particules.",
+      "aDemander": "« Simule les particules dans un compute shader, groupes de 64, un thread par particule. »"
+    },
+    {
+      "terme": "Atomic contention",
+      "fr": "contention atomique",
+      "definition": "Quand beaucoup de threads incrémentent le même compteur atomique, leurs écritures passent une par une et le parallélisme s'effondre.",
+      "vuDans": "Les histogrammes et les compteurs globaux sur GPU.",
+      "aDemander": "« Fais d'abord un histogramme local par groupe en mémoire partagée, puis une seule addition atomique par case. »"
+    },
+    {
+      "terme": "CPU-GPU transfer",
+      "fr": "transferts CPU-GPU",
+      "definition": "Copier des données entre la mémoire du processeur et celle de la carte coûte cher. Les allers-retours à chaque image peuvent dominer le temps de calcul.",
+      "vuDans": "Le bus PCIe des cartes dédiées ; la mémoire unifiée des puces Apple, qui évite la copie.",
+      "aDemander": "« Garde les données sur le GPU entre les passes et ne relis le résultat qu'une fois par seconde. »"
+    },
+    {
+      "terme": "Tensor cores",
+      "fr": "cœurs tenseurs",
+      "definition": "Des unités spécialisées dans les multiplications de petites matrices en précision réduite, beaucoup plus rapides que les cœurs classiques pour ce travail.",
+      "vuDans": "Apparus avec l'architecture Volta de NVIDIA (2017) ; l'entraînement et l'inférence des réseaux de neurones ; DLSS.",
+      "aDemander": "« Ce calcul peut-il passer en FP16 ou BF16 pour utiliser les tensor cores ? »"
+    },
+    {
+      "terme": "Pipeline barriers",
+      "fr": "barrières de pipeline",
+      "definition": "Des points de synchronisation qui garantissent qu'une passe a fini d'écrire une ressource avant qu'une autre la lise. Trop peu, on lit des données à moitié écrites ; trop, on sérialise tout.",
+      "vuDans": "vkCmdPipelineBarrier en Vulkan ; les transitions d'état de ressources en DirectX 12.",
+      "aDemander": "« Vérifie les barrières entre la passe de profondeur et la passe d'éclairage : il en manque une ou il y en a de trop ? »"
+    }
+  ]
+}

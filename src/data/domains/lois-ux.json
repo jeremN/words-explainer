@@ -1,0 +1,126 @@
+{
+  "id": "lois-ux",
+  "titre": "Lois de l'UX",
+  "resume": "Des régularités de la perception, de la mémoire et du choix, chacune avec son nom.",
+  "termes": [
+    {
+      "terme": "Jakob's law",
+      "fr": "loi de Jakob",
+      "definition": "Les gens passent l'essentiel de leur temps sur d'autres sites et s'attendent à ce que le vôtre marche pareil. Innover sur les conventions coûte cher.",
+      "vuDans": "Énoncée par Jakob Nielsen en 2000 ; le logo en haut à gauche qui ramène à l'accueil.",
+      "aDemander": "« Liste les endroits où l'interface s'écarte des conventions courantes et dis si l'écart se justifie. »"
+    },
+    {
+      "terme": "Miller's law",
+      "fr": "loi de Miller",
+      "definition": "La mémoire de travail ne retient que quelques éléments à la fois. Le « sept plus ou moins deux » de 1956 est souvent mal cité ; la leçon utile est de regrouper.",
+      "vuDans": "L'article de George Miller (1956) ; les numéros de téléphone découpés en paires.",
+      "aDemander": "« Découpe le code de vérification en deux groupes de trois chiffres. »"
+    },
+    {
+      "terme": "Chunking",
+      "fr": "regroupement",
+      "definition": "Réunir des informations en blocs qui ont un sens, pour qu'on retienne des blocs plutôt que des éléments isolés.",
+      "vuDans": "Les IBAN affichés par groupes de quatre ; les formulaires découpés en sections.",
+      "aDemander": "« Regroupe les 14 champs en trois blocs titrés : identité, adresse, paiement. »"
+    },
+    {
+      "terme": "Doherty threshold",
+      "fr": "seuil de Doherty",
+      "definition": "Sous environ 400 ms de temps de réponse, on reste dans le flux de travail et la productivité grimpe ; au-delà, l'attention décroche.",
+      "vuDans": "L'étude de Walter Doherty et Ahrvind Thadani chez IBM (1982).",
+      "aDemander": "« Toute réponse au-delà de 400 ms doit afficher un retour immédiat. »"
+    },
+    {
+      "terme": "Peak-end rule",
+      "fr": "règle du pic et de la fin",
+      "definition": "On juge une expérience surtout par son moment le plus intense et par sa fin, bien plus que par sa moyenne ou sa durée.",
+      "vuDans": "L'expérience de l'eau froide de Daniel Kahneman et coll. (1993) ; l'écran de fin soigné de Mailchimp.",
+      "aDemander": "« Quel est le pire moment du parcours d'inscription, et comment se termine-t-il ? Soigne ces deux-là d'abord. »"
+    },
+    {
+      "terme": "Aesthetic-usability effect",
+      "fr": "effet esthétique-utilisabilité",
+      "definition": "Une interface belle paraît plus facile à utiliser, et on lui pardonne plus de défauts. L'effet peut aussi masquer des problèmes dans les tests.",
+      "vuDans": "L'étude de Masaaki Kurosu et Kaori Kashimura chez Hitachi (1995).",
+      "aDemander": "« En test, sépare ce que les participants disent du visuel de ce qu'ils réussissent à faire. »"
+    },
+    {
+      "terme": "Zeigarnik effect",
+      "fr": "effet Zeigarnik",
+      "definition": "On se souvient mieux d'une tâche inachevée que d'une tâche finie. Elle reste en tête, et l'envie de la terminer aussi.",
+      "vuDans": "Les travaux de Bluma Zeigarnik (1927) ; les barres « profil complété à 70 % » de LinkedIn.",
+      "aDemander": "« Montre la progression de la configuration et ce qu'il reste à faire, sans culpabiliser. »"
+    },
+    {
+      "terme": "Goal-gradient effect",
+      "fr": "effet de gradient d'objectif",
+      "definition": "On accélère à l'approche d'un but. Montrer qu'on est déjà avancé augmente l'envie de finir.",
+      "vuDans": "Clark Hull (1932) ; la carte de fidélité de café avec deux tampons offerts de l'étude de Ran Kivetz (2006).",
+      "aDemander": "« Affiche l'étape 1 de 4 déjà cochée dès l'inscription. »"
+    },
+    {
+      "terme": "Von Restorff effect",
+      "fr": "effet de Von Restorff",
+      "definition": "Dans une série d'éléments semblables, celui qui diffère est mieux remarqué et mieux retenu. On l'appelle aussi effet d'isolement.",
+      "vuDans": "Hedwig von Restorff (1933) ; l'offre « recommandée » mise en avant dans une grille de prix.",
+      "aDemander": "« Une seule chose doit ressortir sur cette page : laquelle ? Retire l'accent des autres. »"
+    },
+    {
+      "terme": "Serial position effect",
+      "fr": "effet de position sérielle",
+      "definition": "On retient mieux les premiers et les derniers éléments d'une liste que ceux du milieu (effets de primauté et de récence).",
+      "vuDans": "Hermann Ebbinghaus ; les barres d'onglets qui placent les actions clés aux extrémités.",
+      "aDemander": "« Mets les deux destinations les plus utiles en premier et en dernier dans la barre d'onglets. »"
+    },
+    {
+      "terme": "Tesler's law (conservation of complexity)",
+      "fr": "loi de Tesler",
+      "definition": "Tout système a une part de complexité qu'on ne peut pas supprimer, seulement déplacer. La question est de savoir qui la porte : l'utilisateur ou le logiciel.",
+      "vuDans": "Larry Tesler, chez Xerox PARC puis Apple.",
+      "aDemander": "« Quelle complexité ce formulaire laisse-t-il à l'utilisateur alors que le système pourrait la prendre ? »"
+    },
+    {
+      "terme": "Postel's law (robustness principle)",
+      "fr": "loi de Postel",
+      "definition": "Être conservateur dans ce qu'on envoie, libéral dans ce qu'on accepte. En interface : accepter les saisies sous toutes leurs formes et les normaliser soi-même.",
+      "vuDans": "Jon Postel, dans les spécifications de TCP ; les champs de téléphone qui acceptent espaces et tirets.",
+      "aDemander": "« Accepte le numéro avec ou sans espaces, points ou +33, et normalise-le à l'enregistrement. »"
+    },
+    {
+      "terme": "Choice overload",
+      "fr": "surcharge de choix",
+      "definition": "Trop d'options découragent de choisir ou rendent moins satisfait du choix fait.",
+      "vuDans": "L'étude des confitures de Sheena Iyengar et Mark Lepper (2000), dont la portée a depuis été discutée.",
+      "aDemander": "« Réduis les formules à trois, avec une recommandée. »"
+    },
+    {
+      "terme": "Cognitive load",
+      "fr": "charge cognitive",
+      "definition": "L'effort mental demandé pour utiliser une interface. On distingue celui qu'impose la tâche elle-même de celui qu'ajoute une interface confuse ; seul le second se supprime.",
+      "vuDans": "La théorie de John Sweller (1988).",
+      "aDemander": "« Retire de l'écran de paiement tout ce qui ne sert pas à payer. »"
+    },
+    {
+      "terme": "Paradox of the active user",
+      "fr": "paradoxe de l'utilisateur actif",
+      "definition": "Les gens ne lisent pas les manuels : ils commencent tout de suite et apprennent en faisant, même si lire d'abord leur ferait gagner du temps.",
+      "vuDans": "John Carroll et Mary Beth Rosson (1987).",
+      "aDemander": "« Remplace la visite guidée de 6 écrans par des indices contextuels au moment où la fonction sert. »"
+    },
+    {
+      "terme": "Banner blindness",
+      "fr": "cécité aux bannières",
+      "definition": "Les gens ignorent ce qui ressemble à de la publicité, même quand c'est l'information qu'ils cherchent.",
+      "vuDans": "L'étude de Jan Panero Benway et David Lane (1998) ; les études oculométriques du Nielsen Norman Group.",
+      "aDemander": "« L'alerte importante ne doit pas ressembler à une bannière promotionnelle. »"
+    },
+    {
+      "terme": "Default effect",
+      "fr": "effet de l'option par défaut",
+      "definition": "La plupart des gens gardent l'option préselectionnée. Choisir le défaut, c'est souvent choisir pour eux.",
+      "vuDans": "L'étude d'Eric Johnson et Daniel Goldstein sur le don d'organes (2003).",
+      "aDemander": "« Quels réglages par défaut servent l'utilisateur, et lesquels servent seulement l'entreprise ? »"
+    }
+  ]
+}

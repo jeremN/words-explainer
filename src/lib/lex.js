@@ -10,7 +10,7 @@ export const BY_ID = {};
 for (const m of Object.values(files)) { const d = m.default; BY_ID[d.id] = d; }
 
 export { FAMILIES, EMBLEM, FIG };
-export const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+export const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
 export const pad = (n) => String(n).padStart(2, "0");
 export const slugify = (s) =>
   s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

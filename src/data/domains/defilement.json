@@ -1,0 +1,147 @@
+{
+  "id": "defilement",
+  "titre": "Défilement",
+  "resume": "Ce qui se passe quand la page défile, et le nom exact de chaque effet.",
+  "termes": [
+    {
+      "terme": "Scroll-triggered animation",
+      "fr": "animation déclenchée au défilement",
+      "definition": "Une animation qui se lance quand un élément entre dans la fenêtre, puis se joue à sa propre vitesse, quelle que soit la vitesse du défilement.",
+      "vuDans": "IntersectionObserver ; whileInView de Motion ; toggleActions de ScrollTrigger (GSAP).",
+      "aDemander": "« Fais apparaître chaque section en fondu quand elle atteint 20 % de la fenêtre, une seule fois. »"
+    },
+    {
+      "terme": "Scroll-linked animation (scrub)",
+      "fr": "animation liée au défilement",
+      "definition": "Une animation dont l'avancement suit exactement la position de défilement : on remonte, elle recule. On dit aussi qu'elle est « scrubbée ».",
+      "vuDans": "Les animations pilotées par le défilement en CSS (animation-timeline: scroll() et view()) ; scrub dans ScrollTrigger.",
+      "aDemander": "« Lie la rotation du produit au défilement de la section, sans durée propre. »"
+    },
+    {
+      "terme": "Parallax scrolling",
+      "fr": "défilement parallaxe",
+      "definition": "Des couches qui défilent à des vitesses différentes pour suggérer la profondeur : le fond plus lentement que le premier plan.",
+      "vuDans": "L'en-tête du site de Firewatch ; les jeux de plateforme 2D depuis les années 1980.",
+      "aDemander": "« Trois couches de parallax : fond à 0,2, milieu à 0,5, premier plan fixe. Coupé en mouvement réduit. »"
+    },
+    {
+      "terme": "Sticky positioning",
+      "fr": "positionnement collant",
+      "definition": "Un élément qui défile normalement puis reste collé à un bord de son conteneur tant que celui-ci est visible.",
+      "vuDans": "position: sticky ; les en-têtes de tableau et les titres de section des listes de contacts.",
+      "aDemander": "« Rends l'en-tête du tableau sticky en haut, et la première colonne sticky à gauche. »"
+    },
+    {
+      "terme": "Pin and scrub",
+      "fr": "épinglage et défilement lié",
+      "definition": "Épingler une section à l'écran pendant que le défilement fait avancer une animation à l'intérieur, puis la relâcher quand l'animation est finie.",
+      "vuDans": "Les pages produit d'Apple ; pin: true avec scrub dans ScrollTrigger.",
+      "aDemander": "« Épingle la section pendant 300 vh et fais défiler les trois étapes de l'animation dedans. »"
+    },
+    {
+      "terme": "Scrollytelling",
+      "fr": "récit au défilement",
+      "definition": "Raconter une histoire où chaque palier de défilement déclenche une étape : un graphique qui change, une carte qui zoome, un texte qui avance.",
+      "vuDans": "« Snow Fall » du New York Times (2012) ; Scrollama ; les articles de The Pudding.",
+      "aDemander": "« Un texte à gauche en étapes, une carte collante à droite qui change à chaque étape. »"
+    },
+    {
+      "terme": "Scroll snap",
+      "fr": "aimantation du défilement",
+      "definition": "Le défilement s'arrête sur des positions prévues (une carte, une section) au lieu de s'arrêter n'importe où.",
+      "vuDans": "scroll-snap-type en CSS ; les carrousels ; le flux vertical de TikTok.",
+      "aDemander": "« Carrousel horizontal avec scroll-snap obligatoire sur le début de chaque carte. »"
+    },
+    {
+      "terme": "Stacking cards",
+      "fr": "cartes empilées",
+      "definition": "Des cartes qui restent collées l'une après l'autre en haut de l'écran et s'empilent pendant le défilement, chacune légèrement décalée sous la suivante.",
+      "vuDans": "Les pages d'accueil de produits SaaS ; position: sticky avec un top qui augmente à chaque carte.",
+      "aDemander": "« Empile les quatre cartes en sticky, décalées de 16 px, avec un léger scale-down de celles du dessous. »"
+    },
+    {
+      "terme": "Horizontal scroll section",
+      "fr": "section à défilement horizontal",
+      "definition": "Une section où le défilement vertical fait avancer une bande horizontale, le temps de parcourir son contenu.",
+      "vuDans": "Les portfolios et les frises chronologiques ; épinglage plus translation en X.",
+      "aDemander": "« Transforme la frise en section horizontale : le défilement vertical la fait avancer, épinglée jusqu'au bout. »"
+    },
+    {
+      "terme": "Hide-on-scroll header",
+      "fr": "en-tête escamotable",
+      "definition": "Un en-tête qui disparaît quand on descend et revient dès qu'on remonte, pour rendre la place au contenu sans perdre la navigation.",
+      "vuDans": "Headroom.js ; la barre d'adresse de Safari sur iPhone.",
+      "aDemander": "« Cache l'en-tête après 80 px de descente, réaffiche-le au premier mouvement vers le haut. »"
+    },
+    {
+      "terme": "Scrollspy",
+      "fr": "suivi de section",
+      "definition": "La navigation met en évidence la section en cours de lecture et se met à jour au fil du défilement.",
+      "vuDans": "Le sommaire latéral de MDN et des sites de documentation ; Scrollspy de Bootstrap.",
+      "aDemander": "« Surligne dans le sommaire la section dont le titre a franchi le haut de la fenêtre. »"
+    },
+    {
+      "terme": "Image sequence scrubbing",
+      "fr": "séquence d'images au défilement",
+      "definition": "Une suite d'images extraites d'une vidéo, affichées dans un canvas, dont l'image courante suit le défilement. Plus fluide et plus précis qu'une vidéo que l'on fait avancer.",
+      "vuDans": "Les pages AirPods Pro et iPhone d'Apple.",
+      "aDemander": "« Remplace la vidéo par une séquence de 120 images WebP dans un canvas, image choisie selon le défilement. »"
+    },
+    {
+      "terme": "SVG line drawing",
+      "fr": "tracé SVG progressif",
+      "definition": "Faire apparaître un trait comme s'il était dessiné, en animant stroke-dashoffset sur un tracé dont stroke-dasharray égale la longueur.",
+      "vuDans": "Les signatures et les schémas qui se tracent tout seuls ; pathLength=\"1\" pour simplifier le calcul.",
+      "aDemander": "« Trace la courbe du graphique au fur et à mesure du défilement de la section. »"
+    },
+    {
+      "terme": "Split-text reveal",
+      "fr": "révélation du texte découpé",
+      "definition": "Découper un titre en lignes, mots ou lettres, chacun dans son propre élément, et les faire entrer en cascade, souvent depuis un masque.",
+      "vuDans": "SplitText de GSAP ; les titres de landing pages.",
+      "aDemander": "« Révèle le titre ligne par ligne, chaque ligne montant depuis un masque, stagger de 80 ms. »"
+    },
+    {
+      "terme": "Clip-path reveal",
+      "fr": "révélation par masque",
+      "definition": "Dévoiler une image ou un bloc en animant sa zone visible (clip-path ou mask), plutôt que son opacité ou sa position.",
+      "vuDans": "clip-path: inset() animé ; les transitions d'images de portfolios.",
+      "aDemander": "« Révèle l'image en animant clip-path de inset(0 100% 0 0) à inset(0). »"
+    },
+    {
+      "terme": "Velocity-based marquee",
+      "fr": "bandeau lié à la vitesse",
+      "definition": "Un bandeau défilant en continu dont la vitesse, voire le sens, suit la vitesse du défilement de la page.",
+      "vuDans": "useVelocity dans Motion ; les sites d'agences créatives.",
+      "aDemander": "« Le bandeau de logos accélère avec la vitesse de défilement et revient doucement à sa vitesse de base. »"
+    },
+    {
+      "terme": "Scroll progress indicator",
+      "fr": "indicateur de progression de lecture",
+      "definition": "Une barre ou un cercle qui montre la part de la page déjà lue.",
+      "vuDans": "animation-timeline: scroll() sur une barre en scaleX ; les sites de presse.",
+      "aDemander": "« Ajoute une barre de progression de lecture en haut, pilotée en CSS sans JavaScript. »"
+    },
+    {
+      "terme": "List virtualization (windowing)",
+      "fr": "virtualisation de liste",
+      "definition": "N'afficher dans le DOM que les lignes visibles d'une longue liste, en recyclant les éléments pendant le défilement.",
+      "vuDans": "TanStack Virtual, react-window ; les boîtes mail et les tableurs web.",
+      "aDemander": "« Virtualise la liste de 10 000 lignes, hauteur fixe, 10 lignes de marge hors écran. »"
+    },
+    {
+      "terme": "Scroll anchoring",
+      "fr": "ancrage du défilement",
+      "definition": "Le navigateur ajuste la position de défilement quand du contenu se charge au-dessus, pour que ce qu'on lit ne saute pas.",
+      "vuDans": "overflow-anchor en CSS ; les fils qui chargent des messages plus anciens au-dessus.",
+      "aDemander": "« Quand on charge les messages précédents, garde le message lu à la même place à l'écran. »"
+    },
+    {
+      "terme": "Smooth scrolling (scroll smoothing)",
+      "fr": "défilement lissé",
+      "definition": "Interpoler la position de défilement pour qu'elle rattrape la molette en douceur. Agréable sur une vitrine, gênant si cela retarde la réponse au geste.",
+      "vuDans": "Lenis ; scroll-behavior: smooth pour les seuls sauts d'ancre.",
+      "aDemander": "« Lissage léger avec Lenis sur la page d'accueil seulement, désactivé en mouvement réduit. »"
+    }
+  ]
+}
