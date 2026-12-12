@@ -98,6 +98,13 @@
       "definition": "Ne jamais croire le client : valider chaque action côté serveur et ne pas lui envoyer ce que le joueur ne doit pas voir.",
       "vuDans": "Le « brouillard de guerre » de Valorant, qui n'envoie pas la position des ennemis cachés.",
       "aDemander": "« Quelles données le client reçoit-il qu'un tricheur pourrait exploiter ? »"
+    },
+    {
+      "terme": "Favor the shooter",
+      "fr": "avantage au tireur",
+      "definition": "Règle d'arbitrage réseau : si le tir touchait sur l'écran du tireur, le serveur le compte comme touché, même si la cible s'était déjà déplacée de son propre point de vue. Le tir paraît juste à celui qui vise. Le prix à payer : la cible meurt parfois une fraction de seconde après s'être mise à couvert.",
+      "vuDans": "Overwatch, dont les développeurs ont expliqué ce choix dans une vidéo sur leur netcode en 2016 ; la plupart des jeux de tir en ligne.",
+      "aDemander": "« Valide les tirs côté serveur avec avantage au tireur, mais refuse la compensation au-delà de 250 ms de latence. »"
     }
   ]
 }

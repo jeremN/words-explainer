@@ -321,6 +321,14 @@ Object.assign(FIG,{
   +P("M130 26 Q260 -8 388 26","a","a")+P("M390 104 Q260 138 132 104","","k")
   +T(130,118,"réserve","tm")+T(390,118,"en jeu","ta")+T(260,20,"emprunter","ta")+T(260,112,"rendre","tm"),
   `Les objets font l'aller-retour entre la réserve et la scène. Rien n'est créé ni détruit en cours de partie.`],
+"pity timer":[140,
+  L(50,115,490,115)+L(50,115,50,15)+P("M60 105 H330 L430 25","a","")+L(430,115,430,25,"d","")+C(430,25,5,"af")
+  +T(195,96,"chance de base","tm")+T(350,56,"la chance monte","ta","end")+T(444,30,"100 %","ta","start")+T(60,132,"tirages sans récompense rare →","tm","start")+T(430,132,"plafond","tm"),
+  `La chance reste basse, puis grimpe jusqu'à la certitude. La malchance a une limite connue.`],
+"ai director":[140,
+  L(50,115,490,115)+L(50,115,50,15)+P("M60 100 C90 100 100 40 130 40 S170 100 200 100 H260 C290 100 300 25 330 25 S370 100 400 100 H470","a","")
+  +T(130,30,"pic","ta")+T(230,92,"répit","tm")+T(330,16,"pic","ta")+T(435,92,"répit","tm")+T(62,22,"stress","tm","start")+T(490,132,"temps","tm","end"),
+  `Le directeur alterne montées et répits. Après chaque pic, il laisse souffler avant de relancer.`],
 "delta time":[134,
   L(110,40,500,40,"lm","")+L(110,90,500,90,"lm","")+ticks([110,240,370,500],40)+ticks([110,175,240,305,370,435,500],90)
   +C(500,40,6,"af")+C(500,90,6,"af")+T(20,44,"30 i/s","","start")+T(20,94,"60 i/s","","start")+T(305,126,"pas × delta : même distance par seconde","ta"),

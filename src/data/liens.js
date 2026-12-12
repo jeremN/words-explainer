@@ -52,5 +52,22 @@ export const LIENS = {
 "camera deadzone": [["Camera lead / look-ahead", "L'autre réglage de cadrage : montrer ce qui vient"], ["Camera damping / smoothing", "Adoucit le moment où la caméra se met à suivre"]],
 "invincibility frames (i-frames)": [["Hitbox and hurtbox", "Ce que ces frames désactivent"], ["Hitstop", "L'autre réponse à un coup, côté ressenti"]],
 "texture atlas": [["Draw calls", "Le but : en émettre moins"], ["Mip mapping", "La cause des bavures entre images voisines"]],
-"chunk streaming": [["Streaming", "Le cas général, dont c'est la version en grille"], ["HLOD", "Ce qu'on affiche à la place des morceaux non chargés"]]
+"chunk streaming": [["Streaming", "Le cas général, dont c'est la version en grille"], ["HLOD", "Ce qu'on affiche à la place des morceaux non chargés"]],
+"favor the shooter": [["Lag compensation / rewind", "Le mécanisme serveur qui rend cette règle possible"], ["Hit confirmation", "Le tireur voit sa touche confirmée, la cible conteste"]],
+"bullet magnetism": [["Aim assist / magnetism", "L'aide voisine, qui agit sur le réticule et non sur la balle"], ["Coyote time", "Même principe : donner raison au joueur à peu de chose près"]],
+"hit confirmation": [["Hitstop", "L'autre façon de faire sentir qu'un coup a porté"], ["Feedback layering (sound + visual + haptic)", "Une touche se confirme par plusieurs canaux à la fois"]],
+"silhouette readability": [["Readability / telegraphing", "La forme identifie, l'anticipation annonce l'action"], ["Silhouette detail", "Le contour est ce que l'œil lit en premier"]],
+"air strafing": [["Air control", "La version sage : simplement diriger sa chute"], ["Momentum preservation", "Tout repose sur la vitesse conservée d'un saut à l'autre"]],
+"weight transfer": [["Weight / heft", "Ce qui fait sentir la masse, véhicule ou personnage"]],
+"drift forgiveness": [["Coyote time", "La même indulgence, appliquée au saut"], ["Rubber-banding (difficulty)", "Une autre aide discrète des jeux de course"]],
+"the 40 second rule": [["Points of interest density", "La règle chiffre cette densité"], ["Weenies / landmarks (navigation magnets)", "Ce qui attire l'œil entre deux points d'intérêt"]],
+"sightlines": [["Weenies / landmarks (navigation magnets)", "Un repère ne guide que s'il existe une ligne de vue vers lui"], ["Culling (frustum, occlusion, distance, small-object)", "Couper une ligne de vue allège aussi le rendu"]],
+"loot gradient": [["Risk vs reward", "Le gradient met ce compromis sur la carte"], ["Variable reward", "Le hasard du butin, dont le gradient règle la moyenne"]],
+"pity timer": [["Variable reward", "Le hasard qui accroche, dont ce compteur borne la malchance"], ["One-shot protection", "Un autre garde-fou contre l'injustice ressentie"]],
+"economy sink": [["Meta loop", "La boucle longue ne tient que si la monnaie garde sa valeur"]],
+"encumbrance": [["Meaningful choice", "La limite n'a d'intérêt que si elle force un vrai choix"]],
+"one-shot protection": [["Invincibility frames (i-frames)", "L'autre protection, dans le temps plutôt que dans les dégâts"], ["Pity timer", "Même logique : plafonner la malchance"]],
+"ai director": [["Difficulty curve / pacing", "Le directeur trace cette courbe en direct"], ["Rubber-banding (difficulty)", "L'autre ajustement dynamique, plus visible"], ["Flow", "Le but : garder le joueur entre ennui et débordement"]],
+"invisible tutorial": [["Teach by doing", "Le principe général dont c'est la forme la plus discrète"], ["Affordance", "Le niveau doit suggérer le geste sans le dire"]],
+"audio ducking": [["Sound priority / voice limiting", "L'autre tri : quels sons ont le droit de jouer"], ["Adaptive / dynamic music", "La musique qui réagit au jeu, pas seulement en volume"]]
 };

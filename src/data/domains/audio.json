@@ -56,6 +56,13 @@
       "definition": "Le nombre de sons joués en même temps est limité. On décide lesquels gardent leur voix quand il y en a trop.",
       "vuDans": "Les voix virtuelles des moteurs audio.",
       "aDemander": "« Limite à 32 voix, priorité aux dialogues et aux sons du joueur. »"
+    },
+    {
+      "terme": "Audio ducking",
+      "fr": "atténuation automatique",
+      "definition": "Baisser automatiquement le volume de certains sons quand un son plus important se fait entendre : la musique s'efface sous un dialogue, l'ambiance sous une explosion. L'oreille suit ce qui compte sans que le mixage ait besoin d'être fort.",
+      "vuDans": "La musique qui baisse sous les dialogues dans la plupart des jeux narratifs ; la voix d'un animateur radio sur un morceau.",
+      "aDemander": "« Applique un ducking : baisse musique et ambiance de 6 dB pendant les dialogues, avec 200 ms d'attaque et 500 ms de relâchement. »"
     }
   ]
 }

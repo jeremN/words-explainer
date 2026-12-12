@@ -194,6 +194,69 @@
       "definition": "Les raisons de relancer une partie : hasard des niveaux, choix de construction différents, embranchements.",
       "vuDans": "Les roguelikes ; Slay the Spire.",
       "aDemander": "« Qu'est-ce qui sera différent à la deuxième partie ? »"
+    },
+    {
+      "terme": "The 40 second rule",
+      "fr": "règle des 40 secondes",
+      "definition": "Repère de conception de monde ouvert : en se déplaçant, le joueur devrait croiser quelque chose qui retient son attention toutes les quarante secondes environ, que ce soit un ennemi, un lieu, une ressource ou un événement. En dessous, le monde paraît encombré. Au-dessus, il paraît vide.",
+      "vuDans": "Règle attribuée aux concepteurs de The Witcher 3, qui ont dit l'avoir utilisée pour répartir les points d'intérêt.",
+      "aDemander": "« Mesure le temps moyen entre deux points d'intérêt sur les trajets principaux et vise environ 40 secondes à cheval. »"
+    },
+    {
+      "terme": "Sightlines",
+      "fr": "lignes de vue",
+      "definition": "Ce qu'on peut voir, et d'où, dans un niveau. Les longues lignes de vue montrent un objectif ou exposent au tir lointain, les lignes coupées créent de la tension et des affrontements rapprochés. Le concepteur les règle avec les murs, les angles et les dénivelés.",
+      "vuDans": "Les cartes de Counter-Strike, où chaque ligne de vue est connue et nommée par les joueurs.",
+      "aDemander": "« Coupe la ligne de vue entre les deux points d'apparition, et garde une seule longue ligne de vue sur l'objectif. »"
+    },
+    {
+      "terme": "Loot gradient",
+      "fr": "gradient de butin",
+      "definition": "La valeur du butin augmente avec le risque pris : plus on s'enfonce, plus on s'éloigne ou plus l'ennemi est dangereux, meilleure est la récompense. Le joueur lit alors la carte comme une échelle de mises. Le terme est informel, l'idée est partout.",
+      "vuDans": "Les zones à fort butin des battle royale, très disputées ; les étages profonds des roguelikes.",
+      "aDemander": "« Répartis le butin en gradient : rareté moyenne croissante avec la distance au point de départ et le niveau des ennemis. »"
+    },
+    {
+      "terme": "Pity timer",
+      "fr": "compteur de compensation",
+      "definition": "Garde-fou d'un tirage aléatoire : après un certain nombre d'essais sans récompense rare, la chance augmente ou la récompense devient garantie. Il borne la malchance, ce qui rend le hasard supportable, et il fixe aussi un coût maximal connu à l'avance.",
+      "vuDans": "Les paquets de cartes de Hearthstone ; Genshin Impact, où un personnage 5 étoiles est garanti en 90 tirages au plus.",
+      "aDemander": "« Ajoute un pity timer : après 30 tirages sans objet rare, augmente la chance de 5 points par tirage jusqu'à l'obtenir. »"
+    },
+    {
+      "terme": "Economy sink",
+      "fr": "puits économique",
+      "definition": "Mécanisme qui retire de la monnaie ou des objets du jeu : réparations, taxes, frais, objets consommés. Sans puits, la monnaie créée en continu par les joueurs s'accumule, les prix montent et les récompenses ne valent plus rien.",
+      "vuDans": "Les frais de réparation et la commission de l'hôtel des ventes de World of Warcraft.",
+      "aDemander": "« Ajoute des puits : commission de 5 % sur les ventes entre joueurs et coût de réparation proportionnel au niveau de l'objet. »"
+    },
+    {
+      "terme": "Encumbrance",
+      "fr": "encombrement",
+      "definition": "Limite de poids ou de place sur ce que le personnage peut porter. Elle force à choisir quoi garder et donne de la valeur aux retours en ville. Mal dosée, elle transforme le jeu en gestion d'inventaire.",
+      "vuDans": "Skyrim et Fallout, où l'on finit par marcher au pas ; Death Stranding, qui en fait sa mécanique centrale.",
+      "aDemander": "« Remplace la limite dure par un encombrement progressif : vitesse réduite à partir de 80 % de charge, sprint interdit à 100 %. »"
+    },
+    {
+      "terme": "One-shot protection",
+      "fr": "protection contre le coup fatal",
+      "definition": "Règle qui empêche de mourir d'un seul coup quand on a toute sa vie ou presque : le coup laisse un point de vie, ou plafonne les dégâts subis en une fois. Le joueur garde une chance de réagir, et la mort paraît méritée plutôt que subie.",
+      "vuDans": "Risk of Rain 2, qui nomme la règle ainsi ; le « health gate » de Borderlands 2.",
+      "aDemander": "« Ajoute une protection : au-dessus de 90 % de vie, un seul coup ne peut pas descendre le joueur sous 1 point de vie. »"
+    },
+    {
+      "terme": "AI director",
+      "fr": "directeur IA",
+      "definition": "Système qui surveille l'état des joueurs et règle le rythme en conséquence : il envoie des vagues quand tout va bien, puis accorde un répit après un moment difficile. Il ne rend pas les ennemis plus malins, il décide quand et où ils apparaissent.",
+      "vuDans": "Left 4 Dead (2008), où chaque partie de la même carte se déroule différemment.",
+      "aDemander": "« Ajoute un directeur : calcule un score de stress par joueur et alterne montée, pic et répit de 30 à 45 secondes. »"
+    },
+    {
+      "terme": "Invisible tutorial",
+      "fr": "tutoriel invisible",
+      "definition": "Apprendre une mécanique au joueur par la seule disposition du niveau, sans texte ni fenêtre. On le place d'abord dans une situation sans danger où le bon geste est le seul possible, puis on le teste pour de bon.",
+      "vuDans": "Le niveau 1-1 de Super Mario Bros. ; Half-Life 2 et Portal, qui présentent chaque idée avant de la combiner.",
+      "aDemander": "« Introduis le double saut sans texte : d'abord un fossé sans danger impossible à franchir autrement, puis le même au-dessus du vide. »"
     }
   ]
 }
