@@ -1,6 +1,6 @@
 {
   "id": "stabilite",
-  "titre": "Stabilité d'image",
+  "titre": "Anti-aliasing",
   "resume": "Une image propre, et qui le reste quand elle bouge.",
   "termes": [
     {

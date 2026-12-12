@@ -2,7 +2,7 @@
 
 Lexique dessiné : plus de 800 termes et concepts rangés en neuf familles, du game feel aux agents et à la philosophie, avec plus de 100 schémas dont 12 animés, un quiz et des renvois entre idées voisines.
 
-Six familles (Jouer, Montrer, Rendre, Faire tenir, Déléguer, Prouver) couvrent le jeu vidéo, l'interface et le mouvement, le rendu, les systèmes et le travail avec les agents : pour chaque terme, son sens, un système réel qui l'emploie, et ce qu'il permet de demander. Le format vient du skill `reframe` de pstack. Les trois autres (Observer, Vivre ensemble, Raisonner) couvrent les sciences et les idées ; le choix de ces concepts, les planches animées et le quiz s'inspirent d'[Ideoglyph](https://ideoglyph.io), avec des textes originaux. Une vingtaine de termes de jeu (raycasting, hitbox, A*…) reprennent la liste de [gamedev-cheatsheet.com](https://gamedev-cheatsheet.com), là aussi réécrits.
+Six familles (Game design, UI & motion, Rendering, Systems, Agents, Prouver) couvrent le jeu vidéo, l'interface et le mouvement, le rendu, les systèmes et le travail avec les agents : pour chaque terme, son sens, un système réel qui l'emploie, et ce qu'il permet de demander. Le format vient du skill `reframe` de pstack. Les trois autres (Observer, Vivre ensemble, Raisonner) couvrent les sciences et les idées ; le choix de ces concepts, les planches animées et le quiz s'inspirent d'[Ideoglyph](https://ideoglyph.io), avec des textes originaux. Une vingtaine de termes de jeu (raycasting, hitbox, A*…) reprennent la liste de [gamedev-cheatsheet.com](https://gamedev-cheatsheet.com), là aussi réécrits.
 
 Site : https://jeremn.github.io/words-explainer/
 

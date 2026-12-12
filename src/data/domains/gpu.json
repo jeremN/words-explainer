@@ -1,6 +1,6 @@
 {
   "id": "gpu",
-  "titre": "Calcul GPU",
+  "titre": "GPU compute",
   "resume": "Comment le GPU exécute vraiment le travail, et pourquoi il cale.",
   "termes": [
     {

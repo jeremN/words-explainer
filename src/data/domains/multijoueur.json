@@ -1,6 +1,6 @@
 {
   "id": "multijoueur",
-  "titre": "Multijoueur et réseau",
+  "titre": "Netcode",
   "resume": "Faire croire à chacun que le jeu répond tout de suite, malgré le délai.",
   "termes": [
     {
