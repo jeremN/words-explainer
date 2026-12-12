@@ -1,0 +1,182 @@
+{
+  "id": "cinema",
+  "titre": "Plans et montage",
+  "resume": "Le vocabulaire du cinéma, pour cadrer une vidéo, une cinématique ou une démo animée.",
+  "termes": [
+    {
+      "terme": "Shot sizes",
+      "fr": "échelle des plans",
+      "definition": "La taille du sujet dans le cadre, du très large au très serré : plan d'ensemble, plan moyen, plan rapproché, gros plan, très gros plan. Chacun dit autre chose : le lieu, l'action, l'émotion, le détail.",
+      "vuDans": "La grammaire classique du découpage ; les storyboards.",
+      "aDemander": "« Ouvre sur un plan d'ensemble de la ville, puis plan moyen sur le personnage, puis gros plan sur l'écran du téléphone. »"
+    },
+    {
+      "terme": "Establishing shot",
+      "fr": "plan d'exposition",
+      "definition": "Le plan large du début d'une scène, qui montre où l'on est avant d'entrer dans l'action.",
+      "vuDans": "L'extérieur d'un immeuble avant une scène d'intérieur ; les vues aériennes d'ouverture.",
+      "aDemander": "« Ajoute un plan d'exposition de 2 secondes sur le bureau avant le gros plan sur l'écran. »"
+    },
+    {
+      "terme": "Low angle / high angle",
+      "fr": "contre-plongée et plongée",
+      "definition": "Filmer d'en bas grandit et rend imposant le sujet ; filmer d'en haut le rapetisse et l'isole.",
+      "vuDans": "La contre-plongée sur les personnages menaçants ; la plongée sur une foule.",
+      "aDemander": "« Présente le boss en contre-plongée, caméra au niveau de ses genoux. »"
+    },
+    {
+      "terme": "Bird's-eye view",
+      "fr": "plan zénithal",
+      "definition": "La caméra regarde droit vers le bas, à la verticale du sujet. Le plan devient une carte ou un motif.",
+      "vuDans": "Les vidéos de recettes filmées du dessus ; les plans de drones.",
+      "aDemander": "« Plan zénithal sur le plan de travail pendant toute la démo de montage. »"
+    },
+    {
+      "terme": "Dutch angle",
+      "fr": "plan débullé",
+      "definition": "La caméra est inclinée sur le côté, l'horizon penche. Le plan signale le malaise ou le déséquilibre.",
+      "vuDans": "« Le Troisième Homme » de Carol Reed (1949).",
+      "aDemander": "« Incline la caméra de 15° pendant la séquence de panne pour rendre la tension. »"
+    },
+    {
+      "terme": "Over-the-shoulder / POV",
+      "fr": "plan par-dessus l'épaule et plan subjectif",
+      "definition": "Par-dessus l'épaule, on voit ce que regarde le personnage avec un bout de lui au premier plan. En plan subjectif, on voit par ses yeux.",
+      "vuDans": "Les champs-contrechamps de dialogue ; les jeux à la première personne.",
+      "aDemander": "« Filme l'utilisation de l'app par-dessus l'épaule, puis passe en subjectif sur l'écran. »"
+    },
+    {
+      "terme": "Rule of thirds / leading lines",
+      "fr": "règle des tiers et lignes directrices",
+      "definition": "Placer le sujet sur l'une des lignes qui découpent le cadre en tiers, et utiliser les lignes de la scène (route, rambarde) pour guider l'œil vers lui.",
+      "vuDans": "La photographie de paysage ; les grilles de cadrage des appareils photo.",
+      "aDemander": "« Place le produit sur le tiers droit, la diagonale de la table menant vers lui. »"
+    },
+    {
+      "terme": "Pan / tilt",
+      "fr": "panoramique horizontal et vertical",
+      "definition": "La caméra pivote sur place : de gauche à droite (pan) ou de bas en haut (tilt). Elle ne se déplace pas.",
+      "vuDans": "Le panoramique qui suit un personnage ; le tilt qui remonte le long d'un gratte-ciel.",
+      "aDemander": "« Tilt lent du bas vers le haut de la tour, sur 4 secondes. »"
+    },
+    {
+      "terme": "Dolly in / out",
+      "fr": "travelling avant et arrière",
+      "definition": "La caméra se déplace vers le sujet ou s'en éloigne. Contrairement au zoom, la perspective change : l'arrière-plan ne grossit pas autant que le sujet.",
+      "vuDans": "Les rails de travelling ; le « push in » sur un visage au moment d'une prise de conscience.",
+      "aDemander": "« Travelling avant lent sur le visage, pas un zoom : je veux que le fond garde sa taille. »"
+    },
+    {
+      "terme": "Tracking shot",
+      "fr": "plan de suivi",
+      "definition": "La caméra accompagne un sujet en mouvement, à côté ou derrière lui, à sa vitesse.",
+      "vuDans": "Le plan-séquence d'ouverture de « La Soif du mal » d'Orson Welles (1958).",
+      "aDemander": "« Suis la voiture de côté à sa vitesse, caméra à hauteur des roues. »"
+    },
+    {
+      "terme": "Orbit / arc shot",
+      "fr": "plan en arc",
+      "definition": "La caméra tourne autour du sujet en le gardant au centre. Le plan met en valeur un objet ou un moment.",
+      "vuDans": "Les présentations de produits en 3D ; les héros qui se retrouvent dans les films d'action.",
+      "aDemander": "« Orbite de 90° autour de la montre en 3 secondes, vitesse constante. »"
+    },
+    {
+      "terme": "Crane / jib shot",
+      "fr": "plan à la grue",
+      "definition": "La caméra monte ou descend dans l'espace, souvent en s'éloignant, pour révéler la scène d'un coup.",
+      "vuDans": "Les fins de films qui s'élèvent au-dessus des personnages.",
+      "aDemander": "« Termine par un mouvement de grue qui monte et révèle tout le chantier. »"
+    },
+    {
+      "terme": "Dolly zoom (vertigo effect)",
+      "fr": "travelling compensé",
+      "definition": "Avancer la caméra en dézoomant (ou l'inverse) pour garder le sujet à la même taille pendant que l'arrière-plan s'étire ou se resserre. Le monde semble se déformer autour du personnage.",
+      "vuDans": "« Sueurs froides » d'Alfred Hitchcock (1958) ; « Les Dents de la mer » (1975).",
+      "aDemander": "« Travelling compensé de 2 secondes au moment où le personnage comprend : sujet fixe, fond qui s'éloigne. »"
+    },
+    {
+      "terme": "Rack focus",
+      "fr": "bascule de point",
+      "definition": "Faire passer la mise au point d'un plan à un autre dans le même cadre, pour déplacer l'attention sans couper.",
+      "vuDans": "Les dialogues où le flou passe d'un personnage à l'autre.",
+      "aDemander": "« Mise au point sur la tasse, puis bascule vers le personnage au fond quand il parle. »"
+    },
+    {
+      "terme": "Whip pan",
+      "fr": "panoramique filé",
+      "definition": "Un panoramique si rapide que l'image devient un flou de mouvement. Sert souvent de transition entre deux plans.",
+      "vuDans": "Les films de Wes Anderson et Damien Chazelle.",
+      "aDemander": "« Passe de la scène 1 à la scène 2 par un panoramique filé vers la droite, raccord dans le flou. »"
+    },
+    {
+      "terme": "Handheld / FPV drone",
+      "fr": "caméra à l'épaule et drone FPV",
+      "definition": "À l'épaule, l'image tremble légèrement et donne une impression de documentaire. Le drone FPV vole au ras des obstacles à grande vitesse, en plan continu.",
+      "vuDans": "Les séries documentaires ; les vidéos de drone FPV dans des bâtiments.",
+      "aDemander": "« Ajoute un léger tremblement de caméra à l'épaule, amplitude faible, pas de secousse. »"
+    },
+    {
+      "terme": "Speed ramp",
+      "fr": "rampe de vitesse",
+      "definition": "Faire varier la vitesse de lecture au sein d'un même plan : ralenti au moment clé, puis accélération.",
+      "vuDans": "Les films d'action des années 2000 ; les vidéos de sport.",
+      "aDemander": "« Ralenti à 25 % au moment de l'impact, retour progressif à la vitesse normale sur 0,5 s. »"
+    },
+    {
+      "terme": "Match cut",
+      "fr": "raccord par analogie",
+      "definition": "Un changement de plan où une forme, un mouvement ou un son se prolonge d'une image à l'autre, reliant deux lieux ou deux époques.",
+      "vuDans": "L'os lancé qui devient un vaisseau spatial dans « 2001, l'Odyssée de l'espace » (1968).",
+      "aDemander": "« Raccord par analogie : le cercle du logo devient la roue du vélo. »"
+    },
+    {
+      "terme": "Smash cut",
+      "fr": "coupe brutale",
+      "definition": "Une coupe abrupte d'une scène à une autre très différente, souvent du calme au fracas, pour surprendre ou faire rire.",
+      "vuDans": "Les réveils en sursaut ; les comédies qui coupent sur la conséquence.",
+      "aDemander": "« Coupe brutale du silence de la nuit au réveil qui sonne, sans transition. »"
+    },
+    {
+      "terme": "Jump cut",
+      "fr": "saute",
+      "definition": "Une coupe à l'intérieur d'un même plan qui fait sauter le temps : le sujet est au même endroit, mais quelque chose a changé.",
+      "vuDans": "« À bout de souffle » de Jean-Luc Godard (1960) ; les vidéos YouTube face caméra.",
+      "aDemander": "« Enchaîne les étapes de montage en sautes, même cadre, sans fondu. »"
+    },
+    {
+      "terme": "J-cut / L-cut",
+      "fr": "coupe en J et coupe en L",
+      "definition": "Le son et l'image ne changent pas en même temps. En J, on entend le plan suivant avant de le voir ; en L, le son du plan précédent continue sur le suivant.",
+      "vuDans": "Le montage des dialogues et des documentaires.",
+      "aDemander": "« Fais entrer la voix off 1 seconde avant l'image de l'interview (coupe en J). »"
+    },
+    {
+      "terme": "Cross dissolve / wipe",
+      "fr": "fondu enchaîné et volet",
+      "definition": "Le fondu enchaîné superpose la fin d'un plan au début du suivant ; le volet remplace l'un par l'autre en balayant l'écran.",
+      "vuDans": "Les volets de « Star Wars » ; le fondu pour marquer le temps qui passe.",
+      "aDemander": "« Fondu enchaîné de 1 seconde entre le matin et le soir. »"
+    },
+    {
+      "terme": "Three-point lighting",
+      "fr": "éclairage trois points",
+      "definition": "Une lumière principale qui sculpte le sujet, une lumière d'appoint qui débouche les ombres, et un contre-jour qui le détache du fond.",
+      "vuDans": "Les interviews et les plateaux télé ; la base de l'éclairage studio.",
+      "aDemander": "« Éclaire le personnage en trois points : principale à 45°, appoint deux fois plus faible, contre-jour chaud. »"
+    },
+    {
+      "terme": "Golden hour",
+      "fr": "heure dorée",
+      "definition": "Le moment qui suit le lever ou précède le coucher du soleil : lumière basse, chaude, ombres longues et douces.",
+      "vuDans": "La photographie de paysage ; les clips musicaux.",
+      "aDemander": "« Éclaire la scène comme à l'heure dorée : soleil à 10° au-dessus de l'horizon, ciel orangé. »"
+    },
+    {
+      "terme": "180-degree rule",
+      "fr": "règle des 180 degrés",
+      "definition": "Garder la caméra du même côté d'une ligne imaginaire entre deux personnages, pour que chacun reste du même côté de l'écran d'un plan à l'autre.",
+      "vuDans": "Les champs-contrechamps des dialogues ; les matchs filmés depuis une seule tribune.",
+      "aDemander": "« Respecte la règle des 180° dans le dialogue : A toujours à gauche, B toujours à droite. »"
+    }
+  ]
+}

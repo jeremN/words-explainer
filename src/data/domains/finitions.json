@@ -1,0 +1,147 @@
+{
+  "id": "finitions",
+  "titre": "Finitions visuelles",
+  "resume": "Les réglages fins qui font passer une interface de correcte à soignée.",
+  "termes": [
+    {
+      "terme": "Concentric border radius",
+      "fr": "rayons concentriques",
+      "definition": "Quand un élément arrondi en contient un autre, le rayon intérieur doit valoir le rayon extérieur moins l'espace qui les sépare. Sinon les coins ont l'air de ne pas suivre la même courbe.",
+      "vuDans": "Les cartes et les boutons imbriqués d'iOS ; la fiche d'Interfaces de Jakub Krehel.",
+      "aDemander": "« Rayon extérieur 16 px, marge 6 px : mets 10 px sur le bouton intérieur. »"
+    },
+    {
+      "terme": "Optical alignment",
+      "fr": "alignement optique",
+      "definition": "Aligner ce qui paraît aligné plutôt que ce qui l'est mathématiquement. Un triangle de lecture centré géométriquement semble décalé vers la gauche.",
+      "vuDans": "Les icônes de lecture décalées de quelques pixels ; les lettres rondes qui dépassent de la ligne en typographie.",
+      "aDemander": "« Décale l'icône lecture de 2 px vers la droite pour qu'elle paraisse centrée dans le cercle. »"
+    },
+    {
+      "terme": "Tabular numbers",
+      "fr": "chiffres tabulaires",
+      "definition": "Des chiffres de largeur identique, pour que les colonnes s'alignent et qu'un compteur ne tremble pas quand ses valeurs changent.",
+      "vuDans": "font-variant-numeric: tabular-nums ; les prix, les minuteurs, les tableaux de bord.",
+      "aDemander": "« Passe tous les montants et durées en chiffres tabulaires. »"
+    },
+    {
+      "terme": "Balanced text wrapping",
+      "fr": "césure équilibrée",
+      "definition": "Répartir le texte d'un titre sur des lignes de longueurs proches, et éviter un mot seul en dernière ligne d'un paragraphe.",
+      "vuDans": "text-wrap: balance pour les titres, text-wrap: pretty pour le texte courant.",
+      "aDemander": "« text-wrap: balance sur les titres et pretty sur les paragraphes. »"
+    },
+    {
+      "terme": "Hanging background",
+      "fr": "fond débordant",
+      "definition": "Quand une ligne de liste ou une puce a un fond teinté, ce fond déborde de la colonne pour que le texte, lui, reste aligné avec le reste de la page.",
+      "vuDans": "Les listes de Linear et de macOS ; une marge négative compensée par un padding égal.",
+      "aDemander": "« Aligne le texte des lignes survolées sur le titre ; c'est le fond qui doit dépasser de 8 px. »"
+    },
+    {
+      "terme": "Hanging punctuation",
+      "fr": "ponctuation débordante",
+      "definition": "Sortir les guillemets et puces de la marge pour que le bord gauche des lettres reste droit.",
+      "vuDans": "La propriété CSS hanging-punctuation, prise en charge par Safari ; la mise en page de livres.",
+      "aDemander": "« Fais déborder les guillemets ouvrants des citations dans la marge. »"
+    },
+    {
+      "terme": "Measure (line length)",
+      "fr": "longueur de ligne",
+      "definition": "Le nombre de caractères par ligne. Trop long, l'œil perd la ligne suivante ; trop court, la lecture hache. On vise environ 45 à 75 caractères.",
+      "vuDans": "« The Elements of Typographic Style » de Robert Bringhurst ; l'unité ch en CSS.",
+      "aDemander": "« Limite le texte des articles à 68ch. »"
+    },
+    {
+      "terme": "Leading trim",
+      "fr": "rognage de l'interlignage",
+      "definition": "Retirer l'espace vide que la police ajoute au-dessus et en dessous du texte, pour que l'espacement mesuré soit celui qu'on voit.",
+      "vuDans": "La propriété CSS text-box (text-box-trim) ; les jetons d'espacement des design systems.",
+      "aDemander": "« Applique text-box: trim-both cap alphabetic aux boutons pour centrer le libellé à l'œil. »"
+    },
+    {
+      "terme": "Optical sizing",
+      "fr": "taille optique",
+      "definition": "Une police dont le dessin change selon la taille : plus ouvert et robuste en petit, plus fin et serré en grand.",
+      "vuDans": "L'axe opsz des polices variables ; SF Pro, qui adapte son dessin à la taille.",
+      "aDemander": "« Active font-optical-sizing: auto et vérifie le rendu des légendes en 12 px. »"
+    },
+    {
+      "terme": "Tracking and kerning",
+      "fr": "approche et crénage",
+      "definition": "Le crénage ajuste l'espace entre deux lettres précises (AV, To). L'approche (letter-spacing) règle l'espace de tout un texte : on la resserre souvent sur les grands titres.",
+      "vuDans": "Les tables de crénage des polices ; l'approche négative des titres d'Apple.",
+      "aDemander": "« Resserre l'approche des titres de plus de 40 px à -0,02em ; laisse le texte courant à 0. »"
+    },
+    {
+      "terme": "Layered shadows",
+      "fr": "ombres en couches",
+      "definition": "Empiler plusieurs ombres de flou et d'opacité croissants plutôt qu'une seule, pour une profondeur plus douce et plus crédible.",
+      "vuDans": "L'article « Designing Beautiful Shadows in CSS » de Josh Comeau.",
+      "aDemander": "« Remplace la bordure de la carte par trois ombres superposées, très légères. »"
+    },
+    {
+      "terme": "Elevation scale",
+      "fr": "échelle d'élévation",
+      "definition": "Un petit nombre de niveaux de profondeur (fond, carte, panneau, popover, modale), chacun avec son ombre, son fond et sa bordure, toujours les mêmes.",
+      "vuDans": "Les niveaux d'élévation de Material Design.",
+      "aDemander": "« Définis cinq niveaux d'élévation en jetons et interdis les ombres écrites à la main. »"
+    },
+    {
+      "terme": "Hairline border",
+      "fr": "filet d'un pixel",
+      "definition": "Une bordure d'un seul pixel physique. Sur un écran haute densité, cela fait moins d'un pixel CSS.",
+      "vuDans": "0.5px sur les écrans Retina ; les séparateurs des listes iOS.",
+      "aDemander": "« Séparateurs en filet d'un pixel physique, avec repli à 1px sur les écrans standards. »"
+    },
+    {
+      "terme": "Perceptual colour (OKLCH)",
+      "fr": "couleur perceptuelle (OKLCH)",
+      "definition": "Un espace de couleur où un même écart de luminosité se voit comme un même écart. On peut générer des nuances régulières en ne touchant qu'une valeur.",
+      "vuDans": "oklch() en CSS ; la palette par défaut de Tailwind CSS v4.",
+      "aDemander": "« Génère les 10 nuances de la marque en OKLCH, luminosité régulière, teinte et chroma fixes. »"
+    },
+    {
+      "terme": "Semantic colour tokens",
+      "fr": "jetons de couleur sémantiques",
+      "definition": "Des couleurs nommées par leur rôle (fond, texte discret, danger) plutôt que par leur valeur (gris-500). Le thème sombre change les valeurs, pas les noms.",
+      "vuDans": "Les échelles à 12 pas de Radix Colors ; les variables CSS des design systems.",
+      "aDemander": "« Remplace les couleurs en dur par des jetons sémantiques, avec un thème sombre conçu à part, pas inversé. »"
+    },
+    {
+      "terme": "Progressive blur",
+      "fr": "flou progressif",
+      "definition": "Un flou dont l'intensité augmente graduellement, obtenu en empilant plusieurs couches de flou masquées. Un seul flou masqué ne fait que s'estomper.",
+      "vuDans": "Les démonstrations CSS de jhey ; les en-têtes au-dessus de photos.",
+      "aDemander": "« Sous la barre de navigation, flou progressif en 6 couches de 0 à 24 px. »"
+    },
+    {
+      "terme": "Backdrop blur (frosted glass)",
+      "fr": "verre dépoli",
+      "definition": "Flouter ce qui se trouve derrière un élément semi-transparent, pour qu'il reste lisible tout en laissant deviner le contenu.",
+      "vuDans": "backdrop-filter en CSS ; les barres de macOS et d'iOS.",
+      "aDemander": "« Barre d'outils en verre dépoli : fond à 70 % d'opacité, flou de 20 px, filet en bas. »"
+    },
+    {
+      "terme": "Blend modes",
+      "fr": "modes de fusion",
+      "definition": "La règle qui combine la couleur d'un calque avec ce qu'il recouvre : produit (multiply) assombrit, superposition (screen) éclaircit. La composition décide de l'ordre des calques ; la fusion, du mélange des pixels.",
+      "vuDans": "mix-blend-mode en CSS ; les calques de Photoshop et Figma.",
+      "aDemander": "« Mets le texte en mix-blend-mode: difference pour qu'il reste lisible sur la vidéo. »"
+    },
+    {
+      "terme": "Gradient banding",
+      "fr": "effet d'escalier des dégradés",
+      "definition": "Des marches visibles dans un dégradé doux, parce que les 256 niveaux par canal ne suffisent pas. Un léger grain les masque.",
+      "vuDans": "Les grands dégradés sombres des pages d'accueil ; une texture de bruit en superposition.",
+      "aDemander": "« Ajoute un grain de 3 % d'opacité sur le dégradé du fond pour casser les bandes. »"
+    },
+    {
+      "terme": "Continuous corners (squircle)",
+      "fr": "coins continus",
+      "definition": "Des coins où la courbure monte progressivement au lieu de passer d'un coup d'une droite à un arc de cercle. L'arrondi paraît plus doux.",
+      "vuDans": "Les icônes et les écrans d'iOS ; la propriété CSS corner-shape, encore récente.",
+      "aDemander": "« Utilise des coins continus pour les icônes d'apps, avec un rayon standard en repli. »"
+    }
+  ]
+}

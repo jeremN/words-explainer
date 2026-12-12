@@ -1,0 +1,119 @@
+{
+  "id": "motion",
+  "titre": "Mouvement d'interface",
+  "resume": "Faire bouger l'interface pour qu'elle explique ce qui se passe, pas pour la décorer.",
+  "termes": [
+    {
+      "terme": "Spring animation (stiffness, damping, mass)",
+      "fr": "animation en ressort",
+      "definition": "Une animation pilotée par un ressort simulé plutôt que par une durée et une courbe. On règle la raideur, l'amortissement et la masse ; la durée en découle, et le mouvement peut repartir d'une vitesse non nulle.",
+      "vuDans": "Les animations par défaut de SwiftUI ; type: \"spring\" dans Motion ; react-spring.",
+      "aDemander": "« Remplace la transition de 300 ms par un ressort sans rebond (amortissement critique) qui reprend la vitesse du geste. »"
+    },
+    {
+      "terme": "Interruptible animation",
+      "fr": "animation interruptible",
+      "definition": "Une animation qu'on peut inverser ou rediriger en plein vol, qui repart de la position et de la vitesse actuelles au lieu de finir d'abord ou de sauter au début.",
+      "vuDans": "Les animations d'iOS ; en CSS, une transition repart de la valeur courante alors qu'une animation @keyframes redémarre.",
+      "aDemander": "« Le panneau doit pouvoir se refermer pendant qu'il s'ouvre, depuis sa position actuelle, sans à-coup. »"
+    },
+    {
+      "terme": "Stagger",
+      "fr": "décalage en cascade",
+      "definition": "Démarrer les animations d'une série d'éléments avec un petit décalage, pour que l'œil les lise dans l'ordre au lieu d'un seul bloc.",
+      "vuDans": "stagger() dans Motion et GSAP ; les listes qui apparaissent ligne par ligne.",
+      "aDemander": "« Fais entrer les cartes avec un stagger de 40 ms, plafonné à 300 ms au total. »"
+    },
+    {
+      "terme": "Enter / exit transitions",
+      "fr": "transitions d'entrée et de sortie",
+      "definition": "Animer un élément quand il apparaît dans le DOM et avant qu'il n'en sorte. La sortie est la plus difficile : il faut garder l'élément le temps de l'animer.",
+      "vuDans": "AnimatePresence de Motion ; in: et out: dans Svelte ; @starting-style en CSS pour l'entrée.",
+      "aDemander": "« Ajoute une sortie au toast : il glisse et s'efface avant d'être retiré du DOM. »"
+    },
+    {
+      "terme": "Asymmetric timing",
+      "fr": "durées asymétriques",
+      "definition": "Une sortie plus courte que l'entrée. Ce qui arrive mérite d'être suivi des yeux ; ce qui part doit libérer la place vite.",
+      "vuDans": "Les recommandations de durée de Material Design.",
+      "aDemander": "« Entrée du menu en 200 ms, sortie en 120 ms. »"
+    },
+    {
+      "terme": "Transform origin from trigger",
+      "fr": "origine sur le déclencheur",
+      "definition": "Faire grandir un menu ou un popover depuis l'élément qui l'a ouvert, pas depuis son propre centre. Le mouvement montre d'où vient la chose.",
+      "vuDans": "La variable --radix-popover-content-transform-origin de Radix ; les menus de macOS.",
+      "aDemander": "« Le menu doit s'ouvrir en scale depuis le bouton, avec transform-origin calé sur l'ancre. »"
+    },
+    {
+      "terme": "FLIP (First, Last, Invert, Play)",
+      "fr": "technique FLIP",
+      "definition": "Pour animer un changement de mise en page à bas coût : mesurer la position de départ, appliquer la nouvelle mise en page, inverser l'écart avec un transform, puis le relâcher. Seul transform est animé.",
+      "vuDans": "Décrite par Paul Lewis en 2015 ; animate:flip dans Svelte ; les animations layout de Motion.",
+      "aDemander": "« Anime le réordonnancement de la liste avec FLIP, sans animer top ni height. »"
+    },
+    {
+      "terme": "Shared element transition",
+      "fr": "transition d'élément partagé",
+      "definition": "Un même élément passe d'un écran à l'autre en changeant de taille et de place : la vignette devient l'image en tête de page de détail. L'œil garde le fil.",
+      "vuDans": "Hero dans Flutter ; matchedGeometryEffect dans SwiftUI ; view-transition-name sur le web.",
+      "aDemander": "« Quand on ouvre un produit, la vignette doit devenir l'image principale au lieu de disparaître. »"
+    },
+    {
+      "terme": "View Transitions API",
+      "fr": "API View Transitions",
+      "definition": "L'API du navigateur qui photographie l'état avant et après un changement de DOM, puis anime le passage entre les deux, y compris entre deux pages.",
+      "vuDans": "document.startViewTransition() ; la règle @view-transition pour les navigations entre documents.",
+      "aDemander": "« Utilise les view transitions pour la navigation : fondu par défaut, morph pour le titre. »"
+    },
+    {
+      "terme": "Compositor-only properties",
+      "fr": "propriétés composées",
+      "definition": "Les propriétés que le navigateur peut animer sans recalculer la mise en page ni repeindre : transform et opacity, essentiellement. Le reste fait souffrir le thread principal.",
+      "vuDans": "Les guides d'animation performante de web.dev ; will-change.",
+      "aDemander": "« N'anime que transform et opacity ; remplace l'animation de width par un scaleX. »"
+    },
+    {
+      "terme": "Layout thrashing",
+      "fr": "layout thrashing",
+      "definition": "Alterner lectures de mise en page (offsetHeight, getBoundingClientRect) et écritures de style dans une boucle, ce qui force le navigateur à recalculer la mise en page à chaque tour.",
+      "vuDans": "L'avertissement « Forced reflow » des DevTools de Chrome ; fastdom.",
+      "aDemander": "« Regroupe toutes les mesures, puis toutes les écritures, dans cette boucle. »"
+    },
+    {
+      "terme": "Reduced motion",
+      "fr": "mouvement réduit",
+      "definition": "Le réglage système qui demande moins d'animations. On remplace les déplacements et les zooms par des fondus, sans supprimer l'information que portait le mouvement.",
+      "vuDans": "prefers-reduced-motion en CSS ; « Réduire les animations » sur iOS et macOS.",
+      "aDemander": "« Sous prefers-reduced-motion, remplace les translations par des fondus de 150 ms et coupe le parallax. »"
+    },
+    {
+      "terme": "Micro-interaction",
+      "fr": "micro-interaction",
+      "definition": "Un petit moment d'interaction centré sur une seule tâche : un déclencheur, une règle, un retour, éventuellement une boucle. Basculer un interrupteur, aimer un message.",
+      "vuDans": "Le livre « Microinteractions » de Dan Saffer (2013).",
+      "aDemander": "« Détaille la micro-interaction du bouton favori : déclencheur, retour visuel, état final, annulation. »"
+    },
+    {
+      "terme": "Shape morphing",
+      "fr": "morphing de forme",
+      "definition": "Transformer une forme en une autre en interpolant ses points, plutôt que de faire disparaître l'une et apparaître l'autre.",
+      "vuDans": "L'icône lecture qui devient pause ; Flubber, MorphSVG de GSAP.",
+      "aDemander": "« L'icône menu doit se transformer en croix en interpolant ses traits. »"
+    },
+    {
+      "terme": "Rolling numbers",
+      "fr": "chiffres qui défilent",
+      "definition": "Faire évoluer un nombre en faisant rouler chaque chiffre, comme un compteur mécanique, au lieu de remplacer le texte d'un coup.",
+      "vuDans": "NumberFlow ; les cours de bourse et les compteurs de prix animés.",
+      "aDemander": "« Anime le total du panier chiffre par chiffre, en chiffres tabulaires pour que rien ne bouge. »"
+    },
+    {
+      "terme": "Hover intent",
+      "fr": "intention de survol",
+      "definition": "Attendre un court instant avant de réagir au survol, pour ne pas ouvrir un menu ou une bulle quand la souris ne fait que passer.",
+      "vuDans": "delayDuration et skipDelayDuration du Tooltip de Radix : délai à la première bulle, ouverture immédiate pour les suivantes.",
+      "aDemander": "« Ouvre la première infobulle après 400 ms, puis les voisines sans délai tant qu'on reste dans la barre. »"
+    }
+  ]
+}

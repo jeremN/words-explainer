@@ -1,0 +1,126 @@
+{
+  "id": "pilotage",
+  "titre": "Piloter un agent",
+  "resume": "Ce que l'agent voit, ce qu'il garde en tête, et comment on l'oriente.",
+  "termes": [
+    {
+      "terme": "Harness",
+      "fr": "harnais",
+      "definition": "Tout le logiciel autour du modèle qui en fait un agent : la boucle, les outils, la gestion du contexte, les permissions, les instructions. Deux harnais différents donnent deux agents différents avec le même modèle.",
+      "vuDans": "Claude Code, Codex CLI, Cursor ; les dictionnaires de l'IA de Matt Pocock et d'AI Hero.",
+      "aDemander": "« Ce n'est pas le modèle qui pose problème ici : qu'est-ce qui manque au harnais (outil, règle, vérification) ? »"
+    },
+    {
+      "terme": "Agent loop",
+      "fr": "boucle d'agent",
+      "definition": "Le modèle choisit une action, le harnais l'exécute et lui rend le résultat, puis on recommence jusqu'à ce que le modèle s'arrête ou qu'une limite soit atteinte.",
+      "vuDans": "Le schéma « Building Effective Agents » d'Anthropic ; toutes les CLI de code.",
+      "aDemander": "« Limite la boucle à 30 tours et arrête-la si trois tours de suite ne changent aucun fichier. »"
+    },
+    {
+      "terme": "Tool calling",
+      "fr": "appel d'outils",
+      "definition": "Le modèle ne fait rien lui-même : il demande l'exécution d'un outil décrit par un nom et un schéma d'arguments, et lit le résultat.",
+      "vuDans": "Le tool use de l'API Claude ; le function calling d'OpenAI.",
+      "aDemander": "« Donne à l'agent un outil run_tests qui renvoie seulement les échecs, pas toute la sortie. »"
+    },
+    {
+      "terme": "Model Context Protocol (MCP)",
+      "fr": "protocole MCP",
+      "definition": "Un protocole ouvert pour brancher des outils et des sources de données à n'importe quel client d'agent, sans réécrire l'intégration pour chacun.",
+      "vuDans": "Publié par Anthropic en novembre 2024 ; les serveurs MCP Playwright, GitHub, Figma.",
+      "aDemander": "« Expose notre API interne en serveur MCP avec trois outils en lecture seule. »"
+    },
+    {
+      "terme": "Context window",
+      "fr": "fenêtre de contexte",
+      "definition": "Tout ce que le modèle voit à un instant : instructions, historique, résultats d'outils. Ce qui n'y est pas n'existe pas pour lui.",
+      "vuDans": "Les compteurs de contexte des CLI de code.",
+      "aDemander": "« Avant de commencer, liste ce qui doit être dans le contexte pour cette tâche, et ce qui n'a rien à y faire. »"
+    },
+    {
+      "terme": "Context rot (smart zone)",
+      "fr": "dégradation du contexte",
+      "definition": "La qualité des réponses baisse à mesure que le contexte se remplit, bien avant sa limite. On parle de « zone intelligente » pour la partie du contexte où le modèle reste bon.",
+      "vuDans": "Le rapport « Context Rot » de Chroma (2025) ; la « smart zone » du dictionnaire d'AI Hero.",
+      "aDemander": "« La session dépasse la moitié du contexte : résume l'état et repars d'une session neuve. »"
+    },
+    {
+      "terme": "Context engineering",
+      "fr": "ingénierie du contexte",
+      "definition": "Choisir ce qui entre dans le contexte de l'agent, sous quelle forme et à quel moment, plutôt que de peaufiner la seule formulation du prompt.",
+      "vuDans": "Le terme a été popularisé en 2025, notamment par Tobi Lütke et Andrej Karpathy.",
+      "aDemander": "« Ne colle pas tout le dépôt : donne l'arborescence, les deux fichiers concernés et la commande de test. »"
+    },
+    {
+      "terme": "Compaction",
+      "fr": "compaction",
+      "definition": "Remplacer l'historique d'une session par un résumé pour libérer de la place. C'est une compression avec perte : des détails disparaissent, et l'agent ne sait pas lesquels.",
+      "vuDans": "La commande /compact de Claude Code ; la compaction automatique des harnais.",
+      "aDemander": "« Avant de compacter, écris dans NOTES.md les décisions prises et les pistes écartées. »"
+    },
+    {
+      "terme": "Handoff",
+      "fr": "passation",
+      "definition": "Transmettre le travail d'une session à une autre (ou à un autre agent) par un document écrit : spécification, ticket, état d'avancement. Plus fiable qu'un historique résumé.",
+      "vuDans": "Les fichiers de plan et de progression des workflows agentiques.",
+      "aDemander": "« Termine par une passation : ce qui est fait, ce qui reste, les pièges rencontrés, la prochaine commande à lancer. »"
+    },
+    {
+      "terme": "AGENTS.md / CLAUDE.md",
+      "fr": "fichier d'instructions de projet",
+      "definition": "Un fichier à la racine du dépôt que l'agent lit à chaque session : commandes, conventions, interdits. C'est la mémoire durable du projet pour l'agent.",
+      "vuDans": "AGENTS.md, format commun à plusieurs outils ; CLAUDE.md pour Claude Code.",
+      "aDemander": "« Ajoute à AGENTS.md la commande de test, la règle « pas de dépendance sans accord » et le dossier à ne jamais modifier. »"
+    },
+    {
+      "terme": "Agent skills",
+      "fr": "skills d'agent",
+      "definition": "Des dossiers d'instructions, de scripts et de ressources que l'agent ne charge que lorsque la tâche s'y prête. Seule leur description reste en permanence dans le contexte.",
+      "vuDans": "Les Agent Skills d'Anthropic (2025) ; les SKILL.md.",
+      "aDemander": "« Transforme notre procédure de mise en production en skill, avec le script de vérification à côté. »"
+    },
+    {
+      "terme": "Subagent",
+      "fr": "sous-agent",
+      "definition": "Un agent lancé par un autre pour une sous-tâche, avec son propre contexte. Il rend un résultat court et évite de remplir le contexte principal de ses recherches.",
+      "vuDans": "Les subagents de Claude Code ; l'outil Task.",
+      "aDemander": "« Confie la recherche dans le code à un sous-agent qui rend seulement la liste des fichiers concernés. »"
+    },
+    {
+      "terme": "Plan mode / spec-driven development",
+      "fr": "mode plan et développement guidé par la spécification",
+      "definition": "Faire écrire et valider un plan ou une spécification avant tout changement de code, puis implémenter contre ce document.",
+      "vuDans": "Le mode plan de Claude Code ; Kiro ; Spec Kit de GitHub.",
+      "aDemander": "« Commence par une spec : objectif, hors périmètre, critères d'acceptation testables. Pas de code avant validation. »"
+    },
+    {
+      "terme": "Human-in-the-loop",
+      "fr": "humain dans la boucle",
+      "definition": "Un humain valide certaines étapes avant que l'agent continue : le plan, une commande risquée, la fusion.",
+      "vuDans": "Les demandes de permission des CLI de code ; les revues de pull request.",
+      "aDemander": "« Demande-moi avant toute commande qui écrit hors du dépôt ou touche au réseau. »"
+    },
+    {
+      "terme": "Dark factory",
+      "fr": "usine sans lumière",
+      "definition": "Un mode de production où les agents écrivent, testent et livrent sans relecture humaine du code. Le nom vient des usines automatisées qui tournent lumières éteintes.",
+      "vuDans": "Le dictionnaire d'AI Hero ; les débats sur les « software factories ».",
+      "aDemander": "« Qu'est-ce qui manque à notre pipeline pour qu'on puisse se passer de relire ce type de changement ? »"
+    },
+    {
+      "terme": "Ralph loop",
+      "fr": "boucle Ralph",
+      "definition": "Relancer le même prompt en boucle sur un agent, chaque tour repartant d'un contexte neuf et des fichiers d'état laissés par le précédent, jusqu'à ce que le travail soit fini.",
+      "vuDans": "La technique « Ralph Wiggum » décrite par Geoffrey Huntley (2025).",
+      "aDemander": "« Mets la tâche en boucle Ralph : prompt fixe, PROGRESS.md mis à jour à chaque tour, arrêt quand les tests passent. »"
+    },
+    {
+      "terme": "Prompt caching",
+      "fr": "mise en cache du prompt",
+      "definition": "Le fournisseur garde en cache le début identique des requêtes successives (instructions, outils, documents), ce qui réduit le coût et la latence.",
+      "vuDans": "Le prompt caching de l'API Claude et d'OpenAI.",
+      "aDemander": "« Mets les parties stables (système, outils, docs) en tête et les parties variables à la fin, pour profiter du cache. »"
+    }
+  ]
+}

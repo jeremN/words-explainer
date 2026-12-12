@@ -1,0 +1,126 @@
+{
+  "id": "composants",
+  "titre": "Composants et overlays",
+  "resume": "Les pièces d'interface, chacune avec son nom et ses règles de comportement.",
+  "termes": [
+    {
+      "terme": "Modal dialog",
+      "fr": "fenêtre modale",
+      "definition": "Une fenêtre qui bloque le reste de l'interface tant qu'on n'y a pas répondu. Le focus y entre, y reste, et revient au déclencheur à la fermeture.",
+      "vuDans": "L'élément <dialog> avec showModal() ; l'attribut inert sur le reste de la page.",
+      "aDemander": "« Passe la confirmation en <dialog> modal : focus sur le bouton principal, Échap ferme, focus rendu au bouton d'origine. »"
+    },
+    {
+      "terme": "Popover",
+      "fr": "popover",
+      "definition": "Un panneau non modal ancré à un élément, qui ne bloque pas le reste de la page et peut contenir des contrôles.",
+      "vuDans": "L'attribut HTML popover ; le positionnement d'ancre CSS ; les sélecteurs de date.",
+      "aDemander": "« Ce filtre doit être un popover ancré au bouton, pas une modale. »"
+    },
+    {
+      "terme": "Tooltip",
+      "fr": "infobulle",
+      "definition": "Une courte description qui apparaît au survol ou au focus d'un élément. Elle ne contient jamais rien de cliquable et ne doit pas être la seule source d'une information.",
+      "vuDans": "Le pattern Tooltip des WAI-ARIA Authoring Practices.",
+      "aDemander": "« Ajoute une infobulle sur les boutons icône, visible au focus clavier aussi. »"
+    },
+    {
+      "terme": "Toast",
+      "fr": "toast",
+      "definition": "Une notification brève et non bloquante qui apparaît dans un coin puis disparaît seule. Elle confirme une action ou propose de l'annuler.",
+      "vuDans": "Sonner ; aria-live=\"polite\" pour la lecture par les lecteurs d'écran.",
+      "aDemander": "« Après suppression, affiche un toast « Supprimé » avec Annuler pendant 6 secondes. »"
+    },
+    {
+      "terme": "Sheet / drawer",
+      "fr": "panneau coulissant",
+      "definition": "Un panneau qui glisse depuis un bord de l'écran par-dessus le contenu, pour une tâche secondaire sans quitter la page.",
+      "vuDans": "Vaul ; le Sheet de shadcn/ui ; les paniers latéraux des sites marchands.",
+      "aDemander": "« Ouvre le détail de la commande dans un drawer à droite, fermable par glissement. »"
+    },
+    {
+      "terme": "Bottom sheet detents",
+      "fr": "paliers de panneau inférieur",
+      "definition": "Les hauteurs d'arrêt d'un panneau qui monte du bas de l'écran : à moitié, presque plein écran, réduit. Le geste le pose sur le palier le plus proche.",
+      "vuDans": "Les detents .medium et .large d'UISheetPresentationController ; le panneau de Plans sur iPhone.",
+      "aDemander": "« Panneau inférieur à trois paliers : 120 px, 50 %, 92 %. Le relâché choisit le palier selon la vitesse. »"
+    },
+    {
+      "terme": "Command palette",
+      "fr": "palette de commandes",
+      "definition": "Un champ de recherche ouvert au clavier (souvent Cmd+K) qui donne accès à toutes les actions et pages par leur nom.",
+      "vuDans": "Linear, Raycast, VS Code ; la bibliothèque cmdk.",
+      "aDemander": "« Ajoute une palette Cmd+K : pages, actions récentes, recherche floue, navigation aux flèches. »"
+    },
+    {
+      "terme": "Combobox",
+      "fr": "combobox",
+      "definition": "Un champ de saisie associé à une liste de suggestions filtrées, navigable au clavier. À ne pas confondre avec un simple select.",
+      "vuDans": "Le pattern Combobox des WAI-ARIA Authoring Practices ; les champs d'adresse.",
+      "aDemander": "« Le choix de ville doit être une combobox accessible : filtrage à la frappe, flèches, Entrée valide. »"
+    },
+    {
+      "terme": "Focus trap",
+      "fr": "piège à focus",
+      "definition": "Garder la tabulation à l'intérieur d'une modale ou d'un panneau ouvert, pour que le clavier ne parte pas derrière.",
+      "vuDans": "La bibliothèque focus-trap ; le comportement natif de <dialog> en mode modal.",
+      "aDemander": "« Piège le focus dans le drawer ouvert et rends-le au déclencheur à la fermeture. »"
+    },
+    {
+      "terme": "Light dismiss",
+      "fr": "fermeture légère",
+      "definition": "Fermer un overlay par un clic à l'extérieur ou la touche Échap, sans bouton dédié.",
+      "vuDans": "popover=\"auto\" en HTML, qui le fournit nativement ; les menus contextuels.",
+      "aDemander": "« Les popovers se ferment au clic extérieur et à Échap ; les modales seulement à Échap. »"
+    },
+    {
+      "terme": "Safe triangle (submenu aim)",
+      "fr": "triangle de sécurité",
+      "definition": "Une zone triangulaire invisible entre le curseur et un sous-menu ouvert : tant que la souris y reste, le sous-menu ne se ferme pas, même si elle survole d'autres entrées.",
+      "vuDans": "Le mega-menu d'Amazon, décrit par Ben Kamens (jQuery-menu-aim, 2013) ; les menus contextuels de Linear.",
+      "aDemander": "« Ajoute un safe triangle sur les sous-menus pour qu'on puisse les atteindre en diagonale. »"
+    },
+    {
+      "terme": "Collision-aware positioning",
+      "fr": "positionnement anti-collision",
+      "definition": "Un élément flottant qui change de côté ou se décale quand il déborderait de l'écran (flip, shift), au lieu d'être coupé.",
+      "vuDans": "Floating UI ; position-try-fallbacks du positionnement d'ancre CSS.",
+      "aDemander": "« Le menu bascule au-dessus du bouton s'il n'a pas la place en dessous, et se décale pour rester visible. »"
+    },
+    {
+      "terme": "Inline validation",
+      "fr": "validation en ligne",
+      "definition": "Vérifier un champ et afficher l'erreur juste à côté, au bon moment : en général à la sortie du champ, pas à chaque frappe.",
+      "vuDans": "La pseudo-classe :user-invalid ; les formulaires d'inscription.",
+      "aDemander": "« Valide à la sortie du champ, puis à chaque frappe une fois l'erreur affichée, jusqu'à ce qu'elle disparaisse. »"
+    },
+    {
+      "terme": "Empty state",
+      "fr": "état vide",
+      "definition": "Ce que montre un écran quand il n'a encore rien à afficher. Un bon état vide explique pourquoi et propose la première action.",
+      "vuDans": "Les écrans de premier usage de Notion ou Linear.",
+      "aDemander": "« Conçois l'état vide du tableau : une phrase, une illustration simple, un bouton Créer. »"
+    },
+    {
+      "terme": "Undo over confirmation",
+      "fr": "annuler plutôt que confirmer",
+      "definition": "Exécuter l'action tout de suite et proposer de l'annuler, plutôt que de demander confirmation à chaque fois. Les gens cliquent sur « OK » sans lire.",
+      "vuDans": "« Annuler l'envoi » de Gmail ; la corbeille.",
+      "aDemander": "« Supprime l'archivage confirmé ; archive tout de suite avec un toast Annuler. »"
+    },
+    {
+      "terme": "Disclosure / accordion",
+      "fr": "bloc dépliable",
+      "definition": "Un titre qui montre ou cache le contenu qui suit. Un accordéon est un groupe de ces blocs.",
+      "vuDans": "<details> et <summary> ; les FAQ.",
+      "aDemander": "« Mets les questions fréquentes en <details> natifs, un seul ouvert à la fois. »"
+    },
+    {
+      "terme": "Segmented control",
+      "fr": "contrôle segmenté",
+      "definition": "Une rangée de deux à cinq boutons collés dont un seul est actif, pour basculer entre des vues d'un même contenu.",
+      "vuDans": "UISegmentedControl d'iOS ; les bascules Jour / Semaine / Mois des agendas.",
+      "aDemander": "« Remplace les onglets par un contrôle segmenté : Liste, Tableau, Calendrier. »"
+    }
+  ]
+}

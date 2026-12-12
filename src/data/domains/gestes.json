@@ -1,0 +1,126 @@
+{
+  "id": "gestes",
+  "titre": "Gestes et manipulation directe",
+  "resume": "Ce que la main attend quand elle tire, lance ou relâche un élément.",
+  "termes": [
+    {
+      "terme": "Direct manipulation",
+      "fr": "manipulation directe",
+      "definition": "Agir sur l'objet lui-même, visible à l'écran, avec un effet immédiat et réversible, plutôt que par une commande décrite.",
+      "vuDans": "Formalisée par Ben Shneiderman en 1983 ; glisser un fichier, pincer une carte.",
+      "aDemander": "« Laisse redimensionner la colonne en tirant son bord, au lieu d'un champ de largeur. »"
+    },
+    {
+      "terme": "Momentum (velocity hand-off)",
+      "fr": "conservation de l'élan",
+      "definition": "Au relâché, l'animation reprend la vitesse du doigt au lieu de repartir de zéro. Sans cela, l'objet semble lâché par une main molle.",
+      "vuDans": "Le défilement inertiel d'iOS ; la conférence « Designing Fluid Interfaces » d'Apple (WWDC 2018).",
+      "aDemander": "« Au relâché du panneau, transmets la vitesse du geste au ressort de fermeture. »"
+    },
+    {
+      "terme": "Projection",
+      "fr": "projection",
+      "definition": "Calculer où un objet lancé s'arrêterait avec sa vitesse et une décélération donnée, puis choisir la cible la plus proche de ce point plutôt que de la position du doigt.",
+      "vuDans": "La fonction de projection présentée dans « Designing Fluid Interfaces » ; le passage d'une app au coin de l'écran en image dans l'image.",
+      "aDemander": "« Choisis le coin de destination de la vignette d'après la position projetée, pas d'après le point de relâché. »"
+    },
+    {
+      "terme": "Snap points",
+      "fr": "points d'aimantation",
+      "definition": "Des positions où un élément vient se poser après un geste : la page suivante, un palier, un coin.",
+      "vuDans": "Les carrousels ; les paliers des panneaux inférieurs ; les fenêtres qui s'aimantent aux bords.",
+      "aDemander": "« Après un lancer, pose la carte sur le point d'aimantation le plus proche de sa position projetée. »"
+    },
+    {
+      "terme": "Rubber-band overscroll",
+      "fr": "effet élastique",
+      "definition": "Au-delà du bord d'une liste, le contenu continue de suivre le doigt mais de plus en plus difficilement, puis revient en place au relâché.",
+      "vuDans": "Le défilement d'iOS depuis le premier iPhone.",
+      "aDemander": "« Au-delà des limites, applique une résistance élastique (déplacement divisé selon la distance), puis retour en ressort. »"
+    },
+    {
+      "terme": "Drag threshold",
+      "fr": "seuil de glisser",
+      "definition": "Une petite distance que le pointeur doit parcourir avant qu'un appui devienne un glisser. Elle évite de confondre un clic tremblant avec un déplacement.",
+      "vuDans": "activationConstraint dans dnd-kit ; environ 4 à 8 px selon les systèmes.",
+      "aDemander": "« Ne démarre le glisser qu'après 6 px de mouvement, pour que le clic reste un clic. »"
+    },
+    {
+      "terme": "Touch target size",
+      "fr": "taille de cible tactile",
+      "definition": "La surface qui réagit au doigt, souvent plus grande que l'élément dessiné. Trop petite, on rate ou on touche le voisin.",
+      "vuDans": "44 pt chez Apple, 48 dp chez Material ; le critère 2.5.8 des WCAG 2.2 fixe un minimum de 24 px.",
+      "aDemander": "« Agrandis la zone active des boutons icône à 44 px sans changer leur dessin. »"
+    },
+    {
+      "terme": "Drop target feedback",
+      "fr": "retour sur la cible de dépôt",
+      "definition": "La zone où l'on peut déposer réagit avant le relâché : elle se surligne, s'écarte ou montre l'emplacement exact.",
+      "vuDans": "Le Finder ; Trello et ses colonnes qui s'ouvrent pour faire de la place.",
+      "aDemander": "« Pendant le glisser, ouvre un espace à l'endroit du dépôt et surligne la colonne survolée. »"
+    },
+    {
+      "terme": "Drag to reorder",
+      "fr": "réordonner par glisser",
+      "definition": "Prendre un élément d'une liste et le déplacer ; les voisins s'écartent en temps réel pour montrer où il atterrira.",
+      "vuDans": "Les réglages d'iOS ; le module sortable de dnd-kit.",
+      "aDemander": "« Réordonnancement par glisser avec poignée, animation des voisins et équivalent clavier. »"
+    },
+    {
+      "terme": "Swipe actions",
+      "fr": "actions par balayage",
+      "definition": "Balayer une ligne de liste pour révéler ou déclencher des actions, comme archiver ou supprimer. Un balayage long déclenche l'action principale.",
+      "vuDans": "Mail sur iOS ; Gmail.",
+      "aDemander": "« Balayage à gauche révèle Archiver ; balayage complet archive avec retour haptique. »"
+    },
+    {
+      "terme": "Pull to refresh",
+      "fr": "tirer pour rafraîchir",
+      "definition": "Tirer le haut d'une liste vers le bas, au-delà d'un seuil, pour la recharger.",
+      "vuDans": "Inventé par Loren Brichter dans l'app Tweetie ; repris par presque toutes les apps mobiles.",
+      "aDemander": "« Ajoute tirer pour rafraîchir avec un seuil de 70 px et un indicateur qui suit le doigt. »"
+    },
+    {
+      "terme": "Long-press peek",
+      "fr": "aperçu par appui long",
+      "definition": "Un appui long montre un aperçu du contenu et un menu d'actions, sans l'ouvrir vraiment.",
+      "vuDans": "Les menus contextuels avec aperçu d'iOS (ex-3D Touch, puis Haptic Touch).",
+      "aDemander": "« Appui long sur une photo : aperçu agrandi et menu Partager, Favori, Supprimer. »"
+    },
+    {
+      "terme": "Edge swipe back",
+      "fr": "balayage depuis le bord",
+      "definition": "Glisser depuis le bord gauche de l'écran pour revenir en arrière, la page précédente apparaissant sous le doigt au fil du geste.",
+      "vuDans": "La navigation d'iOS ; le geste retour d'Android.",
+      "aDemander": "« Retour interactif depuis le bord : l'écran suit le doigt et revient si on relâche avant la moitié. »"
+    },
+    {
+      "terme": "Focal-point zoom",
+      "fr": "zoom autour du point de pincement",
+      "definition": "Le zoom se fait autour du point situé entre les doigts, pas autour du centre de l'écran, pour que ce qu'on pince reste sous les doigts.",
+      "vuDans": "Plans, Photos ; les visionneuses d'images bien faites.",
+      "aDemander": "« Le pincement doit zoomer autour du point médian des deux doigts. »"
+    },
+    {
+      "terme": "Gesture disambiguation",
+      "fr": "arbitrage entre gestes",
+      "definition": "Décider si un contact est un tap, un glisser, un défilement ou un zoom quand plusieurs reconnaisseurs le réclament, par exemple une carte glissable dans une liste qui défile.",
+      "vuDans": "Les gesture recognizers d'iOS ; touch-action en CSS.",
+      "aDemander": "« Le mouvement horizontal fait glisser la carte, le vertical fait défiler la liste ; tranche sur les 10 premiers pixels. »"
+    },
+    {
+      "terme": "Marquee selection",
+      "fr": "sélection au lasso",
+      "definition": "Tracer un rectangle en faisant glisser sur le fond pour sélectionner tout ce qu'il touche ou contient.",
+      "vuDans": "Le Finder ; Figma ; les éditeurs de schémas.",
+      "aDemander": "« Ajoute la sélection au lasso sur le canevas ; Maj ajoute à la sélection existante. »"
+    },
+    {
+      "terme": "Range selection (shift-click)",
+      "fr": "sélection par plage",
+      "definition": "Cliquer un élément, puis Maj+clic sur un autre pour sélectionner tout ce qui se trouve entre les deux.",
+      "vuDans": "Gmail, le Finder, les tableurs.",
+      "aDemander": "« Maj+clic sélectionne la plage depuis la dernière case cochée. »"
+    }
+  ]
+}

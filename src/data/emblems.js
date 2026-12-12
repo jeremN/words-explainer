@@ -1,5 +1,16 @@
 /* Un pictogramme 48×48 par domaine (contenu du <svg>). */
 export const EMBLEM = {
+  "motion":`<path d="M6 38C20 38 22 12 40 12"/><circle cx="40" cy="12" r="3"/>`,
+  "defilement":`<rect x="8" y="6" width="22" height="36"/><path d="M14 14h10M14 20h10M14 26h6M40 8v30M36 34l4 4 4-4"/>`,
+  "composants":`<rect x="6" y="6" width="36" height="36"/><rect x="14" y="16" width="26" height="18"/><path d="M6 13h36"/>`,
+  "gestes":`<circle cx="16" cy="32" r="8"/><path d="M26 22l14-14M34 8h6v6M28 32h14M28 40l10 4"/>`,
+  "finitions":`<rect x="6" y="6" width="36" height="36" rx="12"/><rect x="13" y="13" width="22" height="22" rx="5"/>`,
+  "lois-ux":`<path d="M24 6v36M14 42h20M8 14h32M8 14l-4 12h8zM40 14l-4 12h8z"/>`,
+  "cinema":`<rect x="6" y="18" width="36" height="24"/><path d="M6 18l2-10h34l-2 10M17 8l-3 10M27 8l-3 10M37 8l-3 10"/>`,
+  "schemas":`<rect x="4" y="6" width="14" height="10"/><rect x="30" y="6" width="14" height="10"/><rect x="17" y="32" width="14" height="10"/><path d="M11 16l11 16M37 16L26 32"/>`,
+  "gpu":`<rect x="12" y="12" width="24" height="24"/><rect x="19" y="19" width="10" height="10"/><path d="M18 6v6M24 6v6M30 6v6M18 36v6M24 36v6M30 36v6M6 18h6M6 24h6M6 30h6M36 18h6M36 24h6M36 30h6"/>`,
+  "pilotage":`<circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="4"/><path d="M7 24h13M28 24h13M24 28v13"/>`,
+  "verif-agent":`<path d="M24 4l16 6v12c0 10-7 17-16 22C15 39 8 32 8 22V10z"/><path d="M16 24l6 6 10-12"/>`,
   "game-feel":`<path d="M6 40Q24-4 42 40"/><circle cx="24" cy="18" r="3"/>`,
   "plaisir":`<circle cx="24" cy="24" r="14"/><path d="M24 10l6-4M24 10l6 4"/>`,
   "reactivite":`<path d="M28 4L12 28h10l-4 16 18-26H26z"/>`,
