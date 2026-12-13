@@ -424,4 +424,189 @@ Object.assign(FIG,{
   `Le souvenir retient surtout le moment le plus fort et la fin ; le reste pèse peu.`]
 });
 
+/* Quatrième série : code et IA. */
+const ND=(x,y,t,hi)=>C(x,y,14,hi?"hs":"n")+T(x,y+4,t,hi?"ta":"");
+const E=(a,b,c="")=>L(a[0],a[1],b[0],b[1],c,"");
+const tree=(ox,nums,hi)=>{const p=[[ox,30],[ox-60,74],[ox+60,74],[ox-90,118],[ox-30,118],[ox+30,118],[ox+90,118]];
+  return [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]].map(([a,b])=>E(p[a],p[b])).join("")+p.map((q,i)=>ND(q[0],q[1],nums[i],hi)).join("")};
+const noise=(ox,n,seed)=>{let r=seed,o="";for(let i=0;i<n;i++){r=(r*73+17)%1009;const x=ox+5+r%60;r=(r*73+17)%1009;const y=35+r%60;o+=C(x,y,1.5,"f")}return o};
+const DJ={A:[60,80],B:[180,30],C:[180,130],D:[320,30],E:[320,130],F:[450,80]};
+
+Object.assign(FIG,{
+"big o notation":[162,
+  AX(60,140,480,16)+L(60,128,440,128,"d","")+P("M60 136 C100 108 240 100 440 92","","")+L(60,140,440,56,"","")+P("M60 140 Q230 138 300 20","a","")
+  +T(448,132,"O(1)","tm","start")+T(448,96,"O(log n)","","start")+T(448,60,"O(n)","","start")+T(308,24,"O(n²)","ta","start")
+  +T(480,156,"taille des données →","tm","end")+T(66,14,"temps","tm","start"),
+  `Quatre façons de grandir avec la taille des données. La courbe orange finit toujours par dépasser les autres.`],
+"stack / queue":[150,
+  box(30,96,90,28,"A")+box(30,66,90,28,"B")+box(30,36,90,28,"C","a")+L(160,50,126,50,"a","a")+T(130,26,"push / pop","ta","start")+T(75,142,"pile (LIFO)","tm")
+  +box(290,60,50,30,"A","a")+box(342,60,50,30,"B")+box(394,60,50,30,"C")+L(486,75,450,75)+T(486,58,"entrée","tm","end")+L(286,75,256,75,"a","a")+T(262,58,"sortie","ta")
+  +T(367,142,"file (FIFO)","tm")+T(367,116,"premier entré, premier sorti","tm"),
+  `La pile rend le dernier élément posé ; la file rend le plus ancien.`],
+"hash table":[140,
+  T(20,74,"« chat »","","start")+L(84,70,118,70)+box(120,52,110,36,"hachage")+L(230,70,296,70,"a","a")+T(262,60,"2","ta")
+  +[0,1,2,3,4].map(i=>R(300,14+22*i,60,22,i===2?"hs":"n")+T(372,29+22*i,i,i===2?"ta":"tm","start")).join("")
+  +T(400,73,"« miaou »","ta","start")+T(175,112,"même clé, même case","tm"),
+  `La clé passe par une fonction de hachage qui donne directement le numéro de la case : pas besoin de parcourir le tableau.`],
+"binary search tree":[160,
+  E([260,24],[360,66])+E([360,66],[420,112])+E([160,66],[100,112])+E([260,24],[160,66],"a w3")+E([160,66],[220,112],"a w3")
+  +ND(260,24,"8")+ND(160,66,"3")+ND(360,66,"10")+ND(100,112,"1")+ND(220,112,"6",1)+ND(420,112,"14")
+  +T(40,24,"on cherche 6","ta","start")+T(196,40,"6 &lt; 8","tm","end")+T(206,86,"6 &gt; 3","tm","start")
+  +T(440,150,"à chaque nœud, on écarte tout un côté","tm","end"),
+  `Plus petit à gauche, plus grand à droite : chaque comparaison élimine une moitié de l'arbre.`],
+"bfs / dfs":[158,
+  tree(130,[1,2,3,4,5,6,7])+tree(390,[1,2,5,3,4,6,7],1)+T(130,152,"BFS : niveau par niveau","tm")+T(390,152,"DFS : au fond d'abord","ta"),
+  `Les numéros donnent l'ordre de visite. Le parcours en largeur avance par niveaux, le parcours en profondeur suit une branche jusqu'au bout.`],
+"bloom filter":[120,
+  T(260,20,"« chat »")+[150,246,374].map(x=>L(260,26,x,56,"a","a")).join("")
+  +Array.from({length:12},(_,i)=>R(70+32*i,60,32,26,[2,5,9].includes(i)?"hs":"n")+T(86+32*i,78,[2,5,9].includes(i)?"1":"0",[2,5,9].includes(i)?"ta":"tm")).join("")
+  +T(260,110,"trois fonctions de hachage, trois bits à 1","tm"),
+  `Pour tester un élément, on regarde ses trois bits. Un seul à 0 : il est absent à coup sûr. Tous à 1 : il est probablement présent.`],
+"two pointers / sliding window":[112,
+  [3,1,4,1,5,9,2,6,5,3].map((v,i)=>R(60+40*i,40,40,32,i>2&&i<7?"hs":"n")+T(80+40*i,61,v,i>2&&i<7?"ta":"")).join("")
+  +L(200,90,200,78,"a","a")+T(200,104,"gauche","ta")+L(320,90,320,78,"a","a")+T(320,104,"droite","ta")
+  +T(260,24,"fenêtre : somme = 17","ta")+L(346,20,400,20),
+  `Deux indices délimitent une fenêtre qui glisse sur le tableau : on met la somme à jour au lieu de tout recalculer.`],
+"dijkstra's algorithm":[160,
+  E(DJ.A,DJ.B)+E(DJ.C,DJ.E)+E(DJ.E,DJ.D)+E(DJ.E,DJ.F)+E(DJ.A,DJ.C,"a w3")+E(DJ.C,DJ.B,"a w3")+E(DJ.B,DJ.D,"a w3")+E(DJ.D,DJ.F,"a w3")
+  +Object.entries(DJ).map(([k,[x,y]])=>ND(x,y,k,k==="A"||k==="F")).join("")
+  +T(112,46,"4","tm")+T(112,122,"2","ta")+T(192,84,"1","ta","start")+T(250,22,"5","ta")+T(250,148,"8","tm")+T(332,84,"2","tm","start")+T(394,46,"3","ta")+T(394,122,"6","tm")
+  +T(450,150,"total : 11","ta"),
+  `Le plus court chemin de A à F n'est pas le plus direct : passer par C puis B coûte 11, contre 12 par B seul.`],
+"observer":[142,
+  [29,70,111].map(y=>L(160,70,358,y,"a","a")).join("")+box(40,50,120,40,"sujet","a")
+  +box(360,14,130,30,"observateur A")+box(360,55,130,30,"observateur B")+box(360,96,130,30,"observateur C")
+  +T(100,36,"état modifié","tm")+T(100,112,"notifie la liste","ta"),
+  `Quand le sujet change, il prévient tous les inscrits, sans savoir ce que chacun fera de l'information.`],
+"adapter":[104,
+  box(20,36,110,38,"client")+L(130,55,188,55)+box(190,30,130,50,"adaptateur","a")+L(320,55,378,55,"a","a")+box(380,36,120,38,"service")
+  +T(159,46,"lire()","tm")+T(349,46,"read()","ta")+T(260,98,"traduit un appel en un autre","tm"),
+  `Le client garde l'interface qu'il attend ; l'adaptateur la traduit pour un service qui en parle une autre.`],
+"decorator":[138,
+  R(60,14,400,110,"s d")+R(110,34,300,76,"s")+box(180,56,160,34,"lecture fichier","a")
+  +T(70,30,"+ compression","tm","start")+T(120,50,"+ tampon","tm","start")+T(8,58,"lire()","ta","start")+L(8,73,56,73,"a","a"),
+  `Chaque enveloppe ajoute un comportement et passe l'appel à celle qu'elle contient. De l'extérieur, l'interface ne change pas.`],
+"middleware":[112,
+  T(20,42,"requête","","start")+T(20,74,"réponse","ta","start")
+  +box(90,36,90,32,"journal")+box(200,36,110,32,"auth")+box(330,36,80,32,"cache")+box(430,30,76,44,"handler","a")
+  +[[72,88],[180,198],[310,328],[410,428]].map(([a,b])=>L(a,46,b,46)+L(b,60,a,60,"a","a")).join("")
+  +L(255,68,255,82,"","")+T(255,98,"peut couper la chaîne (401)","tm"),
+  `La requête traverse chaque maillon à l'aller, la réponse au retour. Un maillon peut répondre lui-même et arrêter la chaîne.`],
+"publish / subscribe":[140,
+  L(130,39,198,60)+L(130,99,198,80)+L(320,60,388,29,"a","a")+L(320,69,388,69,"a","a")+L(320,80,388,109,"a","a")
+  +box(20,24,110,30,"éditeur A")+box(20,84,110,30,"éditeur B")+box(200,44,120,50,"broker","a")
+  +box(390,14,110,30,"abonné 1")+box(390,54,110,30,"abonné 2")+box(390,94,110,30,"abonné 3")
+  +T(260,116,"sujet : « commandes »","tm")+T(260,132,"personne ne se connaît","tm"),
+  `Éditeurs et abonnés ne se parlent jamais directement : tout passe par un intermédiaire, rangé par sujet.`],
+"mvc":[146,
+  L(210,48,130,98)+L(160,117,358,117,"a","a")+L(400,98,312,50)
+  +box(200,14,120,34,"contrôleur")+box(40,100,120,34,"modèle")+box(360,100,120,34,"vue","a")
+  +T(150,66,"modifie","tm","end")+T(260,108,"données à afficher","ta")+T(376,66,"action utilisateur","tm","start"),
+  `L'action part de la vue, le contrôleur modifie le modèle, et la vue se redessine à partir des données.`],
+"strategy":[136,
+  L(398,28,352,56,"d lm","")+L(398,112,352,84,"d lm","")+L(398,70,352,70,"a","a")+L(180,70,238,70)
+  +box(30,50,150,40,"tri des résultats")+R(240,44,110,52,"s d")+T(295,74,"stratégie","ta")
+  +box(400,14,100,28,"par prix")+box(400,56,100,28,"par date","a")+box(400,98,100,28,"par note")
+  +T(190,122,"même appel, algorithme interchangeable","tm"),
+  `Le code appelant ne change pas : on branche l'algorithme voulu dans l'emplacement prévu.`],
+"coupling / cohesion":[160,
+  R(30,34,90,90,"n")+R(150,34,90,90,"n")+R(290,34,90,90,"n")+R(410,34,90,90,"n")
+  +[[60,56,180,104],[90,80,180,56],[60,104,210,80],[90,80,180,104],[60,56,210,80]].map(a=>L(...a,"a","")).join("")
+  +[[320,56,350,80],[350,80,320,104],[320,56,320,104],[440,56,470,80],[470,80,440,104],[440,56,440,104]].map(a=>L(...a,"","")).join("")+L(350,80,410,80,"a w3","")
+  +[[60,56],[90,80],[60,104],[180,56],[210,80],[180,104],[320,56],[350,80],[320,104],[440,56],[470,80],[440,104]].map(([x,y])=>C(x,y,4,"f")).join("")
+  +T(135,22,"couplage fort","tm")+T(395,22,"couplage faible","tm")+T(135,150,"tout dépend de tout","ta")+T(395,150,"un seul point de contact","tm"),
+  `À gauche, toucher un module casse l'autre. À droite, chaque module se tient tout seul et ne s'ouvre que par une porte.`],
+"tdd (test-driven development)":[140,
+  P("M320 31 Q400 40 414 94")+L(338,113,182,113)+P("M105 94 Q120 40 198 31")
+  +box(200,14,120,34,"test rouge","a")+box(340,96,150,34,"code minimal")+box(30,96,150,34,"refactoring")
+  +T(416,56,"faire passer","tm","start")+T(260,106,"tests verts","tm")+T(90,56,"test suivant","tm","end"),
+  `Un test qui échoue, le minimum de code pour le faire passer, puis un nettoyage sous la protection des tests.`],
+"ci/cd":[118,
+  box(20,40,80,34,"commit")+box(130,40,80,34,"build")+box(240,40,80,34,"tests")+box(350,40,150,34,"déploiement","a")
+  +L(100,57,128,57)+L(210,57,238,57)+L(320,57,348,57,"a","a")+L(280,74,280,92,"","")+T(280,108,"échec : on s'arrête","tm")
+  +T(170,26,"intégration continue (CI)","tm")+T(425,26,"livraison (CD)","ta"),
+  `Chaque commit déclenche la même chaîne automatique. Un test en échec bloque tout ce qui suit.`],
+"unit test / integration test":[150,
+  PG("160,16 196,56 124,56","n")+PG("124,56 196,56 232,96 88,96","n")+PG("88,96 232,96 268,136 52,136","hs")
+  +T(290,40,"bout en bout : peu, lents","tm","start")+T(290,80,"intégration","","start")+T(290,120,"unitaires : beaucoup, rapides","ta","start"),
+  `La pyramide des tests : une large base de tests unitaires rapides, peu de tests de bout en bout.`],
+"technical debt":[160,
+  AX(50,135,490,15)+P("M50 120 C200 115 330 90 450 24","a","")+P("M50 120 C200 118 330 112 450 100","","")
+  +T(330,60,"dette qui s'accumule","ta","end")+T(450,128,"dette remboursée","tm","end")
+  +T(490,152,"temps →","tm","end")+T(56,14,"coût de chaque changement","tm","start"),
+  `Les raccourcis non repris rendent chaque modification un peu plus chère que la précédente : ce sont les intérêts.`],
+"semantic versioning (semver)":[120,
+  box(120,30,80,40,"2")+box(220,30,80,40,"4")+box(320,30,80,40,"1","a")+T(210,58,".")+T(310,58,".")
+  +T(160,92,"majeur")+T(160,108,"casse la compat.","tm")+T(260,92,"mineur")+T(260,108,"ajout","tm")+T(360,92,"correctif","ta")+T(360,108,"bug corrigé","tm"),
+  `Trois nombres, trois promesses : le premier change quand la compatibilité casse, le deuxième pour un ajout, le troisième pour une correction.`],
+"gradient descent":[162,
+  P("M70 24 Q270 250 470 24","","")+[[110,65,150,96],[150,96,190,119],[190,119,230,132],[230,132,266,137]].map(a=>L(...a,"a","a")).join("")
+  +[[110,65],[150,96],[190,119],[230,132]].map(([x,y])=>C(x,y,4,"f")).join("")+C(270,137,5,"af")
+  +T(124,60,"départ au hasard","tm","start")+T(270,40,"pas = pente × learning rate","ta")+T(270,156,"minimum","ta")+T(480,150,"paramètre →","tm","end")+T(62,20,"perte","tm","end"),
+  `À chaque pas, on descend dans le sens de la pente. Les pas raccourcissent à mesure que le fond approche.`],
+"overfitting / underfitting":[160,
+  AX(50,135,490,15)+L(270,26,270,135,"d lm","")+P("M50 30 C150 100 300 118 480 126","","")+P("M50 40 C130 100 220 104 280 96 S420 62 480 40","a","")
+  +T(470,112,"entraînement","tm","end")+T(476,32,"validation","ta","end")+T(270,19,"arrêter ici","ta")
+  +T(150,152,"sous-apprentissage","tm")+T(390,152,"surapprentissage","tm")+T(56,24,"erreur","tm","start"),
+  `L'erreur d'entraînement baisse toujours. Quand l'erreur de validation remonte, le modèle apprend par cœur au lieu de généraliser.`],
+"train / validation / test split":[112,
+  R(40,36,300,34,"n")+T(190,57,"entraînement : 70 %")+R(340,36,70,34,"hs")+T(375,57,"15 %","ta")+R(410,36,70,34,"n")+T(445,57,"15 %")
+  +T(375,26,"validation","ta")+T(445,26,"test","tm")+T(190,90,"le modèle apprend ici","tm")+T(375,90,"on règle","ta")+T(445,90,"on juge","tm"),
+  `Trois parts qui ne se mélangent pas : apprendre, régler, puis juger sur des données jamais vues. Les proportions sont un exemple.`],
+"precision / recall":[158,
+  C(280,75,56,"hs")+C(220,75,56,"s")+T(250,79,"justes")
+  +T(20,40,"ce qu'il fallait","tm","start")+T(20,56,"trouver","tm","start")+T(500,40,"ce que le modèle","ta","end")+T(500,56,"a signalé","ta","end")
+  +T(130,150,"rappel = justes / à trouver","tm")+T(390,150,"précision = justes / signalés","ta"),
+  `La même zone commune, rapportée à deux ensembles différents : tout ce qu'il fallait trouver, ou tout ce qui a été signalé.`],
+"classification vs regression":[160,
+  L(60,130,220,30,"d","")+[[60,40],[90,60],[70,90],[110,40],[50,70]].map(([x,y])=>C(x,y,4,"f")).join("")+[[170,100],[200,120],[180,70],[210,90],[150,125]].map(([x,y])=>C(x,y,4,"af")).join("")
+  +AX(300,130,500,24)+L(310,120,490,34,"a","")+[[320,112],[350,104],[375,84],[405,80],[430,58],[460,50],[480,36]].map(([x,y])=>C(x,y,4,"f")).join("")
+  +T(135,152,"classification : quelle catégorie ?","tm")+T(400,152,"régression : quel nombre ?","ta"),
+  `À gauche, une frontière sépare deux catégories. À droite, une droite prédit une valeur.`],
+"embedding":[150,
+  R(50,30,130,70,"s d",20)+R(340,22,140,70,"s d",20)+L(182,62,338,58,"d lm","")
+  +[[90,50,"chat"],[120,74,"chien"],[70,84,"lion"],[380,40,"Paris"],[420,66,"Rome"],[360,76,"Tokyo"]].map(([x,y,w])=>C(x,y,4,"af")+T(x+8,y+4,w,"","start")).join("")
+  +T(115,118,"animaux","tm")+T(410,110,"villes","tm")+T(260,50,"loin = autre sens","tm")+T(260,142,"proches dans l'espace = proches par le sens","ta"),
+  `Chaque mot devient un point. Les mots de sens voisin se retrouvent côte à côte, ce qui permet de chercher par le sens.`],
+"token / tokenization":[112,
+  T(260,22,"« Les tokens ne sont pas des mots »","tm")
+  +["Les","tok","ens","ne","sont","pas","des","mots"].map((w,i)=>box(36+56*i,40,52,30,w,i===1||i===2?"a":"")).join("")
+  +T(260,98,"8 tokens pour 7 mots","ta"),
+  `Le modèle ne lit pas des mots mais des morceaux. Un mot rare est coupé en plusieurs tokens. Découpage illustratif.`],
+"attention":[140,
+  P("M330 96 Q225 10 120 96","a w3","a")+P("M330 96 Q265 50 200 96","lm","")+P("M330 96 Q398 56 465 96","lm","")
+  +[[50,"Le"],[120,"chat"],[200,"dort"],[270,"car"],[330,"il"],[390,"est"],[465,"fatigué"]].map(([x,w])=>T(x,112,w,w==="il"||w==="chat"?"ta":"")).join("")
+  +T(225,42,"poids fort","ta")+T(425,58,"poids faibles","tm")+T(330,132,"« il » = le chat","ta"),
+  `Pour interpréter « il », le modèle pondère tous les autres mots de la phrase et donne le plus de poids à « chat ».`],
+"temperature / sampling":[152,
+  [90,12,6,4].map((h,i)=>R(50+40*i,110-h,30,h,i?"n":"hs")).join("")+[40,30,24,20].map((h,i)=>R(310+40*i,110-h,30,h,i?"n":"hs")).join("")
+  +["chat","chien","lit","sol"].map((w,i)=>T(65+40*i,124,w,"tm")+T(325+40*i,124,w,"tm")).join("")
+  +T(125,146,"température basse","tm")+T(385,146,"température haute","ta"),
+  `Les mêmes candidats, deux réglages. Basse, le plus probable gagne presque toujours. Haute, les chances s'égalisent et la sortie varie.`],
+"rag (retrieval-augmented generation)":[150,
+  box(20,20,100,32,"question")+L(120,36,158,36)+box(160,20,120,32,"recherche")+L(280,36,318,36)+box(320,14,180,44,"passages trouvés","a")
+  +L(410,58,410,84,"a","a")+box(320,86,180,34,"prompt + passages")+L(318,103,282,103)+box(160,86,120,34,"LLM")+L(158,103,122,103)+box(20,86,100,34,"réponse")
+  +T(220,70,"index de documents","tm")+T(260,140,"réponse appuyée sur les passages, avec leurs sources","tm"),
+  `On cherche d'abord les passages utiles, puis on les glisse dans le prompt : le modèle répond à partir de textes fournis.`],
+"lora (low-rank adaptation)":[154,
+  R(40,20,110,110,"n")+T(95,79,"W gelé")+T(175,80,"+")+R(200,20,24,110,"hs")+T(238,80,"×")+R(252,63,110,24,"hs")
+  +T(212,146,"A","ta")+T(307,104,"B","ta")+T(95,146,"poids d'origine","tm")
+  +T(380,50,"seules A et B","ta","start")+T(380,66,"sont entraînées","ta","start")+T(380,100,"bien moins de","tm","start")+T(380,116,"paramètres","tm","start"),
+  `La grande matrice du modèle reste figée. On n'entraîne que deux petites matrices dont le produit vient s'y ajouter.`],
+"quantization":[152,
+  P("M30 80 C70 10 110 10 130 80 S190 150 230 80","","")+L(240,80,270,80)
+  +P("M280 80 H296 V50 H316 V30 H364 V50 H376 V80 H392 V110 H408 V130 H452 V110 H468 V80 H480","a","")
+  +T(130,146,"32 bits : valeurs fines","tm")+T(380,146,"peu de bits : quelques niveaux","ta"),
+  `Les poids sont arrondis sur une grille plus grossière. Le modèle pèse beaucoup moins lourd, au prix d'une petite perte de précision.`],
+"diffusion model":[126,
+  [0,1,2,3,4].map(i=>R(30+98*i,30,70,70,"n")+noise(30+98*i,[44,28,14,5,0][i],7+i*13)+(i>1?C(65+98*i,65,18,i===4?"hs":i===3?"s":"s d"):"")+(i<4?L(102+98*i,65,126+98*i,65,"a","a"):"")).join("")
+  +T(260,20,"débruitage, étape par étape","ta")+T(65,118,"bruit pur","tm")+T(457,118,"image","tm"),
+  `Le modèle part d'un bruit aléatoire et le retire peu à peu, jusqu'à faire apparaître une image.`],
+"large language model (llm)":[126,
+  T(20,50,"Le chat dort sur le","","start")+L(164,46,198,46)+box(200,28,90,36,"LLM","a")+L(290,46,318,46,"a","a")
+  +[["canapé",78,"52 %"],["lit",50,"29 %"],["toit",20,"12 %"],["…",8,""]].map(([w,l,pc],i)=>T(326,28+24*i,w,i?"":"ta","start")+R(390,18+24*i,l,14,i?"n":"hs")+T(396+l,28+24*i,pc,"tm","start")).join("")
+  +T(110,96,"prédit un token,","tm")+T(110,112,"l'ajoute, recommence","tm"),
+  `Le modèle donne une probabilité à chaque suite possible, en choisit une, puis recommence avec le texte allongé. Chiffres illustratifs.`]
+});
+
 export { FIG };
