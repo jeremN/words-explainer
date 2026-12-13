@@ -115,7 +115,7 @@
       "terme": "Loi normale et théorème central limite",
       "en": "Normal distribution and the central limit theorem",
       "definition": "La loi normale est la répartition en forme de cloche, symétrique autour de la moyenne, où les valeurs très éloignées sont rarissimes. Le théorème central limite explique sa fréquence : la somme d'un grand nombre de petits effets aléatoires indépendants, de variance finie, suit à peu près cette loi, quelle que soit la loi de chacun.",
-      "vuDans": "La taille des adultes d'une population, les erreurs de mesure, ou la planche de Galton où des billes forment une cloche.",
+      "vuDans": "La taille des adultes d'un même sexe dans une population, les erreurs de mesure, ou la planche de Galton où des billes forment une cloche.",
       "liens": [
         {
           "vers": "Queues épaisses",

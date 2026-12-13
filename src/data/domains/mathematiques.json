@@ -7,7 +7,7 @@
       "terme": "Théorèmes d'incomplétude de Gödel",
       "en": "Incompleteness",
       "definition": "Résultat de logique démontré par Kurt Gödel en 1931 : tout système d'axiomes cohérent et assez riche pour décrire l'arithmétique contient des énoncés vrais qu'il ne peut pas démontrer. Un tel système ne peut pas non plus prouver sa propre cohérence. Cela ne signifie pas que les mathématiques sont douteuses, seulement qu'aucune liste de règles ne les épuise.",
-      "vuDans": "La fin du programme de Hilbert, qui espérait fonder toutes les mathématiques sur un système complet et prouvé cohérent.",
+      "vuDans": "Le coup d'arrêt porté au programme de Hilbert, qui espérait fonder toutes les mathématiques sur un système complet et prouvé cohérent.",
       "liens": [
         {
           "vers": "Problème de l'arrêt",
@@ -75,7 +75,7 @@
       "terme": "Biais du survivant",
       "en": "Survivorship bias",
       "definition": "Erreur de raisonnement qui consiste à tirer des conclusions à partir des seuls cas qui ont franchi une sélection, en oubliant ceux qui ont été éliminés. Les échecs ne laissent souvent aucune trace visible, si bien que l'échantillon observé donne une image trop favorable. Il faut donc se demander quelles données manquent et pourquoi.",
-      "vuDans": "Abraham Wald conseillant de blinder les bombardiers là où les avions revenus de mission n'avaient pas d'impacts.",
+      "vuDans": "Le récit classique, sans doute embelli, d'Abraham Wald conseillant de blinder les bombardiers là où les avions revenus de mission n'avaient pas d'impacts.",
       "liens": [
         {
           "vers": "Corrélation et causalité",
@@ -87,7 +87,7 @@
       "terme": "Nombres premiers",
       "en": "Prime numbers",
       "definition": "Un nombre premier est un entier supérieur à 1 qui n'est divisible que par 1 et par lui-même, comme 2, 3, 5, 7 ou 11. Tout entier supérieur à 1 s'écrit d'une seule façon comme produit de nombres premiers. Il en existe une infinité, comme Euclide l'a démontré, mais leur répartition reste en partie mystérieuse.",
-      "vuDans": "La sécurité des paiements en ligne, qui repose sur la difficulté de retrouver deux grands nombres premiers à partir de leur produit.",
+      "vuDans": "Le chiffrement RSA, utilisé pour sécuriser des sites web, qui repose sur la difficulté de retrouver deux grands nombres premiers à partir de leur produit.",
       "liens": [
         {
           "vers": "Chiffrement à clé publique",
@@ -115,7 +115,7 @@
       "terme": "Théorème de Pythagore",
       "en": "Pythagorean theorem",
       "definition": "Dans un triangle rectangle, le carré de la longueur du plus grand côté, l'hypoténuse, est égal à la somme des carrés des deux autres côtés. Un triangle de côtés 3, 4 et 5 est ainsi rectangle, car 9 + 16 = 25. La relation sert à calculer une distance en ligne droite à partir de deux écarts perpendiculaires.",
-      "vuDans": "La corde à treize nœuds des bâtisseurs pour tracer un angle droit, ou le calcul de la diagonale d'un écran.",
+      "vuDans": "Tracer un angle droit avec une corde divisée en longueurs de 3, 4 et 5 (la « corde à treize nœuds », dont l'usage par les bâtisseurs du Moyen Âge n'est pas attesté), ou le calcul de la diagonale d'un écran.",
       "liens": [
         {
           "vers": "Raisonnement par récurrence",

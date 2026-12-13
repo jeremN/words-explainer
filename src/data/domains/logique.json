@@ -71,7 +71,7 @@
     {
       "terme": "Hareng rouge",
       "en": "Red herring",
-      "definition": "Le hareng rouge est une diversion : on introduit un sujet sans rapport avec la question pour détourner l'attention. Le nouveau sujet est souvent vrai, intéressant ou chargé d'émotion, ce qui rend le changement de direction difficile à remarquer. La question de départ reste sans réponse.",
+      "definition": "Le hareng rouge est une diversion : on introduit un sujet sans rapport avec la question pour détourner l'attention. Le nouveau sujet est souvent vrai, intéressant ou chargé d'émotion, ce qui rend le changement de direction difficile à remarquer. La question de départ reste sans réponse. Le nom est calqué sur l'anglais red herring ; on dit aussi hareng fumé ou fausse piste.",
       "vuDans": "« Vous me parlez de mes notes de frais, mais parlons plutôt du chômage qui inquiète les Français. »",
       "liens": [
         { "vers": "Appel à l'émotion", "pourquoi": "Une diversion efficace s'appuie souvent sur un sujet qui émeut." }
@@ -143,7 +143,7 @@
     {
       "terme": "Plaidoyer spécial",
       "en": "Special pleading",
-      "definition": "Le plaidoyer spécial consiste à réclamer une exception à une règle générale pour son propre cas, sans donner de raison valable. On applique un critère aux autres et on s'en dispense soi-même, ou on en dispense la thèse que l'on défend. Une exception est légitime seulement si une différence pertinente la justifie.",
+      "definition": "Le plaidoyer spécial consiste à réclamer une exception à une règle générale pour son propre cas, sans donner de raison valable. On applique un critère aux autres et on s'en dispense soi-même, ou on en dispense la thèse que l'on défend. Une exception est légitime seulement si une différence pertinente la justifie. Le nom est calqué sur l'anglais special pleading et n'est pas fixé en français : l'idée est celle du « deux poids, deux mesures ».",
       "vuDans": "« Les autres doivent attendre leur tour, mais moi ce n'est pas pareil, je suis pressé. »",
       "liens": [
         { "vers": "Impératif catégorique", "pourquoi": "Le test kantien interdit justement de s'accorder une exception à soi-même." },
@@ -198,7 +198,7 @@
     {
       "terme": "Sophisme du sophisme",
       "en": "Fallacy fallacy",
-      "definition": "Le sophisme du sophisme conclut qu'une affirmation est fausse parce que l'argument avancé pour la défendre est mauvais. Un raisonnement défectueux ne prouve pas sa conclusion, mais il ne la réfute pas non plus : une idée vraie peut être mal défendue. Repérer un sophisme autorise seulement à écarter l'argument, pas à trancher la question.",
+      "definition": "Le sophisme du sophisme conclut qu'une affirmation est fausse parce que l'argument avancé pour la défendre est mauvais. Un raisonnement défectueux ne prouve pas sa conclusion, mais il ne la réfute pas non plus : une idée vraie peut être mal défendue. Repérer un sophisme autorise seulement à écarter l'argument, pas à trancher la question. Son nom latin est argumentum ad logicam.",
       "vuDans": "« Ton argument repose sur un appel à la popularité, donc ce que tu affirmes est faux. »",
       "liens": [
         { "vers": "Validité et solidité", "pourquoi": "La vérité d'une conclusion ne dépend pas de la qualité de l'argument." }

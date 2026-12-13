@@ -25,7 +25,7 @@
       "terme": "Cogito ergo sum",
       "en": "Cogito, ergo sum",
       "definition": "« Je pense, donc je suis » est la première certitude que Descartes obtient après avoir décidé de douter de tout. Même si les sens trompent et si tout n'est qu'illusion, le fait de douter suppose quelqu'un qui doute. La formule établit seulement l'existence d'un sujet qui pense, pas celle du corps ni du monde extérieur.",
-      "vuDans": "Le Discours de la méthode (1637), puis les Méditations métaphysiques, où l'argument est développé.",
+      "vuDans": "Le Discours de la méthode (1637), puis les Méditations métaphysiques, où l'argument est développé. La forme latine apparaît dans les Principes de la philosophie (1644).",
       "liens": [
         { "vers": "Problème corps-esprit", "pourquoi": "Descartes en tire la distinction entre la pensée et le corps." }
       ]
@@ -72,7 +72,7 @@
       "terme": "Libre arbitre et déterminisme",
       "en": "Free will and determinism",
       "definition": "Le libre arbitre est la capacité de choisir par soi-même, alors que le déterminisme soutient que tout événement, y compris une décision, résulte de causes antérieures. La question est de savoir si les deux peuvent coexister. Les compatibilistes répondent oui, en définissant la liberté comme le fait d'agir selon ses propres raisons sans contrainte. Le débat reste ouvert.",
-      "vuDans": "Les débats sur la responsabilité pénale. Les expériences de Libet sur le moment de la décision.",
+      "vuDans": "Les débats sur la responsabilité pénale. Les expériences de Libet sur le moment de la décision, dont l'interprétation est contestée.",
       "liens": [
         { "vers": "Existentialisme", "pourquoi": "L'existentialisme affirme une liberté radicale que le déterminisme conteste." },
         { "vers": "Problème corps-esprit", "pourquoi": "Si l'esprit n'est que le cerveau, ses choix suivent les lois physiques." }

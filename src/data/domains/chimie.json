@@ -115,7 +115,7 @@
       "terme": "Chiralité",
       "en": "Chirality",
       "definition": "Une molécule est chirale quand elle ne peut pas être superposée à son image dans un miroir, comme une main droite et une main gauche. Les deux formes, appelées énantiomères, ont la même composition et presque les mêmes propriétés physiques, mais elles interagissent différemment avec d'autres molécules chirales. Or le vivant est lui-même chiral, si bien que deux énantiomères peuvent avoir des effets biologiques très différents.",
-      "vuDans": "La carvone, à l'odeur de menthe ou de carvi selon la forme, et l'affaire de la thalidomide.",
+      "vuDans": "La carvone, à l'odeur de menthe ou de carvi selon la forme, et la thalidomide, exemple souvent cité mais moins net qu'on ne le dit, car ses deux formes se convertissent l'une en l'autre dans l'organisme.",
       "liens": [
         { "vers": "Catalyseur", "pourquoi": "Les enzymes, chirales, ne reconnaissent souvent qu'un seul des deux énantiomères." }
       ]

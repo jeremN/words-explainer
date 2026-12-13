@@ -70,8 +70,8 @@
     {
       "terme": "Essai contrôlé randomisé",
       "en": "Randomized controlled trial",
-      "definition": "Étude qui répartit les participants au hasard entre un groupe recevant le traitement testé et un groupe témoin, puis compare leurs résultats. Le tirage au sort rend les groupes comparables sur tous les plans, connus ou non, si bien qu'une différence peut être attribuée au traitement. Quand ni les patients ni les soignants ne savent qui reçoit quoi, l'essai est dit en double aveugle.",
-      "vuDans": "Les essais exigés avant l'autorisation d'un médicament, comme l'essai de la streptomycine contre la tuberculose en 1948.",
+      "definition": "Étude qui répartit les participants au hasard entre un groupe recevant le traitement testé et un groupe témoin, puis compare leurs résultats. Le tirage au sort rend les groupes comparables en moyenne sur tous les plans, connus ou non, si bien qu'une différence peut être attribuée au traitement. Quand ni les patients ni les soignants ne savent qui reçoit quoi, l'essai est dit en double aveugle.",
+      "vuDans": "Les essais exigés avant l'autorisation d'un médicament, et l'essai britannique de la streptomycine contre la tuberculose en 1948, souvent cité comme le premier du genre.",
       "liens": [
         {
           "vers": "Effet placebo",
@@ -134,7 +134,7 @@
     {
       "terme": "Sensibilité et spécificité",
       "en": "Sensitivity and specificity",
-      "definition": "Deux mesures de la qualité d'un test de dépistage ou de diagnostic. La sensibilité est la proportion de malades que le test détecte, la spécificité la proportion de non-malades qu'il déclare bien négatifs. Même un test très bon donne surtout des faux positifs quand la maladie recherchée est rare, ce qui surprend souvent patients et médecins.",
+      "definition": "Deux mesures de la qualité d'un test de dépistage ou de diagnostic. La sensibilité est la proportion de malades que le test détecte, la spécificité la proportion de non-malades qu'il déclare bien négatifs. Quand la maladie recherchée est rare, même un très bon test donne des résultats positifs dont la plupart sont des faux positifs, ce qui surprend souvent patients et médecins.",
       "vuDans": "L'interprétation d'une mammographie de dépistage ou d'un autotest pendant une épidémie.",
       "liens": [
         {

@@ -7,7 +7,7 @@
       "terme": "Expansion de l'Univers",
       "en": "Expanding universe",
       "definition": "Les distances entre les galaxies lointaines augmentent avec le temps, et d'autant plus vite que ces galaxies sont éloignées. Ce n'est pas une explosion dans un espace préexistant : c'est l'espace lui-même qui s'étire, sans centre ni bord, et les objets liés par la gravité, comme une galaxie ou le Système solaire, ne grossissent pas. Les observations indiquent que cette expansion s'accélère.",
-      "vuDans": "Le décalage vers le rouge de la lumière des galaxies, mesuré par Hubble dans les années 1920.",
+      "vuDans": "Le décalage vers le rouge de la lumière des galaxies, mesuré d'abord par Vesto Slipher, puis relié à leur distance par Lemaître en 1927 et Hubble en 1929.",
       "liens": [
         { "vers": "Effet Doppler", "pourquoi": "Le décalage vers le rouge ressemble à un effet Doppler lumineux." },
         { "vers": "Voir loin, c'est voir le passé", "pourquoi": "La lumière des galaxies lointaines a voyagé pendant que l'espace s'étirait." }

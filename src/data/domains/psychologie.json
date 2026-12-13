@@ -150,7 +150,7 @@
     {
       "terme": "Effet du témoin",
       "en": "Bystander effect",
-      "definition": "Phénomène par lequel une personne a moins de chances d'aider quelqu'un en difficulté quand d'autres témoins sont présents. Chacun se sent moins responsable et prend le calme des autres pour un signe qu'il n'y a pas d'urgence. Étudié par John Darley et Bibb Latané après le meurtre de Kitty Genovese en 1964, dont le récit initial exagérait la passivité des voisins.",
+      "definition": "Phénomène par lequel une personne a moins de chances d'aider quelqu'un en difficulté quand d'autres témoins sont présents. Chacun se sent moins responsable et prend le calme des autres pour un signe qu'il n'y a pas d'urgence. Étudié par John Darley et Bibb Latané après le meurtre de Kitty Genovese en 1964, dont le récit initial exagérait le nombre et la passivité des témoins. L'effet est plus faible quand le danger est évident.",
       "vuDans": "Un malaise dans une rue passante où personne ne s'arrête, d'où le conseil de désigner quelqu'un nommément.",
       "liens": [
         {
@@ -214,7 +214,7 @@
     {
       "terme": "Impuissance apprise",
       "en": "Learned helplessness",
-      "definition": "État de passivité qui s'installe après une exposition répétée à des situations pénibles sur lesquelles on n'a aucune prise. L'individu cesse alors d'essayer, même quand une issue devient possible. Martin Seligman l'a décrite chez le chien dans les années 1960 et y a vu un modèle de la dépression, ce qui est plausible mais n'en explique pas tous les aspects.",
+      "definition": "État de passivité qui s'installe après une exposition répétée à des situations pénibles sur lesquelles on n'a aucune prise. L'individu cesse alors d'essayer, même quand une issue devient possible. Martin Seligman et Steven Maier l'ont décrite chez le chien dans les années 1960, et Seligman y a vu un modèle partiel de la dépression. En 2016, ils ont révisé leur théorie : la passivité serait la réaction par défaut, et ce qui s'apprend est le sentiment d'avoir prise sur la situation.",
       "vuDans": "L'élève persuadé d'être « nul en maths » qui n'essaie plus, même devant un exercice à sa portée.",
       "liens": [
         {
@@ -246,7 +246,7 @@
     {
       "terme": "Erreur fondamentale d'attribution",
       "en": "Fundamental attribution error",
-      "definition": "Tendance à expliquer le comportement des autres par leur caractère plutôt que par la situation où ils se trouvent. Un conducteur qui grille un feu est jugé imprudent, alors qu'on invoque l'urgence ou la distraction pour soi-même. L'effet varie selon les cultures et semble plus marqué dans les sociétés individualistes, ce qui rend le qualificatif « fondamentale » discutable.",
+      "definition": "Tendance à expliquer le comportement des autres par leur caractère plutôt que par la situation où ils se trouvent. Un conducteur qui grille un feu est jugé imprudent, sans qu'on pense à une urgence ou à une distraction. L'idée voisine selon laquelle on s'excuserait soi-même par la situation est en revanche mal confirmée. L'effet varie selon les cultures et semble plus marqué dans les sociétés individualistes, ce qui rend le qualificatif « fondamentale » discutable.",
       "vuDans": "Juger un candidat froid ou incompétent à un entretien sans tenir compte du trac.",
       "liens": [
         {

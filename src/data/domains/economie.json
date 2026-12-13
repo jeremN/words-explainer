@@ -34,7 +34,7 @@
     {
       "terme": "Avantage comparatif",
       "en": "Comparative advantage",
-      "definition": "Un pays ou une personne détient un avantage comparatif dans l'activité qu'il réalise en sacrifiant le moins d'autres productions. David Ricardo montre en 1817 que deux pays gagnent à échanger même si l'un est plus efficace que l'autre dans tous les domaines, pourvu que chacun se spécialise là où son désavantage est le plus faible. Ce gain global ne dit rien de sa répartition entre les habitants.",
+      "definition": "Un pays ou une personne détient un avantage comparatif dans l'activité qu'il réalise en sacrifiant le moins d'autres productions. David Ricardo montre en 1817 que deux pays gagnent à échanger même si l'un est plus efficace que l'autre dans tous les domaines, pourvu que chacun se spécialise là où son avantage est le plus grand ou son désavantage le plus faible. Ce gain global ne dit rien de sa répartition entre les habitants.",
       "vuDans": "L'exemple de Ricardo, drap anglais contre vin portugais, ou une chirurgienne qui confie sa comptabilité à un comptable.",
       "liens": [
         { "vers": "Coût d'opportunité", "pourquoi": "L'avantage se définit par le plus faible coût d'opportunité." },
@@ -54,7 +54,7 @@
     {
       "terme": "Rendements décroissants",
       "en": "Diminishing returns",
-      "definition": "Loi selon laquelle, lorsqu'on augmente un seul facteur de production en gardant les autres fixes, chaque unité ajoutée finit par rapporter moins que la précédente. Un dixième ouvrier sur le même champ ajoute moins de récolte que le deuxième. La production totale continue d'augmenter, c'est le gain supplémentaire qui diminue.",
+      "definition": "Loi selon laquelle, lorsqu'on augmente un seul facteur de production en gardant les autres fixes, chaque unité ajoutée finit par rapporter moins que la précédente. Un dixième ouvrier sur le même champ ajoute moins de récolte que le deuxième. La production totale peut continuer d'augmenter, c'est le gain supplémentaire qui diminue.",
       "vuDans": "L'engrais ajouté sur une même parcelle, la dixième heure de révision la veille d'un examen.",
       "liens": [
         { "vers": "Offre et demande", "pourquoi": "Ils expliquent pourquoi produire davantage coûte de plus en plus cher." },
@@ -143,7 +143,7 @@
     {
       "terme": "Destruction créatrice",
       "en": "Creative destruction",
-      "definition": "Processus par lequel l'innovation fait disparaître des entreprises, des métiers et des techniques anciens en même temps qu'elle en crée de nouveaux. Joseph Schumpeter, qui forge l'expression en 1942, y voit le moteur du capitalisme : la concurrence décisive vient du produit nouveau, non du prix plus bas. Les gains sont diffus et durables, les pertes concentrées sur ceux dont l'activité disparaît.",
+      "definition": "Processus par lequel l'innovation fait disparaître des entreprises, des métiers et des techniques anciens en même temps qu'elle en crée de nouveaux. Joseph Schumpeter, qui popularise l'expression en 1942, y voit le moteur du capitalisme : la concurrence décisive vient du produit nouveau, non du prix plus bas. Les gains sont diffus et durables, les pertes concentrées sur ceux dont l'activité disparaît.",
       "vuDans": "L'automobile remplaçant les voitures à cheval, la photo numérique emportant Kodak, le streaming et les vidéoclubs.",
       "liens": [
         { "vers": "Révolution industrielle", "pourquoi": "Elle en donne l'exemple historique le plus massif." },
@@ -153,7 +153,7 @@
     {
       "terme": "Banque centrale",
       "en": "Central banking",
-      "definition": "Une banque centrale est l'institution publique qui émet la monnaie d'un pays ou d'une zone et conduit sa politique monétaire. Elle fixe les taux auxquels les banques se refinancent, ce qui renchérit ou allège le crédit dans toute l'économie, avec pour objectif principal la stabilité des prix. En cas de panique, elle prête aux banques en dernier ressort.",
+      "definition": "Une banque centrale est l'institution publique qui émet la monnaie d'un pays ou d'une zone et conduit sa politique monétaire. Elle fixe les taux auxquels les banques se refinancent, ce qui renchérit ou allège le crédit dans toute l'économie, avec pour objectif principal la stabilité des prix, auquel s'ajoute parfois l'emploi, comme aux États-Unis. En cas de panique, elle prête aux banques en dernier ressort.",
       "vuDans": "Les annonces de taux de la Banque centrale européenne ou de la Réserve fédérale américaine.",
       "liens": [
         { "vers": "Inflation", "pourquoi": "Elle relève ses taux pour freiner la hausse des prix." },

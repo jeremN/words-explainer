@@ -37,7 +37,7 @@
       "terme": "Famille de langues",
       "en": "Language families",
       "definition": "Une famille de langues regroupe des langues issues d'une même langue ancêtre, dont elles se sont progressivement écartées. La parenté se démontre par des correspondances régulières entre les sons et la grammaire, non par de simples ressemblances de mots, qui peuvent venir d'emprunts. Le français, l'espagnol et le roumain descendent ainsi du latin, lui-même membre de la famille indo-européenne avec le hindi, le russe ou l'anglais.",
-      "vuDans": "Les mots « mère », « mother », « Mutter », « madre » et le sanskrit « mātar », hérités d'une même forme.",
+      "vuDans": "Les mots « mère », « mother », « Mutter », « madre » et le sanskrit « mātṛ », hérités d'une même forme.",
       "liens": [
         { "vers": "Loi phonétique", "pourquoi": "Les correspondances régulières de sons prouvent la parenté." },
         { "vers": "Colonialisme", "pourquoi": "Il a répandu quelques langues européennes sur tous les continents." }
@@ -57,7 +57,7 @@
       "terme": "Relativité linguistique",
       "en": "Linguistic relativity",
       "definition": "Hypothèse selon laquelle la langue qu'on parle influence la manière de percevoir et de penser le monde, associée aux noms de Sapir et de Whorf. Sa version forte, où la langue déterminerait la pensée, est aujourd'hui rejetée. Des expériences montrent en revanche des effets limités, par exemple sur la discrimination des couleurs ou l'orientation dans l'espace, dont l'ampleur reste débattue.",
-      "vuDans": "Les locuteurs du russe, qui a deux mots courants pour le bleu, distinguent un peu plus vite ces nuances.",
+      "vuDans": "Les locuteurs du russe, qui a deux mots courants pour le bleu, distinguent un peu plus vite ces nuances dans une expérience de 2007, résultat que des travaux ultérieurs nuancent.",
       "liens": [
         { "vers": "Arbitraire du signe", "pourquoi": "Chaque langue découpe le réel selon ses propres conventions." },
         { "vers": "Couleurs complémentaires", "pourquoi": "La perception des couleurs sert de terrain d'essai à l'hypothèse." }

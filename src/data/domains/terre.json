@@ -67,7 +67,7 @@
       "terme": "Circulation thermohaline",
       "en": "Ocean circulation (global conveyor belt)",
       "definition": "Un vaste système de courants relie tous les océans, en surface comme en profondeur, et redistribue la chaleur à l'échelle du globe. Dans les régions polaires, l'eau refroidie et rendue plus salée par la formation de la banquise devient plus dense et plonge. Elle circule lentement au fond, remonte ailleurs et revient en surface, avec l'aide des vents, un trajet complet prenant de l'ordre du millier d'années.",
-      "vuDans": "Le climat doux de l'Europe de l'Ouest, lié en partie à la chaleur apportée par l'Atlantique Nord.",
+      "vuDans": "Le climat doux de l'Europe de l'Ouest, lié en partie à la chaleur apportée par l'Atlantique Nord, une part dont l'importance reste discutée.",
       "liens": [
         { "vers": "Force de Coriolis", "pourquoi": "La rotation de la Terre dévie les courants et forme les grands gyres." },
         { "vers": "Glaciations", "pourquoi": "Des changements de cette circulation accompagnent les bascules climatiques passées." }
@@ -76,7 +76,7 @@
     {
       "terme": "Saisons et inclinaison de l'axe terrestre",
       "en": "Why we have seasons (axial tilt)",
-      "definition": "Les saisons viennent de l'inclinaison de l'axe de rotation de la Terre, d'environ 23,4 degrés par rapport à son orbite. Selon le moment de l'année, un hémisphère est penché vers le Soleil : les rayons y arrivent plus à la verticale et les jours y sont plus longs. La distance au Soleil n'en est pas la cause : la Terre en est même au plus près début janvier.",
+      "definition": "Les saisons viennent de l'inclinaison de l'axe de rotation de la Terre, penché d'environ 23,4 degrés par rapport à la perpendiculaire au plan de son orbite. Selon le moment de l'année, un hémisphère est penché vers le Soleil : les rayons y arrivent plus à la verticale et les jours y sont plus longs. La distance au Soleil n'en est pas la cause : la Terre en est même au plus près début janvier.",
       "vuDans": "Noël en plein été en Australie, le soleil de minuit au nord du cercle polaire, les solstices et équinoxes.",
       "liens": [
         { "vers": "Lois de Kepler", "pourquoi": "L'orbite elliptique fait varier la distance au Soleil, sans causer les saisons." },
