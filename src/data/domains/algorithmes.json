@@ -1,0 +1,240 @@
+{
+  "id": "algorithmes",
+  "titre": "Algorithms & data structures",
+  "resume": "Les structures où ranger ses données et les méthodes classiques pour les parcourir, les trier et y chercher vite.",
+  "termes": [
+    {
+      "terme": "Big O notation",
+      "fr": "notation grand O",
+      "definition": "Une façon de dire comment le coût d'un algorithme grossit quand la taille n des données augmente. O(1) : le coût ne bouge pas. O(log n) : il augmente d'un cran quand n double. O(n) : il double avec n. O(n log n) : à peine pire que linéaire, c'est le coût d'un bon tri. O(n²) : il quadruple quand n double, ce qui devient vite intenable. La notation ignore les constantes : sur de petites données, un O(n²) simple peut battre un O(n log n) compliqué.",
+      "vuDans": "Le symbole O vient du mathématicien Paul Bachmann (1894), repris par Edmund Landau puis adopté en informatique. La documentation de Java annonce par exemple un coût en log(n) garanti pour les opérations de TreeMap.",
+      "aDemander": "« Donne-moi la complexité en grand O de cette fonction, en temps et en mémoire, et dis-moi quelle ligne domine. »",
+      "liens": [
+        { "vers": "Complexité algorithmique", "pourquoi": "la notion générale dont le grand O est l'écriture" },
+        { "vers": "Amortized complexity", "pourquoi": "quand le coût se juge en moyenne sur une suite d'opérations" }
+      ]
+    },
+    {
+      "terme": "Array vs linked list",
+      "fr": "tableau ou liste chaînée",
+      "definition": "Un tableau range ses éléments côte à côte en mémoire : on atteint le millième directement, mais insérer au début oblige à décaler tout le reste. Une liste chaînée relie des maillons dispersés par des pointeurs : insérer ou retirer un maillon qu'on tient déjà est immédiat, mais atteindre le millième oblige à suivre mille liens. En pratique le tableau gagne souvent, parce que des données voisines en mémoire se lisent beaucoup plus vite.",
+      "vuDans": "La list de Python est un tableau dynamique, pas une liste chaînée. Le noyau Linux utilise partout sa liste doublement chaînée circulaire (list.h), et sa documentation rappelle elle-même qu'un tableau suffit souvent.",
+      "aDemander": "« On insère surtout en fin et on lit par index : garde un tableau, pas une liste chaînée. »",
+      "liens": [
+        { "vers": "Amortized complexity", "pourquoi": "explique pourquoi ajouter en fin de tableau dynamique reste bon marché" }
+      ]
+    },
+    {
+      "terme": "Stack / queue",
+      "fr": "pile / file",
+      "definition": "Deux façons de ranger des éléments en attente. La pile rend d'abord le dernier arrivé (LIFO), comme une pile d'assiettes. La file rend d'abord le premier arrivé (FIFO), comme une file d'attente. Le choix entre les deux change l'ordre de traitement, et donc le comportement de tout l'algorithme.",
+      "vuDans": "La pile d'appels d'un programme, celle qu'on lit dans une stack trace. Le deque de Python, que sa documentation présente comme une généralisation des piles et des files.",
+      "aDemander": "« Traite les tâches dans l'ordre d'arrivée : utilise une file, pas une pile. »",
+      "liens": [
+        { "vers": "BFS / DFS", "pourquoi": "la file donne le parcours en largeur, la pile le parcours en profondeur" },
+        { "vers": "Récursivité", "pourquoi": "chaque appel récursif empile un cadre sur la pile d'appels" }
+      ]
+    },
+    {
+      "terme": "Hash table",
+      "fr": "table de hachage",
+      "definition": "Une structure qui retrouve une valeur à partir de sa clé en temps à peu près constant. Une fonction de hachage transforme la clé en numéro de case, et on va lire directement cette case. Deux clés peuvent tomber sur la même case (collision) : la table doit alors les départager, et si les collisions s'accumulent la recherche ralentit jusqu'à O(n). Autre limite : les clés n'y sont pas triées.",
+      "vuDans": "Le dict de Python et la HashMap de Java, dont la documentation promet un temps constant pour get et put si le hachage répartit bien les clés.",
+      "aDemander": "« Remplace cette recherche dans une liste par une table de hachage indexée sur l'identifiant. »",
+      "liens": [
+        { "vers": "Hachage", "pourquoi": "la fonction qui transforme la clé en numéro de case" },
+        { "vers": "Bloom filter", "pourquoi": "variante très compacte qui répond seulement à la question de présence" }
+      ]
+    },
+    {
+      "terme": "Binary search tree",
+      "fr": "arbre binaire de recherche",
+      "definition": "Un arbre où chaque nœud a au plus deux enfants : les valeurs plus petites partent à gauche, les plus grandes à droite. Chercher revient à descendre en choisissant un côté à chaque étage, comme une recherche dichotomique. Le piège : si on insère des valeurs déjà triées, l'arbre dégénère en une longue chaîne et tout repasse en O(n). Les variantes équilibrées, comme l'arbre rouge-noir, se réorganisent pour rester en O(log n).",
+      "vuDans": "TreeMap en Java, que sa documentation décrit comme une implémentation à base d'arbre rouge-noir avec un coût en log(n) garanti.",
+      "aDemander": "« J'ai besoin des clés dans l'ordre et de requêtes par intervalle : prends un arbre de recherche équilibré plutôt qu'une table de hachage. »",
+      "liens": [
+        { "vers": "Recherche dichotomique", "pourquoi": "le même principe de division par deux, sur un tableau trié" },
+        { "vers": "B-tree", "pourquoi": "la version à nœuds larges, pensée pour le disque" }
+      ]
+    },
+    {
+      "terme": "Heap / priority queue",
+      "fr": "tas / file de priorité",
+      "definition": "Une file de priorité rend toujours l'élément le plus prioritaire, quel que soit l'ordre d'arrivée. Le tas est la structure qui la réalise le plus souvent : un arbre rangé dans un tableau, où chaque parent passe avant ses enfants. Lire le premier est immédiat, ajouter ou retirer coûte O(log n). Attention : un tas n'est pas trié, seul son sommet est garanti. Rien à voir non plus avec le « heap » de l'allocation mémoire.",
+      "vuDans": "Le tas binaire a été publié par J. W. J. Williams en 1964 avec le tri par tas (heapsort). Le module heapq de Python fournit un tas minimum, PriorityQueue de Java repose sur un tas.",
+      "aDemander": "« Pour garder les 10 meilleurs scores d'un flux, utilise un tas de taille 10 au lieu de tout trier. »",
+      "liens": [
+        { "vers": "Dijkstra's algorithm", "pourquoi": "s'en sert pour choisir le prochain sommet le plus proche" }
+      ]
+    },
+    {
+      "terme": "Graph",
+      "fr": "graphe",
+      "definition": "Des sommets reliés par des arêtes : villes et routes, pages et liens, tâches et dépendances. Les arêtes peuvent avoir un sens (graphe orienté) et un poids (distance, coût). On le stocke le plus souvent en liste d'adjacence, où chaque sommet garde la liste de ses voisins. Une matrice d'adjacence, tableau à deux entrées, convient quand presque tout est relié à tout. Beaucoup de problèmes deviennent simples dès qu'on voit qu'il s'agit d'un graphe.",
+      "vuDans": "Le problème des sept ponts de Königsberg, résolu par Euler en 1736, passe pour le point de départ de la théorie des graphes. Aujourd'hui : réseaux routiers, réseaux sociaux, arbres de dépendances des gestionnaires de paquets.",
+      "aDemander": "« Modélise les modules comme un graphe orienté de dépendances et dis-moi s'il contient un cycle. »",
+      "liens": [
+        { "vers": "BFS / DFS", "pourquoi": "les deux façons de base de le parcourir" },
+        { "vers": "Topological sort", "pourquoi": "ordonner un graphe de dépendances" }
+      ]
+    },
+    {
+      "terme": "Trie",
+      "fr": "arbre préfixe",
+      "definition": "Un arbre qui range des mots lettre par lettre : chaque branche est une lettre, et les mots qui commencent pareil partagent le même chemin. Chercher un mot ou tous les mots d'un préfixe coûte la longueur du mot, pas le nombre de mots stockés. Le prix à payer est la mémoire, car chaque nœud peut porter beaucoup de branches. Le nom vient de « retrieval » : son auteur le prononçait comme « tree », beaucoup disent « try » pour éviter la confusion.",
+      "vuDans": "Le terme vient de l'article « Trie Memory » d'Edward Fredkin (1960). L'idée avait été décrite un an plus tôt par René de la Briandais. Usage typique : l'autocomplétion et les dictionnaires de correcteurs.",
+      "aDemander": "« Pour l'autocomplétion des commandes, charge-les dans un trie et renvoie tout ce qui se trouve sous le préfixe tapé. »"
+    },
+    {
+      "terme": "B-tree",
+      "fr": "arbre B",
+      "definition": "Un arbre de recherche équilibré dont chaque nœud contient beaucoup de clés et beaucoup d'enfants, au lieu d'une clé et deux enfants. L'arbre reste donc très plat : quelques étages suffisent pour des millions de lignes. C'est fait pour le disque, où chaque lecture de bloc coûte cher : un nœud tient dans une page, et on en lit très peu par recherche. Personne ne sait vraiment ce que veut dire le B, ses auteurs ne l'ont jamais expliqué.",
+      "vuDans": "Inventé par Rudolf Bayer et Edward McCreight chez Boeing (rapport de 1970, article de 1972). C'est le type d'index par défaut de PostgreSQL, et SQLite stocke ses tables et ses index dans des B-trees.",
+      "aDemander": "« Cette requête filtre et trie sur created_at : ajoute un index B-tree sur cette colonne et montre-moi le plan d'exécution avant et après. »",
+      "liens": [
+        { "vers": "Binary search tree", "pourquoi": "le même principe avec deux enfants par nœud, en mémoire" }
+      ]
+    },
+    {
+      "terme": "Bloom filter",
+      "fr": "filtre de Bloom",
+      "definition": "Une structure très compacte qui répond à une seule question : cet élément est-il dans l'ensemble ? Elle répond soit « sûrement pas », soit « peut-être ». Elle ne rate jamais un élément présent, mais elle peut croire à tort qu'un absent est là (faux positif). On s'en sert comme d'un filtre peu coûteux avant une vérification chère. Dans sa version de base, on ne peut pas en retirer un élément.",
+      "vuDans": "Décrit par Burton Bloom en 1970. Cassandra et RocksDB en gardent un par fichier de données pour éviter de lire sur disque les fichiers qui ne peuvent pas contenir la clé.",
+      "aDemander": "« Avant d'interroger la base pour chaque URL, passe par un filtre de Bloom des URL déjà vues, avec 1 % de faux positifs au plus. »",
+      "liens": [
+        { "vers": "Hachage", "pourquoi": "le filtre repose sur plusieurs fonctions de hachage" },
+        { "vers": "Hash table", "pourquoi": "l'alternative exacte, mais bien plus gourmande en mémoire" }
+      ]
+    },
+    {
+      "terme": "Sorting (quicksort / merge sort)",
+      "fr": "tri (rapide / fusion)",
+      "definition": "Les deux tris classiques en O(n log n). Le tri rapide choisit un pivot, met les plus petits d'un côté et les plus grands de l'autre, puis recommence sur chaque moitié : très rapide en moyenne, mais O(n²) si le pivot est mal choisi. Le tri fusion coupe en deux, trie chaque moitié et fusionne : toujours O(n log n), au prix de mémoire en plus. Le tri fusion est stable (les éléments égaux gardent leur ordre d'origine), le tri rapide en général non. En pratique on appelle le tri de la bibliothèque standard, on ne le réécrit pas.",
+      "vuDans": "Le tri rapide est dû à Tony Hoare (conçu vers 1959-1960, publié en 1961), le tri fusion est attribué à John von Neumann (1945). Python trie avec Timsort, un tri fusion adaptatif de Tim Peters (2002), repris par V8 pour Array.prototype.sort depuis Chrome 70.",
+      "aDemander": "« Trie par date puis par nom, et vérifie que le tri utilisé est stable, sinon l'ordre par date sera perdu. »",
+      "liens": [
+        { "vers": "Diviser pour régner", "pourquoi": "les deux tris coupent le problème en moitiés" },
+        { "vers": "Big O notation", "pourquoi": "O(n log n) contre O(n²) dans le pire cas" }
+      ]
+    },
+    {
+      "terme": "BFS / DFS",
+      "fr": "parcours en largeur / en profondeur",
+      "definition": "Les deux manières de visiter un graphe ou un arbre. Le parcours en largeur (BFS) avance par cercles : tous les voisins, puis les voisins des voisins. Il trouve donc le chemin le plus court en nombre d'étapes. Le parcours en profondeur (DFS) suit une branche jusqu'au bout avant de revenir en arrière : il consomme en général moins de mémoire et sert à détecter les cycles. Dans les deux cas, il faut marquer les sommets déjà vus, sinon on tourne en rond.",
+      "vuDans": "Le BFS a été publié par Edward F. Moore en 1959 pour trouver le plus court chemin dans un labyrinthe (Konrad Zuse l'avait décrit dès 1945 dans une thèse restée longtemps inédite).",
+      "aDemander": "« Trouve le nombre minimal de coups avec un BFS depuis la case de départ, pas avec un DFS. »",
+      "liens": [
+        { "vers": "Stack / queue", "pourquoi": "le BFS utilise une file, le DFS une pile" },
+        { "vers": "Dijkstra's algorithm", "pourquoi": "la suite logique quand les arêtes ont des poids" }
+      ]
+    },
+    {
+      "terme": "Dijkstra's algorithm",
+      "fr": "algorithme de Dijkstra",
+      "definition": "Trouve le chemin le moins coûteux d'un sommet vers tous les autres dans un graphe dont les arêtes ont un poids. Il part du départ et fixe à chaque tour le sommet non traité le plus proche, puis met à jour ses voisins. Le piège : il suppose qu'aucun poids n'est négatif. Avec des poids négatifs, il faut un autre algorithme, comme Bellman-Ford.",
+      "vuDans": "Conçu par Edsger Dijkstra en 1956 et publié en 1959. Le protocole de routage OSPF (RFC 2328) calcule ses routes en construisant un arbre des plus courts chemins de cette façon.",
+      "aDemander": "« Calcule l'itinéraire le moins cher avec Dijkstra et une file de priorité, les poids étant les temps de trajet. »",
+      "liens": [
+        { "vers": "Heap / priority queue", "pourquoi": "sert à tirer le sommet le plus proche à chaque tour" },
+        { "vers": "A* pathfinding", "pourquoi": "Dijkstra guidé par une estimation de la distance restante" }
+      ]
+    },
+    {
+      "terme": "Topological sort",
+      "fr": "tri topologique",
+      "definition": "Range les sommets d'un graphe orienté de sorte que chacun arrive après tout ce dont il dépend. C'est l'ordre dans lequel compiler des modules, lancer des tâches ou appliquer des migrations. Il n'existe que si le graphe n'a pas de cycle : si A attend B et B attend A, aucun ordre ne convient. Il y a souvent plusieurs ordres valides.",
+      "vuDans": "L'algorithme d'Arthur Kahn (1962), qui retire tour à tour les sommets sans dépendance restante. Le module graphlib de Python (TopologicalSorter) lève une CycleError quand il rencontre un cycle. La commande Unix tsort.",
+      "aDemander": "« Ordonne les étapes du build par tri topologique et affiche le cycle exact si tu en trouves un. »",
+      "liens": [
+        { "vers": "Graph", "pourquoi": "s'applique à un graphe orienté sans cycle" }
+      ]
+    },
+    {
+      "terme": "Dynamic programming",
+      "fr": "programmation dynamique",
+      "definition": "Une méthode pour les problèmes qui se découpent en sous-problèmes revenant plusieurs fois. On résout chaque sous-problème une seule fois, on garde sa réponse, et on construit la solution finale à partir de ces réponses. Un calcul exponentiel devient souvent polynomial. Le nom trompe : « programmation » veut dire ici planification, pas code. Le vrai travail est de trouver quel sous-problème définir.",
+      "vuDans": "Richard Bellman, à la RAND Corporation au début des années 1950. Il a raconté avoir choisi ce nom en partie pour qu'il sonne bien auprès de sa hiérarchie. Exemples classiques : la distance d'édition entre deux chaînes, la plus longue sous-séquence commune utilisée par les outils de diff.",
+      "aDemander": "« Cette récursion recalcule les mêmes cas : réécris-la en programmation dynamique avec un tableau rempli du plus petit cas au plus grand. »",
+      "liens": [
+        { "vers": "Memoization", "pourquoi": "la version descendante : la même récursion, avec un cache" },
+        { "vers": "Greedy algorithm", "pourquoi": "l'approche plus rapide, quand un choix local suffit" }
+      ]
+    },
+    {
+      "terme": "Memoization",
+      "fr": "mémoïsation",
+      "definition": "Garder en mémoire le résultat d'une fonction pour chaque jeu d'arguments, et le resservir au lieu de recalculer. Attention à l'orthographe : pas de r, ce n'est pas « mémorisation ». Cela ne marche que pour une fonction pure, qui rend toujours le même résultat pour les mêmes arguments. Le piège est la mémoire : un cache sans limite grossit sans fin.",
+      "vuDans": "Le terme vient des « memo functions » de Donald Michie (Nature, 1968). En Python : les décorateurs functools.cache et functools.lru_cache.",
+      "aDemander": "« Mémoïse cette fonction récursive, avec un cache borné à 1 000 entrées. »",
+      "liens": [
+        { "vers": "Dynamic programming", "pourquoi": "la mémoïsation en est la forme descendante" },
+        { "vers": "Cache", "pourquoi": "la même idée à l'échelle d'un système" }
+      ]
+    },
+    {
+      "terme": "Greedy algorithm",
+      "fr": "algorithme glouton",
+      "definition": "À chaque étape, il prend le choix qui paraît le meilleur tout de suite, sans jamais revenir dessus. C'est simple et rapide. Pour certains problèmes, on démontre que cela donne la solution optimale. Pour d'autres, c'est faux : rendre 6 avec des pièces de 4, 3 et 1 donne 4+1+1 en glouton, alors que 3+3 fait mieux. Avant de s'y fier, il faut une preuve ou un contre-exemple.",
+      "vuDans": "Le codage de Huffman (1952), utilisé par le format de compression DEFLATE des fichiers ZIP. L'algorithme de Kruskal pour l'arbre couvrant de poids minimal.",
+      "aDemander": "« Ton approche gloutonne est-elle optimale ici ? Donne une preuve, ou un contre-exemple si elle ne l'est pas. »",
+      "liens": [
+        { "vers": "Dynamic programming", "pourquoi": "le recours quand le choix local ne suffit pas" },
+        { "vers": "Union-find", "pourquoi": "la structure qui rend Kruskal efficace" }
+      ]
+    },
+    {
+      "terme": "Backtracking",
+      "fr": "retour sur trace",
+      "definition": "Construire une solution morceau par morceau, et dès qu'un choix mène à une impasse, l'annuler pour essayer le suivant. C'est une recherche exhaustive, mais qui abandonne tôt les branches sans issue au lieu de tout énumérer. Le coût reste exponentiel dans le pire cas : tout se joue sur la capacité à couper tôt. En français on dit aussi « retour arrière », et très souvent on garde le mot anglais.",
+      "vuDans": "Le problème des huit reines, exemple d'école, et les solveurs de sudoku. Le mot est attribué au mathématicien D. H. Lehmer, dans les années 1950.",
+      "aDemander": "« Résous la grille par backtracking : place une valeur, vérifie les contraintes tout de suite, et reviens en arrière dès qu'une case n'a plus de candidat. »",
+      "liens": [
+        { "vers": "BFS / DFS", "pourquoi": "c'est un parcours en profondeur de l'arbre des choix" },
+        { "vers": "Récursivité", "pourquoi": "la façon la plus courante de l'écrire" }
+      ]
+    },
+    {
+      "terme": "Two pointers / sliding window",
+      "fr": "deux pointeurs / fenêtre glissante",
+      "definition": "Deux techniques voisines pour parcourir un tableau ou une chaîne en un seul passage au lieu de deux boucles imbriquées. Avec deux pointeurs, on place un index à chaque bout d'un tableau trié et on les rapproche selon le résultat. Avec la fenêtre glissante, deux index délimitent une zone qu'on agrandit à droite et qu'on rétrécit à gauche, en mettant à jour le résultat au fil de l'eau. On passe ainsi de O(n²) à O(n). Condition : pouvoir décider quel index bouger sans regarder en arrière.",
+      "vuDans": "Des classiques d'entretien technique : trouver deux nombres d'un tableau trié dont la somme vaut une cible, ou la plus longue sous-chaîne sans caractère répété. Ce sont des noms de recettes issus de la préparation aux entretiens plus que des termes académiques.",
+      "aDemander": "« Remplace la double boucle par une fenêtre glissante : avance la droite, recule la gauche tant que la contrainte est violée. »",
+      "liens": [
+        { "vers": "Big O notation", "pourquoi": "le gain attendu : de O(n²) à O(n)" }
+      ]
+    },
+    {
+      "terme": "Amortized complexity",
+      "fr": "complexité amortie",
+      "definition": "Le coût moyen d'une opération sur une longue suite d'opérations, quand la plupart sont bon marché et que quelques-unes coûtent cher. Exemple type : ajouter en fin de tableau dynamique. De temps en temps le tableau est plein et il faut tout recopier dans un plus grand, mais comme on double la taille, c'est rare, et le coût moyen par ajout reste constant. Ce n'est pas une moyenne sur des données chanceuses : c'est une garantie sur la suite entière. En revanche, une opération isolée peut être lente, ce qui compte en temps réel.",
+      "vuDans": "L'article « Amortized Computational Complexity » de Robert Tarjan (1985). Le append des listes Python, qui réservent de la place en avance pour espacer les recopies.",
+      "aDemander": "« L'ajout est en O(1) amorti, mais quel est le pire cas d'un seul appel ? On ne peut pas se permettre un pic pendant une frame. »",
+      "liens": [
+        { "vers": "Big O notation", "pourquoi": "la notation dans laquelle ce coût s'exprime" },
+        { "vers": "Array vs linked list", "pourquoi": "le tableau dynamique en est l'exemple type" }
+      ]
+    },
+    {
+      "terme": "NP-complete",
+      "fr": "NP-complet",
+      "definition": "Se dit d'un problème dont on sait vérifier vite une solution proposée, mais pour lequel personne ne connaît de méthode rapide pour en trouver une dans tous les cas. Ces problèmes sont liés entre eux : une méthode rapide pour un seul les résoudrait tous. Savoir si elle existe est la question « P = NP », toujours ouverte. Au quotidien, reconnaître qu'un problème est NP-complet dit d'arrêter de chercher l'algorithme exact et rapide, et de viser une approximation, une heuristique ou un solveur. NP-difficile (NP-hard) est plus large : au moins aussi dur, sans exiger qu'une solution soit vérifiable vite.",
+      "vuDans": "Stephen Cook a montré en 1971 que la satisfiabilité booléenne (SAT) est NP-complète, résultat obtenu aussi par Leonid Levin. Richard Karp en a tiré en 1972 une liste de 21 problèmes NP-complets. P = NP est l'un des problèmes du prix du millénaire de l'institut Clay.",
+      "aDemander": "« Ce problème d'emploi du temps ressemble à un problème NP-complet : propose une heuristique ou un solveur plutôt qu'un algorithme exact. »",
+      "liens": [
+        { "vers": "Complexité algorithmique", "pourquoi": "le cadre général de ces classes de problèmes" },
+        { "vers": "Backtracking", "pourquoi": "la méthode exacte de base, exponentielle dans le pire cas" }
+      ]
+    },
+    {
+      "terme": "Union-find",
+      "fr": "unir et trouver",
+      "definition": "Une structure qui suit des éléments répartis en groupes et répond à deux demandes : ces deux éléments sont-ils dans le même groupe (find), et fusionne ces deux groupes (union). Chaque groupe est un petit arbre dont la racine sert de représentant. Deux astuces, la compression de chemin et l'union par rang, rendent chaque opération presque constante en pratique. Limite : on peut fusionner des groupes, pas les séparer. On l'appelle aussi « disjoint-set » ou ensembles disjoints, et le nom anglais est celui qui s'emploie le plus.",
+      "vuDans": "Introduite par Bernard Galler et Michael Fischer en 1964. Robert Tarjan a établi en 1975 sa borne quasi constante. L'algorithme de Kruskal s'en sert pour savoir si une arête fermerait un cycle.",
+      "aDemander": "« Pour regrouper les comptes qui partagent un e-mail, utilise un union-find avec compression de chemin. »",
+      "liens": [
+        { "vers": "Graph", "pourquoi": "sert à suivre les composantes connexes d'un graphe" },
+        { "vers": "Amortized complexity", "pourquoi": "son coût quasi constant est un coût amorti" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "id": "patterns",
+  "titre": "Design patterns",
+  "resume": "Les noms des solutions de conception classiques, pour dire en un mot comment organiser du code.",
+  "termes": [
+    {
+      "terme": "Design pattern",
+      "fr": "patron de conception",
+      "definition": "Une solution type, avec un nom, à un problème de conception qui revient souvent. Ce n'est pas du code à copier mais un plan qu'on adapte à son cas, et le nom sert autant que la solution : dire « un observer » évite dix minutes d'explication. Le piège est d'en plaquer partout pour faire sérieux, là où trois lignes simples suffisaient.",
+      "vuDans": "Le livre Design Patterns de Gamma, Helm, Johnson et Vlissides (le « Gang of Four », 1994), qui en catalogue 23 ; l'idée vient de l'architecte Christopher Alexander et de son livre A Pattern Language (1977).",
+      "aDemander": "« Avant de coder, dis-moi quel pattern connu correspond à ce problème, et si une version plus simple sans pattern ferait l'affaire. »",
+      "liens": [
+        {
+          "vers": "Anti-pattern",
+          "pourquoi": "son contraire : la fausse bonne solution récurrente"
+        },
+        {
+          "vers": "Composition over inheritance",
+          "pourquoi": "le principe qui sous-tend une bonne partie du catalogue"
+        }
+      ]
+    },
+    {
+      "terme": "Singleton",
+      "definition": "Une classe dont il n'existe qu'un seul exemplaire dans tout le programme, accessible de partout. Pratique pour une ressource unique comme une configuration ou un journal. Très critiqué : c'est une variable globale déguisée, qui cache les dépendances et garde son état d'un test à l'autre. Beaucoup préfèrent créer l'objet une fois et le passer à ceux qui en ont besoin.",
+      "vuDans": "La classe Runtime de Java, dont l'unique instance s'obtient par Runtime.getRuntime() ; l'un des 23 patterns du Gang of Four.",
+      "aDemander": "« Supprime le singleton Config : crée l'objet une seule fois au démarrage et passe-le en paramètre aux classes qui s'en servent. »",
+      "liens": [
+        {
+          "vers": "Dependency injection",
+          "pourquoi": "l'alternative habituelle au singleton"
+        },
+        {
+          "vers": "Anti-pattern",
+          "pourquoi": "beaucoup le rangent dans cette catégorie"
+        }
+      ]
+    },
+    {
+      "terme": "Factory",
+      "fr": "fabrique",
+      "definition": "Une fonction ou un objet dont le rôle est de créer d'autres objets, à la place d'un appel direct au constructeur. Celui qui demande l'objet n'a pas besoin de savoir quelle classe concrète il reçoit. Le mot est flou : le Gang of Four décrit Factory Method (une sous-classe décide quoi créer) et Abstract Factory (créer une famille d'objets assortis). La « simple factory », une fonction avec un grand if, est très courante mais ne figure pas dans le livre.",
+      "vuDans": "DocumentBuilderFactory.newInstance() en Java, qui choisit elle-même l'implémentation du parseur XML à renvoyer.",
+      "aDemander": "« Centralise la création des ennemis dans une fonction createEnemy(type) : le reste du code ne doit plus appeler les constructeurs directement. »",
+      "liens": [
+        {
+          "vers": "Builder",
+          "pourquoi": "autre façon de créer un objet, étape par étape"
+        },
+        {
+          "vers": "Object pooling",
+          "pourquoi": "une fabrique peut puiser dans une réserve au lieu de créer"
+        }
+      ]
+    },
+    {
+      "terme": "Builder",
+      "fr": "monteur",
+      "definition": "Un objet intermédiaire qui construit un autre objet étape par étape : on règle chaque option par un appel nommé, puis on termine par build(). Utile quand un constructeur aurait dix paramètres dont la plupart sont facultatifs. L'appel reste lisible, et l'objet final peut être immuable.",
+      "vuDans": "HttpRequest.newBuilder() dans le client HTTP de Java ; le conseil « envisagez un builder quand le constructeur a beaucoup de paramètres » du livre Effective Java de Joshua Bloch.",
+      "aDemander": "« Remplace ce constructeur à neuf paramètres par un builder : méthodes chaînées pour les options, valeurs par défaut, validation dans build(). »",
+      "liens": [
+        {
+          "vers": "Factory",
+          "pourquoi": "création en un seul appel plutôt que par étapes"
+        }
+      ]
+    },
+    {
+      "terme": "Adapter",
+      "fr": "adaptateur",
+      "definition": "Une pièce intermédiaire qui fait parler ensemble deux interfaces qui ne s'emboîtent pas, comme un adaptateur de prise. Le code attend une forme, la bibliothèque en offre une autre : l'adapter traduit les appels sans modifier ni l'un ni l'autre. On l'appelle aussi wrapper, mot plus vague qui désigne tout objet qui en enveloppe un autre.",
+      "vuDans": "InputStreamReader en Java, qui présente un flux d'octets sous la forme d'un lecteur de caractères.",
+      "aDemander": "« N'appelle pas le SDK de paiement directement : écris un adapter qui expose notre interface PaymentGateway et traduit vers le SDK. »",
+      "liens": [
+        {
+          "vers": "Facade",
+          "pourquoi": "simplifie un ensemble, là où l'adapter convertit une interface"
+        },
+        {
+          "vers": "Decorator",
+          "pourquoi": "enveloppe aussi un objet, mais garde la même interface"
+        }
+      ]
+    },
+    {
+      "terme": "Decorator",
+      "fr": "décorateur",
+      "definition": "Un objet qui en enveloppe un autre de même interface pour lui ajouter un comportement : mise en tampon, journalisation, compression. Comme l'enveloppe ressemble à l'objet d'origine, on peut en empiler plusieurs, sans créer une sous-classe par combinaison. Attention, les décorateurs de Python (@truc) sont une syntaxe du langage : l'idée est proche, mais ce n'est pas le même concept.",
+      "vuDans": "Les flux de java.io : un BufferedInputStream enveloppe un FileInputStream pour lui ajouter un tampon.",
+      "aDemander": "« Ajoute le cache et les logs sous forme de décorateurs autour du client HTTP, sans toucher à la classe du client. »",
+      "liens": [
+        {
+          "vers": "Proxy",
+          "pourquoi": "même forme, mais pour contrôler l'accès plutôt qu'ajouter"
+        },
+        {
+          "vers": "Middleware",
+          "pourquoi": "la même idée d'empilement, appliquée aux requêtes"
+        }
+      ]
+    },
+    {
+      "terme": "Facade",
+      "fr": "façade",
+      "definition": "Une interface simple posée devant un ensemble compliqué. Au lieu d'apprendre dix classes et l'ordre dans lequel les appeler, on passe par un seul point d'entrée qui couvre les besoins courants. Le sous-système reste accessible pour les cas rares. Le piège est la façade qui grossit jusqu'à tout savoir faire.",
+      "vuDans": "SLF4J (Simple Logging Facade for Java), une API unique de journalisation devant plusieurs bibliothèques de logs possibles.",
+      "aDemander": "« Crée une façade VideoExport avec une seule méthode export(fichier, format), qui cache les appels au décodeur, à l'encodeur et au système de fichiers. »",
+      "liens": [
+        {
+          "vers": "Adapter",
+          "pourquoi": "convertit une interface au lieu d'en simplifier plusieurs"
+        }
+      ]
+    },
+    {
+      "terme": "Proxy",
+      "fr": "mandataire",
+      "definition": "Un objet qui se fait passer pour un autre et s'intercale devant lui. Il a la même interface, mais décide quoi faire de chaque appel : charger le vrai objet seulement quand on s'en sert, vérifier les droits, ou transmettre l'appel à une machine distante. Celui qui appelle ne voit pas la différence. À ne pas confondre avec le proxy réseau, qui est un serveur intermédiaire.",
+      "vuDans": "L'objet Proxy de JavaScript, qui intercepte les lectures et écritures de propriétés ; Vue 3 s'en sert pour rendre ses objets réactifs.",
+      "aDemander": "« Mets un proxy devant ImageLoader : il ne charge le fichier qu'au premier affichage, et renvoie une image grise en attendant. »",
+      "liens": [
+        {
+          "vers": "Decorator",
+          "pourquoi": "même structure, intention différente"
+        }
+      ]
+    },
+    {
+      "terme": "Observer",
+      "fr": "observateur",
+      "definition": "Un objet (le sujet) tient la liste de ceux qui veulent être prévenus quand il change, et les appelle un par un. Il n'a pas besoin de savoir ce que chacun fera de la nouvelle. C'est la base des écouteurs d'événements des interfaces graphiques. Le piège classique est d'oublier de se désabonner, ce qui garde en mémoire des objets dont on ne se sert plus.",
+      "vuDans": "addEventListener dans le navigateur ; les classes Observer et Observable de Java, dépréciées depuis Java 9 car jugées trop limitées.",
+      "aDemander": "« Fais de l'inventaire un sujet observable : la barre d'interface s'abonne à ses changements, et se désabonne quand elle est détruite. »",
+      "liens": [
+        {
+          "vers": "Publish / subscribe",
+          "pourquoi": "variante avec un intermédiaire entre émetteur et récepteurs"
+        },
+        {
+          "vers": "Event bus (signals)",
+          "pourquoi": "la version à canal central, courante dans les jeux"
+        }
+      ]
+    },
+    {
+      "terme": "Strategy",
+      "fr": "stratégie",
+      "definition": "Sortir un algorithme de la classe qui l'utilise et le lui passer de l'extérieur, pour pouvoir en changer sans la modifier. Plusieurs variantes partagent la même interface : trier par nom ou par date, payer par carte ou par virement. Dans les langages où l'on passe des fonctions en paramètre, une stratégie est souvent une simple fonction.",
+      "vuDans": "Le Comparator passé à Collections.sort() en Java, exemple habituel des cours, même si certains n'y voient qu'un simple paramètre.",
+      "aDemander": "« Sors le calcul des frais de port en stratégie : une interface ShippingCost, une implémentation par transporteur, choisie à la création de la commande. »",
+      "liens": [
+        {
+          "vers": "State pattern",
+          "pourquoi": "même structure, mais c'est l'objet qui change de variante en cours de route"
+        }
+      ]
+    },
+    {
+      "terme": "Command",
+      "fr": "commande",
+      "definition": "Représenter une action par un objet : « déplacer ce calque de 10 pixels » devient une donnée qu'on peut stocker, mettre en file, rejouer ou annuler. Celui qui déclenche l'action (un bouton, un raccourci) est séparé de celui qui l'exécute. Si chaque commande sait aussi se défaire, une pile de commandes donne l'annulation et le rétablissement.",
+      "vuDans": "L'interface Action de Swing en Java, qu'un bouton et une entrée de menu peuvent partager ; l'historique d'annulation des éditeurs.",
+      "aDemander": "« Transforme chaque modification du document en objet commande avec execute() et undo(), et garde-les dans une pile pour Ctrl+Z. »",
+      "liens": [
+        {
+          "vers": "Undo over confirmation",
+          "pourquoi": "le choix d'interface que ce pattern rend possible"
+        }
+      ]
+    },
+    {
+      "terme": "Iterator",
+      "fr": "itérateur",
+      "definition": "Un objet qui parcourt une collection élément par élément, sans montrer comment elle est rangée. Liste, arbre ou résultat calculé à la demande : le code qui parcourt est le même. Le pattern est aujourd'hui intégré aux langages, et c'est lui qui fait fonctionner les boucles for sur n'importe quel objet.",
+      "vuDans": "Les méthodes __iter__ et __next__ de Python ; Symbol.iterator et la boucle for...of en JavaScript.",
+      "aDemander": "« Rends la classe Playlist itérable pour qu'on puisse écrire une boucle for dessus, sans exposer le tableau interne. »"
+    },
+    {
+      "terme": "State pattern",
+      "fr": "patron état",
+      "definition": "Une façon orientée objet d'écrire une machine à états : chaque état devient un objet, et l'objet principal délègue son comportement à l'état en cours. Changer d'état revient à remplacer cet objet, comme si l'objet principal changeait de classe. On supprime ainsi les grands switch répétés dans chaque méthode. Pour trois états simples, une énumération et un switch restent plus lisibles.",
+      "vuDans": "L'exemple du livre du Gang of Four : une connexion TCP qui répond différemment selon qu'elle est établie ou fermée.",
+      "aDemander": "« Remplace les switch sur order.status par le pattern State : une classe par statut, chacune décide ce que font pay(), ship() et cancel(). »",
+      "liens": [
+        {
+          "vers": "Finite state machine (FSM)",
+          "pourquoi": "le concept général que ce pattern met en code"
+        },
+        {
+          "vers": "Strategy",
+          "pourquoi": "même structure, mais la variante est choisie de l'extérieur"
+        }
+      ]
+    },
+    {
+      "terme": "Dependency injection",
+      "fr": "injection de dépendances",
+      "definition": "Un objet ne crée pas lui-même les services dont il a besoin : il les reçoit de l'extérieur, le plus souvent en paramètres de son constructeur. On peut alors lui donner une fausse base de données pendant les tests, ou changer d'implémentation sans le toucher. Les frameworks qui câblent tout automatiquement sont un confort en plus, pas une obligation.",
+      "vuDans": "Le système d'injection d'Angular ; le nom a été fixé par l'article de Martin Fowler « Inversion of Control Containers and the Dependency Injection pattern » (2004).",
+      "aDemander": "« OrderService ne doit plus faire new Database() : passe-lui la base par le constructeur, pour que les tests puissent lui en donner une fausse. »",
+      "liens": [
+        {
+          "vers": "Singleton",
+          "pourquoi": "ce que l'injection remplace souvent"
+        },
+        {
+          "vers": "Repository",
+          "pourquoi": "une dépendance typique qu'on injecte"
+        }
+      ]
+    },
+    {
+      "terme": "Repository",
+      "fr": "dépôt",
+      "definition": "Un objet qui se présente comme une collection d'objets métier (trouver un client, ajouter une commande) et cache la façon dont ils sont stockés. Le reste du code ne voit ni SQL ni appels réseau, et la logique métier se teste avec un dépôt en mémoire. Aucun rapport avec un dépôt Git, malgré le même mot. Le piège est le dépôt par table qui recopie l'ORM sans rien cacher.",
+      "vuDans": "Décrit par Edward Hieatt et Rob Mee dans Patterns of Enterprise Application Architecture de Martin Fowler, repris dans le Domain-Driven Design d'Eric Evans ; les interfaces Repository de Spring Data.",
+      "aDemander": "« Regroupe tous les accès à la table users dans un UserRepository avec findById, findByEmail et save. Aucune requête SQL ailleurs. »",
+      "liens": [
+        {
+          "vers": "Dependency injection",
+          "pourquoi": "la façon habituelle de fournir le dépôt à qui s'en sert"
+        },
+        {
+          "vers": "Facade",
+          "pourquoi": "même idée de cacher un sous-système derrière une interface simple"
+        }
+      ]
+    },
+    {
+      "terme": "MVC",
+      "fr": "modèle-vue-contrôleur",
+      "definition": "Model-View-Controller : découper une application à interface en trois rôles. Le modèle porte les données et les règles, la vue les affiche, le contrôleur reçoit les actions de l'utilisateur et fait le lien. Le but est que l'affichage puisse changer sans toucher aux règles. Le sigle a beaucoup dérivé : le MVC d'un framework web ne ressemble guère à celui d'origine, et chacun place la frontière à sa façon.",
+      "vuDans": "Formulé par Trygve Reenskaug en 1979 au Xerox PARC, autour de Smalltalk ; Ruby on Rails l'applique au web, Django parle de MTV (model, template, view).",
+      "aDemander": "« Sors la logique de calcul du contrôleur et mets-la dans le modèle : le contrôleur doit seulement lire la requête, appeler le modèle et choisir la vue. »",
+      "liens": [
+        {
+          "vers": "Observer",
+          "pourquoi": "dans le MVC d'origine, la vue observe le modèle"
+        }
+      ]
+    },
+    {
+      "terme": "Publish / subscribe",
+      "fr": "publication-abonnement",
+      "definition": "Des émetteurs publient des messages sur un sujet nommé (un topic), des récepteurs s'abonnent aux sujets qui les intéressent, et un intermédiaire fait la distribution. Émetteurs et récepteurs ne se connaissent pas, ce qui le distingue de l'observer, où le sujet appelle directement ses abonnés. On abrège en pub/sub. Question à poser à chaque fois : que devient un message publié quand personne n'écoute ?",
+      "vuDans": "MQTT, le protocole des objets connectés, avec son broker et ses topics ; Redis Pub/Sub, qui livre chaque message au plus une fois et le perd si l'abonné est déconnecté.",
+      "aDemander": "« Publie un message order.paid sur le bus au lieu d'appeler directement la facturation et l'e-mail : chacun de ces services s'y abonnera. »",
+      "liens": [
+        {
+          "vers": "Observer",
+          "pourquoi": "la version directe, sans intermédiaire"
+        },
+        {
+          "vers": "Event bus (signals)",
+          "pourquoi": "le même principe à l'intérieur d'un seul programme"
+        }
+      ]
+    },
+    {
+      "terme": "Middleware",
+      "fr": "intergiciel",
+      "definition": "Dans un framework web, une fonction placée sur le trajet de chaque requête, avant le code qui y répond. Les middlewares s'enchaînent dans un ordre qui compte : chacun peut modifier la requête, passer la main au suivant, ou répondre lui-même et couper la chaîne. On y range ce qui concerne toutes les routes, comme l'authentification ou les logs. Le mot a aussi un sens plus ancien et plus large : tout logiciel placé entre le système et les applications.",
+      "vuDans": "Express, où un middleware reçoit req, res et next ; Django, dont la documentation compare les couches de middleware à un oignon.",
+      "aDemander": "« Ajoute un middleware qui vérifie le jeton avant toutes les routes /api, et renvoie 401 sans appeler la suite s'il est invalide. »",
+      "liens": [
+        {
+          "vers": "Decorator",
+          "pourquoi": "la même idée d'enveloppes empilées"
+        }
+      ]
+    },
+    {
+      "terme": "Composition over inheritance",
+      "fr": "la composition plutôt que l'héritage",
+      "definition": "Un principe : pour réutiliser du code, mieux vaut assembler des objets qui se servent les uns des autres que faire hériter une classe d'une autre. L'héritage lie la classe fille aux détails de sa mère, et un changement dans la mère peut casser les filles sans prévenir. Avec la composition, on dépend seulement de ce que l'autre objet sait faire. L'héritage reste utile, mais ne devrait pas être le premier réflexe.",
+      "vuDans": "La formule « Favor object composition over class inheritance » du livre du Gang of Four ; le langage Go, qui n'a pas d'héritage de classes et propose l'imbrication de structures à la place.",
+      "aDemander": "« Ne fais pas hériter FlyingEnemy et SwimmingEnemy de Enemy : donne à Enemy un composant de déplacement interchangeable. »",
+      "liens": [
+        {
+          "vers": "Entity Component System (ECS)",
+          "pourquoi": "l'idée poussée au bout dans les moteurs de jeu"
+        },
+        {
+          "vers": "Strategy",
+          "pourquoi": "un moyen classique de composer un comportement"
+        }
+      ]
+    },
+    {
+      "terme": "Anti-pattern",
+      "fr": "antipatron",
+      "definition": "Une réponse courante à un problème récurrent, qui a l'air d'une solution mais fait plus de mal que de bien. Comme un pattern, il porte un nom qui aide à le repérer : l'objet « dieu » qui sait tout faire, le code spaghetti. Le terme sert aussi, plus lâchement, à dire « mauvaise pratique ». Méfiance quand il est lancé sans dire quel problème concret il cause.",
+      "vuDans": "Le terme vient d'un article d'Andrew Koenig de 1995 ; le livre AntiPatterns (Brown, Malveau, McCormick, Mowbray, 1998) l'a popularisé.",
+      "aDemander": "« Relis ce module et signale les anti-patterns connus, en nommant chacun et en disant quel problème concret il pose ici. »",
+      "liens": [
+        {
+          "vers": "Design pattern",
+          "pourquoi": "la bonne solution récurrente, dont il est le miroir"
+        },
+        {
+          "vers": "Singleton",
+          "pourquoi": "un pattern souvent accusé d'en être un"
+        }
+      ]
+    }
+  ]
+}

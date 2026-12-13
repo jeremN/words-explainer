@@ -1,0 +1,343 @@
+{
+  "id": "modeles",
+  "titre": "LLMs & generative AI",
+  "resume": "Comment un modèle de langage est construit, entraîné, interrogé et jugé.",
+  "termes": [
+    {
+      "terme": "Large language model (LLM)",
+      "fr": "grand modèle de langage",
+      "definition": "Un très grand réseau de neurones entraîné sur d'énormes quantités de texte à une seule tâche : deviner le morceau de texte suivant. Pour répondre, il prédit un token, l'ajoute à la suite, puis recommence. Résumer, traduire ou coder découlent de cette seule capacité. Le piège : il produit le texte le plus plausible, pas forcément le plus vrai.",
+      "vuDans": "GPT, Claude, Gemini, Llama, Mistral ; le chapitre sur les grands modèles de langage du manuel Speech and Language Processing de Jurafsky et Martin.",
+      "aDemander": "« Avant de brancher un LLM là-dessus, dis-moi si une règle simple ou une regex ne ferait pas le travail pour moins cher. »",
+      "liens": [
+        {
+          "vers": "Token / tokenization",
+          "pourquoi": "l'unité que le modèle prédit"
+        },
+        {
+          "vers": "Réseau de neurones",
+          "pourquoi": "ce dont un LLM est fait"
+        }
+      ]
+    },
+    {
+      "terme": "Token / tokenization",
+      "fr": "jeton",
+      "definition": "Le modèle ne lit pas des lettres ni des mots, mais des tokens : des morceaux de texte tirés d'un vocabulaire fixe, souvent un mot court ou un fragment de mot. La tokenization est le découpage du texte en ces morceaux, le plus souvent avec la méthode BPE (byte pair encoding), qui fusionne les suites de caractères les plus fréquentes. En anglais, un token vaut à peu près quatre caractères, et il en faut souvent davantage dans les autres langues. C'est l'unité qui compte pour les prix, les limites et la taille du contexte.",
+      "vuDans": "La bibliothèque tiktoken d'OpenAI ; les grilles tarifaires des API, exprimées par million de tokens.",
+      "aDemander": "« Compte les tokens de ce prompt avec le tokenizer du modèle cible, pas avec un nombre de caractères. »",
+      "liens": [
+        {
+          "vers": "Context window",
+          "pourquoi": "sa taille se mesure en tokens"
+        }
+      ]
+    },
+    {
+      "terme": "Transformer",
+      "definition": "L'architecture de réseau de neurones sur laquelle reposent presque tous les LLM actuels. Elle traite tous les tokens d'une séquence en parallèle et les relie entre eux par un mécanisme d'attention, au lieu de les lire un par un comme les réseaux récurrents qui la précédaient. Ce parallélisme a rendu possible l'entraînement sur des volumes de texte bien plus grands.",
+      "vuDans": "L'article « Attention Is All You Need » de Vaswani et sept coauteurs (Google, 2017) ; le T de GPT et de BERT.",
+      "aDemander": "« Explique-moi en dix lignes ce qui se passe dans un bloc de Transformer entre l'entrée et la sortie. »",
+      "liens": [
+        {
+          "vers": "Attention",
+          "pourquoi": "le mécanisme au cœur de l'architecture"
+        }
+      ]
+    },
+    {
+      "terme": "Attention",
+      "fr": "mécanisme d'attention",
+      "definition": "Le calcul qui permet au modèle, pour chaque token, de pondérer l'importance de tous les autres tokens de la séquence. Dans « la clé est sur la table, prends-la », c'est l'attention qui relie « la » à « clé ». On parle de self-attention quand la séquence se regarde elle-même. Son coût augmente vite avec la longueur du texte, ce qui explique en partie pourquoi les longs contextes coûtent cher.",
+      "vuDans": "L'article de Bahdanau, Cho et Bengio sur la traduction automatique (2014), qui introduit l'idée ; « Attention Is All You Need » (2017), qui en fait la base du Transformer.",
+      "aDemander": "« Affiche les poids d'attention de cette couche pour voir sur quels tokens le modèle s'appuie ici. »",
+      "liens": [
+        {
+          "vers": "Transformer",
+          "pourquoi": "l'architecture bâtie autour de ce mécanisme"
+        }
+      ]
+    },
+    {
+      "terme": "Parameters / weights",
+      "fr": "paramètres, poids",
+      "definition": "Les nombres réglés pendant l'entraînement, qui contiennent tout ce que le modèle a appris. Un modèle « 8B » en compte 8 milliards. Le nombre de paramètres donne une idée de la capacité du modèle et surtout de la mémoire qu'il faut pour le faire tourner. Publier les poids (open weights), c'est distribuer ce fichier de nombres : on peut alors exécuter le modèle chez soi, sans pour autant disposer de ses données d'entraînement.",
+      "vuDans": "GPT-3 et ses 175 milliards de paramètres ; Llama 3 de Meta, publié en versions 8B et 70B.",
+      "aDemander": "« Quelle taille de modèle, en milliards de paramètres, tient sur un GPU de 24 Go ? »",
+      "liens": [
+        {
+          "vers": "Quantization",
+          "pourquoi": "réduit la place prise par chaque poids"
+        }
+      ]
+    },
+    {
+      "terme": "Pretraining",
+      "fr": "pré-entraînement",
+      "definition": "La première phase d'entraînement, la plus longue et la plus coûteuse : le modèle apprend à prédire la suite de textes pris en très grand nombre. Aucune étiquette humaine n'est nécessaire, puisque la bonne réponse est déjà dans le texte. Il en sort un modèle généraliste, qu'on spécialise ensuite. C'est le P de GPT (generative pre-trained transformer).",
+      "vuDans": "GPT, pré-entraîné à prédire le token suivant ; BERT, pré-entraîné à retrouver des mots masqués.",
+      "aDemander": "« Ce comportement vient-il du pré-entraînement ou d'une étape ajoutée après ? Dis-moi comment le vérifier. »",
+      "liens": [
+        {
+          "vers": "Fine-tuning",
+          "pourquoi": "l'étape de spécialisation qui suit"
+        },
+        {
+          "vers": "Knowledge cutoff",
+          "pourquoi": "les données s'arrêtent à une date"
+        }
+      ]
+    },
+    {
+      "terme": "Fine-tuning",
+      "fr": "affinage",
+      "definition": "Reprendre un modèle déjà pré-entraîné et poursuivre son entraînement sur un jeu d'exemples plus petit et ciblé, pour lui donner un style, un format ou une compétence précise. Les poids changent, contrairement à ce qui se passe quand on modifie seulement le prompt. Le piège : c'est rarement la première chose à essayer. Un meilleur prompt, des exemples ou du RAG suffisent souvent, et se corrigent plus vite.",
+      "vuDans": "Les milliers de modèles affinés publiés sur Hugging Face à partir d'un même modèle de base ; les jeux d'entraînement au format JSONL, une paire question et réponse attendue par ligne.",
+      "aDemander": "« Avant de lancer un fine-tuning, montre-moi que le prompt seul plafonne, avec des evals à l'appui. »",
+      "liens": [
+        {
+          "vers": "LoRA (low-rank adaptation)",
+          "pourquoi": "une façon économique de le faire"
+        },
+        {
+          "vers": "Evals",
+          "pourquoi": "pour mesurer si l'affinage a servi"
+        }
+      ]
+    },
+    {
+      "terme": "LoRA (low-rank adaptation)",
+      "definition": "Une technique de fine-tuning économique. On gèle les poids d'origine et on entraîne seulement de petites matrices ajoutées à côté, qui représentent une fraction infime du modèle. Le résultat est un petit fichier, l'adaptateur, qu'on charge par-dessus le modèle de base. On peut donc garder un seul gros modèle et plusieurs adaptateurs, un par usage.",
+      "vuDans": "L'article de Hu et coauteurs chez Microsoft (2021), qui annonce 10 000 fois moins de paramètres à entraîner sur GPT-3 ; la bibliothèque PEFT de Hugging Face ; les LoRA de style pour Stable Diffusion.",
+      "aDemander": "« Entraîne un adaptateur LoRA plutôt que tout le modèle, et garde les poids de base intacts. »",
+      "liens": [
+        {
+          "vers": "Fine-tuning",
+          "pourquoi": "la version complète, plus lourde"
+        }
+      ]
+    },
+    {
+      "terme": "RLHF (reinforcement learning from human feedback)",
+      "fr": "apprentissage par renforcement à partir de retours humains",
+      "definition": "Une méthode pour rapprocher un modèle de ce que des humains préfèrent. Des annotateurs comparent des réponses, on entraîne un second modèle à prédire leurs préférences, puis on ajuste le LLM pour qu'il obtienne de bonnes notes auprès de ce juge. C'est une des étapes qui transforment un simple prédicteur de texte en assistant. Le piège : le modèle apprend à plaire aux annotateurs, ce qui n'est pas la même chose qu'avoir raison.",
+      "vuDans": "L'article de Christiano et coauteurs (2017) sur l'apprentissage à partir de préférences humaines ; InstructGPT d'OpenAI (Ouyang et coauteurs, 2022), qui applique la méthode aux LLM.",
+      "aDemander": "« Ce travers du modèle ressemble à un effet du RLHF : il cherche l'approbation. Comment le tester ? »",
+      "liens": [
+        {
+          "vers": "Sycophancy",
+          "pourquoi": "un effet secondaire possible"
+        },
+        {
+          "vers": "Alignment",
+          "pourquoi": "l'objectif que la méthode sert"
+        }
+      ]
+    },
+    {
+      "terme": "Temperature / sampling",
+      "fr": "température, échantillonnage",
+      "definition": "À chaque pas, le modèle calcule une probabilité pour chaque token possible, puis en tire un : c'est l'échantillonnage. La température règle ce tirage. Proche de 0, le modèle prend presque toujours le token le plus probable. Plus haut, il s'autorise des choix moins attendus, donc des réponses plus variées. Les réglages top-p et top-k limitent le tirage aux candidats les plus probables. Le piège : même à 0, deux appels identiques peuvent donner des réponses différentes.",
+      "vuDans": "Les paramètres temperature et top_p des API d'OpenAI et d'Anthropic ; la documentation de l'API Claude précise qu'une température de 0 ne garantit pas un résultat déterministe.",
+      "aDemander": "« Mets la température à 0 pour l'extraction de données, et ne compte pas dessus pour avoir des sorties identiques dans les tests. »"
+    },
+    {
+      "terme": "Hallucination",
+      "fr": "hallucination",
+      "definition": "Une réponse fausse ou inventée, dite avec le même aplomb qu'une réponse juste : une citation qui n'existe pas, une fonction absente de la bibliothèque, un chiffre sorti de nulle part. Le modèle ne ment pas, il produit la suite la plus plausible, et rien dans son fonctionnement ne sépare le plausible du vrai. Le mot est discuté : certains préfèrent « confabulation », terme retenu par le NIST américain.",
+      "vuDans": "L'affaire Mata v. Avianca (New York, juin 2023), où deux avocats ont reçu une amende de 5 000 dollars pour un mémoire citant des décisions inventées par ChatGPT.",
+      "aDemander": "« Pour chaque affirmation factuelle, donne la source et le passage exact. Si tu n'en as pas, écris-le au lieu de compléter. »",
+      "liens": [
+        {
+          "vers": "RAG (retrieval-augmented generation)",
+          "pourquoi": "ancre la réponse dans des documents"
+        },
+        {
+          "vers": "Package hallucination (slopsquatting)",
+          "pourquoi": "le cas des dépendances inventées"
+        }
+      ]
+    },
+    {
+      "terme": "System prompt",
+      "fr": "prompt système",
+      "definition": "Les instructions données au modèle avant la conversation, par le développeur de l'application et non par l'utilisateur. Elles fixent le rôle, le ton, les règles et les limites. Le modèle leur accorde en principe plus de poids qu'aux messages de l'utilisateur. Le piège : ce n'est ni un secret ni une barrière de sécurité. Un utilisateur obstiné peut souvent le faire réciter ou le contourner.",
+      "vuDans": "Le paramètre system de l'API Claude ; les messages de rôle developer chez OpenAI, qui ont pris la suite du rôle system.",
+      "aDemander": "« Mets le rôle et les règles permanentes dans le prompt système, et la tâche du jour dans le message utilisateur. »",
+      "liens": [
+        {
+          "vers": "Prompt injection",
+          "pourquoi": "l'attaque qui cherche à le supplanter"
+        },
+        {
+          "vers": "Prompt caching",
+          "pourquoi": "on met souvent en cache cette partie fixe"
+        }
+      ]
+    },
+    {
+      "terme": "Few-shot prompting",
+      "definition": "Mettre dans le prompt quelques exemples de ce qu'on attend, sous forme d'entrées accompagnées de la bonne sortie, avant de poser la vraie question. Le modèle imite le format et le niveau de détail sans aucun réentraînement. Sans exemple, on parle de zero-shot. Le piège : le modèle copie aussi les défauts et les tics des exemples, donc il faut les varier.",
+      "vuDans": "L'article « Language Models are Few-Shot Learners » (Brown et coauteurs, OpenAI, 2020), qui présente GPT-3 ; les guides de prompt d'Anthropic et d'OpenAI.",
+      "aDemander": "« Ajoute trois exemples d'entrée et de sortie dans le prompt, dont un cas limite, et vérifie que le modèle ne recopie pas leurs valeurs. »"
+    },
+    {
+      "terme": "Chain of thought / reasoning",
+      "fr": "chaîne de pensée, raisonnement",
+      "definition": "Faire écrire au modèle ses étapes intermédiaires avant la réponse finale. Comme il produit un token à la fois, poser le raisonnement par écrit améliore les résultats sur les problèmes à plusieurs étapes. Les modèles dits de raisonnement le font d'eux-mêmes, dans une phase de réflexion facturée en tokens. Le piège : ce texte n'est pas un compte rendu fidèle du calcul interne. Des études montrent qu'il omet parfois ce qui a vraiment pesé dans la réponse.",
+      "vuDans": "L'article de Wei et coauteurs chez Google (2022) sur le chain-of-thought prompting ; o1 d'OpenAI (septembre 2024) et l'extended thinking de Claude ; l'étude d'Anthropic « Reasoning Models Don't Always Say What They Think » (2025).",
+      "aDemander": "« Raisonne étape par étape avant de conclure, et sépare clairement le raisonnement de la réponse finale. »"
+    },
+    {
+      "terme": "Structured output",
+      "fr": "sortie structurée",
+      "definition": "Obliger le modèle à répondre dans un format qu'un programme peut lire, en général du JSON conforme à un schéma. Selon les API, le format est seulement demandé dans le prompt, ou garanti : à chaque pas, les tokens qui casseraient le schéma sont interdits (constrained decoding). Le piège : un JSON valide n'est pas un JSON juste. Le schéma garantit la forme, pas le contenu des champs.",
+      "vuDans": "Les Structured Outputs d'OpenAI (août 2024), qui garantissent le respect d'un JSON Schema là où le JSON mode ne garantissait qu'un JSON valide ; les bibliothèques Outlines et Instructor.",
+      "aDemander": "« Renvoie un objet JSON conforme à ce schéma, sans texte autour, et valide-le avant de l'utiliser. »",
+      "liens": [
+        {
+          "vers": "Tool calling",
+          "pourquoi": "s'appuie sur le même principe de schéma"
+        }
+      ]
+    },
+    {
+      "terme": "RAG (retrieval-augmented generation)",
+      "fr": "génération augmentée par récupération",
+      "definition": "Avant de répondre, le système cherche des passages pertinents dans une base de documents et les place dans le prompt. Le modèle répond alors à partir de ces textes plutôt que de sa seule mémoire. C'est la façon la plus courante de lui faire utiliser des données privées ou récentes sans le réentraîner. Le piège : si la recherche ramène les mauvais passages, la réponse sera fausse, et tout aussi assurée.",
+      "vuDans": "L'article de Lewis et coauteurs (Facebook AI, 2020) qui donne son nom à la méthode ; les assistants qui répondent sur une documentation interne en citant leurs sources.",
+      "aDemander": "« Affiche les passages récupérés pour cette question avant la réponse : je veux savoir si l'erreur vient de la recherche ou du modèle. »",
+      "liens": [
+        {
+          "vers": "Vector database / semantic search",
+          "pourquoi": "l'outil de recherche le plus courant"
+        },
+        {
+          "vers": "Hallucination",
+          "pourquoi": "ce que la méthode cherche à réduire"
+        }
+      ]
+    },
+    {
+      "terme": "Vector database / semantic search",
+      "fr": "base vectorielle, recherche sémantique",
+      "definition": "La recherche sémantique retrouve des textes par leur sens et non par leurs mots exacts. Chaque texte est converti en une liste de nombres, un vecteur, de sorte que deux textes de sens voisin donnent des vecteurs proches. Une base vectorielle stocke ces vecteurs et retrouve vite les plus proches d'une requête, avec des index approchés comme HNSW. Le piège : « proche par le sens » ne veut pas dire « pertinent ». Pour un nom propre ou un code d'erreur, la recherche par mots-clés reste souvent meilleure, d'où les recherches hybrides.",
+      "vuDans": "pgvector, l'extension de PostgreSQL ; les bases dédiées Pinecone, Qdrant et Weaviate.",
+      "aDemander": "« Combine recherche vectorielle et recherche par mots-clés, puis montre-moi les dix premiers résultats pour ces vingt requêtes types. »",
+      "liens": [
+        {
+          "vers": "RAG (retrieval-augmented generation)",
+          "pourquoi": "son usage principal avec les LLM"
+        },
+        {
+          "vers": "Embedding",
+          "pourquoi": "les vecteurs que la base stocke et compare"
+        }
+      ]
+    },
+    {
+      "terme": "Quantization",
+      "fr": "quantification",
+      "definition": "Stocker chaque poids du modèle avec moins de bits, par exemple 4 ou 8 au lieu de 16. Le fichier rétrécit et la mémoire nécessaire aussi : un modèle de 7 milliards de paramètres passe d'environ 14 Go en 16 bits à environ 4 Go en 4 bits. C'est ce qui permet de faire tourner un LLM sur un ordinateur portable. Le prix est une perte de qualité, faible en 8 bits, plus sensible à mesure qu'on descend.",
+      "vuDans": "Les fichiers GGUF de llama.cpp, avec des variantes comme Q4_K_M ou Q8_0 ; la bibliothèque bitsandbytes pour charger un modèle en 4 ou 8 bits dans Transformers.",
+      "aDemander": "« Prends la version quantifiée en 4 bits et compare-la à la version complète sur nos evals avant de l'adopter. »",
+      "liens": [
+        {
+          "vers": "Parameters / weights",
+          "pourquoi": "ce que l'on compresse"
+        },
+        {
+          "vers": "Distillation",
+          "pourquoi": "l'autre façon de réduire un modèle"
+        }
+      ]
+    },
+    {
+      "terme": "Distillation",
+      "fr": "distillation",
+      "definition": "Entraîner un petit modèle, l'élève, à reproduire les réponses d'un gros modèle, le professeur. L'élève apprend des sorties du professeur plutôt que des seules données brutes, et retrouve une bonne part de sa qualité pour une fraction du coût et du temps de réponse. À ne pas confondre avec la quantification, qui garde le même modèle et compresse ses poids.",
+      "vuDans": "L'article de Hinton, Vinyals et Dean (2015) ; DistilBERT de Hugging Face, qui garde 97 % des performances de BERT avec 40 % de paramètres en moins.",
+      "aDemander": "« Génère des réponses avec le gros modèle sur nos cas réels, puis entraîne le petit dessus et compare les deux sur les evals. »",
+      "liens": [
+        {
+          "vers": "Quantization",
+          "pourquoi": "compresse les poids au lieu de changer de modèle"
+        }
+      ]
+    },
+    {
+      "terme": "Multimodal",
+      "fr": "multimodal",
+      "definition": "Se dit d'un modèle qui traite plusieurs types de données et pas seulement du texte : images, audio, vidéo, en entrée et parfois en sortie. On peut lui montrer une capture d'écran, un schéma ou un PDF scanné et l'interroger dessus. Le piège : accepter des images en entrée ne veut pas dire savoir en produire, et certains produits enchaînent en fait plusieurs modèles spécialisés.",
+      "vuDans": "GPT-4o d'OpenAI (mai 2024), qui réunit texte, image et audio dans un seul modèle ; Gemini de Google ; la lecture d'images par Claude.",
+      "aDemander": "« Je te joins une capture de l'écran cassé : décris ce que tu vois avant de proposer un correctif. »"
+    },
+    {
+      "terme": "Diffusion model",
+      "fr": "modèle de diffusion",
+      "definition": "La famille de modèles derrière la plupart des générateurs d'images. À l'entraînement, on ajoute du bruit à des images jusqu'à les noyer, et le modèle apprend à l'enlever. Pour générer, il part de bruit pur et le nettoie pas à pas, guidé par la description en texte. Ce n'est pas le fonctionnement d'un LLM, qui écrit un token après l'autre.",
+      "vuDans": "L'article « Denoising Diffusion Probabilistic Models » de Ho, Jain et Abbeel (2020) ; Stable Diffusion, issu des travaux de Rombach et coauteurs sur la diffusion latente (2022).",
+      "aDemander": "« Génère quatre variantes avec la même graine et le même prompt, en changeant seulement le nombre d'étapes de débruitage. »"
+    },
+    {
+      "terme": "Knowledge cutoff",
+      "fr": "date limite des connaissances",
+      "definition": "La date à laquelle s'arrêtent les données d'entraînement d'un modèle. Tout ce qui s'est passé après lui est inconnu, sauf si on le lui fournit dans le contexte ou par un outil de recherche. Comme un modèle sort plusieurs mois après cette date, il est déjà en retard le premier jour. Le piège : il ne signale pas toujours ce qu'il ignore et peut recommander une version de bibliothèque périmée. Les derniers mois avant la date sont aussi moins bien couverts que le reste.",
+      "vuDans": "Les fiches de modèles d'Anthropic et d'OpenAI, qui indiquent cette date ; des travaux de recherche montrant que la date effective diffère souvent de la date annoncée.",
+      "aDemander": "« Ta date limite est antérieure à cette version : va lire la documentation actuelle avant d'écrire le code. »",
+      "liens": [
+        {
+          "vers": "Pretraining",
+          "pourquoi": "la phase dont les données fixent cette date"
+        },
+        {
+          "vers": "RAG (retrieval-augmented generation)",
+          "pourquoi": "apporte l'information plus récente"
+        }
+      ]
+    },
+    {
+      "terme": "Benchmark",
+      "fr": "banc d'essai",
+      "definition": "Un jeu de tâches public et fixe, avec une façon de noter, qui sert à comparer les modèles entre eux. Le piège est double. Les questions finissent dans les données d'entraînement, ce qui gonfle les scores (contamination). Et quand tous les modèles approchent du maximum, le test ne les départage plus (saturation). Un bon score ne dit pas non plus si le modèle convient à votre cas : pour cela, il faut vos propres evals.",
+      "vuDans": "MMLU (Hendrycks et coauteurs, 2020), des questions à choix multiples sur 57 matières ; SWE-bench (2023), 2 294 tickets GitHub réels tirés de 12 dépôts Python, dont OpenAI a cessé de publier la variante Verified en invoquant la contamination.",
+      "aDemander": "« Ne choisis pas le modèle sur son score public : fais-le passer sur trente de nos cas réels et compare. »",
+      "liens": [
+        {
+          "vers": "Evals",
+          "pourquoi": "la version adaptée à son propre produit"
+        }
+      ]
+    },
+    {
+      "terme": "Interpretability",
+      "fr": "interprétabilité",
+      "definition": "Le champ de recherche qui essaie de comprendre ce qui se passe à l'intérieur d'un modèle, au lieu de le juger seulement sur ses réponses. La branche dite mécaniste cherche des « features », des motifs d'activation qui correspondent à un concept, et les circuits qui les relient. L'intérêt : vérifier pourquoi un modèle répond ce qu'il répond, et repérer des comportements indésirables. Le domaine est jeune et n'explique encore qu'une petite part des calculs.",
+      "vuDans": "Les travaux d'Anthropic « Towards Monosemanticity » (2023) et « Scaling Monosemanticity » (2024) ; la démonstration Golden Gate Claude (mai 2024), où amplifier une seule feature ramenait toutes les réponses au pont du Golden Gate.",
+      "aDemander": "« Ne te contente pas de l'explication que donne le modèle : quelles preuves a-t-on de ce qui a réellement pesé dans sa réponse ? »",
+      "liens": [
+        {
+          "vers": "Chain of thought / reasoning",
+          "pourquoi": "le raisonnement affiché n'est pas une preuve"
+        }
+      ]
+    },
+    {
+      "terme": "Alignment",
+      "fr": "alignement",
+      "definition": "Faire en sorte qu'un système d'IA poursuive vraiment les buts et les valeurs voulus par ses concepteurs et ses utilisateurs, y compris quand personne ne le surveille. La difficulté : on ne programme pas un but, on entraîne un comportement, et le modèle peut optimiser la lettre de la consigne plutôt que son intention. Le mot est flou et discuté. Il désigne selon les auteurs un problème de recherche, une propriété du modèle ou l'ensemble des techniques employées, et la question « aligné sur les valeurs de qui ? » reste ouverte.",
+      "vuDans": "Les équipes d'alignment d'Anthropic, d'OpenAI et de Google DeepMind ; l'article « Risks from Learned Optimization » (Hubinger et coauteurs, 2019), qui distingue alignement externe et interne.",
+      "aDemander": "« La consigne dit de faire passer les tests. Vérifie que l'agent a corrigé le bug et pas seulement fait taire le test. »",
+      "liens": [
+        {
+          "vers": "Specification gaming (reward hacking)",
+          "pourquoi": "l'échec type : la lettre sans l'intention"
+        },
+        {
+          "vers": "RLHF (reinforcement learning from human feedback)",
+          "pourquoi": "une des techniques employées"
+        }
+      ]
+    }
+  ]
+}
