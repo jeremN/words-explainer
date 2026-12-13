@@ -198,8 +198,8 @@
     {
       "terme": "The 40 second rule",
       "fr": "règle des 40 secondes",
-      "definition": "Repère de conception de monde ouvert : en se déplaçant, le joueur devrait croiser quelque chose qui retient son attention toutes les quarante secondes environ, que ce soit un ennemi, un lieu, une ressource ou un événement. En dessous, le monde paraît encombré. Au-dessus, il paraît vide.",
-      "vuDans": "Règle attribuée aux concepteurs de The Witcher 3, qui ont dit l'avoir utilisée pour répartir les points d'intérêt.",
+      "definition": "Repère de conception de monde ouvert : en se déplaçant, le joueur devrait croiser quelque chose qui retient son attention toutes les quarante secondes environ, que ce soit une harde d'animaux, des adversaires, un feu de camp ou des passants. L'idée est d'éviter les longues traversées où rien ne se passe, sans pour autant saturer la carte.",
+      "vuDans": "The Witcher 3 : la règle a été décrite par l'équipe chargée du « monde vivant » chez CD Projekt Red, dans un documentaire de Noclip (2017).",
       "aDemander": "« Mesure le temps moyen entre deux points d'intérêt sur les trajets principaux et vise environ 40 secondes à cheval. »"
     },
     {
@@ -220,7 +220,7 @@
       "terme": "Pity timer",
       "fr": "compteur de compensation",
       "definition": "Garde-fou d'un tirage aléatoire : après un certain nombre d'essais sans récompense rare, la chance augmente ou la récompense devient garantie. Il borne la malchance, ce qui rend le hasard supportable, et il fixe aussi un coût maximal connu à l'avance.",
-      "vuDans": "Les paquets de cartes de Hearthstone ; Genshin Impact, où un personnage 5 étoiles est garanti en 90 tirages au plus.",
+      "vuDans": "Hearthstone, où les relevés des joueurs donnent une carte légendaire en 40 paquets au plus par extension ; Genshin Impact, où un 5 étoiles est garanti en 90 vœux au plus sur les bannières de personnages.",
       "aDemander": "« Ajoute un pity timer : après 30 tirages sans objet rare, augmente la chance de 5 points par tirage jusqu'à l'obtenir. »"
     },
     {
@@ -240,8 +240,8 @@
     {
       "terme": "One-shot protection",
       "fr": "protection contre le coup fatal",
-      "definition": "Règle qui empêche de mourir d'un seul coup quand on a toute sa vie ou presque : le coup laisse un point de vie, ou plafonne les dégâts subis en une fois. Le joueur garde une chance de réagir, et la mort paraît méritée plutôt que subie.",
-      "vuDans": "Risk of Rain 2, qui nomme la règle ainsi ; le « health gate » de Borderlands 2.",
+      "definition": "Règle qui empêche de mourir d'un seul coup tant que sa vie dépasse un certain seuil : le coup laisse un point de vie, ou plafonne les dégâts subis en une fois. Le joueur garde une chance de réagir, et la mort paraît méritée plutôt que subie.",
+      "vuDans": "Risk of Rain 2, qui nomme la règle ainsi et plafonne un coup à 90 % de la vie et du bouclier ; le « health gate » de Borderlands 2, actif au-dessus de la moitié de la vie.",
       "aDemander": "« Ajoute une protection : au-dessus de 90 % de vie, un seul coup ne peut pas descendre le joueur sous 1 point de vie. »"
     },
     {

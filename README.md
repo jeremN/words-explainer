@@ -60,4 +60,4 @@ Les conventions de dessin sont décrites sur la page « Lire » du site.
 
 ## Fiabilité
 
-Les définitions ont été rédigées par Claude. Celles des quatre premières familles ont été recoupées par recherche web ; celles des trois dernières (sciences et idées) et la quarantaine de termes de jeu ajoutés en dernier ne l'ont pas encore été. Les valeurs chiffrées des demandes types sont des ordres de grandeur, pas des réglages recommandés.
+Les définitions ont été rédigées par Claude. Celles des quelque 360 termes d'origine (jeu, rendu, systèmes, théorie) ont été recoupées par recherche web. Pour les 55 fiches de jeu et de cinéma ajoutées ensuite, les noms, dates et chiffres cités ont été recoupés en décembre 2026, surtout à partir de sources secondaires (wikis, presse spécialisée). Les fiches de sciences et d'idées ne l'ont pas encore été. Règle du dépôt : toute nouvelle fiche est recoupée par recherche web avant d'être ajoutée. Les valeurs chiffrées des demandes types sont des ordres de grandeur, pas des réglages recommandés.

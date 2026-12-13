@@ -252,7 +252,7 @@
     {
       "terme": "Bullet magnetism",
       "fr": "magnétisme des balles",
-      "definition": "Les balles tirées près d'une cible sont légèrement déviées vers elle, sans que le viseur bouge. Le joueur a l'impression d'avoir bien visé alors que le jeu a élargi sa marge. À ne pas confondre avec l'aide à la visée, qui déplace ou ralentit le réticule lui-même.",
+      "definition": "Les balles tirées près d'une cible sont légèrement déviées vers elle, sans que le viseur bouge. Le joueur a l'impression d'avoir bien visé alors que le jeu a élargi sa marge. À ne pas confondre avec l'aide à la visée, qui déplace ou ralentit le réticule lui-même. Le vocabulaire varie : dans Halo, « magnetism » seul désigne justement le ralentissement du viseur, et la déviation des balles s'appelle « auto-aim ».",
       "vuDans": "La série Halo, où le réglage est connu et discuté des joueurs ; la plupart des jeux de tir à la manette.",
       "aDemander": "« Ajoute un magnétisme des balles : dévie le tir vers la cible si elle est à moins de 2° du réticule, sans toucher à la caméra. »"
     },

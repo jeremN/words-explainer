@@ -203,7 +203,7 @@
       "terme": "Practical lights",
       "fr": "sources de jeu",
       "definition": "Lampes visibles dans le cadre et réellement allumées : lampe de chevet, néon, bougie, phare. Elles justifient l'éclairage, donnent de la profondeur au décor et créent des points lumineux dans l'image.",
-      "vuDans": "Les scènes à la bougie de Barry Lyndon ; les néons de Blade Runner 2049.",
+      "vuDans": "Les scènes à la bougie de Barry Lyndon ; les néons et enseignes de Blade Runner.",
       "aDemander": "« Ajoute des sources de jeu dans le décor : deux lampes chaudes en arrière-plan et un néon froid hors du sujet. »"
     },
     {
@@ -230,7 +230,7 @@
     {
       "terme": "Color temperature (warm / cool)",
       "fr": "température de couleur",
-      "definition": "Teinte d'une lumière, du chaud orangé au froid bleuté, mesurée en kelvins : environ 3 200 K pour une lampe à incandescence, 5 600 K pour la lumière du jour. Opposer une source chaude et une source froide sépare les plans et donne une humeur à la scène.",
+      "definition": "Teinte d'une lumière, du chaud orangé au froid bleuté, mesurée en kelvins : environ 3 200 K pour un projecteur tungstène de cinéma, 5 600 K pour la lumière du jour. Opposer une source chaude et une source froide sépare les plans et donne une humeur à la scène.",
       "vuDans": "Le contraste orange et bleu sarcelle de nombreuses affiches et bandes-annonces.",
       "aDemander": "« Oppose les températures : visage en lumière chaude à 3 200 K, arrière-plan en lumière froide. »"
     },
@@ -301,7 +301,7 @@
       "terme": "Long take / oner",
       "fr": "plan-séquence",
       "definition": "Plan long, sans coupe, qui couvre toute une scène. Le temps réel et la continuité de l'espace créent de la tension ou de l'immersion. Le prix est une mise en place et des mouvements de caméra réglés au millimètre.",
-      "vuDans": "Les Fils de l'homme d'Alfonso Cuarón ; 1917, construit pour paraître d'un seul tenant.",
+      "vuDans": "Les Fils de l'homme d'Alfonso Cuarón ; 1917, fait de longues prises raccordées par des coupes cachées pour paraître d'un seul tenant.",
       "aDemander": "« Filme la scène en plan-séquence : caméra portée qui suit le personnage de la rue jusqu'à l'intérieur, sans coupe. »"
     }
   ]
