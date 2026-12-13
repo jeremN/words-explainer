@@ -62,7 +62,7 @@
     {
       "terme": "Raisonnement circulaire",
       "en": "Circular reasoning",
-      "definition": "Le raisonnement circulaire suppose déjà, dans ses prémisses, la conclusion qu'il prétend démontrer. L'argument tourne en rond : celui qui doute de la conclusion n'a aucune raison d'accepter le point de départ. Il passe souvent inaperçu parce que la même idée est reformulée avec d'autres mots. On l'appelle aussi pétition de principe.",
+      "definition": "Le raisonnement circulaire suppose déjà, dans ses prémisses, la conclusion qu'il prétend démontrer. L'argument tourne en rond : celui qui doute de la conclusion n'a aucune raison d'accepter le point de départ. Il passe souvent inaperçu parce que la même idée est reformulée avec d'autres mots. On l'appelle aussi pétition de principe, même si certains auteurs distinguent les deux notions.",
       "vuDans": "« Ce livre dit la vérité, puisqu'il est écrit dedans qu'il ne contient que la vérité. »",
       "liens": [
         { "vers": "Validité et solidité", "pourquoi": "Un argument circulaire est valide en forme, mais ne prouve rien." }

@@ -102,7 +102,7 @@
     {
       "terme": "Cancer",
       "en": "Cancer: uncontrolled cell growth",
-      "definition": "Ensemble de maladies dans lesquelles des cellules se multiplient sans contrôle, envahissent les tissus voisins et peuvent se disséminer ailleurs dans le corps. Elles naissent de l'accumulation de mutations dans les gènes qui règlent la division, la réparation de l'ADN et la mort des cellules. Il n'existe pas un cancer mais des centaines, qui diffèrent par leur origine et leur évolution.",
+      "definition": "Ensemble de maladies dans lesquelles des cellules se multiplient sans contrôle, envahissent les tissus voisins et peuvent se disséminer ailleurs dans le corps. Elles naissent de l'accumulation de mutations dans les gènes qui règlent la division, la réparation de l'ADN et la mort des cellules. Il n'existe pas un cancer mais plus d'une centaine, qui diffèrent par leur origine et leur évolution.",
       "vuDans": "Le lien entre tabac et cancer du poumon, ou les grains de beauté surveillés pour repérer un mélanome.",
       "liens": [
         {
@@ -179,7 +179,7 @@
       "terme": "Coagulation sanguine",
       "en": "Blood clotting",
       "definition": "Transformation locale du sang liquide en un caillot solide qui bouche une brèche dans un vaisseau. Les plaquettes s'agglutinent d'abord sur la lésion, puis une suite de protéines s'activent l'une l'autre et produisent des filaments de fibrine qui consolident le bouchon. Un caillot formé à tort dans un vaisseau intact peut l'obstruer : c'est la thrombose.",
-      "vuDans": "La croûte sur une écorchure, l'hémophilie, les caillots en cause dans l'infarctus et l'AVC.",
+      "vuDans": "La croûte sur une écorchure, l'hémophilie, les caillots en cause dans l'infarctus et la plupart des AVC.",
       "liens": [
         {
           "vers": "Enzymes",

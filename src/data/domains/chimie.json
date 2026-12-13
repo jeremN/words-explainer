@@ -56,7 +56,7 @@
     {
       "terme": "États de la matière",
       "en": "Phases of matter",
-      "definition": "Une même substance peut exister sous forme solide, liquide ou gazeuse selon la température et la pression, le plasma, gaz ionisé, formant un quatrième état. Dans un solide, les particules vibrent autour de positions fixes, dans un liquide elles restent au contact mais glissent les unes sur les autres, dans un gaz elles sont éloignées et se déplacent librement. Changer d'état ne modifie pas les molécules, seulement leur agencement.",
+      "definition": "Une même substance peut exister sous forme solide, liquide ou gazeuse selon la température et la pression, le plasma, gaz ionisé, formant un quatrième état. Dans un solide, les particules vibrent autour de positions fixes, dans un liquide elles restent au contact mais glissent les unes sur les autres, dans un gaz elles sont éloignées et se déplacent librement. Passer du solide au liquide ou au gaz ne modifie pas les molécules, seulement leur agencement.",
       "vuDans": "La glace, l'eau et la vapeur, la neige carbonique qui passe directement à l'état gazeux, la foudre.",
       "liens": [
         { "vers": "Cycle de l'eau", "pourquoi": "L'eau y passe sans cesse d'un état à l'autre." },
