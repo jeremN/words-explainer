@@ -181,7 +181,7 @@ Object.assign(FIG,{
   `La géométrie reste plate. Seules les directions utilisées pour l'éclairage changent, et l'œil croit voir des bosses.`],
 "subsurface scattering (sss)":[130,
   R(40,50,440,70,"as")+L(40,50,480,50,"","")+L(150,10,198,47,"","k")+P("M200 50 L230 80 L270 70 L300 95 L340 70 L360 50","a","")+L(360,50,400,12,"a","a")
-  +T(130,20,"entrée","tm","end")+T(410,20,"sortie ailleurs","ta","start")+T(260,112,"diffusion dans la matière","tm"),
+  +T(130,20,"entrée","tm","end")+T(500,20,"sortie ailleurs","ta","end")+T(260,112,"diffusion dans la matière","tm"),
   `La lumière ne rebondit pas à la surface : elle entre, erre, et ressort plus loin, teintée par la matière.`],
 "screen-space reflections (ssr)":[150,
   R(120,20,280,110)+T(260,14,"ce que l'écran contient","tm")+L(120,90,400,90,"lm","")+R(180,50,40,30,"hs")+R(180,96,40,24,"s a d")
@@ -278,7 +278,7 @@ Object.assign(FIG,{
   `Pour mettre à jour toutes les positions x, la seconde disposition lit trois cases voisines au lieu d'en sauter six.`],
 "weenies / landmarks (navigation magnets)":[150,
   L(20,130,500,130,"","")+P("M20 130 Q100 90 180 130","","")+P("M300 130 Q360 100 420 130","","")+PG("440,130 455,30 470,130")
-  +C(60,122,5,"f")+L(66,118,450,38,"a d","a")+T(455,22,"repère","ta")+T(60,148,"joueur","tm")+T(250,58,"visible de partout","ta"),
+  +C(60,122,5,"f")+L(66,118,450,38,"a d","a")+T(455,22,"repère","ta")+T(60,142,"joueur","tm")+T(250,58,"visible de partout","ta"),
   `Un repère dépasse de tout le reste. Le joueur sait où aller sans qu'on le lui dise.`]
 });
 
@@ -415,7 +415,7 @@ Object.assign(FIG,{
 "2x2 matrix":[170,
   L(260,15,260,155,"","")+L(60,85,460,85,"","")+R(60,15,200,70,"hs")
   +T(160,54,"à faire d'abord","ta")+T(360,54,"projets de fond","tm")+T(160,124,"petits gains","tm")+T(360,124,"à oublier","tm")
-  +T(260,170,"effort faible ← → effort fort","tm")+T(470,20,"impact fort","tm","end"),
+  +T(260,164,"effort faible ← → effort fort","tm")+T(470,20,"impact fort","tm","end"),
   `Deux critères, quatre cases : la case surlignée regroupe ce qui rapporte le plus pour le moins d'effort.`],
 "peak-end rule":[150,
   AX(40,125,500,15)+P("M40 90 C90 80 120 100 160 95 S220 30 240 30 S300 90 340 88 S420 70 470 55","","")
