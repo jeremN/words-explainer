@@ -1,0 +1,48 @@
+import { T, L, P, C, box, R, PG, AX, ND } from "../kit.js";
+const r1=v=>Math.round(v*10)/10;
+/* Courbe de von Koch : points de la ligne brisée après n applications de la règle. */
+const koch=(a,b,n)=>{
+  if(!n) return [a,b];
+  const dx=(b[0]-a[0])/3, dy=(b[1]-a[1])/3, p=[a[0]+dx,a[1]+dy], q=[a[0]+2*dx,a[1]+2*dy];
+  const s=[p[0]+dx/2+dy*Math.sqrt(3)/2, p[1]+dy/2-dx*Math.sqrt(3)/2];
+  return [[a,p],[p,s],[s,q],[q,b]].flatMap(([u,v],i)=>koch(u,v,n-1).slice(i?1:0));
+};
+const kd=(x,y,w,n,from=0,to=1)=>{const p=koch([x,y],[x+w,y],n), k=p.length-1;
+  return "M"+p.slice(Math.round(from*k),Math.round(to*k)+1).map(([u,v])=>r1(u)+" "+r1(v)).join(" L");};
+const expo="M"+Array.from({length:25},(_,i)=>r1(60+9*i)+" "+r1(130-1.6*2**(i/4))).join(" L");
+export default {
+"limite":[122,
+  R(40,40,200,32,"n")+R(240,40,100,32,"n")+R(340,40,50,32,"n")+R(390,40,25,32,"n")+R(415,40,12.5,32,"n")+R(427.5,40,6.25,32,"n")+R(433.75,40,3.1,32,"n")
+  +T(140,61,"1/2")+T(290,61,"1/4")+T(365,61,"1/8")+L(440,22,440,90,"a d","")
+  +T(40,90,"0","tm")+T(440,106,"limite : 1","ta")+T(402,28,"1/16 …","tm")+T(200,106,"chaque terme réduit l'écart de moitié","tm"),
+  `La somme 1/2 + 1/4 + 1/8 + … remplit la barre sans jamais la dépasser : elle s'approche de 1 d'aussi près qu'on veut.`],
+"raisonnement par récurrence":[132,
+  L(84,52,116,52)+L(136,52,176,52)+L(196,52,226,52)+L(274,52,306,52)+L(326,52,366,52,"a","a")+L(386,52,416,52)
+  +`<rect class="hs" x="60" y="40" width="12" height="52" transform="rotate(24 72 92)"/>`
+  +[120,180,310,370].map(x=>R(x,40,12,52,"n")).join("")+L(40,92,480,92,"","")
+  +T(250,70,"…")+T(440,70,"…")
+  +T(72,110,"1")+T(126,110,"2")+T(186,110,"3")+T(316,110,"n")+T(376,110,"n+1")
+  +T(80,24,"vrai au départ","ta")+T(346,24,"si vrai pour n, vrai pour n+1","ta"),
+  `Deux étapes suffisent : le premier domino tombe, et tout domino qui tombe renverse le suivant. Tous tombent donc.`],
+"corrélation et causalité":[140,
+  L(226,46,120,88,"a","a")+L(294,46,400,88,"a","a")+L(180,106,340,106,"d","")
+  +box(190,14,140,32,"chaleur","a")+box(20,90,160,32,"ventes de glaces")+box(340,90,160,32,"noyades")
+  +T(160,62,"cause","ta","end")+T(360,62,"cause","ta","start")+T(260,98,"varient ensemble","tm")+T(260,126,"sans lien de cause","tm"),
+  `Glaces et noyades augmentent ensemble, mais aucune ne cause l'autre : un troisième facteur, la chaleur, agit sur les deux.`],
+"croissance exponentielle":[160,
+  AX(60,130,300,20)+L(60,130,276,82,"d","")+P(expo,"a w3","")
+  +[0,1,2,3,4,5,6].map(k=>C(60+36*k,r1(130-1.6*2**k),3,"af")+L(60+36*k,130,60+36*k,134,"","")).join("")
+  +T(300,148,"temps","tm","end")+T(20,16,"taille","tm","start")
+  +T(320,40,"×2 à chaque étape","ta","start")+T(320,86,"+ autant à chaque étape","tm","start"),
+  `Longtemps la courbe qui double à chaque étape semble plate, puis elle s'envole ; la droite, elle, ajoute toujours la même quantité. Valeurs illustratives.`],
+"théorème de pythagore":[168,
+  R(118,62,42,42,"n")+R(160,104,56,56,"n")+PG("160,62 216,104 258,48 202,6","hs")+PG("160,62 160,104 216,104","n")+P("M160 96 H168 V104","","")
+  +T(139,87,"9")+T(188,136,"16")+T(209,59,"25","ta")
+  +T(300,60,"côtés 3, 4 et 5","tm","start")+T(300,88,"3² + 4² = 5²","","start")+T(300,110,"9 + 16 = 25","ta","start"),
+  `Le carré construit sur l'hypoténuse a la même aire que les deux autres carrés réunis.`],
+"fractale":[140,
+  P(kd(30,84,140,1),"","")+P(kd(190,84,140,2),"","")+P(kd(350,84,140,3),"","")+P(kd(350,84,140,3,0,0.25),"a","")
+  +T(100,106,"étape 1","tm")+T(260,106,"étape 2","tm")+T(420,106,"étape 3","tm")
+  +T(260,22,"même règle répétée : une pointe sur chaque segment","tm")+T(382,130,"un morceau ressemble au tout","ta"),
+  `La courbe de von Koch : à chaque étape, chaque segment reçoit une pointe. Le premier tiers de la courbe reproduit en petit l'étape précédente tout entière.`],
+};

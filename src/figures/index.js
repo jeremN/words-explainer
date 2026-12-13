@@ -609,4 +609,32 @@ Object.assign(FIG,{
   `Le modèle donne une probabilité à chaque suite possible, en choisit une, puis recommence avec le texte allongé. Chiffres illustratifs.`]
 });
 
+/* Cinquième série : domaines sans planche jusque-là (un fichier par domaine) */
+import x0 from "./extra/arts.js";
+import x1 from "./extra/astronomie.js";
+import x2 from "./extra/biologie.js";
+import x3 from "./extra/chimie.js";
+import x4 from "./extra/droit.js";
+import x5 from "./extra/economie.js";
+import x6 from "./extra/geometrie.js";
+import x7 from "./extra/histoire.js";
+import x8 from "./extra/informatique.js";
+import x9 from "./extra/ingenierie.js";
+import x10 from "./extra/langages.js";
+import x11 from "./extra/linguistique.js";
+import x12 from "./extra/logique.js";
+import x13 from "./extra/mathematiques.js";
+import x14 from "./extra/medecine.js";
+import x15 from "./extra/philosophie.js";
+import x16 from "./extra/physique.js";
+import x17 from "./extra/pilotage.js";
+import x18 from "./extra/probabilites.js";
+import x19 from "./extra/psychologie.js";
+import x20 from "./extra/sociologie.js";
+import x21 from "./extra/terre.js";
+import x22 from "./extra/verif-agent.js";
+for (const m of [x0,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11,x12,x13,x14,x15,x16,x17,x18,x19,x20,x21,x22]) {
+  for (const k in m) { if (FIG[k]) throw new Error("planche en double : " + k); FIG[k] = m[k]; }
+}
+
 export { FIG };
