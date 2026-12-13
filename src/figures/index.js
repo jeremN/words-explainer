@@ -321,6 +321,14 @@ Object.assign(FIG,{
   +P("M130 26 Q260 -8 388 26","a","a")+P("M390 104 Q260 138 132 104","","k")
   +T(130,118,"réserve","tm")+T(390,118,"en jeu","ta")+T(260,20,"emprunter","ta")+T(260,112,"rendre","tm"),
   `Les objets font l'aller-retour entre la réserve et la scène. Rien n'est créé ni détruit en cours de partie.`],
+"headroom / lead room":[140,
+  R(140,14,240,100,"n")+C(220,68,16,"f")+L(240,68,330,68,"a","a")+L(220,18,220,48,"d","")
+  +T(288,58,"lead room","ta")+T(230,36,"headroom","tm","start")+T(260,132,"de l'air devant le regard, un peu au-dessus de la tête","tm"),
+  `Le sujet est décalé du côté opposé à son regard, avec un peu d'espace au-dessus de la tête.`],
+"aspect ratio":[150,
+  R(30,30,107,80,"n")+R(165,30,142,80,"n")+R(335,30,160,67,"hs")
+  +T(83,74,"4:3")+T(236,74,"16:9")+T(415,68,"2,39:1","ta")+T(83,130,"télévision d'avant","tm")+T(236,130,"écrans actuels","tm")+T(415,130,"cinéma large","tm"),
+  `Trois formats courants : plus le cadre s'élargit, plus il se prête au paysage.`],
 "pity timer":[140,
   L(50,115,490,115)+L(50,115,50,15)+P("M60 105 H330 L430 25","a","")+L(430,115,430,25,"d","")+C(430,25,5,"af")
   +T(195,96,"chance de base","tm")+T(350,56,"la chance monte","ta","end")+T(444,30,"100 %","ta","start")+T(60,132,"tirages sans récompense rare →","tm","start")+T(430,132,"plafond","tm"),

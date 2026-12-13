@@ -1,7 +1,7 @@
 {
   "id": "cinema",
-  "titre": "Plans et montage",
-  "resume": "Le vocabulaire du cinéma, pour cadrer une vidéo, une cinématique ou une démo animée.",
+  "titre": "Cinematography",
+  "resume": "Plans, lumière, composition et montage : le vocabulaire du cinéma, pour cadrer une vidéo ou une cinématique.",
   "termes": [
     {
       "terme": "Shot sizes",
@@ -177,6 +177,132 @@
       "definition": "Garder la caméra du même côté d'une ligne imaginaire entre deux personnages, pour que chacun reste du même côté de l'écran d'un plan à l'autre.",
       "vuDans": "Les champs-contrechamps des dialogues ; les matchs filmés depuis une seule tribune.",
       "aDemander": "« Respecte la règle des 180° dans le dialogue : A toujours à gauche, B toujours à droite. »"
+    },
+    {
+      "terme": "High-key / low-key lighting",
+      "fr": "éclairage clair ou sombre",
+      "definition": "En high-key, la scène est lumineuse, les ombres sont rares et douces, le contraste est faible. En low-key, l'ombre domine et quelques zones seulement sont éclairées. Le premier donne un ton léger ou clinique, le second un ton dramatique ou inquiétant.",
+      "vuDans": "Les comédies et les publicités pour le high-key ; le film noir et les thrillers pour le low-key.",
+      "aDemander": "« Éclaire la scène en low-key : une seule source latérale, fond dans l'ombre, pas de lumière d'appoint. »"
+    },
+    {
+      "terme": "Chiaroscuro",
+      "fr": "clair-obscur",
+      "definition": "Fort contraste entre des zones très éclairées et des zones presque noires, utilisé pour sculpter les volumes et diriger le regard. Le terme vient de la peinture et désigne au cinéma la forme la plus marquée du low-key.",
+      "vuDans": "Les tableaux du Caravage ; Le Parrain, photographié par Gordon Willis.",
+      "aDemander": "« Compose en clair-obscur : visage à moitié dans l'ombre, source unique en hauteur, noirs profonds sans détail. »"
+    },
+    {
+      "terme": "Motivated lighting",
+      "fr": "lumière motivée",
+      "definition": "Éclairage qui semble venir d'une source présente dans la scène : une fenêtre, une lampe, un écran. Le projecteur réel peut être ailleurs et plus puissant, mais sa direction et sa couleur restent crédibles. Le spectateur accepte la lumière sans la remarquer.",
+      "vuDans": "La plupart des intérieurs de cinéma, où la lumière « vient de la fenêtre ».",
+      "aDemander": "« Garde une lumière motivée : toute la scène doit sembler éclairée par la lampe de bureau et l'écran. »"
+    },
+    {
+      "terme": "Practical lights",
+      "fr": "sources de jeu",
+      "definition": "Lampes visibles dans le cadre et réellement allumées : lampe de chevet, néon, bougie, phare. Elles justifient l'éclairage, donnent de la profondeur au décor et créent des points lumineux dans l'image.",
+      "vuDans": "Les scènes à la bougie de Barry Lyndon ; les néons de Blade Runner 2049.",
+      "aDemander": "« Ajoute des sources de jeu dans le décor : deux lampes chaudes en arrière-plan et un néon froid hors du sujet. »"
+    },
+    {
+      "terme": "Hard light / soft light",
+      "fr": "lumière dure ou douce",
+      "definition": "Une lumière dure vient d'une source petite par rapport au sujet et dessine des ombres nettes. Une lumière douce vient d'une source large ou diffusée et donne des ombres fondues. C'est la taille apparente de la source qui compte, pas sa puissance.",
+      "vuDans": "Le soleil de midi contre un ciel couvert ; un projecteur nu contre une boîte à lumière.",
+      "aDemander": "« Passe en lumière douce : source large et diffusée près du visage, ombres aux bords fondus. »"
+    },
+    {
+      "terme": "Rembrandt lighting",
+      "fr": "éclairage Rembrandt",
+      "definition": "Portrait éclairé par une source placée de côté et en hauteur, qui laisse un petit triangle de lumière sur la joue du côté sombre du visage. Le résultat donne du relief sans noyer la moitié du visage dans l'ombre.",
+      "vuDans": "Les portraits du peintre, d'où vient le nom ; un classique du portrait en studio.",
+      "aDemander": "« Éclaire le portrait à la Rembrandt : source à 45° de côté et en hauteur, triangle de lumière sur la joue opposée. »"
+    },
+    {
+      "terme": "Backlight / silhouette",
+      "fr": "contre-jour et silhouette",
+      "definition": "Placer la source derrière le sujet. Dosée, elle dessine un liseré lumineux qui le détache du fond. Seule et forte, elle le réduit à une forme noire, la silhouette, lisible par son seul contour.",
+      "vuDans": "Les personnages découpés sur un coucher de soleil ; les entrées en scène dans la fumée.",
+      "aDemander": "« Filme le personnage en silhouette : source derrière lui, aucune lumière de face, exposition réglée sur le fond. »"
+    },
+    {
+      "terme": "Color temperature (warm / cool)",
+      "fr": "température de couleur",
+      "definition": "Teinte d'une lumière, du chaud orangé au froid bleuté, mesurée en kelvins : environ 3 200 K pour une lampe à incandescence, 5 600 K pour la lumière du jour. Opposer une source chaude et une source froide sépare les plans et donne une humeur à la scène.",
+      "vuDans": "Le contraste orange et bleu sarcelle de nombreuses affiches et bandes-annonces.",
+      "aDemander": "« Oppose les températures : visage en lumière chaude à 3 200 K, arrière-plan en lumière froide. »"
+    },
+    {
+      "terme": "Lighting ratio",
+      "fr": "rapport d'éclairage",
+      "definition": "Rapport d'intensité entre le côté éclairé et le côté ombré d'un sujet, c'est-à-dire entre la lumière principale et l'appoint. Un rapport de 2 pour 1 donne un visage doux et lisible, 8 pour 1 un visage dramatique.",
+      "vuDans": "Les réglages d'un plateau d'interview ; la différence entre une comédie et un polar.",
+      "aDemander": "« Règle le rapport d'éclairage à 4 pour 1 : l'appoint quatre fois plus faible que la lumière principale. »"
+    },
+    {
+      "terme": "Headroom / lead room",
+      "fr": "air au-dessus et air devant",
+      "definition": "Le headroom est l'espace laissé entre le haut de la tête et le bord du cadre. Le lead room est l'espace laissé devant le regard ou le déplacement du sujet. Trop peu de l'un ou de l'autre, et le sujet paraît coincé contre le bord.",
+      "vuDans": "Le cadrage d'un présentateur de journal ; un coureur filmé de profil.",
+      "aDemander": "« Cadre le personnage avec du lead room : place-le sur le tiers gauche s'il regarde vers la droite. »"
+    },
+    {
+      "terme": "Frame within a frame",
+      "fr": "cadre dans le cadre",
+      "definition": "Entourer le sujet d'un cadre présent dans la scène : une porte, une fenêtre, une arche, un rétroviseur. Le regard est guidé, la profondeur est renforcée, et le sujet peut paraître enfermé ou observé.",
+      "vuDans": "Le plan final de La Prisonnière du désert, où John Wayne est vu depuis l'embrasure d'une porte.",
+      "aDemander": "« Cadre le personnage dans l'embrasure de la porte, intérieur sombre au premier plan, extérieur lumineux derrière lui. »"
+    },
+    {
+      "terme": "Symmetry / central framing",
+      "fr": "symétrie et cadrage central",
+      "definition": "Placer le sujet au centre, dans une composition identique des deux côtés, souvent avec un point de fuite unique au milieu. L'image paraît ordonnée, solennelle ou artificielle, à l'opposé du naturel de la règle des tiers.",
+      "vuDans": "Les films de Wes Anderson ; les couloirs de Shining de Stanley Kubrick.",
+      "aDemander": "« Compose en symétrie parfaite : sujet au centre, point de fuite unique, caméra bien de face et de niveau. »"
+    },
+    {
+      "terme": "Depth staging",
+      "fr": "étagement en profondeur",
+      "definition": "Répartir les éléments sur trois plans, premier plan, plan moyen et arrière-plan, pour donner du relief à une image plate. Un objet flou en amorce au premier plan suffit souvent à creuser le cadre.",
+      "vuDans": "Les paysages cadrés à travers des branches ; les plans en amorce par-dessus une épaule.",
+      "aDemander": "« Étage l'image en profondeur : feuillage flou en amorce, personnage au plan moyen, montagnes au fond. »"
+    },
+    {
+      "terme": "Deep focus / shallow focus",
+      "fr": "grande ou faible profondeur de champ",
+      "definition": "En deep focus, tout est net du premier plan au fond, et le spectateur choisit où regarder. En shallow focus, seule une mince tranche est nette, et le réalisateur choisit pour lui en isolant le sujet.",
+      "vuDans": "Citizen Kane, photographié par Gregg Toland, pour le deep focus ; les portraits à fond flou pour le shallow focus.",
+      "aDemander": "« Tourne en deep focus : petite ouverture, grand-angle, les deux personnages nets à des distances différentes. »"
+    },
+    {
+      "terme": "Aspect ratio",
+      "fr": "format d'image",
+      "definition": "Rapport entre la largeur et la hauteur du cadre. Un format large comme le 2,39:1 du Scope convient aux paysages et aux groupes, un format proche du carré comme le 4:3 resserre sur les visages. Le choix change ce qu'on peut composer.",
+      "vuDans": "The Grand Budapest Hotel, qui change de format selon l'époque racontée ; le passage du 4:3 au 16:9 à la télévision.",
+      "aDemander": "« Compose pour du 2,39:1 : sujets étalés dans la largeur, rien d'important dans les bandes hautes et basses. »"
+    },
+    {
+      "terme": "Blocking / staging",
+      "fr": "mise en place",
+      "definition": "Régler les positions et les déplacements des acteurs par rapport à la caméra et au décor. Qui est debout, qui s'approche, qui tourne le dos : la mise en place raconte les rapports de force avant même le dialogue.",
+      "vuDans": "Les scènes de groupe de Steven Spielberg, où les acteurs se recomposent dans un même plan.",
+      "aDemander": "« Règle la mise en place : le personnage dominant debout au premier plan, l'autre assis et plus petit dans le cadre. »"
+    },
+    {
+      "terme": "Shot / reverse shot",
+      "fr": "champ-contrechamp",
+      "definition": "Alterner un plan sur un personnage et un plan sur celui qui lui fait face, le plus souvent dans un dialogue. Chaque caméra reste du même côté de la ligne qui relie les deux acteurs, pour que leurs regards semblent se croiser.",
+      "vuDans": "Presque toutes les scènes de dialogue du cinéma et des séries.",
+      "aDemander": "« Monte le dialogue en champ-contrechamp, en amorce par-dessus l'épaule, sans franchir la ligne des 180 degrés. »"
+    },
+    {
+      "terme": "Long take / oner",
+      "fr": "plan-séquence",
+      "definition": "Plan long, sans coupe, qui couvre toute une scène. Le temps réel et la continuité de l'espace créent de la tension ou de l'immersion. Le prix est une mise en place et des mouvements de caméra réglés au millimètre.",
+      "vuDans": "Les Fils de l'homme d'Alfonso Cuarón ; 1917, construit pour paraître d'un seul tenant.",
+      "aDemander": "« Filme la scène en plan-séquence : caméra portée qui suit le personnage de la rue jusqu'à l'intérieur, sans coupe. »"
     }
   ]
 }
