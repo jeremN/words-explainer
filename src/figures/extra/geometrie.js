@@ -10,6 +10,12 @@ for(let j=0;j<4;j++)for(let i=0;i<6;i++){const [x,y]=cp(i,j), pin=j===0&&(i===0|
 const oct=Array.from({length:8},(_,k)=>{const a=(22.5+45*k)*Math.PI/180;return r1(260+56*Math.cos(a))+","+r1(76+56*Math.sin(a));}).join(" ");
 const px=(x,a)=>R(x,40,56,56,"n")+[[14,14],[42,14],[14,42],[42,42]].map(([u,v],k)=>C(x+u,40+v,7,k<a?"af":"n")).join("");
 const face=cx=>C(cx,52,26,"n")+C(cx-9,44,2,"f")+C(cx+9,44,2,"f");
+/* --- deuxième passe : aides --- */
+/* ruban de triangles en zigzag dans un rectangle (x, y, w, h), n pointes */
+const zz=(x,y,w,h,n,c="")=>R(x,y,w,h,c?"hs":"n")+P("M"+Array.from({length:n+1},(_,i)=>r1(x+w*i/n)+" "+(i%2?y:y+h)).join(" L"),c,"");
+const strand=i=>{const x=300+11.5*i, b=10*Math.sin(i*1.7), e=6*Math.sin(i*2.9+1);return P(`M${r1(x)} 42 Q${r1(x+b)} 84 ${r1(x+e)} ${r1(118+4*Math.sin(i*4.1))}`,"a","");};
+const card=x=>PG(`${x},42 ${x+50},42 ${x+42},120 ${x-8},120`,"n")+[12,25,38].map(u=>L(x+u,46,x+u-7,116,"lm","")).join("");
+/* --- fin aides 2 --- */
 export default {
 "alpha testing vs alpha blending":[128,
   [0,1,2,3,4,5,6,7].map(i=>R(30+22*i,40,22,34,i<4?"f":"n")).join("")
@@ -49,4 +55,18 @@ export default {
   +T(374,66,"reflet et usure","ta","start")
   +T(115,144,"arête vive : trop parfaite","tm")+T(305,144,"petit chanfrein","ta"),
   `Vue en coupe du coin d'un objet. Une arête parfaitement vive n'existe pas dans le réel ; un petit chanfrein offre une facette qui accroche la lumière et où l'usure se concentre.`],
+/* --- deuxième passe --- */
+"virtualized geometry / meshlets":[168,
+  L(240,46,170,68,"","")+L(280,46,350,68,"","")+L(150,94,125,116,"","")+L(190,94,215,116,"","")+L(330,94,305,116,"","")+L(370,94,395,116,"","")
+  +zz(220,20,80,26,2)+zz(130,68,80,26,4,"a")+zz(310,68,80,26,4)
+  +zz(85,116,80,26,8)+zz(175,116,80,26,8)+zz(265,116,80,26,8,"a")+zz(355,116,80,26,8,"a")
+  +T(20,37,"grossier","tm","start")+T(20,133,"fin","tm","start")+T(500,85,"dessinés","ta","end")
+  +T(170,160,"loin de la caméra","tm")+T(350,160,"près de la caméra","tm"),
+  `Le même modèle en paquets de triangles, du plus grossier au plus fin. Le moteur ne dessine que les paquets en orange : un niveau grossier suffit au loin, le niveau fin sert de près.`],
+"hair and fur strands":[150,
+  L(40,42,225,42,"w3","")+L(290,42,480,42,"w3","")+card(60)+card(112)+card(164)
+  +Array.from({length:16},(_,i)=>strand(i)).join("")
+  +T(132,22,"plaques texturées","tm")+T(385,22,"vrais brins","ta")
+  +T(132,140,"quelques polygones plats","tm")+T(385,140,"une courbe par brin","ta"),
+  `Deux façons de représenter une chevelure : à gauche, quelques plaques plates portant une image de cheveux ; à droite, chaque brin est une courbe simulée et éclairée pour elle-même.`],
 };

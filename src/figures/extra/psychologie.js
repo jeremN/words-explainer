@@ -37,4 +37,25 @@ export default {
   +[260,300,340,380,420].map(x=>ND(x,62,"A",false)).join("")+ND(466,62,"A",true)
   +T(340,32,"les autres : « A »","tm")+T(500,98,"le participant suit","ta","end")+T(380,130,"bonne réponse : B","tm"),
   `Expérience d'Asch : la ligne B égale visiblement le modèle, mais quand tous les autres répondent A, une partie des participants répondent A aussi.`],
+"ancrage": [130,
+  L(40,80,480,80,"lm","")+L(238,80,372,80,"d","")+P("M110 72 Q170 44 228 72","a","a")
+  +C(110,80,6,"af")+C(232,80,5,"f")+C(380,80,5,"n")
+  +T(170,36,"on s'en écarte trop peu","ta")
+  +T(110,104,"ancre","ta")+T(238,104,"estimation")+T(380,104,"sans ancre","tm")+T(480,124,"valeur estimée","tm","end"),
+  `L'estimation part du premier chiffre rencontré et s'en éloigne trop peu : elle reste plus proche de l'ancre que celle qu'on aurait donnée sans elle. Positions illustratives.`],
+"biais des coûts irrécupérables": [150,
+  L(290,26,290,122,"d","")
+  +R(120,40,170,24,"n")+R(290,40,180,24,"hs")+R(120,90,170,24,"n")+R(290,90,110,24,"hs")
+  +T(20,56,"continuer","","start")+T(20,106,"arrêter","","start")+T(290,18,"maintenant","tm")
+  +T(205,56,"déjà investi","tm")+T(205,106,"déjà investi","tm")+T(380,56,"à venir","ta")+T(345,106,"à venir","ta")
+  +T(200,140,"identique : ne compte pas","tm")+T(385,140,"seul à comparer","ta"),
+  `Ce qui est déjà dépensé est le même quel que soit le choix. Seuls les coûts et les bénéfices à venir, différents selon l'option, devraient décider.`],
+"effet du témoin": [150,
+  L(250,10,250,146,"lm d","")+L(176,66,86,66)
+  +[22,44,66,88,110].map(y=>L(443,y,336,66,"lm d","")).join("")
+  +C(70,66,9,"f")+C(190,66,9,"n")+C(320,66,9,"f")+[22,44,66,88,110].map(y=>C(450,y,7,"n")).join("")
+  +T(130,16,"un seul témoin","tm")+T(350,16,"plusieurs témoins","tm")
+  +T(70,94,"victime","tm")+T(190,94,"témoin","tm")+T(320,94,"victime","tm")
+  +T(130,138,"il se sent responsable","tm")+T(385,138,"responsabilité diluée","ta"),
+  `Seul, le témoin sait que l'aide dépend de lui. À plusieurs, chacun se sent moins responsable et prend le calme des autres pour un signe qu'il n'y a pas d'urgence.`],
 };

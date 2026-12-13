@@ -1,4 +1,10 @@
 import { T, L, P, C, box, R, PG, AX, ND } from "../kit.js";
+const rvPts=[[218,14],[222,40],[228,52],[225,60],[242,78],[233,84],[237,92],[232,100],[238,112],[227,124],[216,146]];
+const rvCR=p=>{let d="";for(let i=0;i<p.length-1;i++){const a=p[Math.max(i-1,0)],b=p[i],c=p[i+1],e=p[Math.min(i+2,p.length-1)];
+  d+=` C${(b[0]+(c[0]-a[0])/6).toFixed(1)} ${(b[1]+(c[1]-a[1])/6).toFixed(1)} ${(c[0]-(e[0]-b[0])/6).toFixed(1)} ${(c[1]-(e[1]-b[1])/6).toFixed(1)} ${c[0]} ${c[1]}`;}return d;};
+const rvR=rvPts.map(([x,y])=>[520-x,y]).reverse();
+const rvVase=`<path class="hs" d="M218 14${rvCR(rvPts)} L${rvR[0][0]} ${rvR[0][1]}${rvCR(rvR)} Z"/>`;
+const tvP=[0,0,4,4,5,5,4], tvO=[1,2,5,3,6,3];
 export default {
 "consonance et dissonance":[150,
   [30,130,230,290,390,490].map(x=>L(x,22,x,118,"lm d","")).join("")
@@ -38,4 +44,17 @@ export default {
   +T(150,18,"rouge","ta")+T(150,160,"vert","ta")+T(208,56,"orange","","start")+T(208,120,"jaune","","start")+T(92,120,"bleu","","end")+T(92,56,"violet","","end")
   +T(300,62,"face à face sur le cercle","ta","start")+T(300,90,"mélangées : gris","tm","start")+T(300,110,"côte à côte : contraste","tm","start"),
   `Sur le cercle chromatique des peintres, chaque couleur fait face à sa complémentaire : rouge et vert, orange et bleu, jaune et violet.`],
+"espace négatif":[168,
+  R(180,14,160,132,"f")+rvVase
+  +T(260,34,"vase","ta")+T(170,84,"profil","","end")+T(350,84,"profil","","start")
+  +T(260,162,"le vide entre les deux profils","tm"),
+  `Le vase de Rubin : l'espace laissé vide entre deux profils qui se font face dessine lui-même une figure.`],
+"thème et variations":[150,
+  P("M"+tvP.map((p,i)=>`${130+50*i} ${62-5*p}`).join(" L"),"lm","")
+  +P("M"+tvP.map((p,i)=>`${130+50*i} ${122-5*p}`+(i<6?` L${155+50*i} ${122-5*tvO[i]}`:"")).join(" L"),"lm","")
+  +tvP.map((p,i)=>C(130+50*i,62-5*p,5,"af")+C(130+50*i,122-5*p,5,"af")).join("")
+  +tvO.map((p,i)=>C(155+50*i,122-5*p,3,"f")).join("")
+  +T(20,56,"thème","","start")+T(20,116,"variation","","start")
+  +T(280,144,"en orange : les notes du thème, toujours là","ta"),
+  `La variation ajoute des notes et change le dessin, mais les notes du thème restent en place et le laissent reconnaissable. Contour de « Ah ! vous dirai-je, maman » ; ornements illustratifs.`],
 };

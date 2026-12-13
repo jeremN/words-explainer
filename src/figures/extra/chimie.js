@@ -7,6 +7,14 @@ const LIQ=[[209,102],[223,102],[237,102],[251,102],[265,102],[279,102],[293,102]
 const GAZ=[[380,40],[452,34],[410,70],[470,84],[376,98],[436,100]];
 const CH=[];for(let i=0;i<14;i++)CH.push([196+22*i,r1(52+13*Math.sin(i*0.9))]);
 const ring=(r,n,a0)=>Array.from({length:n},(_,i)=>{const a=a0+2*Math.PI*i/n;return [r1(150+r*Math.cos(a)),r1(80+r*Math.sin(a))];});
+/* Deuxième série. */
+const bcx=i=>74+28*i;
+const becher=(x,c="")=>P(`M${x} 30 V120 H${x+120} V30`,c,"")+L(x,48,x+120,48,"lm","");
+const SEL=[[104,60],[150,58],[190,64],[120,78],[168,80],[100,98],[140,104],[186,100],[200,84],[130,92],[160,66],[176,112]];
+const molec=(cx,s)=>L(cx,76,cx,40,"","")+L(cx,76,cx-44*s,92,"","")+L(cx,76,cx+44*s,66,"d","")
+  +PG(`${cx},76 ${cx+20*s},${116} ${cx+32*s},${106}`,"f")
+  +C(cx,76,10,"n")
+  +[[cx,34,"A"],[cx-48*s,94,"B"],[cx+48*s,64,"D"],[cx+28*s,114,"E"]].map(([x,y,t])=>C(x,y,11,t==="E"?"hs":"n")+T(x,y+4,t,t==="E"?"ta":"")).join("");
 export default {
 "énergie d'activation": [166,
   AX(50,145,480,14)
@@ -51,4 +59,45 @@ export default {
   +C(60,52,8,"hs")+L(84,52,160,52)
   +T(60,86,"monomère","ta")+T(339,96,"polymère : la même unité, enchaînée","tm"),
   `Un polymère est une très grande molécule faite de petites unités semblables, les monomères, accrochées bout à bout.`],
+"liaison chimique": [150,
+  C(78,72,24,"s")+C(112,72,24,"s")+C(95,65,3.5,"af")+C(95,79,3.5,"af")
+  +C(230,72,22,"n")+C(292,72,22,"n")+T(230,76,"+")+T(292,76,"−")+C(292,56,3.5,"af")
+  +P("M238 44 Q261 26 284 44","a","a")
+  +[0,1,2].map(i=>[0,1].map(j=>C(393+32*i,58+32*j,10,"n")+T(393+32*i,62+32*j,"+")).join("")).join("")
+  +[[376,74],[410,76],[441,72],[474,74],[409,42],[441,106],[380,104],[470,44]].map(([x,y])=>C(x,y,3.5,"af")).join("")
+  +T(95,122,"covalente")+T(261,122,"ionique")+T(425,122,"métallique")
+  +T(95,140,"électrons partagés","tm")+T(261,140,"électron cédé","tm")+T(425,140,"électrons libres","tm"),
+  `Trois façons de tenir des atomes ensemble, selon ce que deviennent les électrons (en orange) : mis en commun, cédés d'un atome à l'autre, ou circulant entre tous les atomes d'un métal.`],
+"acides et bases": [112,
+  Array.from({length:15},(_,i)=>R(60+28*i,50,28,22,i===7?"hs":"n")+T(bcx(i),65,String(i),i===7?"ta":"tm")).join("")
+  +L(bcx(3),42,bcx(2),42,"a","a")
+  +T(60,24,"acide","","start")+T(270,24,"neutre","ta")+T(480,24,"basique","","end")
+  +T(168,38,"acidité × 10","ta","start")
+  +T(60,96,"vinaigre, citron","tm","start")+T(480,96,"soude, bicarbonate","tm","end")+T(270,96,"pH","tm"),
+  `L'échelle de pH à 25 °C : acide en dessous de 7, basique au-dessus. Chaque unité de pH en moins correspond à une acidité dix fois plus forte.`],
+"oxydoréduction": [160,
+  P("M196 98 V60 H324 V98","lm","")
+  +becher(100)+becher(300)
+  +P("M157 42 V26 H363 V42","a w3","")+L(228,38,292,38,"a","a")
+  +R(150,42,14,72,"n")+R(356,42,14,72,"n")
+  +T(260,16,"électrons","ta")+T(260,76,"pont salin","tm")
+  +T(160,146,"oxydation : perd des électrons")+T(378,146,"réduction : en gagne"),
+  `Principe d'une pile : les deux demi-réactions sont séparées, et les électrons perdus d'un côté rejoignent l'autre en passant par le fil. Ce passage est un courant électrique.`],
+"tendances périodiques": [150,
+  PG("152,30 164,30 164,42 176,42 176,66 296,66 296,42 356,42 356,30 368,30 368,114 152,114","n")
+  +L(156,22,364,22,"a","a")+L(380,110,380,34,"a","a")
+  +L(364,126,156,126)+L(140,34,140,110)
+  +T(260,14,"plus électronégatifs","ta")+T(260,144,"atomes plus gros","tm")
+  +T(260,94,"tableau périodique","tm"),
+  `Tendance générale dans le tableau périodique : les atomes grossissent vers la gauche et vers le bas, l'électronégativité augmente vers la droite et vers le haut.`],
+"qui se ressemble s'assemble": [150,
+  R(311,48,118,26,"as")+becher(90)+becher(310)+L(310,74,430,74,"a","")
+  +SEL.map(([x,y])=>C(x,y,2.5,"f")).join("")
+  +T(370,65,"huile","ta")+T(370,102,"eau","tm")
+  +T(150,142,"sel dans l'eau : dissous")+T(370,142,"huile et eau : séparées"),
+  `Le sel, ionique, se disperse dans l'eau, qui est polaire. L'huile, apolaire, ne s'y mélange pas et forme une couche à part.`],
+"chiralité": [152,
+  L(260,26,260,128,"d lm","")+molec(170,1)+molec(350,-1)
+  +T(260,18,"miroir","tm")+T(260,148,"mêmes atomes, formes non superposables","ta"),
+  `Un atome central et quatre groupes différents (E pointe vers l'avant, D vers l'arrière) : la molécule et son image dans un miroir ne se superposent pas, comme une main droite et une main gauche.`],
 };

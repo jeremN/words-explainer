@@ -20,4 +20,12 @@ export default {
   +T(95,28,"croyance fausse","tm")+T(270,28,"on agit","tm")+T(435,28,"elle se réalise","tm")
   +T(265,118,"la rumeur devient vraie","ta"),
   `L'exemple de Merton : la banque était saine, mais la rumeur déclenche les retraits qui la ruinent. La prédiction a créé sa propre confirmation.`],
+"stratification sociale": [160,
+  L(125,132,125,28)+[41,79,117].map(y=>R(140,y-17,360,34,"n")).join("")
+  +[41,79,117].map(y=>L(228,y,410,y)).join("")+L(228,113,411,84,"a d","a")
+  +[41,79,117].map(y=>C(220,y,6,"n")+C(420,y,6,"n")).join("")
+  +T(220,16,"parents","tm")+T(420,16,"enfants","tm")
+  +T(20,62,"richesses","tm","start")+T(20,78,"pouvoir","tm","start")+T(20,94,"prestige","tm","start")
+  +T(320,152,"en pointillé : mobilité sociale","ta"),
+  `Des groupes hiérarchisés, inégaux dans l'accès aux richesses, au pouvoir et au prestige. Les positions tendent à se transmettre des parents aux enfants ; la mobilité sociale mesure les exceptions.`],
 };

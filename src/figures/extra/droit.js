@@ -29,4 +29,11 @@ export default {
   +box(110,86,90,28,"loi votée")+box(260,86,110,28,"promulgation")+box(420,86,80,28,"procès")
   +T(221,130,"avant","ta","end")+T(468,132,"QPC","ta","start")+T(345,146,"Conseil constitutionnel","ta"),
   `Aux États-Unis, tout tribunal peut écarter une loi à l'occasion d'un procès. En France, seul le Conseil constitutionnel le peut, saisi avant la promulgation ou par une QPC pendant un procès.`],
+"présomption d'innocence et charge de la preuve": [142,
+  R(60,54,400,22,"n")+R(60,54,230,22,"hs")+L(400,44,400,86,"w3","")
+  +L(60,92,286,92,"a","a")+L(296,92,396,92,"d","")
+  +T(60,44,"présumé innocent","tm","start")+T(400,36,"culpabilité établie")
+  +T(173,110,"preuves de l'accusation","ta")+T(346,110,"doute restant","tm")
+  +T(260,134,"tant que le seuil n'est pas atteint : acquittement","tm"),
+  `On part de l'innocence, et c'est à l'accusation d'apporter assez de preuves pour atteindre le seuil. S'il reste un doute, il profite à l'accusé.`],
 };

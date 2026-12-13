@@ -609,31 +609,73 @@ Object.assign(FIG,{
   `Le modèle donne une probabilité à chaque suite possible, en choisit une, puis recommence avec le texte allongé. Chiffres illustratifs.`]
 });
 
-/* Cinquième série : domaines sans planche jusque-là (un fichier par domaine) */
-import x0 from "./extra/arts.js";
-import x1 from "./extra/astronomie.js";
-import x2 from "./extra/biologie.js";
-import x3 from "./extra/chimie.js";
-import x4 from "./extra/droit.js";
-import x5 from "./extra/economie.js";
-import x6 from "./extra/geometrie.js";
-import x7 from "./extra/histoire.js";
-import x8 from "./extra/informatique.js";
-import x9 from "./extra/ingenierie.js";
-import x10 from "./extra/langages.js";
-import x11 from "./extra/linguistique.js";
-import x12 from "./extra/logique.js";
-import x13 from "./extra/mathematiques.js";
-import x14 from "./extra/medecine.js";
-import x15 from "./extra/philosophie.js";
-import x16 from "./extra/physique.js";
-import x17 from "./extra/pilotage.js";
-import x18 from "./extra/probabilites.js";
-import x19 from "./extra/psychologie.js";
-import x20 from "./extra/sociologie.js";
-import x21 from "./extra/terre.js";
-import x22 from "./extra/verif-agent.js";
-for (const m of [x0,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11,x12,x13,x14,x15,x16,x17,x18,x19,x20,x21,x22]) {
+/* Cinquième série : un fichier par domaine dans extra/ */
+import x0 from "./extra/abstraite.js";
+import x1 from "./extra/algorithmes.js";
+import x2 from "./extra/apprentissage.js";
+import x3 from "./extra/architecture.js";
+import x4 from "./extra/arts.js";
+import x5 from "./extra/astronomie.js";
+import x6 from "./extra/audio.js";
+import x7 from "./extra/automates.js";
+import x8 from "./extra/bases-3d.js";
+import x9 from "./extra/biologie.js";
+import x10 from "./extra/camera.js";
+import x11 from "./extra/chimie.js";
+import x12 from "./extra/ciel.js";
+import x13 from "./extra/cinema.js";
+import x14 from "./extra/compilateurs.js";
+import x15 from "./extra/composants.js";
+import x16 from "./extra/concurrence.js";
+import x17 from "./extra/correction.js";
+import x18 from "./extra/defilement.js";
+import x19 from "./extra/droit.js";
+import x20 from "./extra/economie.js";
+import x21 from "./extra/execution.js";
+import x22 from "./extra/exploitation.js";
+import x23 from "./extra/finitions.js";
+import x24 from "./extra/formal.js";
+import x25 from "./extra/game-feel.js";
+import x26 from "./extra/geometrie.js";
+import x27 from "./extra/gestes.js";
+import x28 from "./extra/gpu.js";
+import x29 from "./extra/histoire.js";
+import x30 from "./extra/informatique.js";
+import x31 from "./extra/ingenierie.js";
+import x32 from "./extra/interface.js";
+import x33 from "./extra/langages.js";
+import x34 from "./extra/linguistique.js";
+import x35 from "./extra/logique.js";
+import x36 from "./extra/lois-ux.js";
+import x37 from "./extra/lumiere.js";
+import x38 from "./extra/materiaux.js";
+import x39 from "./extra/mathematiques.js";
+import x40 from "./extra/medecine.js";
+import x41 from "./extra/modeles.js";
+import x42 from "./extra/motion.js";
+import x43 from "./extra/multijoueur.js";
+import x44 from "./extra/nature.js";
+import x45 from "./extra/ombres.js";
+import x46 from "./extra/patterns.js";
+import x47 from "./extra/performance.js";
+import x48 from "./extra/philosophie.js";
+import x49 from "./extra/physique.js";
+import x50 from "./extra/pilotage.js";
+import x51 from "./extra/plaisir.js";
+import x52 from "./extra/pratiques.js";
+import x53 from "./extra/probabilites.js";
+import x54 from "./extra/production.js";
+import x55 from "./extra/psychologie.js";
+import x56 from "./extra/reactivite.js";
+import x57 from "./extra/reflets.js";
+import x58 from "./extra/schemas.js";
+import x59 from "./extra/securite.js";
+import x60 from "./extra/sociologie.js";
+import x61 from "./extra/stabilite.js";
+import x62 from "./extra/systemes-jeu.js";
+import x63 from "./extra/terre.js";
+import x64 from "./extra/verif-agent.js";
+for (const m of [x0,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11,x12,x13,x14,x15,x16,x17,x18,x19,x20,x21,x22,x23,x24,x25,x26,x27,x28,x29,x30,x31,x32,x33,x34,x35,x36,x37,x38,x39,x40,x41,x42,x43,x44,x45,x46,x47,x48,x49,x50,x51,x52,x53,x54,x55,x56,x57,x58,x59,x60,x61,x62,x63,x64]) {
   for (const k in m) { if (FIG[k]) throw new Error("planche en double : " + k); FIG[k] = m[k]; }
 }
 

@@ -41,4 +41,38 @@ export default {
   ring(90,60,2,34,false)+ring(250,60,4,36,false)+ring(420,60,6,38,true)
   +T(90,124,"2 : 1 lien","tm")+T(250,124,"4 : 6 liens","tm")+T(420,124,"6 : 15 liens","ta"),
   `Chaque nouvel utilisateur peut joindre tous les autres : les liens possibles se multiplient plus vite que les utilisateurs, et le service prend de la valeur pour chacun.`],
+"inflation": [160,
+  AX(70,130,470,20)+P("M80 120 L270 50","","")+P("M270 50 L460 30","a w3","")+C(270,50,3,"f")
+  +T(78,28,"prix du panier","tm","start")+T(470,148,"temps","tm","end")
+  +T(190,64,"inflation forte","","end")
+  +T(365,72,"l'inflation ralentit :","ta")+T(365,88,"les prix montent encore","ta"),
+  `L'inflation est la pente : quand elle ralentit, le prix du panier monte moins vite, il ne baisse pas. Tracé illustratif.`],
+"monopole": [160,
+  AX(70,130,470,20)+L(70,97,340,97,"lm d","")+L(340,97,340,130,"lm d","")
+  +L(70,55,190,55,"a d","")+L(190,55,190,130,"a d","")
+  +L(100,30,440,125,"","")+L(82,95,82,59,"a","a")+L(334,118,198,118,"a","a")
+  +C(340,97,5,"f")+C(190,55,5,"af")
+  +T(62,26,"prix","tm","end")+T(470,148,"quantité","tm","end")+T(446,122,"demande","","start")
+  +T(200,48,"monopole","ta","start")+T(350,92,"concurrence","","start")
+  +T(92,80,"plus cher","ta","start")+T(266,148,"moins vendu","ta"),
+  `Face à la même demande, le vendeur unique choisit en général un prix plus élevé et vend moins que ne le feraient des entreprises en concurrence. Tracé illustratif.`],
+"tragédie des biens communs": [150,
+  P("M150 56 Q260 22 371 28","a","a")+[30,62,94,126].map(y=>L(170,75,371,y,"d","k")).join("")
+  +box(30,56,140,38,"pâturage commun")+C(380,30,8,"hs")+[62,94,126].map(y=>C(380,y,8,"n")).join("")
+  +T(250,16,"une bête de plus","ta")+T(396,34,"garde le gain","ta","start")
+  +T(396,82,"coût réparti","tm","start")+T(396,98,"entre tous","tm","start"),
+  `Celui qui ajoute une bête garde tout le bénéfice, alors que l'herbe en moins est supportée par tous les éleveurs : chacun est poussé à prélever davantage.`],
+"marché des lemons": [150,
+  L(166,50,198,50)+L(326,50,358,50)
+  +[0,1,2,3,4,5].map(i=>C(50+20*i,50,7,i<3?"n":"af")).join("")
+  +[0,1,2,3,4,5].map(i=>C(210+20*i,50,7,i<2?"n lm d":i<3?"n":"af")).join("")
+  +[0,1,2,3,4,5].map(i=>C(370+20*i,50,7,i<3?"n lm d":"af")).join("")
+  +R(85,84,30,40,"n")+R(245,98,30,26,"n")+R(405,112,30,12,"n")
+  +T(100,22,"qualité inconnue","tm")+T(260,22,"les bonnes se retirent","tm")+T(420,22,"restent les lemons","ta")
+  +T(76,108,"prix","tm","end")+T(260,144,"le prix offert suit la qualité moyenne","tm"),
+  `Faute de distinguer les bonnes voitures des mauvaises (en orange), l'acheteur n'offre qu'un prix moyen. Les vendeurs de bonnes voitures se retirent (en pointillé), la qualité moyenne baisse et le prix avec elle.`],
+"destruction créatrice": [150,
+  AX(60,120,470,20)+P("M70 44 C200 44 260 110 460 112","","")+P("M70 112 C260 112 320 40 460 36","a w3","")
+  +T(80,32,"techniques anciennes","","start")+T(460,24,"innovation","ta","end")+T(470,138,"temps","tm","end"),
+  `L'innovation fait disparaître des entreprises, des métiers et des techniques en même temps qu'elle en crée de nouveaux. Allure schématique, sans échelle.`],
 };

@@ -25,4 +25,19 @@ export default {
   +T(245,52,"prévu")+T(400,52,"interdit par la théorie","ta")+T(400,88,"observé ici : réfutée","ta")
   +T(345,116,"tout est permis","tm")+T(345,142,"rien ne peut la contredire","tm"),
   `Une théorie scientifique annonce ce qui ne doit pas se produire, et prend ainsi le risque d'être contredite. Une théorie compatible avec tout n'apprend rien.`],
+"utilitarisme":[140,
+  L(50,110,200,110,"","")+L(290,110,440,110,"","")
+  +[0,1,2,3,4].map(i=>R(62+26*i,80,20,30,"n")).join("")
+  +[0,1,2,3].map(i=>R(302+26*i,60,20,50,"n")).join("")+R(406,104,20,6,"hs")
+  +T(125,20,"action A","tm")+T(365,20,"action B","tm")
+  +T(125,130,"total moindre","tm")+T(365,130,"total plus grand : préférée")+T(436,100,"sacrifié","ta","start"),
+  `Chaque barre est le bien-être d'une personne, et chacune compte autant. L'action B l'emporte parce que le total est plus grand, même si l'un y perd : c'est le reproche souvent fait à la doctrine. Hauteurs illustratives.`],
+"voile d'ignorance":[150,
+  L(94,70,150,70)+L(160,16,160,132,"a d w3","")
+  +C(80,70,12,"n")
+  +[90,62,44,28].map((h,i)=>R(220+50*i,120-h,34,h,"n")+T(237+50*i,112-h,"?","tm")).join("")
+  +R(420,106,34,14,"hs")+T(437,98,"?","ta")
+  +T(80,100,"choix des règles","tm")+T(170,26,"voile","ta","start")
+  +T(337,142,"quelle place sera la mienne ?","tm"),
+  `Celui qui choisit les règles ignore quelle place il occupera. Ne pouvant favoriser son propre cas, il veillerait selon Rawls au sort de la place la plus défavorisée.`],
 };

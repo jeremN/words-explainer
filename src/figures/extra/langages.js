@@ -20,4 +20,11 @@ export default {
   +T(170,30,"résultat ?")+T(250,124,"x ?","ta")+T(330,30,"x = 3")+T(410,124,"4","ta")
   +L(140,140,486,140)+T(500,144,"t","tm","end"),
   `Le programme x + 1 vu comme un dialogue : on lui demande son résultat, il demande x, on répond 3, il répond 4. Sa stratégie, ce sont ses coups (en orange).`],
+"full abstraction": [150,
+  T(20,43,"source","","start")+T(20,125,"cible","","start")
+  +L(135,54,135,102)+L(385,54,385,102)+T(143,84,"compiler","tm","start")
+  +L(260,58,260,98,"a","a")+L(260,98,260,58,"a","a")+T(270,84,"et inversement","ta","start")
+  +box(90,24,90,30,"P1")+box(340,24,90,30,"P2")+box(90,106,90,30,"C(P1)")+box(340,106,90,30,"C(P2)")
+  +T(260,43,"indistinguables")+T(260,125,"indistinguables"),
+  `Deux programmes que rien ne distingue avant compilation restent indistinguables après, et inversement : la compilation ne laisse rien fuir.`],
 };

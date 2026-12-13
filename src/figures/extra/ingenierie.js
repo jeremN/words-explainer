@@ -2,6 +2,9 @@ import { T, L, P, C, box, R, PG, AX, ND } from "../kit.js";
 /* bruit pseudo-aléatoire reproductible */
 const NZ=(()=>{let s=17;return Array.from({length:51},()=>{s=(s*73+29)%101;return s/50-1;});})();
 const wave=(x0,amp,noise)=>"M"+NZ.map((n,i)=>`${x0+4*i} ${(75-amp*Math.sin(i*Math.PI/12.5)-(noise?amp*0.55*n:0)).toFixed(1)}`).join(" L");
+/* --- deuxième passe : aides --- */
+const pump=(x,y,t,ok)=>ok?box(x,y,90,28,t,"a"):R(x,y,90,28,"n d",4)+T(x+45,y+18,t,"tm");
+/* --- fin aides 2 --- */
 export default {
 "rétroaction": [146,
   L(82,70,106,70)+L(132,70,178,70)+L(280,70,308,70)+L(410,70,450,70)+L(355,26,355,52,"d")
@@ -44,4 +47,22 @@ export default {
   +T(272,53,"chaleur reçue","tm","start")+T(272,115,"chaleur rejetée","tm","start")+T(392,84,"travail","ta","start")
   +T(20,76,"rendement =","","start")+T(20,92,"travail / chaleur reçue","","start"),
   `Le moteur ne transforme en travail qu'une part de la chaleur reçue : le reste est forcément rejeté vers la source froide, d'où un rendement toujours inférieur à 1.`],
+/* --- deuxième passe --- */
+"redondance": [164,
+  L(20,75,50,75,"","")+P("M50 75 V50 H70","","")+P("M50 75 V100 H70","a","")+P("M160 50 H180 V75","d lm","")+P("M160 100 H180 V75 H222","a","a")
+  +pump(70,36,"en panne",false)+pump(70,86,"pompe 2",true)
+  +T(118,16,"pannes indépendantes","tm")+T(118,140,"le débit continue","ta")
+  +L(290,75,320,75,"","")+P("M320 75 V50 H340","","")+P("M320 75 V100 H340","","")+P("M430 50 H450 V75","d lm","")+P("M430 100 H450 V75 H486","d lm","")
+  +L(385,156,385,114,"w3","")+L(385,86,385,64,"w3","")
+  +L(378,128,392,142,"a w3","")+L(378,142,392,128,"a w3","")
+  +pump(340,36,"à l'arrêt",false)+pump(340,86,"à l'arrêt",false)
+  +T(385,16,"un seul câble pour deux","tm")+T(400,139,"câble coupé","ta","start"),
+  `À gauche, une pompe tombe en panne et l'autre prend le relais. À droite, les deux pompes dépendent du même câble : une seule coupure les arrête ensemble, la redondance ne protège plus.`],
+"modularité": [150,
+  L(260,52,260,76,"a","a")
+  +R(150,92,55,12,"n")+R(315,92,55,12,"n")
+  +box(40,80,110,36,"module A")+box(205,80,110,36,"module B")+box(370,80,110,36,"module C")
+  +box(205,20,110,30,"B′","a")+T(326,40,"remplaçant","ta","start")
+  +T(177,134,"interface","tm")+T(342,134,"interface","tm"),
+  `Les modules ne se touchent que par des interfaces fixées à l'avance. Tant que le remplaçant B′ respecte les mêmes interfaces, on change B sans toucher ni à A ni à C.`],
 };

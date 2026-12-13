@@ -42,4 +42,30 @@ export default {
   +T(240,98,"repris du cache","ta")+T(425,98,"q1, r1, q2")
   +T(240,128,"début identique : moins cher, plus rapide","ta"),
   `Deux requêtes successives commencent par le même texte. Ce début identique est repris du cache ; seule la fin nouvelle est traitée normalement.`],
+"context window": [124,
+  R(20,40,56,32,"s d lm")+R(84,40,56,32,"s d lm")
+  +R(160,40,100,32,"n")+R(260,40,90,32,"n")+R(350,40,140,32,"n")+R(154,34,342,44,"s a",4)
+  +T(210,60,"instructions")+T(305,60,"historique")+T(420,60,"résultats d'outils")
+  +T(325,24,"fenêtre de contexte","ta")+T(325,100,"tout ce que le modèle voit","ta")
+  +T(80,100,"hors fenêtre :","tm")+T(80,116,"n'existe pas","tm"),
+  `La fenêtre contient les instructions, l'historique et les résultats d'outils. Ce qui n'y figure pas n'existe pas pour le modèle.`],
+"agent skills": [152,
+  L(360,77,222,77,"a","a")
+  +R(20,24,200,106,"n",4)+[0,1,2].map(i=>R(36,52+24*i,168,18,i===1?"s a":"s lm")+T(120,65+24*i,"description "+"ABC"[i],i===1?"ta":"tm")).join("")
+  +box(360,24,140,28,"skill A")+box(360,63,140,28,"skill B","a")+box(360,102,140,28,"skill C")
+  +T(120,42,"contexte")+T(290,69,"chargé","ta")+T(290,97,"si la tâche","tm")+T(290,113,"s'y prête","tm")
+  +T(120,146,"toujours présentes","tm")+T(430,146,"dossiers complets","tm"),
+  `Seules les descriptions restent en permanence dans le contexte. Le dossier complet d'un skill n'est chargé que lorsque la tâche s'y prête.`],
+"human-in-the-loop": [124,
+  L(20,60,500,60)
+  +[140,290,430].map(x=>R(x-3,40,6,40,"af")).join("")
+  +T(140,30,"plan","ta")+T(290,30,"commande risquée","ta")+T(430,30,"fusion","ta")
+  +T(20,50,"agent","","start")+T(260,108,"l'humain valide avant que l'agent continue","tm"),
+  `Le travail de l'agent s'arrête à certaines étapes, données ici en exemple, et ne reprend qu'après la validation d'un humain.`],
+"ralph loop": [150,
+  [0,1,2].map(i=>L(80+140*i,112,80+140*i,73)+L(160+140*i,70,160+140*i,110,"a","a")).join("")
+  +R(60,112,400,28,"hs")
+  +[0,1,2].map(i=>R(60+140*i,30,120,40,"n",4)+T(120+140*i,46,"tour "+(i+1))+T(120+140*i,62,"contexte neuf","tm")).join("")
+  +T(260,18,"même prompt à chaque tour","tm")+T(260,130,"fichiers d'état","ta")+T(480,54,"…"),
+  `Chaque tour repart d'un contexte neuf, lit les fichiers d'état laissés par le précédent et y écrit les siens. Trois tours dessinés ; la boucle continue jusqu'à la fin du travail.`],
 };

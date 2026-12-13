@@ -1,4 +1,5 @@
 import { T, L, P, C, box, R, PG, AX, ND } from "../kit.js";
+const ghO=new Set(["2,1","3,1","6,0","0,3","5,2"]);
 export default {
 "validité et solidité":[160,
   R(30,12,460,136,"s",24)+R(110,40,360,96,"n",22)+R(280,66,172,58,"hs",20)
@@ -35,4 +36,15 @@ export default {
   +T(170,117,"≈ 50 faux positifs","ta")+T(30,144,"≈ 10 vrais positifs","","start")
   +T(290,104,"parmi les tests positifs :","tm","start")+T(290,122,"≈ 1 malade sur 6","ta","start"),
   `Quand la maladie est rare, les faux positifs dépassent les vrais. Valeurs illustratives : 1 % de malades, un test juste dans 95 % des cas.`],
+"généralisation hâtive":[146,
+  L(232,69,302,69)+R(93,47,44,22,"s a d",11)
+  +[0,1,2,3].map(j=>[0,1,2,3,4,5,6,7].map(i=>C(60+22*i,36+22*j,6,ghO.has(i+","+j)?"af":"n")+C(320+22*i,36+22*j,6,"af")).join("")).join("")
+  +T(137,18,"la population","tm")+T(397,18,"la conclusion","tm")
+  +T(137,132,"échantillon : 2 cas","ta")+T(397,132,"« tous pareils »","ta"),
+  `Deux cas frappants, pris pour représentatifs, deviennent une règle sur tout le groupe. Un échantillon aussi petit ne dit rien de l'ensemble.`],
+"sophisme de division":[150,
+  L(60,120,400,120,"","")+[96,20,16,24,18,22,14].map((h,i)=>R(80+44*i,120-h,28,h,"n")).join("")
+  +L(60,90,400,90,"a d","")
+  +T(410,94,"moyenne","ta","start")+T(230,140,"chaque membre du groupe","tm"),
+  `Une moyenne décrit le groupe, pas chacun de ses membres : ici presque tous sont en dessous. Hauteurs illustratives.`],
 };

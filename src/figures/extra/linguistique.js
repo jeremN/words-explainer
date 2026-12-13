@@ -35,4 +35,17 @@ export default {
   +T(139,54,"cantare","","start")+T(339,54,"chanter","","start")+T(139,80,"caballus","","start")+T(339,80,"cheval","","start")
   +T(260,112,"/k/ devant /a/ → « ch », dans tous les mots","ta"),
   `Le changement est régulier : dans les mêmes conditions, le même son évolue de la même façon dans tous les mots.`],
+"acquisition du langage":[150,
+  P("M50 110 H160 V88 H260 V66 H360","","")+P("M360 66 V44 H470","a w3","")+L(50,126,470,126)
+  +T(105,102,"babillage")+T(210,80,"premiers mots")+T(310,58,"phrases")+T(415,36,"grammaire","ta")
+  +T(50,144,"âge","tm","start")+T(415,144,"vers 4-5 ans","ta"),
+  `Les étapes se suivent dans le même ordre d'une langue à l'autre, et l'essentiel de la grammaire est en place vers quatre ou cinq ans. Seul ce dernier repère est daté ; la largeur des marches est arbitraire.`],
+"implicature":[140,
+  [0,1,2,3,4,5].map(i=>C(140+20*i,62,6,i<3?"f":"n")+C(140+20*i,96,6,"f")).join("")
+  +T(20,20,"« certains étudiants ont réussi »","","start")
+  +T(330,40,"dit","tm")+T(430,40,"compris","ta")
+  +T(20,66,"une partie","","start")+T(20,100,"tous","","start")
+  +T(330,66,"possible")+T(330,100,"possible")+T(430,66,"oui")+T(430,100,"écarté","ta")
+  +T(260,130,"implicature : « pas tous »","ta"),
+  `Littéralement, la phrase reste vraie si tous ont réussi. L'auditeur comprend pourtant « pas tous » : si c'était le cas, le locuteur l'aurait dit.`],
 };

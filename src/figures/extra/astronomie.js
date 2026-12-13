@@ -42,4 +42,26 @@ export default {
   +box(362,84,138,28,"étoile à neutrons")+box(362,124,138,28,"trou noir")
   +T(165,26,"comme le Soleil","ta")+T(165,138,"très massive","ta"),
   `Un nuage de gaz s'effondre en étoile, puis la masse de départ décide de la fin : naine blanche, ou supernova qui laisse une étoile à neutrons ou un trou noir.`],
+"expansion de l'univers": [140,
+  [[180,216],[240,312],[300,408]].map(([a,b])=>L(a,48,b-3,94,"a","a")).join("")
+  +[120,180,240,300].map((x,i)=>C(x,40,6,i?"n":"f")).join("")+[120,216,312,408].map((x,i)=>C(x,102,6,i?"n":"f")).join("")
+  +T(120,24,"nous","tm")
+  +T(20,44,"avant","","start")+T(20,106,"plus tard","","start")
+  +T(490,128,"plus loin : s'éloigne plus vite","ta","end"),
+  `Toutes les distances s'étirent dans la même proportion : plus une galaxie est loin de nous, plus elle s'éloigne vite. Vu d'une autre galaxie, le tableau serait le même, car il n'y a pas de centre.`],
+"trou noir": [156,
+  C(150,80,56,"s d lm")+L(211,80,292,80,"lm","")+L(292,40,170,68,"a","")
+  +P("M24 34 C80 36 118 48 131 62")
+  +C(150,80,24,"f")+C(150,80,25.5,"s a w3")+C(206,80,5,"n")
+  +T(24,24,"lumière","tm","start")
+  +T(300,44,"horizon des événements","ta","start")
+  +T(300,84,"à bonne distance :","tm","start")+T(300,100,"une orbite ordinaire","tm","start"),
+  `Rien de ce qui franchit l'horizon ne ressort, pas même la lumière. Mais, à bonne distance, un astre tourne autour d'un trou noir comme autour de tout autre astre de même masse.`],
+"voir loin, c'est voir le passé": [124,
+  L(438,56,204,56,"a","a")+L(176,56,54,56,"a","a")
+  +C(40,56,6,"f")+C(190,56,12,"n")+C(450,56,10,"n")
+  +T(40,84,"nous","tm")+T(190,30,"Soleil")+T(450,30,"Andromède")+T(320,46,"lumière","tm")
+  +T(190,84,"vu tel qu'il y a","ta")+T(190,100,"environ 8 minutes","ta")
+  +T(500,84,"vue telle qu'il y a plus","ta","end")+T(500,100,"de 2 millions d'années","ta","end"),
+  `La lumière met du temps à nous parvenir : on voit chaque astre tel qu'il était quand elle en est partie. Plus on regarde loin, plus l'image est ancienne. Distances non à l'échelle.`],
 };
