@@ -10,8 +10,14 @@
       "vuDans": "Le symbole O vient du mathématicien Paul Bachmann (1894), repris par Edmund Landau puis adopté en informatique. La documentation de Java annonce par exemple un coût en log(n) garanti pour les opérations de TreeMap.",
       "aDemander": "« Donne-moi la complexité en grand O de cette fonction, en temps et en mémoire, et dis-moi quelle ligne domine. »",
       "liens": [
-        { "vers": "Complexité algorithmique", "pourquoi": "la notion générale dont le grand O est l'écriture" },
-        { "vers": "Amortized complexity", "pourquoi": "quand le coût se juge en moyenne sur une suite d'opérations" }
+        {
+          "vers": "Complexité algorithmique",
+          "pourquoi": "la notion générale dont le grand O est l'écriture"
+        },
+        {
+          "vers": "Amortized complexity",
+          "pourquoi": "quand le coût se juge en moyenne sur une suite d'opérations"
+        }
       ]
     },
     {
@@ -21,7 +27,10 @@
       "vuDans": "La list de Python est un tableau dynamique, pas une liste chaînée. Le noyau Linux utilise partout sa liste doublement chaînée circulaire (list.h), et sa documentation rappelle elle-même qu'un tableau suffit souvent.",
       "aDemander": "« On insère surtout en fin et on lit par index : garde un tableau, pas une liste chaînée. »",
       "liens": [
-        { "vers": "Amortized complexity", "pourquoi": "explique pourquoi ajouter en fin de tableau dynamique reste bon marché" }
+        {
+          "vers": "Amortized complexity",
+          "pourquoi": "explique pourquoi ajouter en fin de tableau dynamique reste bon marché"
+        }
       ]
     },
     {
@@ -31,8 +40,14 @@
       "vuDans": "La pile d'appels d'un programme, celle qu'on lit dans une stack trace. Le deque de Python, que sa documentation présente comme une généralisation des piles et des files.",
       "aDemander": "« Traite les tâches dans l'ordre d'arrivée : utilise une file, pas une pile. »",
       "liens": [
-        { "vers": "BFS / DFS", "pourquoi": "la file donne le parcours en largeur, la pile le parcours en profondeur" },
-        { "vers": "Récursivité", "pourquoi": "chaque appel récursif empile un cadre sur la pile d'appels" }
+        {
+          "vers": "BFS / DFS",
+          "pourquoi": "la file donne le parcours en largeur, la pile le parcours en profondeur"
+        },
+        {
+          "vers": "Récursivité",
+          "pourquoi": "chaque appel récursif empile un cadre sur la pile d'appels"
+        }
       ]
     },
     {
@@ -42,8 +57,14 @@
       "vuDans": "Le dict de Python et la HashMap de Java, dont la documentation promet un temps constant pour get et put si le hachage répartit bien les clés.",
       "aDemander": "« Remplace cette recherche dans une liste par une table de hachage indexée sur l'identifiant. »",
       "liens": [
-        { "vers": "Hachage", "pourquoi": "la fonction qui transforme la clé en numéro de case" },
-        { "vers": "Bloom filter", "pourquoi": "variante très compacte qui répond seulement à la question de présence" }
+        {
+          "vers": "Hachage",
+          "pourquoi": "la fonction qui transforme la clé en numéro de case"
+        },
+        {
+          "vers": "Bloom filter",
+          "pourquoi": "variante très compacte qui répond seulement à la question de présence"
+        }
       ]
     },
     {
@@ -53,8 +74,14 @@
       "vuDans": "TreeMap en Java, que sa documentation décrit comme une implémentation à base d'arbre rouge-noir avec un coût en log(n) garanti.",
       "aDemander": "« J'ai besoin des clés dans l'ordre et de requêtes par intervalle : prends un arbre de recherche équilibré plutôt qu'une table de hachage. »",
       "liens": [
-        { "vers": "Recherche dichotomique", "pourquoi": "le même principe de division par deux, sur un tableau trié" },
-        { "vers": "B-tree", "pourquoi": "la version à nœuds larges, pensée pour le disque" }
+        {
+          "vers": "Recherche dichotomique",
+          "pourquoi": "le même principe de division par deux, sur un tableau trié"
+        },
+        {
+          "vers": "B-tree",
+          "pourquoi": "la version à nœuds larges, pensée pour le disque"
+        }
       ]
     },
     {
@@ -64,7 +91,10 @@
       "vuDans": "Le tas binaire a été publié par J. W. J. Williams en 1964 avec le tri par tas (heapsort). Le module heapq de Python fournit un tas minimum, PriorityQueue de Java repose sur un tas.",
       "aDemander": "« Pour garder les 10 meilleurs scores d'un flux, utilise un tas de taille 10 au lieu de tout trier. »",
       "liens": [
-        { "vers": "Dijkstra's algorithm", "pourquoi": "s'en sert pour choisir le prochain sommet le plus proche" }
+        {
+          "vers": "Dijkstra's algorithm",
+          "pourquoi": "s'en sert pour choisir le prochain sommet le plus proche"
+        }
       ]
     },
     {
@@ -74,8 +104,14 @@
       "vuDans": "Le problème des sept ponts de Königsberg, résolu par Euler en 1736, passe pour le point de départ de la théorie des graphes. Aujourd'hui : réseaux routiers, réseaux sociaux, arbres de dépendances des gestionnaires de paquets.",
       "aDemander": "« Modélise les modules comme un graphe orienté de dépendances et dis-moi s'il contient un cycle. »",
       "liens": [
-        { "vers": "BFS / DFS", "pourquoi": "les deux façons de base de le parcourir" },
-        { "vers": "Topological sort", "pourquoi": "ordonner un graphe de dépendances" }
+        {
+          "vers": "BFS / DFS",
+          "pourquoi": "les deux façons de base de le parcourir"
+        },
+        {
+          "vers": "Topological sort",
+          "pourquoi": "ordonner un graphe de dépendances"
+        }
       ]
     },
     {
@@ -92,7 +128,10 @@
       "vuDans": "Inventé par Rudolf Bayer et Edward McCreight chez Boeing (rapport de 1970, article de 1972). C'est le type d'index par défaut de PostgreSQL, et SQLite stocke ses tables et ses index dans des B-trees.",
       "aDemander": "« Cette requête filtre et trie sur created_at : ajoute un index B-tree sur cette colonne et montre-moi le plan d'exécution avant et après. »",
       "liens": [
-        { "vers": "Binary search tree", "pourquoi": "le même principe avec deux enfants par nœud, en mémoire" }
+        {
+          "vers": "Binary search tree",
+          "pourquoi": "le même principe avec deux enfants par nœud, en mémoire"
+        }
       ]
     },
     {
@@ -102,8 +141,14 @@
       "vuDans": "Décrit par Burton Bloom en 1970. Cassandra et RocksDB en gardent un par fichier de données pour éviter de lire sur disque les fichiers qui ne peuvent pas contenir la clé.",
       "aDemander": "« Avant d'interroger la base pour chaque URL, passe par un filtre de Bloom des URL déjà vues, avec 1 % de faux positifs au plus. »",
       "liens": [
-        { "vers": "Hachage", "pourquoi": "le filtre repose sur plusieurs fonctions de hachage" },
-        { "vers": "Hash table", "pourquoi": "l'alternative exacte, mais bien plus gourmande en mémoire" }
+        {
+          "vers": "Hachage",
+          "pourquoi": "le filtre repose sur plusieurs fonctions de hachage"
+        },
+        {
+          "vers": "Hash table",
+          "pourquoi": "l'alternative exacte, mais bien plus gourmande en mémoire"
+        }
       ]
     },
     {
@@ -113,8 +158,14 @@
       "vuDans": "Le tri rapide est dû à Tony Hoare (conçu vers 1959-1960, publié en 1961), le tri fusion est attribué à John von Neumann (1945). Python trie avec Timsort, un tri fusion adaptatif de Tim Peters (2002), repris par V8 pour Array.prototype.sort depuis Chrome 70.",
       "aDemander": "« Trie par date puis par nom, et vérifie que le tri utilisé est stable, sinon l'ordre par date sera perdu. »",
       "liens": [
-        { "vers": "Diviser pour régner", "pourquoi": "les deux tris coupent le problème en moitiés" },
-        { "vers": "Big O notation", "pourquoi": "O(n log n) contre O(n²) dans le pire cas" }
+        {
+          "vers": "Diviser pour régner",
+          "pourquoi": "les deux tris coupent le problème en moitiés"
+        },
+        {
+          "vers": "Big O notation",
+          "pourquoi": "O(n log n) contre O(n²) dans le pire cas"
+        }
       ]
     },
     {
@@ -124,8 +175,14 @@
       "vuDans": "Le BFS a été publié par Edward F. Moore en 1959 pour trouver le plus court chemin dans un labyrinthe (Konrad Zuse l'avait décrit dès 1945 dans une thèse restée longtemps inédite).",
       "aDemander": "« Trouve le nombre minimal de coups avec un BFS depuis la case de départ, pas avec un DFS. »",
       "liens": [
-        { "vers": "Stack / queue", "pourquoi": "le BFS utilise une file, le DFS une pile" },
-        { "vers": "Dijkstra's algorithm", "pourquoi": "la suite logique quand les arêtes ont des poids" }
+        {
+          "vers": "Stack / queue",
+          "pourquoi": "le BFS utilise une file, le DFS une pile"
+        },
+        {
+          "vers": "Dijkstra's algorithm",
+          "pourquoi": "la suite logique quand les arêtes ont des poids"
+        }
       ]
     },
     {
@@ -135,8 +192,14 @@
       "vuDans": "Conçu par Edsger Dijkstra en 1956 et publié en 1959. Le protocole de routage OSPF (RFC 2328) calcule ses routes en construisant un arbre des plus courts chemins de cette façon.",
       "aDemander": "« Calcule l'itinéraire le moins cher avec Dijkstra et une file de priorité, les poids étant les temps de trajet. »",
       "liens": [
-        { "vers": "Heap / priority queue", "pourquoi": "sert à tirer le sommet le plus proche à chaque tour" },
-        { "vers": "A* pathfinding", "pourquoi": "Dijkstra guidé par une estimation de la distance restante" }
+        {
+          "vers": "Heap / priority queue",
+          "pourquoi": "sert à tirer le sommet le plus proche à chaque tour"
+        },
+        {
+          "vers": "A* pathfinding",
+          "pourquoi": "Dijkstra guidé par une estimation de la distance restante"
+        }
       ]
     },
     {
@@ -146,7 +209,10 @@
       "vuDans": "L'algorithme d'Arthur Kahn (1962), qui retire tour à tour les sommets sans dépendance restante. Le module graphlib de Python (TopologicalSorter) lève une CycleError quand il rencontre un cycle. La commande Unix tsort.",
       "aDemander": "« Ordonne les étapes du build par tri topologique et affiche le cycle exact si tu en trouves un. »",
       "liens": [
-        { "vers": "Graph", "pourquoi": "s'applique à un graphe orienté sans cycle" }
+        {
+          "vers": "Graph",
+          "pourquoi": "s'applique à un graphe orienté sans cycle"
+        }
       ]
     },
     {
@@ -156,8 +222,14 @@
       "vuDans": "Richard Bellman, à la RAND Corporation au début des années 1950. Il a raconté avoir choisi ce nom en partie pour qu'il sonne bien auprès de sa hiérarchie. Exemples classiques : la distance d'édition entre deux chaînes, la plus longue sous-séquence commune utilisée par les outils de diff.",
       "aDemander": "« Cette récursion recalcule les mêmes cas : réécris-la en programmation dynamique avec un tableau rempli du plus petit cas au plus grand. »",
       "liens": [
-        { "vers": "Memoization", "pourquoi": "la version descendante : la même récursion, avec un cache" },
-        { "vers": "Greedy algorithm", "pourquoi": "l'approche plus rapide, quand un choix local suffit" }
+        {
+          "vers": "Memoization",
+          "pourquoi": "la version descendante : la même récursion, avec un cache"
+        },
+        {
+          "vers": "Greedy algorithm",
+          "pourquoi": "l'approche plus rapide, quand un choix local suffit"
+        }
       ]
     },
     {
@@ -167,8 +239,14 @@
       "vuDans": "Le terme vient des « memo functions » de Donald Michie (Nature, 1968). En Python : les décorateurs functools.cache et functools.lru_cache.",
       "aDemander": "« Mémoïse cette fonction récursive, avec un cache borné à 1 000 entrées. »",
       "liens": [
-        { "vers": "Dynamic programming", "pourquoi": "la mémoïsation en est la forme descendante" },
-        { "vers": "Cache", "pourquoi": "la même idée à l'échelle d'un système" }
+        {
+          "vers": "Dynamic programming",
+          "pourquoi": "la mémoïsation en est la forme descendante"
+        },
+        {
+          "vers": "Cache",
+          "pourquoi": "la même idée à l'échelle d'un système"
+        }
       ]
     },
     {
@@ -178,19 +256,30 @@
       "vuDans": "Le codage de Huffman (1952), utilisé par le format de compression DEFLATE des fichiers ZIP. L'algorithme de Kruskal pour l'arbre couvrant de poids minimal.",
       "aDemander": "« Ton approche gloutonne est-elle optimale ici ? Donne une preuve, ou un contre-exemple si elle ne l'est pas. »",
       "liens": [
-        { "vers": "Dynamic programming", "pourquoi": "le recours quand le choix local ne suffit pas" },
-        { "vers": "Union-find", "pourquoi": "la structure qui rend Kruskal efficace" }
+        {
+          "vers": "Dynamic programming",
+          "pourquoi": "le recours quand le choix local ne suffit pas"
+        },
+        {
+          "vers": "Union-find",
+          "pourquoi": "la structure qui rend Kruskal efficace"
+        }
       ]
     },
     {
       "terme": "Backtracking",
-      "fr": "retour sur trace",
       "definition": "Construire une solution morceau par morceau, et dès qu'un choix mène à une impasse, l'annuler pour essayer le suivant. C'est une recherche exhaustive, mais qui abandonne tôt les branches sans issue au lieu de tout énumérer. Le coût reste exponentiel dans le pire cas : tout se joue sur la capacité à couper tôt. En français on dit aussi « retour arrière », et très souvent on garde le mot anglais.",
       "vuDans": "Le problème des huit reines, exemple d'école, et les solveurs de sudoku. Le mot est attribué au mathématicien D. H. Lehmer, dans les années 1950.",
       "aDemander": "« Résous la grille par backtracking : place une valeur, vérifie les contraintes tout de suite, et reviens en arrière dès qu'une case n'a plus de candidat. »",
       "liens": [
-        { "vers": "BFS / DFS", "pourquoi": "c'est un parcours en profondeur de l'arbre des choix" },
-        { "vers": "Récursivité", "pourquoi": "la façon la plus courante de l'écrire" }
+        {
+          "vers": "BFS / DFS",
+          "pourquoi": "c'est un parcours en profondeur de l'arbre des choix"
+        },
+        {
+          "vers": "Récursivité",
+          "pourquoi": "la façon la plus courante de l'écrire"
+        }
       ]
     },
     {
@@ -200,7 +289,10 @@
       "vuDans": "Des classiques d'entretien technique : trouver deux nombres d'un tableau trié dont la somme vaut une cible, ou la plus longue sous-chaîne sans caractère répété. Ce sont des noms de recettes issus de la préparation aux entretiens plus que des termes académiques.",
       "aDemander": "« Remplace la double boucle par une fenêtre glissante : avance la droite, recule la gauche tant que la contrainte est violée. »",
       "liens": [
-        { "vers": "Big O notation", "pourquoi": "le gain attendu : de O(n²) à O(n)" }
+        {
+          "vers": "Big O notation",
+          "pourquoi": "le gain attendu : de O(n²) à O(n)"
+        }
       ]
     },
     {
@@ -210,8 +302,14 @@
       "vuDans": "L'article « Amortized Computational Complexity » de Robert Tarjan (1985). Le append des listes Python, qui réservent de la place en avance pour espacer les recopies.",
       "aDemander": "« L'ajout est en O(1) amorti, mais quel est le pire cas d'un seul appel ? On ne peut pas se permettre un pic pendant une frame. »",
       "liens": [
-        { "vers": "Big O notation", "pourquoi": "la notation dans laquelle ce coût s'exprime" },
-        { "vers": "Array vs linked list", "pourquoi": "le tableau dynamique en est l'exemple type" }
+        {
+          "vers": "Big O notation",
+          "pourquoi": "la notation dans laquelle ce coût s'exprime"
+        },
+        {
+          "vers": "Array vs linked list",
+          "pourquoi": "le tableau dynamique en est l'exemple type"
+        }
       ]
     },
     {
@@ -221,19 +319,30 @@
       "vuDans": "Stephen Cook a montré en 1971 que la satisfiabilité booléenne (SAT) est NP-complète, résultat obtenu aussi par Leonid Levin. Richard Karp en a tiré en 1972 une liste de 21 problèmes NP-complets. P = NP est l'un des problèmes du prix du millénaire de l'institut Clay.",
       "aDemander": "« Ce problème d'emploi du temps ressemble à un problème NP-complet : propose une heuristique ou un solveur plutôt qu'un algorithme exact. »",
       "liens": [
-        { "vers": "Complexité algorithmique", "pourquoi": "le cadre général de ces classes de problèmes" },
-        { "vers": "Backtracking", "pourquoi": "la méthode exacte de base, exponentielle dans le pire cas" }
+        {
+          "vers": "Complexité algorithmique",
+          "pourquoi": "le cadre général de ces classes de problèmes"
+        },
+        {
+          "vers": "Backtracking",
+          "pourquoi": "la méthode exacte de base, exponentielle dans le pire cas"
+        }
       ]
     },
     {
       "terme": "Union-find",
-      "fr": "unir et trouver",
       "definition": "Une structure qui suit des éléments répartis en groupes et répond à deux demandes : ces deux éléments sont-ils dans le même groupe (find), et fusionne ces deux groupes (union). Chaque groupe est un petit arbre dont la racine sert de représentant. Deux astuces, la compression de chemin et l'union par rang, rendent chaque opération presque constante en pratique. Limite : on peut fusionner des groupes, pas les séparer. On l'appelle aussi « disjoint-set » ou ensembles disjoints, et le nom anglais est celui qui s'emploie le plus.",
       "vuDans": "Introduite par Bernard Galler et Michael Fischer en 1964. Robert Tarjan a établi en 1975 sa borne quasi constante. L'algorithme de Kruskal s'en sert pour savoir si une arête fermerait un cycle.",
       "aDemander": "« Pour regrouper les comptes qui partagent un e-mail, utilise un union-find avec compression de chemin. »",
       "liens": [
-        { "vers": "Graph", "pourquoi": "sert à suivre les composantes connexes d'un graphe" },
-        { "vers": "Amortized complexity", "pourquoi": "son coût quasi constant est un coût amorti" }
+        {
+          "vers": "Graph",
+          "pourquoi": "sert à suivre les composantes connexes d'un graphe"
+        },
+        {
+          "vers": "Amortized complexity",
+          "pourquoi": "son coût quasi constant est un coût amorti"
+        }
       ]
     }
   ]

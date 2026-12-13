@@ -9,8 +9,14 @@
       "vuDans": "Les principes sont rassemblés par Robert C. Martin dans « Design Principles and Design Patterns » (2000). L'acronyme est attribué à Michael Feathers, vers 2004 selon la source la plus citée.",
       "aDemander": "« Cette classe lit le fichier, calcule le total et envoie le mail : découpe-la pour qu'elle n'ait plus qu'une seule raison de changer. »",
       "liens": [
-        { "vers": "Coupling / cohesion", "pourquoi": "SOLID vise un couplage faible et une cohésion forte" },
-        { "vers": "Separation of concerns", "pourquoi": "le S de SOLID en est une version à l'échelle de la classe" }
+        {
+          "vers": "Coupling / cohesion",
+          "pourquoi": "SOLID vise un couplage faible et une cohésion forte"
+        },
+        {
+          "vers": "Separation of concerns",
+          "pourquoi": "le S de SOLID en est une version à l'échelle de la classe"
+        }
       ]
     },
     {
@@ -20,7 +26,10 @@
       "vuDans": "Formulé par Andrew Hunt et David Thomas dans « The Pragmatic Programmer » (1999), qui l'appliquent aussi aux schémas de base, aux plans de test et à la documentation.",
       "aDemander": "« Le taux de TVA est écrit en dur à quatre endroits : mets-le à un seul endroit et fais pointer les autres dessus. »",
       "liens": [
-        { "vers": "Coupling / cohesion", "pourquoi": "factoriser trop tôt couple des modules qui n'avaient rien à voir" }
+        {
+          "vers": "Coupling / cohesion",
+          "pourquoi": "factoriser trop tôt couple des modules qui n'avaient rien à voir"
+        }
       ]
     },
     {
@@ -30,8 +39,14 @@
       "vuDans": "Un mot d'ordre de l'Extreme Programming (Kent Beck, Ron Jeffries) ; l'article « Yagni » de Martin Fowler (2015) en détaille les coûts.",
       "aDemander": "« On n'a qu'un seul format d'export aujourd'hui : retire le système de plugins et écris juste l'export CSV. »",
       "liens": [
-        { "vers": "KISS (keep it simple, stupid)", "pourquoi": "même famille : ne pas construire plus que nécessaire" },
-        { "vers": "Premature optimization", "pourquoi": "autre façon de travailler pour un besoin non prouvé" }
+        {
+          "vers": "KISS (keep it simple, stupid)",
+          "pourquoi": "même famille : ne pas construire plus que nécessaire"
+        },
+        {
+          "vers": "Premature optimization",
+          "pourquoi": "autre façon de travailler pour un besoin non prouvé"
+        }
       ]
     },
     {
@@ -41,8 +56,14 @@
       "vuDans": "L'expression est généralement attribuée à Kelly Johnson, ingénieur en chef des Skunk Works de Lockheed, qui voulait des avions réparables sur le terrain avec des outils ordinaires. L'attribution exacte reste mal documentée.",
       "aDemander": "« Avant d'ajouter une couche de cache et une file de messages, montre-moi la version la plus simple qui passe les tests. »",
       "liens": [
-        { "vers": "YAGNI (you aren't gonna need it)", "pourquoi": "la simplicité commence par ce qu'on ne construit pas" },
-        { "vers": "Rasoir d'Occam", "pourquoi": "le même réflexe appliqué aux explications" }
+        {
+          "vers": "YAGNI (you aren't gonna need it)",
+          "pourquoi": "la simplicité commence par ce qu'on ne construit pas"
+        },
+        {
+          "vers": "Rasoir d'Occam",
+          "pourquoi": "le même réflexe appliqué aux explications"
+        }
       ]
     },
     {
@@ -52,8 +73,14 @@
       "vuDans": "L'expression vient très probablement d'Edsger Dijkstra, dans la note EWD447 « On the role of scientific thought » (1974). Exemples courants : HTML, CSS et JavaScript, ou le modèle MVC.",
       "aDemander": "« Le calcul du prix est mélangé au code d'affichage : sors-le dans une fonction qui ne connaît rien de l'interface. »",
       "liens": [
-        { "vers": "Coupling / cohesion", "pourquoi": "les deux mesures qui disent si le découpage est réussi" },
-        { "vers": "Modularité", "pourquoi": "le même principe vu par l'ingénieur" }
+        {
+          "vers": "Coupling / cohesion",
+          "pourquoi": "les deux mesures qui disent si le découpage est réussi"
+        },
+        {
+          "vers": "Modularité",
+          "pourquoi": "le même principe vu par l'ingénieur"
+        }
       ]
     },
     {
@@ -63,19 +90,30 @@
       "vuDans": "Deux notions issues du « structured design » de Larry Constantine, diffusées par l'article de Stevens, Myers et Constantine dans l'IBM Systems Journal (1974). Une étude récente conteste qu'ils en soient les premiers auteurs.",
       "aDemander": "« Liste ce que ce module importe des autres et dis-moi quelles dépendances on peut couper ou remplacer par une interface. »",
       "liens": [
-        { "vers": "Separation of concerns", "pourquoi": "le principe que ces deux mesures permettent d'évaluer" },
-        { "vers": "Modularité", "pourquoi": "un module n'est utile que s'il est peu couplé" }
+        {
+          "vers": "Separation of concerns",
+          "pourquoi": "le principe que ces deux mesures permettent d'évaluer"
+        },
+        {
+          "vers": "Modularité",
+          "pourquoi": "un module n'est utile que s'il est peu couplé"
+        }
       ]
     },
     {
       "terme": "Refactoring",
-      "fr": "remaniement",
       "definition": "Changer la structure interne d'un code pour le rendre plus clair et plus facile à modifier, sans changer ce qu'il fait vu de l'extérieur. On avance par petites étapes sûres (renommer, extraire une fonction, déplacer une méthode) en relançant les tests à chaque fois. Si le comportement change, ce n'est plus du refactoring : mélanger remaniement et nouvelle fonctionnalité dans le même changement rend les bugs introuvables.",
       "vuDans": "Le livre « Refactoring » de Martin Fowler (1999, deuxième édition fin 2018) et son catalogue sur refactoring.com ; les menus de remaniement automatique des IDE.",
       "aDemander": "« Refactore cette fonction de 200 lignes en étapes séparées, sans changer le comportement, et relance les tests après chaque étape. »",
       "liens": [
-        { "vers": "Code smell", "pourquoi": "l'indice qui dit où refactorer" },
-        { "vers": "Technical debt", "pourquoi": "le refactoring est la façon de la rembourser" }
+        {
+          "vers": "Code smell",
+          "pourquoi": "l'indice qui dit où refactorer"
+        },
+        {
+          "vers": "Technical debt",
+          "pourquoi": "le refactoring est la façon de la rembourser"
+        }
       ]
     },
     {
@@ -85,19 +123,30 @@
       "vuDans": "Métaphore de Ward Cunningham, dans un retour d'expérience présenté à OOPSLA en 1992 à propos du logiciel financier WyCash.",
       "aDemander": "« Ce contournement est une dette assumée : note-la dans le suivi avec ce qu'elle coûtera si on ne la rembourse pas avant la version suivante. »",
       "liens": [
-        { "vers": "Refactoring", "pourquoi": "le moyen de rembourser" },
-        { "vers": "Code smell", "pourquoi": "le symptôme visible d'une dette" }
+        {
+          "vers": "Refactoring",
+          "pourquoi": "le moyen de rembourser"
+        },
+        {
+          "vers": "Code smell",
+          "pourquoi": "le symptôme visible d'une dette"
+        }
       ]
     },
     {
       "terme": "Code smell",
-      "fr": "odeur de code",
       "definition": "Un indice de surface, rapide à repérer, qui signale souvent un problème de conception plus profond : fonction interminable, classe qui sait tout, liste de dix paramètres, code dupliqué. Ce n'est pas un bug, le code fonctionne. C'est une invitation à regarder de plus près, pas une preuve : parfois l'odeur est justifiée et il n'y a rien à corriger.",
       "vuDans": "Selon Martin Fowler, le terme vient de Kent Beck, pendant l'écriture du livre « Refactoring » (1999), qui en dresse un catalogue. Les linters et SonarQube en détectent automatiquement une partie.",
       "aDemander": "« Relis ce fichier et liste les code smells par ordre de gravité, sans rien corriger pour l'instant. »",
       "liens": [
-        { "vers": "Refactoring", "pourquoi": "chaque odeur a ses remaniements types" },
-        { "vers": "Technical debt", "pourquoi": "les odeurs qui s'accumulent en sont le signe" }
+        {
+          "vers": "Refactoring",
+          "pourquoi": "chaque odeur a ses remaniements types"
+        },
+        {
+          "vers": "Technical debt",
+          "pourquoi": "les odeurs qui s'accumulent en sont le signe"
+        }
       ]
     },
     {
@@ -107,8 +156,14 @@
       "vuDans": "Haskell, qui sépare les effets dans le type IO ; les reducers de Redux, qui doivent être purs.",
       "aDemander": "« Rends cette fonction pure : passe-lui la date en argument au lieu de lire l'horloge, et renvoie le résultat au lieu d'écrire en base. »",
       "liens": [
-        { "vers": "Immutability", "pourquoi": "des données qu'on ne modifie pas rendent la pureté naturelle" },
-        { "vers": "Determinism", "pourquoi": "une fonction pure est déterministe par construction" }
+        {
+          "vers": "Immutability",
+          "pourquoi": "des données qu'on ne modifie pas rendent la pureté naturelle"
+        },
+        {
+          "vers": "Determinism",
+          "pourquoi": "une fonction pure est déterministe par construction"
+        }
       ]
     },
     {
@@ -118,8 +173,14 @@
       "vuDans": "Les chaînes de caractères en Java, immuables ; les variables de Rust, immuables par défaut sauf mot-clé mut.",
       "aDemander": "« Ne modifie pas le tableau reçu en argument : renvoie une copie triée et laisse l'original intact. »",
       "liens": [
-        { "vers": "Pure function / side effect", "pourquoi": "modifier un argument est un effet de bord" },
-        { "vers": "Race conditions", "pourquoi": "une donnée qui ne change pas ne peut pas être modifiée en concurrence" }
+        {
+          "vers": "Pure function / side effect",
+          "pourquoi": "modifier un argument est un effet de bord"
+        },
+        {
+          "vers": "Race conditions",
+          "pourquoi": "une donnée qui ne change pas ne peut pas être modifiée en concurrence"
+        }
       ]
     },
     {
@@ -129,7 +190,10 @@
       "vuDans": "map, filter et reduce sur les tableaux en JavaScript et en Python ; les décorateurs Python, qui prennent une fonction et en renvoient une autre.",
       "aDemander": "« Remplace ces trois boucles par un filter suivi d'un map, et donne un nom aux fonctions passées en argument. »",
       "liens": [
-        { "vers": "Closure", "pourquoi": "une fonction renvoyée par une autre est presque toujours une fermeture" }
+        {
+          "vers": "Closure",
+          "pourquoi": "une fonction renvoyée par une autre est presque toujours une fermeture"
+        }
       ]
     },
     {
@@ -139,17 +203,22 @@
       "vuDans": "Le terme vient de Peter Landin (1964) ; Scheme en a fait une fonctionnalité centrale du langage en 1975. Aujourd'hui omniprésentes en JavaScript, voir la page « Closures » de MDN.",
       "aDemander": "« Écris une fonction creerCompteur qui renvoie une fonction incrémentant un compteur privé, inaccessible de l'extérieur. »",
       "liens": [
-        { "vers": "Higher-order function", "pourquoi": "les fonctions qu'on passe et qu'on renvoie emportent leurs variables" }
+        {
+          "vers": "Higher-order function",
+          "pourquoi": "les fonctions qu'on passe et qu'on renvoie emportent leurs variables"
+        }
       ]
     },
     {
       "terme": "Leaky abstraction",
-      "fr": "abstraction qui fuit",
       "definition": "Une abstraction cache des détails pour simplifier la vie. Elle fuit quand ces détails ressurgissent et qu'il faut les connaître pour comprendre ce qui se passe. Exemple : un ORM permet d'ignorer le SQL, jusqu'au jour où une page met dix secondes à charger et où il faut lire les requêtes générées. La leçon n'est pas de fuir les abstractions, mais de savoir ce qu'il y a dessous pour le jour où elles lâchent.",
       "vuDans": "« The Law of Leaky Abstractions » de Joel Spolsky (2002), qui affirme que toute abstraction non triviale fuit à un certain degré et prend TCP comme premier exemple.",
       "aDemander": "« Cette lenteur vient de sous l'abstraction : montre-moi les requêtes SQL que l'ORM génère vraiment pour cette page. »",
       "liens": [
-        { "vers": "Couches d'abstraction", "pourquoi": "ce qui fuit, c'est une de ces couches" }
+        {
+          "vers": "Couches d'abstraction",
+          "pourquoi": "ce qui fuit, c'est une de ces couches"
+        }
       ]
     },
     {
@@ -159,8 +228,14 @@
       "vuDans": "Donald Knuth, « Structured Programming with go to Statements », Computing Surveys, décembre 1974.",
       "aDemander": "« N'optimise rien pour l'instant : profile d'abord et montre-moi les trois fonctions qui prennent le plus de temps. »",
       "liens": [
-        { "vers": "Profiling / GPU timers", "pourquoi": "mesurer avant de toucher" },
-        { "vers": "YAGNI (you aren't gonna need it)", "pourquoi": "même erreur : travailler pour un besoin non prouvé" }
+        {
+          "vers": "Profiling / GPU timers",
+          "pourquoi": "mesurer avant de toucher"
+        },
+        {
+          "vers": "YAGNI (you aren't gonna need it)",
+          "pourquoi": "même erreur : travailler pour un besoin non prouvé"
+        }
       ]
     },
     {
@@ -170,8 +245,14 @@
       "vuDans": "La pyramide des tests de Mike Cohn (« Succeeding with Agile », 2009), reprise par Martin Fowler : beaucoup de tests unitaires, moins de tests de niveau supérieur. Outils : JUnit, pytest, Jest.",
       "aDemander": "« Ajoute des tests unitaires sur le calcul des frais, et un seul test d'intégration qui passe une commande complète avec une vraie base. »",
       "liens": [
-        { "vers": "Mock / stub", "pourquoi": "ce qui permet d'isoler le morceau testé" },
-        { "vers": "Property-based testing", "pourquoi": "une autre façon d'écrire des tests unitaires" }
+        {
+          "vers": "Mock / stub",
+          "pourquoi": "ce qui permet d'isoler le morceau testé"
+        },
+        {
+          "vers": "Property-based testing",
+          "pourquoi": "une autre façon d'écrire des tests unitaires"
+        }
       ]
     },
     {
@@ -181,18 +262,26 @@
       "vuDans": "Développé par Kent Beck à la fin des années 1990 dans le cadre de l'Extreme Programming, puis décrit dans « Test-Driven Development: By Example » (2002). Le rouge et le vert viennent de la barre de résultat de JUnit.",
       "aDemander": "« Travaille en TDD : écris d'abord le test qui reproduit le bug, montre-moi qu'il échoue, puis corrige. »",
       "liens": [
-        { "vers": "Unit test / integration test", "pourquoi": "le TDD produit surtout des tests unitaires" },
-        { "vers": "Refactoring", "pourquoi": "la troisième étape du cycle" }
+        {
+          "vers": "Unit test / integration test",
+          "pourquoi": "le TDD produit surtout des tests unitaires"
+        },
+        {
+          "vers": "Refactoring",
+          "pourquoi": "la troisième étape du cycle"
+        }
       ]
     },
     {
       "terme": "Mock / stub",
-      "fr": "simulacre / bouchon",
       "definition": "Deux sortes de doublures qui remplacent une vraie dépendance pendant un test, par exemple un service de paiement. Un stub renvoie des réponses préparées, et on vérifie ensuite le résultat obtenu. Un mock vérifie en plus la façon dont on l'a appelé : quelle méthode, avec quels arguments, combien de fois. Dans la pratique, beaucoup de gens disent mock pour toute doublure. Le piège : trop de mocks, et le test vérifie les mocks au lieu du code, puis casse au moindre remaniement.",
       "vuDans": "L'article « Mocks Aren't Stubs » de Martin Fowler, qui reprend le vocabulaire de Gerard Meszaros (test double : dummy, fake, stub, spy, mock). Outils : Mockito, unittest.mock, les mocks de Jest.",
       "aDemander": "« Remplace l'API de paiement par un stub qui renvoie un refus, et vérifie que la commande reste en attente. »",
       "liens": [
-        { "vers": "Unit test / integration test", "pourquoi": "les doublures servent à isoler un test unitaire" }
+        {
+          "vers": "Unit test / integration test",
+          "pourquoi": "les doublures servent à isoler un test unitaire"
+        }
       ]
     },
     {
@@ -202,8 +291,14 @@
       "vuDans": "L'article « Continuous Integration » de Martin Fowler ; le livre « Continuous Delivery » de Jez Humble et David Farley (2010). Outils : GitHub Actions, GitLab CI, Jenkins.",
       "aDemander": "« Ajoute une étape de CI qui lance le lint et les tests sur chaque pull request et bloque la fusion en cas d'échec. »",
       "liens": [
-        { "vers": "Regression gates", "pourquoi": "les barrières que la CI fait respecter" },
-        { "vers": "Feature flag", "pourquoi": "permet de déployer du code sans encore l'activer" }
+        {
+          "vers": "Regression gates",
+          "pourquoi": "les barrières que la CI fait respecter"
+        },
+        {
+          "vers": "Feature flag",
+          "pourquoi": "permet de déployer du code sans encore l'activer"
+        }
       ]
     },
     {
@@ -213,7 +308,10 @@
       "vuDans": "Les pull requests de GitHub et les merge requests de GitLab ; le guide public « eng-practices » de Google, qui demande d'approuver un changement dès qu'il améliore la santé du code, même imparfait.",
       "aDemander": "« Fais une revue de ce diff : signale d'abord les bugs et les cas non testés, et sépare clairement les remarques de style. »",
       "liens": [
-        { "vers": "CI/CD", "pourquoi": "les vérifications automatiques laissent au relecteur ce qui demande du jugement" }
+        {
+          "vers": "CI/CD",
+          "pourquoi": "les vérifications automatiques laissent au relecteur ce qui demande du jugement"
+        }
       ]
     },
     {
@@ -223,17 +321,22 @@
       "vuDans": "La spécification semver.org (version 2.0.0), créée par Tom Preston-Werner ; les gestionnaires de paquets npm et Cargo, dont la notation ^1.2.3 accepte les versions compatibles en dessous de 2.0.0.",
       "aDemander": "« Ce changement retire un paramètre de l'API publique : c'est une version majeure, mets à jour le numéro et le changelog. »",
       "liens": [
-        { "vers": "Versioning schemas", "pourquoi": "le même souci de compatibilité, appliqué aux données" }
+        {
+          "vers": "Versioning schemas",
+          "pourquoi": "le même souci de compatibilité, appliqué aux données"
+        }
       ]
     },
     {
       "terme": "Rubber duck debugging",
-      "fr": "méthode du canard en plastique",
       "definition": "Pour trouver un bug, on explique son code à voix haute, ligne par ligne, à un canard en plastique ou à n'importe quel auditeur muet. Dire ce que chaque ligne est censée faire force à ralentir, et l'écart avec ce qu'elle fait vraiment saute souvent aux yeux avant la fin de l'explication. Aucun canard n'est requis : rédiger une question précise pour un collègue produit le même effet, et on trouve souvent la réponse avant d'envoyer le message.",
       "vuDans": "L'anecdote vient de « The Pragmatic Programmer » d'Andrew Hunt et David Thomas (1999).",
       "aDemander": "« Avant de modifier quoi que ce soit, explique-moi ligne par ligne ce que fait cette fonction et ce que tu attendais à chaque étape. »",
       "liens": [
-        { "vers": "Bisecting regressions", "pourquoi": "l'autre réflexe quand on ne comprend pas d'où vient un bug" }
+        {
+          "vers": "Bisecting regressions",
+          "pourquoi": "l'autre réflexe quand on ne comprend pas d'où vient un bug"
+        }
       ]
     }
   ]

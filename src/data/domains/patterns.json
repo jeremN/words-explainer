@@ -55,7 +55,6 @@
     },
     {
       "terme": "Builder",
-      "fr": "monteur",
       "definition": "Un objet intermédiaire qui construit un autre objet étape par étape : on règle chaque option par un appel nommé, puis on termine par build(). Utile quand un constructeur aurait dix paramètres dont la plupart sont facultatifs. L'appel reste lisible, et l'objet final peut être immuable.",
       "vuDans": "HttpRequest.newBuilder() dans le client HTTP de Java ; le conseil « envisagez un builder quand le constructeur a beaucoup de paramètres » du livre Effective Java de Joshua Bloch.",
       "aDemander": "« Remplace ce constructeur à neuf paramètres par un builder : méthodes chaînées pour les options, valeurs par défaut, validation dans build(). »",
@@ -115,7 +114,6 @@
     },
     {
       "terme": "Proxy",
-      "fr": "mandataire",
       "definition": "Un objet qui se fait passer pour un autre et s'intercale devant lui. Il a la même interface, mais décide quoi faire de chaque appel : charger le vrai objet seulement quand on s'en sert, vérifier les droits, ou transmettre l'appel à une machine distante. Celui qui appelle ne voit pas la différence. À ne pas confondre avec le proxy réseau, qui est un serveur intermédiaire.",
       "vuDans": "L'objet Proxy de JavaScript, qui intercepte les lectures et écritures de propriétés ; Vue 3 s'en sert pour rendre ses objets réactifs.",
       "aDemander": "« Mets un proxy devant ImageLoader : il ne charge le fichier qu'au premier affichage, et renvoie une image grise en attendant. »",
@@ -178,7 +176,6 @@
     },
     {
       "terme": "State pattern",
-      "fr": "patron état",
       "definition": "Une façon orientée objet d'écrire une machine à états : chaque état devient un objet, et l'objet principal délègue son comportement à l'état en cours. Changer d'état revient à remplacer cet objet, comme si l'objet principal changeait de classe. On supprime ainsi les grands switch répétés dans chaque méthode. Pour trois états simples, une énumération et un switch restent plus lisibles.",
       "vuDans": "L'exemple du livre du Gang of Four : une connexion TCP qui répond différemment selon qu'elle est établie ou fermée.",
       "aDemander": "« Remplace les switch sur order.status par le pattern State : une classe par statut, chacune décide ce que font pay(), ship() et cancel(). »",
@@ -212,7 +209,6 @@
     },
     {
       "terme": "Repository",
-      "fr": "dépôt",
       "definition": "Un objet qui se présente comme une collection d'objets métier (trouver un client, ajouter une commande) et cache la façon dont ils sont stockés. Le reste du code ne voit ni SQL ni appels réseau, et la logique métier se teste avec un dépôt en mémoire. Aucun rapport avec un dépôt Git, malgré le même mot. Le piège est le dépôt par table qui recopie l'ORM sans rien cacher.",
       "vuDans": "Décrit par Edward Hieatt et Rob Mee dans Patterns of Enterprise Application Architecture de Martin Fowler, repris dans le Domain-Driven Design d'Eric Evans ; les interfaces Repository de Spring Data.",
       "aDemander": "« Regroupe tous les accès à la table users dans un UserRepository avec findById, findByEmail et save. Aucune requête SQL ailleurs. »",
@@ -259,7 +255,6 @@
     },
     {
       "terme": "Middleware",
-      "fr": "intergiciel",
       "definition": "Dans un framework web, une fonction placée sur le trajet de chaque requête, avant le code qui y répond. Les middlewares s'enchaînent dans un ordre qui compte : chacun peut modifier la requête, passer la main au suivant, ou répondre lui-même et couper la chaîne. On y range ce qui concerne toutes les routes, comme l'authentification ou les logs. Le mot a aussi un sens plus ancien et plus large : tout logiciel placé entre le système et les applications.",
       "vuDans": "Express, où un middleware reçoit req, res et next ; Django, dont la documentation compare les couches de middleware à un oignon.",
       "aDemander": "« Ajoute un middleware qui vérifie le jeton avant toutes les routes /api, et renvoie 401 sans appeler la suite s'il est invalide. »",
@@ -289,7 +284,6 @@
     },
     {
       "terme": "Anti-pattern",
-      "fr": "antipatron",
       "definition": "Une réponse courante à un problème récurrent, qui a l'air d'une solution mais fait plus de mal que de bien. Comme un pattern, il porte un nom qui aide à le repérer : l'objet « dieu » qui sait tout faire, le code spaghetti. Le terme sert aussi, plus lâchement, à dire « mauvaise pratique ». Méfiance quand il est lancé sans dire quel problème concret il cause.",
       "vuDans": "Le terme vient d'un article d'Andrew Koenig de 1995 ; le livre AntiPatterns (Brown, Malveau, McCormick, Mowbray, 1998) l'a popularisé.",
       "aDemander": "« Relis ce module et signale les anti-patterns connus, en nommant chacun et en disant quel problème concret il pose ici. »",

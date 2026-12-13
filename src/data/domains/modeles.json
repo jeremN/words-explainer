@@ -22,7 +22,6 @@
     },
     {
       "terme": "Token / tokenization",
-      "fr": "jeton",
       "definition": "Le modèle ne lit pas des lettres ni des mots, mais des tokens : des morceaux de texte tirés d'un vocabulaire fixe, souvent un mot court ou un fragment de mot. La tokenization est le découpage du texte en ces morceaux, le plus souvent avec la méthode BPE (byte pair encoding), qui fusionne les suites de caractères les plus fréquentes. En anglais, un token vaut à peu près quatre caractères, et il en faut souvent davantage dans les autres langues. C'est l'unité qui compte pour les prix, les limites et la taille du contexte.",
       "vuDans": "La bibliothèque tiktoken d'OpenAI ; les grilles tarifaires des API, exprimées par million de tokens.",
       "aDemander": "« Compte les tokens de ce prompt avec le tokenizer du modèle cible, pas avec un nombre de caractères. »",
@@ -90,7 +89,6 @@
     },
     {
       "terme": "Fine-tuning",
-      "fr": "affinage",
       "definition": "Reprendre un modèle déjà pré-entraîné et poursuivre son entraînement sur un jeu d'exemples plus petit et ciblé, pour lui donner un style, un format ou une compétence précise. Les poids changent, contrairement à ce qui se passe quand on modifie seulement le prompt. Le piège : c'est rarement la première chose à essayer. Un meilleur prompt, des exemples ou du RAG suffisent souvent, et se corrigent plus vite.",
       "vuDans": "Les milliers de modèles affinés publiés sur Hugging Face à partir d'un même modèle de base ; les jeux d'entraînement au format JSONL, une paire question et réponse attendue par ligne.",
       "aDemander": "« Avant de lancer un fine-tuning, montre-moi que le prompt seul plafonne, avec des evals à l'appui. »",
@@ -281,7 +279,6 @@
     },
     {
       "terme": "Knowledge cutoff",
-      "fr": "date limite des connaissances",
       "definition": "La date à laquelle s'arrêtent les données d'entraînement d'un modèle. Tout ce qui s'est passé après lui est inconnu, sauf si on le lui fournit dans le contexte ou par un outil de recherche. Comme un modèle sort plusieurs mois après cette date, il est déjà en retard le premier jour. Le piège : il ne signale pas toujours ce qu'il ignore et peut recommander une version de bibliothèque périmée. Les derniers mois avant la date sont aussi moins bien couverts que le reste.",
       "vuDans": "Les fiches de modèles d'Anthropic et d'OpenAI, qui indiquent cette date ; des travaux de recherche montrant que la date effective diffère souvent de la date annoncée.",
       "aDemander": "« Ta date limite est antérieure à cette version : va lire la documentation actuelle avant d'écrire le code. »",
@@ -298,7 +295,6 @@
     },
     {
       "terme": "Benchmark",
-      "fr": "banc d'essai",
       "definition": "Un jeu de tâches public et fixe, avec une façon de noter, qui sert à comparer les modèles entre eux. Le piège est double. Les questions finissent dans les données d'entraînement, ce qui gonfle les scores (contamination). Et quand tous les modèles approchent du maximum, le test ne les départage plus (saturation). Un bon score ne dit pas non plus si le modèle convient à votre cas : pour cela, il faut vos propres evals.",
       "vuDans": "MMLU (Hendrycks et coauteurs, 2020), des questions à choix multiples sur 57 matières ; SWE-bench (2023), 2 294 tickets GitHub réels tirés de 12 dépôts Python, dont OpenAI a cessé de publier la variante Verified en invoquant la contamination.",
       "aDemander": "« Ne choisis pas le modèle sur son score public : fais-le passer sur trente de nos cas réels et compare. »",

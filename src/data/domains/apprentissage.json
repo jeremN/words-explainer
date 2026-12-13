@@ -10,8 +10,14 @@
       "vuDans": "PyTorch, où l'on passe en mode inférence avec model.eval() et torch.no_grad() ; ONNX Runtime, un moteur qui ne fait que de l'inférence.",
       "aDemander": "« Sépare le script d'entraînement du code d'inférence : le service en production charge les poids figés et ne calcule aucun gradient. »",
       "liens": [
-        { "vers": "Gradient descent", "pourquoi": "c'est ce qui ajuste les paramètres pendant l'entraînement" },
-        { "vers": "Réseau de neurones", "pourquoi": "le type de modèle qu'on entraîne le plus souvent ainsi" }
+        {
+          "vers": "Gradient descent",
+          "pourquoi": "c'est ce qui ajuste les paramètres pendant l'entraînement"
+        },
+        {
+          "vers": "Réseau de neurones",
+          "pourquoi": "le type de modèle qu'on entraîne le plus souvent ainsi"
+        }
       ]
     },
     {
@@ -21,8 +27,14 @@
       "vuDans": "Le guide de scikit-learn, découpé en « Supervised learning » et « Unsupervised learning » (où se trouve le clustering k-means) ; BERT, préentraîné en devinant des mots masqués.",
       "aDemander": "« On n'a pas d'étiquettes pour ces tickets : commence par un regroupement non supervisé, on étiquettera ensuite un échantillon de chaque groupe. »",
       "liens": [
-        { "vers": "Ground truth / labels", "pourquoi": "ce qui rend le supervisé possible" },
-        { "vers": "Classification vs regression", "pourquoi": "les deux grandes tâches supervisées" }
+        {
+          "vers": "Ground truth / labels",
+          "pourquoi": "ce qui rend le supervisé possible"
+        },
+        {
+          "vers": "Classification vs regression",
+          "pourquoi": "les deux grandes tâches supervisées"
+        }
       ]
     },
     {
@@ -32,7 +44,10 @@
       "vuDans": "AlphaGo de DeepMind, vainqueur de Lee Sedol 4 à 1 en mars 2016 ; le manuel de référence « Reinforcement Learning: An Introduction » de Sutton et Barto.",
       "aDemander": "« Avant de lancer l'entraînement par renforcement, écris la fonction de récompense noir sur blanc et cherche comment l'agent pourrait la maximiser sans faire la tâche. »",
       "liens": [
-        { "vers": "Specification gaming (reward hacking)", "pourquoi": "ce qui arrive quand la récompense est mal posée" }
+        {
+          "vers": "Specification gaming (reward hacking)",
+          "pourquoi": "ce qui arrive quand la récompense est mal posée"
+        }
       ]
     },
     {
@@ -42,8 +57,14 @@
       "vuDans": "L'erreur quadratique moyenne (MSELoss dans PyTorch) pour prédire un nombre ; l'entropie croisée (CrossEntropyLoss) pour choisir une classe.",
       "aDemander": "« Trace la perte d'entraînement et la perte de validation sur le même graphique, une courbe par époque. »",
       "liens": [
-        { "vers": "Gradient descent", "pourquoi": "la méthode qui fait baisser la perte" },
-        { "vers": "Overfitting / underfitting", "pourquoi": "se lit en comparant les deux courbes de perte" }
+        {
+          "vers": "Gradient descent",
+          "pourquoi": "la méthode qui fait baisser la perte"
+        },
+        {
+          "vers": "Overfitting / underfitting",
+          "pourquoi": "se lit en comparant les deux courbes de perte"
+        }
       ]
     },
     {
@@ -53,8 +74,14 @@
       "vuDans": "L'idée est généralement attribuée à Cauchy (1847), la version stochastique repose sur les travaux de Robbins et Monro (1951) ; les optimiseurs SGD et Adam de PyTorch.",
       "aDemander": "« La perte ne descend plus : affiche la norme du gradient à chaque pas pour voir s'il s'annule ou s'il explose. »",
       "liens": [
-        { "vers": "Learning rate", "pourquoi": "la taille du pas" },
-        { "vers": "Backpropagation", "pourquoi": "la façon de calculer le gradient dans un réseau" }
+        {
+          "vers": "Learning rate",
+          "pourquoi": "la taille du pas"
+        },
+        {
+          "vers": "Backpropagation",
+          "pourquoi": "la façon de calculer le gradient dans un réseau"
+        }
       ]
     },
     {
@@ -64,8 +91,14 @@
       "vuDans": "L'article de Rumelhart, Hinton et Williams dans Nature (1986), qui a popularisé la méthode ; l'appel loss.backward() dans PyTorch.",
       "aDemander": "« Vérifie que le gradient remonte bien jusqu'à la première couche : affiche-le pour chaque couche après un loss.backward(). »",
       "liens": [
-        { "vers": "Gradient descent", "pourquoi": "utilise les gradients ainsi calculés" },
-        { "vers": "Réseau de neurones", "pourquoi": "la structure que l'algorithme parcourt à l'envers" }
+        {
+          "vers": "Gradient descent",
+          "pourquoi": "utilise les gradients ainsi calculés"
+        },
+        {
+          "vers": "Réseau de neurones",
+          "pourquoi": "la structure que l'algorithme parcourt à l'envers"
+        }
       ]
     },
     {
@@ -75,8 +108,14 @@
       "vuDans": "L'article sur l'optimiseur Adam (Kingma et Ba, 2014), qui propose 0,001 comme valeur par défaut ; les planificateurs torch.optim.lr_scheduler de PyTorch.",
       "aDemander": "« Essaie trois taux d'apprentissage, 1e-2, 1e-3 et 1e-4, sur une époque chacun, et garde celui dont la perte descend le plus vite sans osciller. »",
       "liens": [
-        { "vers": "Gradient descent", "pourquoi": "le taux règle chacun de ses pas" },
-        { "vers": "Hyperparameters", "pourquoi": "c'en est l'exemple type" }
+        {
+          "vers": "Gradient descent",
+          "pourquoi": "le taux règle chacun de ses pas"
+        },
+        {
+          "vers": "Hyperparameters",
+          "pourquoi": "c'en est l'exemple type"
+        }
       ]
     },
     {
@@ -86,8 +125,14 @@
       "vuDans": "Le DataLoader de PyTorch et son paramètre batch_size ; le glossaire de machine learning de Google.",
       "aDemander": "« Entraîne sur 5 époques avec des lots de 64, et affiche la perte moyenne à la fin de chaque époque. »",
       "liens": [
-        { "vers": "Gradient descent", "pourquoi": "chaque lot donne une estimation du gradient" },
-        { "vers": "Hyperparameters", "pourquoi": "taille de lot et nombre d'époques en font partie" }
+        {
+          "vers": "Gradient descent",
+          "pourquoi": "chaque lot donne une estimation du gradient"
+        },
+        {
+          "vers": "Hyperparameters",
+          "pourquoi": "taille de lot et nombre d'époques en font partie"
+        }
       ]
     },
     {
@@ -97,8 +142,14 @@
       "vuDans": "GridSearchCV dans scikit-learn, qui essaie toutes les combinaisons d'une grille ; Optuna, une bibliothèque de recherche automatique d'hyperparamètres.",
       "aDemander": "« Lance une recherche d'hyperparamètres sur le taux d'apprentissage et la taille de lot, 20 essais, et choisis sur le score de validation, jamais sur le test. »",
       "liens": [
-        { "vers": "Learning rate", "pourquoi": "le plus sensible d'entre eux" },
-        { "vers": "Train / validation / test split", "pourquoi": "le jeu de validation sert à les choisir" }
+        {
+          "vers": "Learning rate",
+          "pourquoi": "le plus sensible d'entre eux"
+        },
+        {
+          "vers": "Train / validation / test split",
+          "pourquoi": "le jeu de validation sert à les choisir"
+        }
       ]
     },
     {
@@ -108,8 +159,14 @@
       "vuDans": "Les courbes de perte du Machine Learning Crash Course de Google ; l'article sur le dropout (Srivastava et al., 2014), dont le titre annonce un moyen simple d'éviter le surapprentissage.",
       "aDemander": "« Compare le score d'entraînement et le score de validation : si l'écart est grand, on est en surapprentissage, et il faut arrêter plus tôt ou régulariser. »",
       "liens": [
-        { "vers": "Regularization", "pourquoi": "le remède habituel au surapprentissage" },
-        { "vers": "Bias-variance tradeoff", "pourquoi": "la lecture théorique des deux défauts" }
+        {
+          "vers": "Regularization",
+          "pourquoi": "le remède habituel au surapprentissage"
+        },
+        {
+          "vers": "Bias-variance tradeoff",
+          "pourquoi": "la lecture théorique des deux défauts"
+        }
       ]
     },
     {
@@ -119,8 +176,14 @@
       "vuDans": "La fonction train_test_split de scikit-learn ; les compétitions Kaggle, dont le classement final repose sur des données que les participants ne voient pas.",
       "aDemander": "« Coupe en 80/10/10 avec une graine fixe, mets le jeu de test de côté et n'y touche pas avant l'évaluation finale. »",
       "liens": [
-        { "vers": "Data leakage", "pourquoi": "ce qui arrive quand la séparation n'est pas étanche" },
-        { "vers": "Evals", "pourquoi": "la même discipline appliquée aux agents et aux LLM" }
+        {
+          "vers": "Data leakage",
+          "pourquoi": "ce qui arrive quand la séparation n'est pas étanche"
+        },
+        {
+          "vers": "Evals",
+          "pourquoi": "la même discipline appliquée aux agents et aux LLM"
+        }
       ]
     },
     {
@@ -130,8 +193,14 @@
       "vuDans": "La régression ridge (Hoerl et Kennard, 1970) et le lasso (Tibshirani, 1996) ; le dropout (Srivastava et al., 2014) ; l'optimiseur AdamW (Loshchilov et Hutter).",
       "aDemander": "« Ajoute un dropout de 0,1 et un weight decay de 0,01, puis regarde si l'écart entre entraînement et validation se réduit. »",
       "liens": [
-        { "vers": "Overfitting / underfitting", "pourquoi": "le problème que la régularisation combat" },
-        { "vers": "Hyperparameters", "pourquoi": "sa force est un réglage à choisir" }
+        {
+          "vers": "Overfitting / underfitting",
+          "pourquoi": "le problème que la régularisation combat"
+        },
+        {
+          "vers": "Hyperparameters",
+          "pourquoi": "sa force est un réglage à choisir"
+        }
       ]
     },
     {
@@ -141,7 +210,10 @@
       "vuDans": "L'article de Geman, Bienenstock et Doursat sur le dilemme biais-variance (1992) ; celui de Belkin et ses coauteurs sur la double descente (PNAS, 2019).",
       "aDemander": "« Le modèle est-il trop simple ou trop souple ? Entraîne-le sur cinq échantillons différents et regarde si l'erreur est stable et haute, ou très variable. »",
       "liens": [
-        { "vers": "Overfitting / underfitting", "pourquoi": "forte variance d'un côté, fort biais de l'autre" }
+        {
+          "vers": "Overfitting / underfitting",
+          "pourquoi": "forte variance d'un côté, fort biais de l'autre"
+        }
       ]
     },
     {
@@ -151,41 +223,62 @@
       "vuDans": "L'article « Leakage in data mining » de Kaufman, Rosset et Perlich (KDD 2011) ; la page « Common pitfalls » de scikit-learn, qui recommande de mettre les prétraitements dans un Pipeline.",
       "aDemander": "« Vérifie les fuites : sépare les données avant tout prétraitement, groupe par utilisateur, et dis-moi quelles colonnes ne seraient pas connues au moment de la prédiction. »",
       "liens": [
-        { "vers": "Train / validation / test split", "pourquoi": "la séparation que la fuite contourne" },
-        { "vers": "Feature engineering", "pourquoi": "là où les colonnes qui fuient sont fabriquées" }
+        {
+          "vers": "Train / validation / test split",
+          "pourquoi": "la séparation que la fuite contourne"
+        },
+        {
+          "vers": "Feature engineering",
+          "pourquoi": "là où les colonnes qui fuient sont fabriquées"
+        }
       ]
     },
     {
       "terme": "Distribution shift",
-      "fr": "décalage de distribution",
       "definition": "Les données rencontrées en production ne ressemblent plus à celles de l'entraînement : nouveaux clients, nouvel appareil photo, habitudes qui changent avec le temps. Le modèle continue de répondre avec assurance, mais ses réponses se dégradent sans qu'aucune erreur ne s'affiche. On distingue le cas où ce sont les entrées qui changent (covariate shift) et celui où c'est le lien entre entrée et réponse qui change (concept drift). Le vocabulaire varie d'un auteur à l'autre : on lit aussi dataset shift ou data drift.",
       "vuDans": "Le banc d'essai WILDS (Koh et al., ICML 2021), bâti sur des décalages réels comme des hôpitaux ou des régions différents ; le livre « Dataset Shift in Machine Learning » (MIT Press, 2009).",
       "aDemander": "« Compare la distribution de chaque variable entre les données d'entraînement et celles du mois dernier, et alerte si l'une d'elles a nettement bougé. »",
       "liens": [
-        { "vers": "Anomaly detection", "pourquoi": "sert à repérer la dérive en production" },
-        { "vers": "Train / validation / test split", "pourquoi": "un test tiré des mêmes données ne voit pas ce décalage" }
+        {
+          "vers": "Anomaly detection",
+          "pourquoi": "sert à repérer la dérive en production"
+        },
+        {
+          "vers": "Train / validation / test split",
+          "pourquoi": "un test tiré des mêmes données ne voit pas ce décalage"
+        }
       ]
     },
     {
       "terme": "Embedding",
-      "fr": "plongement, vecteur de représentation",
       "definition": "Une liste de nombres (un vecteur) qui représente un objet, mot, phrase, image ou produit, de façon que deux objets au sens proche aient des vecteurs proches. Le modèle apprend ces vecteurs lui-même pendant l'entraînement. On peut alors comparer des textes en mesurant une distance entre vecteurs, ce qui est la base de la recherche sémantique. Les embeddings de deux modèles différents ne sont pas comparables entre eux.",
       "vuDans": "word2vec (Mikolov et al., 2013) et son exemple « roi − homme + femme ≈ reine » ; les API d'embeddings comme celle d'OpenAI, souvent stockées dans Postgres avec pgvector.",
       "aDemander": "« Calcule un embedding pour chaque article, stocke-les, et renvoie les cinq articles les plus proches de la question par similarité cosinus. »",
       "liens": [
-        { "vers": "Feature engineering", "pourquoi": "l'embedding remplace des variables construites à la main" },
-        { "vers": "Réseau de neurones", "pourquoi": "c'est lui qui apprend ces vecteurs" }
+        {
+          "vers": "Feature engineering",
+          "pourquoi": "l'embedding remplace des variables construites à la main"
+        },
+        {
+          "vers": "Réseau de neurones",
+          "pourquoi": "c'est lui qui apprend ces vecteurs"
+        }
       ]
     },
     {
       "terme": "Feature engineering",
-      "fr": "ingénierie des caractéristiques",
       "definition": "Transformer les données brutes en variables d'entrée (features) utiles au modèle : tirer le jour de la semaine d'une date, calculer un montant moyen par client, coder une catégorie en colonnes de 0 et de 1. Sur des données en tableau, ce travail pèse souvent plus que le choix du modèle. Les réseaux profonds apprennent en grande partie leurs propres représentations à partir d'images ou de texte bruts, ce qui a réduit ce travail manuel dans ces domaines.",
       "vuDans": "L'encodage one-hot et les croisements de variables du Machine Learning Crash Course de Google ; les transformateurs de scikit-learn comme StandardScaler.",
       "aDemander": "« À partir de la date de commande, ajoute trois variables : jour de la semaine, heure, et nombre de jours depuis la commande précédente du même client. »",
       "liens": [
-        { "vers": "Data leakage", "pourquoi": "une variable mal construite peut contenir la réponse" },
-        { "vers": "Embedding", "pourquoi": "l'alternative apprise aux variables faites main" }
+        {
+          "vers": "Data leakage",
+          "pourquoi": "une variable mal construite peut contenir la réponse"
+        },
+        {
+          "vers": "Embedding",
+          "pourquoi": "l'alternative apprise aux variables faites main"
+        }
       ]
     },
     {
@@ -195,8 +288,14 @@
       "vuDans": "scikit-learn, qui décrit sa classe LogisticRegression comme un classifieur ; les prix de logements pour la régression, le filtre anti-spam pour la classification.",
       "aDemander": "« Ne prédis pas le délai exact en jours : transforme le problème en classification à trois classes, à l'heure, en retard, très en retard. »",
       "liens": [
-        { "vers": "Loss function", "pourquoi": "entropie croisée pour classer, erreur quadratique pour un nombre" },
-        { "vers": "Precision / recall", "pourquoi": "les mesures propres à la classification" }
+        {
+          "vers": "Loss function",
+          "pourquoi": "entropie croisée pour classer, erreur quadratique pour un nombre"
+        },
+        {
+          "vers": "Precision / recall",
+          "pourquoi": "les mesures propres à la classification"
+        }
       ]
     },
     {
@@ -206,8 +305,14 @@
       "vuDans": "La fonction classification_report de scikit-learn ; le dépistage médical, où l'on privilégie le rappel (appelé sensibilité) pour ne manquer aucun malade.",
       "aDemander": "« Donne-moi précision, rappel et F1 par classe, plus la matrice de confusion, et pas seulement l'accuracy. »",
       "liens": [
-        { "vers": "Classification vs regression", "pourquoi": "ces mesures ne valent que pour la classification" },
-        { "vers": "Ground truth / labels", "pourquoi": "on les calcule contre les étiquettes de référence" }
+        {
+          "vers": "Classification vs regression",
+          "pourquoi": "ces mesures ne valent que pour la classification"
+        },
+        {
+          "vers": "Ground truth / labels",
+          "pourquoi": "on les calcule contre les étiquettes de référence"
+        }
       ]
     },
     {
@@ -217,8 +322,14 @@
       "vuDans": "ImageNet (Deng et al., 2009), étiqueté par des travailleurs d'Amazon Mechanical Turk ; l'étude de Northcutt, Athalye et Mueller (2021), qui relève environ 6 % d'étiquettes fausses dans le jeu de validation d'ImageNet.",
       "aDemander": "« Fais étiqueter 200 exemples par deux personnes, mesure leur taux d'accord, et montre-moi les cas où elles ne sont pas d'accord. »",
       "liens": [
-        { "vers": "Supervised / unsupervised learning", "pourquoi": "le supervisé a besoin d'étiquettes" },
-        { "vers": "Error analysis", "pourquoi": "relire les erreurs révèle souvent des étiquettes fausses" }
+        {
+          "vers": "Supervised / unsupervised learning",
+          "pourquoi": "le supervisé a besoin d'étiquettes"
+        },
+        {
+          "vers": "Error analysis",
+          "pourquoi": "relire les erreurs révèle souvent des étiquettes fausses"
+        }
       ]
     }
   ]
