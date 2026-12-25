@@ -223,7 +223,7 @@
     {
       "terme": "Fluid simulation (SPH / FLIP)",
       "definition": "Deux familles pour simuler un liquide. SPH (smoothed particle hydrodynamics) représente le fluide uniquement par des particules : chacune calcule densité et pression à partir de ses voisines dans un petit rayon, sans aucune grille. FLIP (fluid implicit particle) est hybride : les particules transportent la matière et la vitesse, mais la pression se résout sur une grille, ce qui garde bien le volume et les éclaboussures. Dans les deux cas le coût grimpe vite avec le nombre de particules. En jeu, on se limite souvent à de petites quantités ou à des simulations précalculées. Ce FLIP n'a aucun rapport avec la technique d'animation web du même nom.",
-      "vuDans": "SPH, né en astrophysique en 1977 (Lucy ; Gingold et Monaghan), rendu interactif par Müller, Charypar et Gross en 2003. FLIP, introduit par Brackbill et Ruppel en 1986 et popularisé en image de synthèse par Zhu et Bridson (« Animating Sand as a Fluid », 2005) ; les fluides FLIP de Houdini.",
+      "vuDans": "SPH, né en astrophysique en 1977 (Lucy ; Gingold et Monaghan), rendu interactif par Müller, Charypar et Gross en 2003. FLIP, introduit par Brackbill et Ruppel en 1986 et popularisé en image de synthèse par Zhu et Bridson (« Animating Sand as a Fluid », 2005) ; le FLIP Solver de Houdini.",
       "aDemander": "« Pour la potion renversée, une petite simulation SPH de quelques milliers de particules suffit. Pour la vague de la cinématique, précalcule-la en FLIP et rejoue-la. »",
       "liens": [
         {

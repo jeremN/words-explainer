@@ -109,7 +109,7 @@
     {
       "terme": "Deterministic lockstep",
       "definition": "Toutes les machines font tourner la même simulation et n'échangent que les commandes des joueurs, jamais l'état du jeu. Un tour n'est simulé que lorsque les commandes de tous les joueurs pour ce tour sont arrivées. Le débit reste minuscule même avec des milliers d'unités, mais la simulation doit être strictement déterministe et le jeu avance au rythme de la connexion la plus lente.",
-      "vuDans": "Age of Empires, décrit par Paul Bettner et Mark Terrano dans « 1500 Archers on a 28.8 » (GDC 2001) ; Factorio.",
+      "vuDans": "Age of Empires, décrit par Paul Bettner et Mark Terrano dans « 1500 Archers on a 28.8 » (2001) ; Factorio, dont le blog et le wiki disent que le multijoueur repose sur le lockstep déterministe.",
       "aDemander": "« Passe le multijoueur en lockstep déterministe : on n'envoie que les commandes, exécutées deux tours plus tard, et personne ne simule un tour tant qu'il manque une commande. »",
       "liens": [
         {
