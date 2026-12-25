@@ -118,7 +118,7 @@
     {
       "terme": "Inventory system (slots, grid, weight)",
       "definition": "La structure qui range ce que le joueur transporte, et la règle qui en limite la quantité. Trois modèles : des emplacements (un objet ou une pile par case), une grille où chaque objet occupe plusieurs cases selon sa forme, ou un poids total à ne pas dépasser. C'est un choix de design autant que de code, car il fixe ce que le joueur doit abandonner.",
-      "vuDans": "La grille de Diablo II, où un objet peut occuper deux cases sur quatre ; la mallette de Resident Evil 4 ; la limite de poids de Skyrim.",
+      "vuDans": "La grille de Diablo II, où un objet occupe jusqu'à deux cases de large sur quatre de haut ; la mallette de Resident Evil 4 ; la limite de poids de Skyrim.",
       "aDemander": "« Fais un inventaire en grille de 10 par 6 : chaque objet a une largeur et une hauteur, peut être tourné d'un quart de tour, et les munitions s'empilent par 50. »",
       "liens": [
         {

@@ -107,7 +107,7 @@
     {
       "terme": "RTPC / game parameters",
       "definition": "Une valeur continue que le jeu envoie au moteur audio : vitesse, santé, régime moteur. Une courbe la relie à une propriété du son, comme le volume, la hauteur ou un filtre. Le sound designer dessine cette courbe dans son outil, et le code se contente de publier la valeur. Le nom varie selon l'outil : RTPC dans Wwise, parameter dans FMOD.",
-      "vuDans": "Les RTPC (Real-Time Parameter Controls) de Wwise, attachés à un objet du jeu ; les paramètres d'événement de FMOD Studio.",
+      "vuDans": "Les RTPC (Real-Time Parameter Controls) de Wwise, dont la valeur se règle pour un objet du jeu ou pour tout le jeu ; les paramètres d'événement de FMOD Studio.",
       "aDemander": "« Expose le régime moteur comme paramètre de 0 à 1 et laisse le sound designer en faire dépendre la hauteur et le volume. »",
       "liens": [
         {

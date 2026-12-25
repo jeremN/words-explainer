@@ -110,7 +110,7 @@
     {
       "terme": "Sprite stacking",
       "definition": "Donner du volume à un objet 2D en le découpant en tranches horizontales, une image par niveau de hauteur. On dessine les tranches l'une après l'autre, chacune décalée de quelques pixels vers le haut. En tournant toutes les tranches du même angle, l'objet semble pivoter en 3D alors que tout reste du pixel art. La technique convient aux formes simples vues de haut, comme une voiture ou une caisse. Animer l'objet est plus pénible, car il faut redessiner chaque tranche.",
-      "vuDans": "NIUM de Moppin, souvent cité comme le jeu qui a fait connaître la technique ; de nombreux tutoriels GameMaker, avec des tranches exportées de MagicaVoxel.",
+      "vuDans": "NIUM de Moppin et Nemk, souvent cité comme le jeu qui a fait connaître la technique ; de nombreux tutoriels GameMaker, avec des tranches exportées de MagicaVoxel.",
       "aDemander": "« Dessine la voiture en sprite stacking : 12 tranches, un pixel de décalage par tranche, toutes tournées selon l'angle du véhicule. »",
       "liens": [
         {
