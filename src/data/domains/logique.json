@@ -10,7 +10,7 @@
       "vuDans": "« Tous les poissons volent, la truite est un poisson, donc la truite vole » : valide, mais pas solide.",
       "liens": [
         { "vers": "Non sequitur", "pourquoi": "Le non sequitur est précisément un argument dont la forme n'est pas valide." },
-        { "vers": "Sophisme du sophisme", "pourquoi": "Un argument invalide peut malgré tout avoir une conclusion vraie." }
+        { "vers": "Argumentum ad logicam", "pourquoi": "Un argument invalide peut malgré tout avoir une conclusion vraie." }
       ]
     },
     {
@@ -28,7 +28,7 @@
       "definition": "L'homme de paille consiste à déformer la position d'un adversaire pour la rendre plus facile à réfuter. On lui prête une version exagérée, simplifiée ou caricaturale de ce qu'il a dit, puis on démolit cette version. La réfutation semble réussie, alors que la thèse réellement défendue n'a pas été examinée.",
       "vuDans": "« Vous voulez réduire la vitesse en ville ? Vous voulez donc interdire la voiture ! »",
       "liens": [
-        { "vers": "Hareng rouge", "pourquoi": "Dans les deux cas, on répond à autre chose qu'à la question posée." }
+        { "vers": "Fausse piste (hareng fumé)", "pourquoi": "Dans les deux cas, on répond à autre chose qu'à la question posée." }
       ]
     },
     {
@@ -69,9 +69,9 @@
       ]
     },
     {
-      "terme": "Hareng rouge",
+      "terme": "Fausse piste (hareng fumé)",
       "en": "Red herring",
-      "definition": "Le hareng rouge est une diversion : on introduit un sujet sans rapport avec la question pour détourner l'attention. Le nouveau sujet est souvent vrai, intéressant ou chargé d'émotion, ce qui rend le changement de direction difficile à remarquer. La question de départ reste sans réponse. Le nom est calqué sur l'anglais red herring ; on dit aussi hareng fumé ou fausse piste.",
+      "definition": "La fausse piste est une diversion : on introduit un sujet sans rapport avec la question pour détourner l'attention. Le nouveau sujet est souvent vrai, intéressant ou chargé d'émotion, ce qui rend le changement de direction difficile à remarquer. La question de départ reste sans réponse. On dit aussi hareng fumé ; « hareng rouge » est un calque de l'anglais red herring.",
       "vuDans": "« Vous me parlez de mes notes de frais, mais parlons plutôt du chômage qui inquiète les Français. »",
       "liens": [
         { "vers": "Appel à l'émotion", "pourquoi": "Une diversion efficace s'appuie souvent sur un sujet qui émeut." }
@@ -83,7 +83,7 @@
       "definition": "L'appel à l'émotion cherche à faire accepter une conclusion en suscitant la peur, la pitié, la colère ou la fierté plutôt qu'en donnant des raisons. L'émotion ressentie peut être sincère et justifiée sans rien établir sur la vérité de ce qui est affirmé. Évoquer des émotions n'est pas fautif en soi : le défaut apparaît quand elles tiennent lieu de preuve.",
       "vuDans": "« Pensez à vos enfants : pouvez-vous vraiment prendre le risque de ne pas acheter cette alarme ? »",
       "liens": [
-        { "vers": "Hareng rouge", "pourquoi": "L'émotion sert souvent à détourner l'attention de la question débattue." }
+        { "vers": "Fausse piste (hareng fumé)", "pourquoi": "L'émotion sert souvent à détourner l'attention de la question débattue." }
       ]
     },
     {
@@ -141,9 +141,9 @@
       ]
     },
     {
-      "terme": "Plaidoyer spécial",
+      "terme": "Deux poids, deux mesures",
       "en": "Special pleading",
-      "definition": "Le plaidoyer spécial consiste à réclamer une exception à une règle générale pour son propre cas, sans donner de raison valable. On applique un critère aux autres et on s'en dispense soi-même, ou on en dispense la thèse que l'on défend. Une exception est légitime seulement si une différence pertinente la justifie. Le nom est calqué sur l'anglais special pleading et n'est pas fixé en français : l'idée est celle du « deux poids, deux mesures ».",
+      "definition": "Le « deux poids, deux mesures » consiste à réclamer une exception à une règle générale pour son propre cas, sans donner de raison valable. On applique un critère aux autres et on s'en dispense soi-même, ou on en dispense la thèse que l'on défend. Une exception est légitime seulement si une différence pertinente la justifie. Les textes traduits de l'anglais parlent de « plaidoyer spécial », calque de special pleading.",
       "vuDans": "« Les autres doivent attendre leur tour, mais moi ce n'est pas pareil, je suis pressé. »",
       "liens": [
         { "vers": "Impératif catégorique", "pourquoi": "Le test kantien interdit justement de s'accorder une exception à soi-même." },
@@ -196,9 +196,9 @@
       ]
     },
     {
-      "terme": "Sophisme du sophisme",
+      "terme": "Argumentum ad logicam",
       "en": "Fallacy fallacy",
-      "definition": "Le sophisme du sophisme conclut qu'une affirmation est fausse parce que l'argument avancé pour la défendre est mauvais. Un raisonnement défectueux ne prouve pas sa conclusion, mais il ne la réfute pas non plus : une idée vraie peut être mal défendue. Repérer un sophisme autorise seulement à écarter l'argument, pas à trancher la question. Son nom latin est argumentum ad logicam.",
+      "definition": "L'argumentum ad logicam conclut qu'une affirmation est fausse parce que l'argument avancé pour la défendre est mauvais. Un raisonnement défectueux ne prouve pas sa conclusion, mais il ne la réfute pas non plus : une idée vraie peut être mal défendue. Repérer un sophisme autorise seulement à écarter l'argument, pas à trancher la question. On le trouve aussi sous le nom de « sophisme du sophisme », traduction littérale de l'anglais fallacy fallacy.",
       "vuDans": "« Ton argument repose sur un appel à la popularité, donc ce que tu affirmes est faux. »",
       "liens": [
         { "vers": "Validité et solidité", "pourquoi": "La vérité d'une conclusion ne dépend pas de la qualité de l'argument." }

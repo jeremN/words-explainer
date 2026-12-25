@@ -5,21 +5,18 @@
   "termes": [
     {
       "terme": "Perceived latency",
-      "fr": "latence perçue",
       "definition": "Le délai que l'utilisateur ressent, qui diffère du délai mesuré. Une réponse visuelle immédiate fait paraître rapide une opération lente.",
       "vuDans": "Les écrans squelettes de Facebook et LinkedIn ; Instagram, qui envoie la photo pendant que tu écris la légende.",
       "aDemander": "« Réduis la latence perçue : retour visuel au tap en moins de 100 ms, squelettes, préchargement au survol. »"
     },
     {
       "terme": "Optimistic UI",
-      "fr": "interface optimiste",
       "definition": "L'interface affiche le résultat d'une action tout de suite, en pariant que le serveur acceptera, et revient en arrière s'il refuse.",
       "vuDans": "Le bouton « J'aime » des réseaux sociaux ; useOptimistic de React, TanStack Query.",
       "aDemander": "« Rends cette mutation optimiste, avec rollback et message d'erreur si la requête échoue. »"
     },
     {
       "terme": "Graceful degradation",
-      "fr": "dégradation élégante",
       "definition": "Quand un composant tombe, le produit continue de fonctionner en offrant moins, au lieu de ne plus rien offrir.",
       "vuDans": "Netflix, qui affiche des recommandations génériques quand le service de personnalisation ne répond pas.",
       "aDemander": "« Si l'API tierce échoue, sers le cache périmé avec un bandeau au lieu d'une page d'erreur. »"

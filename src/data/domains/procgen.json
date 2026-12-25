@@ -21,7 +21,6 @@
     },
     {
       "terme": "Cellular automata caves",
-      "fr": "grottes par automate cellulaire",
       "definition": "Remplir une grille de murs au hasard, puis lisser plusieurs fois avec une règle de voisinage : une case devient mur si la majorité des cases qui l'entourent sont des murs, sinon elle devient sol. Le bruit se regroupe en poches arrondies qui ressemblent à des grottes. Le piège : rien ne garantit que les poches communiquent, il faut vérifier par remplissage et relier ou supprimer les grottes isolées.",
       "vuDans": "La méthode décrite sur RogueBasin (environ 45 % de murs au départ, règle dite « 4-5 ») ; l'article de Johnson, Yannakakis et Togelius sur les grottes infinies (2010).",
       "aDemander": "« Génère la grotte par automate cellulaire : 45 % de murs au départ, cinq passes de lissage, puis garde seulement la plus grande zone connexe. »",
@@ -34,7 +33,6 @@
     },
     {
       "terme": "Drunkard's walk",
-      "fr": "marche de l'ivrogne",
       "definition": "Partir d'une carte pleine et lâcher un marcheur qui avance d'une case au hasard à chaque pas en creusant le sol derrière lui. On s'arrête quand assez de cases sont ouvertes. Le résultat est toujours d'un seul tenant, puisque tout a été creusé depuis le même chemin. Le réglage se fait sur le nombre de marcheurs, leur durée de vie et leur tendance à aller tout droit.",
       "vuDans": "Les niveaux de Nuclear Throne (Vlambeer), creusés dès le prototype Wasteland Kings (2013) par des « FloorMakers » qui avancent, tournent et se dédoublent ; les générateurs « walker » des tutoriels de roguelike.",
       "aDemander": "« Creuse le niveau par marche aléatoire : trois marcheurs partis du centre, 10 % de chance de tourner à chaque pas, arrêt à 40 % de cases ouvertes. »",
@@ -91,7 +89,6 @@
     },
     {
       "terme": "Heightmap",
-      "fr": "carte de hauteur",
       "definition": "Une image en niveaux de gris où chaque pixel donne l'altitude d'un point du terrain. C'est compact, facile à peindre, à générer par bruit et à éroder. La limite est dans la définition : une seule hauteur par point, donc ni grotte ni surplomb. Il faut du 16 bits, car 256 niveaux donnent un relief en marches d'escalier.",
       "vuDans": "Le Terrain d'Unity et le Landscape d'Unreal Engine, qui importent des cartes en niveaux de gris 16 bits.",
       "aDemander": "« Génère une heightmap 16 bits de 1025 × 1025 à partir du bruit, exporte-la en RAW et construis le terrain à partir de ce fichier. »",
@@ -168,7 +165,6 @@
     },
     {
       "terme": "Voronoi diagram / Delaunay triangulation",
-      "fr": "diagramme de Voronoï, triangulation de Delaunay",
       "definition": "Deux découpages jumeaux d'un nuage de points. Le diagramme de Voronoï attribue à chaque point la zone qui est plus proche de lui que de tout autre. La triangulation de Delaunay relie les points dont les zones se touchent, et aucun point ne tombe dans le cercle qui passe par les trois sommets d'un triangle. On passe de l'un à l'autre directement. En génération, on en tire des régions, des provinces ou des parcelles irrégulières, et un graphe de voisinage prêt à l'emploi.",
       "vuDans": "« Polygonal Map Generation for Games » d'Amit Patel (2010), qui régularise les cellules par relaxation de Lloyd ; la bibliothèque Delaunator.",
       "aDemander": "« Découpe la carte en 500 cellules de Voronoï à partir de points de Poisson, et donne-moi pour chaque cellule la liste de ses voisines. »",
@@ -213,7 +209,6 @@
     },
     {
       "terme": "Shape grammar",
-      "fr": "grammaire de formes",
       "definition": "Décrire une forme par des règles qui remplacent une forme par d'autres plus détaillées. Pour un bâtiment : le volume se découpe en étages, chaque étage en travées, chaque travée reçoit une fenêtre. Un même jeu de règles, avec quelques paramètres tirés au hasard, donne des centaines d'immeubles du même style. Le travail de création se déplace : on écrit les règles au lieu de modeler chaque façade.",
       "vuDans": "La grammaire CGA de « Procedural Modeling of Buildings » (Müller, Wonka et al., SIGGRAPH 2006), au cœur de CityEngine ; le terme vient de Stiny et Gips (1971).",
       "aDemander": "« Écris une grammaire de façade : découpe en rez-de-chaussée et étages de 3 m, étages répétés en travées de 2,5 m, une fenêtre par travée, porte au centre du rez-de-chaussée. »",
@@ -230,7 +225,6 @@
     },
     {
       "terme": "Markov-chain name generation",
-      "fr": "noms par chaîne de Markov",
       "definition": "Inventer des noms qui sonnent comme une langue donnée. On parcourt une liste de vrais noms et on note quelle lettre suit chaque groupe de deux ou trois lettres, et à quelle fréquence. Puis on tire un nouveau nom lettre après lettre selon ces fréquences. L'ordre est le réglage clé : trop court, les noms sont imprononçables ; trop long, le générateur recrache les noms de la liste.",
       "vuDans": "L'article « Names from a high order Markov Process » de RogueBasin ; la bibliothèque Markov Namegen.",
       "aDemander": "« Fais un générateur de noms de villages par chaîne de Markov d'ordre 3 sur cette liste, longueur de 4 à 10 lettres, et rejette les noms déjà présents dans la liste. »"
@@ -269,7 +263,6 @@
     },
     {
       "terme": "Hex grid coordinates (cube / axial)",
-      "fr": "coordonnées de grille hexagonale",
       "definition": "Repérer les cases d'une grille hexagonale. Le repère naïf, ligne et colonne avec une ligne sur deux décalée, complique tous les calculs. Le repère cubique donne trois coordonnées q, r, s dont la somme vaut toujours zéro : distance, voisins, lignes et rotations s'écrivent alors simplement. Le repère axial est le même sans s, qu'on recalcule au besoin. L'usage courant : stocker en axial, calculer en cubique.",
       "vuDans": "Le guide « Hexagonal Grids » de Red Blob Games (Amit Patel, 2013) ; les cartes de Civilization V, premier de la série à quitter les cases carrées.",
       "aDemander": "« Stocke la carte hexagonale en coordonnées axiales (q, r), et écris distance, voisins et tracé de ligne en passant par les coordonnées cubiques. »",
@@ -282,7 +275,6 @@
     },
     {
       "terme": "Signed distance field (SDF) modelling",
-      "fr": "champ de distance signée",
       "definition": "Décrire une forme par une fonction qui donne, pour tout point de l'espace, sa distance à la surface : positive dehors, négative dedans. On combine les formes par des opérations très simples : le minimum de deux distances fait l'union, le maximum l'intersection. Un minimum adouci fond deux formes l'une dans l'autre, comme de la pâte à modeler. On affiche le résultat par ray marching ou on le convertit en triangles.",
       "vuDans": "Les articles d'Inigo Quilez sur les fonctions de distance ; la sculpture de Dreams (Media Molecule) ; le sphere tracing de John Hart (1996).",
       "aDemander": "« Modélise le rocher en SDF : union adoucie de trois sphères, moins une boîte, plus un bruit en surface, et affiche-le par ray marching dans un shader. »",

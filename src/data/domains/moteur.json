@@ -5,14 +5,12 @@
   "termes": [
     {
       "terme": "Save system / serialization",
-      "fr": "sauvegarde, sérialisation",
       "definition": "Sérialiser, c'est transformer l'état vivant du jeu (objets, références, valeurs) en une suite d'octets ou de texte qu'on peut écrire sur disque, puis relire pour retrouver le même état. Un système de sauvegarde choisit quoi garder (la progression, pas les particules en vol) et sous quel format. Le piège arrive après la sortie : une mise à jour change les données, et il faut encore lire les anciennes sauvegardes. D'où un numéro de version dans le fichier et du code de migration.",
       "vuDans": "La classe SaveGame d'Unreal Engine, écrite dans un emplacement par SaveGameToSlot ; le tutoriel « Saving games » de Godot, où chaque nœud d'un groupe « Persist » renvoie un dictionnaire écrit en JSON.",
       "aDemander": "« Écris un système de sauvegarde : chaque objet persistant expose save() et load(), le fichier commence par un numéro de version, et une sauvegarde de la version 1 doit encore se charger. »"
     },
     {
       "terme": "Hot reload",
-      "fr": "rechargement à chaud",
       "definition": "Remplacer du code, un shader ou une ressource pendant que le jeu tourne, sans le relancer. On modifie un fichier, le moteur le détecte, recharge la nouvelle version et continue avec l'état en cours. Recharger une texture est simple. Recharger du code l'est moins : si la forme des données en mémoire a changé, les objets déjà créés ne correspondent plus au nouveau code.",
       "vuDans": "Live Coding dans Unreal Engine, bâti sur Live++, qui recompile le C++ et corrige le binaire pendant que l'éditeur tourne ; la commande /reload de World of Warcraft, qui recharge les fichiers Lua et XML de l'interface.",
       "aDemander": "« Surveille le dossier des shaders : quand un fichier change, recompile-le et remplace-le à chaud. Si la compilation échoue, garde l'ancien et affiche l'erreur à l'écran. »"
@@ -99,7 +97,6 @@
     },
     {
       "terme": "Scene graph / transform hierarchy",
-      "fr": "graphe de scène",
       "definition": "Ranger les objets d'une scène en arbre, où chaque nœud stocke sa position, sa rotation et son échelle par rapport à son parent. La transformation dans le monde d'un nœud est le produit des transformations locales depuis la racine jusqu'à lui. Bouger le parent bouge donc tous ses descendants : l'épée suit la main, qui suit le bras. Le piège est le coût : déplacer un nœud haut dans l'arbre invalide tout ce qui est dessous.",
       "vuDans": "L'arbre de nœuds de Godot ; la hiérarchie de Transform d'Unity ; les nœuds du format glTF 2.0, dont la transformation globale est définie comme ce produit.",
       "aDemander": "« Attache l'arme comme enfant de l'os de la main, avec un décalage local, au lieu de recopier la position de la main à chaque frame. »",
@@ -176,7 +173,6 @@
     },
     {
       "terme": "Undo / redo stack",
-      "fr": "pile d'annulation",
       "definition": "L'historique d'un éditeur, tenu sous forme de deux piles. Chaque action faite est empilée avec de quoi la défaire. Annuler dépile la dernière action, la défait, et la pose sur la pile « rétablir ». Faire une action nouvelle vide cette seconde pile. Deux pièges : toute modification qui contourne la pile casse l'historique, et un glissement de souris doit compter pour une seule action, pas pour cent.",
       "vuDans": "La classe UndoRedo de Godot (create_action, add_do_method, add_undo_method, commit_action) ; Undo.RecordObject dans l'éditeur Unity, qui enregistre les propriétés modifiées.",
       "aDemander": "« Fais passer toutes les modifications de la carte par une pile undo/redo, et fusionne un tracé au pinceau continu en une seule entrée d'historique. »",
@@ -223,7 +219,6 @@
     },
     {
       "terme": "Resource handles / reference counting",
-      "fr": "comptage de références",
       "definition": "Désigner une ressource (texture, son, maillage) par un petit identifiant, le handle, plutôt que par un pointeur brut vers la mémoire. Le gestionnaire de ressources peut alors charger, déplacer ou recharger la donnée sans casser ceux qui la désignent. Le comptage de références décide quand libérer : chaque utilisateur incrémente un compteur, et la ressource est déchargée quand il retombe à zéro. Le piège classique est le cycle : deux objets qui se référencent l'un l'autre ne sont jamais libérés, sauf si l'un des deux liens est faible.",
       "vuDans": "La classe RefCounted de Godot, dont la documentation décrit ce risque de cycle et renvoie à weakref ; std::shared_ptr et std::weak_ptr en C++.",
       "aDemander": "« Remplace les pointeurs de texture par des handles vers le gestionnaire de ressources, avec comptage de références, et affiche à la fermeture les ressources dont le compteur n'est pas revenu à zéro. »",

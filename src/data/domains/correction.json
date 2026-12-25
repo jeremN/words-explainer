@@ -5,14 +5,12 @@
   "termes": [
     {
       "terme": "Liveness",
-      "fr": "vivacité",
       "definition": "Propriété du type « quelque chose de bon finit par arriver » : toute requête reçoit un jour une réponse. Son pendant, la sûreté (safety), dit « rien de mauvais n'arrive jamais ».",
       "vuDans": "Lamport, puis Alpern et Schneider ; vérifiée en TLA+.",
       "aDemander": "« Sépare les propriétés de sûreté et de vivacité, et dis sous quelle hypothèse d'équité la vivacité tient. »"
     },
     {
       "terme": "Deadlock freedom",
-      "fr": "absence d'interblocage",
       "definition": "Garantie que le système n'atteint jamais un état où chacun attend un autre et où plus rien ne bouge.",
       "vuDans": "Le model checker TLC la vérifie par défaut ; l'ordre global d'acquisition des verrous l'assure en pratique.",
       "aDemander": "« Prouve l'absence d'interblocage, ou donne-moi la trace qui y mène. »"
@@ -37,7 +35,6 @@
     },
     {
       "terme": "Linearizability",
-      "fr": "linéarisabilité",
       "definition": "Chaque opération concurrente semble prendre effet d'un seul coup, à un instant situé entre son appel et son retour. Vu de l'extérieur, le système se comporte comme une copie unique.",
       "vuDans": "Herlihy et Wing (1990) ; la garantie qu'offre etcd.",
       "aDemander": "« Cette file est-elle linéarisable ? Indique le point de linéarisation de chaque opération. »"
@@ -98,7 +95,6 @@
     },
     {
       "terme": "Vacuously true",
-      "fr": "vrai par vacuité",
       "definition": "Un énoncé « pour tout x, si A alors B » est vrai sans rien prouver quand A n'arrive jamais. Un test peut ainsi passer au vert pour de mauvaises raisons.",
       "vuDans": "Un test qui boucle sur une liste vide.",
       "aDemander": "« Vérifie que ce test ne passe pas par vacuité : montre un cas où la prémisse est vraie. »"

@@ -41,7 +41,6 @@ Dans le fichier JSON du domaine, ajouter un objet à `termes` :
 ```json
 {
   "terme": "Coyote time",
-  "fr": "temps du coyote",
   "definition": "…",
   "vuDans": "…",
   "aDemander": "« … »",
@@ -49,7 +48,7 @@ Dans le fichier JSON du domaine, ajouter un objet à `termes` :
 }
 ```
 
-Seuls `terme` et `definition` sont obligatoires. `fr` (ou `en`) s'affiche sous le titre. `liens` renvoie vers d'autres termes par leur nom exact : le build échoue si un nom ne correspond à rien, ce qui évite les liens morts.
+Seuls `terme` et `definition` sont obligatoires. Les fiches à titre français peuvent porter un champ `en`, affiché sous le titre ; les fiches à titre anglais n'ont pas d'équivalent français. `liens` renvoie vers d'autres termes par leur nom exact : le build échoue si un nom ne correspond à rien, ce qui évite les liens morts.
 
 ## Ajouter une planche
 

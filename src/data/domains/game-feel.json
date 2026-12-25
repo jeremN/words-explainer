@@ -5,7 +5,6 @@
   "termes": [
     {
       "terme": "Coyote time",
-      "fr": "temps du coyote",
       "definition": "Courte fenêtre (environ 100 ms) pendant laquelle le jeu accepte encore un saut alors que le personnage vient de quitter le bord de la plateforme. Le joueur croit avoir sauté à temps, le jeu lui donne raison.",
       "vuDans": "Celeste, dont les développeurs ont détaillé ces tolérances ; le nom vient du coyote des cartoons qui reste suspendu au-dessus du vide.",
       "aDemander": "« Ajoute 6 frames de coyote time sur le saut. »"
@@ -24,14 +23,12 @@
     },
     {
       "terme": "Hitstop",
-      "fr": "arrêt à l'impact",
       "definition": "Gel du jeu (ou des deux combattants) pendant quelques images au moment où un coup porte. La pause donne du poids au coup et laisse le temps de le lire.",
       "vuDans": "Street Fighter, Super Smash Bros., Monster Hunter.",
       "aDemander": "« Mets 4 frames de hitstop sur l'attaquant et la cible, proportionnel aux dégâts. »"
     },
     {
       "terme": "Impact frame",
-      "fr": "image d'impact",
       "definition": "Une ou deux images très contrastées, souvent en noir et blanc ou en couleurs inversées, insérées à l'instant exact d'un choc pour le faire claquer.",
       "vuDans": "Les scènes d'action d'anime ; en jeu, le flash blanc d'un ennemi touché.",
       "aDemander": "« Insère une impact frame d'une image, silhouette inversée, juste avant le hitstop. »"
@@ -230,63 +227,54 @@
     },
     {
       "terme": "Delta time",
-      "fr": "temps écoulé depuis la dernière image",
       "definition": "Durée de l'image précédente, par laquelle on multiplie toute vitesse pour que le jeu avance au même rythme quel que soit le nombre d'images par seconde. Si on l'oublie, le personnage va deux fois plus vite à 120 images par seconde qu'à 60.",
       "vuDans": "Time.deltaTime dans Unity ; les vieux jeux PC devenus injouables sur des machines plus rapides.",
       "aDemander": "« Multiplie tous les déplacements par delta time, et plafonne-le à 1/30 s pour éviter les bonds après un à-coup. »"
     },
     {
       "terme": "Camera deadzone",
-      "fr": "zone morte de caméra",
       "definition": "Rectangle au centre de l'écran dans lequel le personnage peut bouger sans que la caméra le suive. Elle ne se déplace que lorsqu'il en touche le bord, ce qui supprime les petits mouvements d'image à chaque pas.",
       "vuDans": "Les jeux de plateforme 2D comme Super Mario World ; le réglage Dead Zone de Cinemachine dans Unity.",
       "aDemander": "« Ajoute une zone morte de 20 % de la largeur de l'écran : la caméra ne suit que lorsque le joueur en sort. »"
     },
     {
       "terme": "Invincibility frames (i-frames)",
-      "fr": "frames d'invincibilité",
       "definition": "Courte période pendant laquelle le personnage ne peut pas subir de dégâts. Après un coup reçu, elle évite d'en encaisser plusieurs d'affilée. Pendant une esquive, elle récompense le bon timing en laissant traverser l'attaque.",
       "vuDans": "La roulade de Dark Souls ; le clignotement de Mario après un coup.",
       "aDemander": "« Donne 12 frames d'invincibilité au début de la roulade et 1 s après chaque coup reçu, avec un clignotement du sprite. »"
     },
     {
       "terme": "Bullet magnetism",
-      "fr": "magnétisme des balles",
       "definition": "Les balles tirées près d'une cible sont légèrement déviées vers elle, sans que le viseur bouge. Le joueur a l'impression d'avoir bien visé alors que le jeu a élargi sa marge. À ne pas confondre avec l'aide à la visée, qui déplace ou ralentit le réticule lui-même. Le vocabulaire varie : dans Halo, « magnetism » seul désigne justement le ralentissement du viseur, et la déviation des balles s'appelle « auto-aim ».",
       "vuDans": "La série Halo, où le réglage est connu et discuté des joueurs ; la plupart des jeux de tir à la manette.",
       "aDemander": "« Ajoute un magnétisme des balles : dévie le tir vers la cible si elle est à moins de 2° du réticule, sans toucher à la caméra. »"
     },
     {
       "terme": "Hit confirmation",
-      "fr": "confirmation de touche",
       "definition": "Signal immédiat qui dit au joueur que son coup a porté : marqueur au centre de l'écran, son bref, flash sur l'ennemi, chiffre de dégâts. Sans lui, le joueur ne sait pas si son tir a touché, surtout à distance ou en réseau.",
       "vuDans": "Le marqueur de touche et le son d'élimination des Call of Duty ; les chiffres de dégâts des jeux de rôle d'action.",
       "aDemander": "« Ajoute une confirmation de touche : marqueur de 80 ms au réticule et son court, avec une variante distincte pour le coup fatal. »"
     },
     {
       "terme": "Silhouette readability",
-      "fr": "lisibilité de la silhouette",
       "definition": "Un personnage ou un objet doit se reconnaître à son seul contour, sans couleur ni détail. Dans le feu de l'action, le joueur identifie une menace à sa forme bien avant d'en voir la texture.",
       "vuDans": "Team Fortress 2, dont chaque classe a une silhouette distincte, comme Valve l'a décrit en 2007.",
       "aDemander": "« Vérifie la lisibilité en affichant les personnages en noir uni : chaque classe doit rester reconnaissable à 30 mètres. »"
     },
     {
       "terme": "Air strafing",
-      "fr": "déplacement latéral en l'air",
       "definition": "Technique qui permet de tourner et de gagner de la vitesse en plein saut, en combinant une touche de déplacement latéral et un mouvement de souris dans le même sens. Née d'une particularité du calcul de l'accélération en l'air dans Quake, elle est devenue une mécanique voulue.",
       "vuDans": "Le bunny hopping de Quake et de Counter-Strike, les cartes de surf, Titanfall et Apex Legends.",
       "aDemander": "« Reproduis l'accélération aérienne de Quake : en l'air, n'ajoute de la vitesse que dans la direction souhaitée, plafonnée par projection. »"
     },
     {
       "terme": "Weight transfer",
-      "fr": "transfert de masse",
       "definition": "Report du poids d'un véhicule vers l'avant au freinage, vers l'arrière à l'accélération et vers l'extérieur en virage. Les roues chargées gagnent de l'adhérence, les autres en perdent : c'est ce qui fait qu'une voiture tourne mieux en freinant et survire quand on lâche les gaz. En animation, le même mot désigne le passage du poids d'un pied à l'autre.",
       "vuDans": "Les simulations comme Gran Turismo et Assetto Corsa ; la plongée du capot visible dans presque tous les jeux de course.",
       "aDemander": "« Modélise le transfert de masse : répartis la charge par roue selon l'accélération longitudinale et latérale, et fais-en dépendre l'adhérence. »"
     },
     {
       "terme": "Drift forgiveness",
-      "fr": "tolérance de dérapage",
       "definition": "Ensemble d'aides qui gardent un dérapage contrôlable : fenêtre d'angle élargie avant le tête-à-queue, contre-braquage partiellement automatique, vitesse préservée. Le terme n'est pas standardisé, mais l'idée est la même que pour le coyote time : pardonner l'erreur que le joueur ne voit pas.",
       "vuDans": "Les dérapages de Mario Kart et de Ridge Racer, qui tiennent presque tout seuls une fois lancés.",
       "aDemander": "« Rends le drift tolérant : pas de tête-à-queue avant 60° d'angle, et aide au contre-braquage proportionnelle à la vitesse. »"

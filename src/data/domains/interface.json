@@ -5,14 +5,12 @@
   "termes": [
     {
       "terme": "Progressive disclosure",
-      "fr": "divulgation progressive",
       "definition": "Montrer d'abord l'essentiel et ne révéler les options avancées que lorsque l'utilisateur les demande.",
       "vuDans": "La boîte d'impression avec son bouton « Plus de paramètres » ; principe déjà appliqué dans le Xerox Star, étudié chez IBM dans les années 1980 par John Carroll et ses collègues, popularisé par Jakob Nielsen.",
       "aDemander": "« Garde trois champs visibles et replie le reste derrière Options avancées. »"
     },
     {
       "terme": "Information scent",
-      "fr": "piste d'information",
       "definition": "Les indices (libellés, extraits, aperçus) qui laissent deviner si un lien mène à ce qu'on cherche. Si la piste est faible, les gens abandonnent ou errent.",
       "vuDans": "La théorie de l'information foraging de Pirolli et Card (Xerox PARC).",
       "aDemander": "« Renomme les entrées du menu pour dire ce qu'on trouve derrière. »"

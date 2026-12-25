@@ -5,7 +5,6 @@
   "termes": [
     {
       "terme": "Rigid body dynamics",
-      "fr": "dynamique des corps rigides",
       "definition": "Simuler des objets qui bougent et tournent sans jamais se déformer : une caisse, un tonneau, une voiture. Chaque corps se résume à une position, une orientation, une vitesse linéaire, une vitesse de rotation, une masse et un tenseur d'inertie qui dit à quel point il résiste à la rotation selon l'axe. À chaque pas, le moteur applique les forces, résout contacts et liaisons, puis avance les positions. Supposer l'objet indéformable est faux dans la réalité, mais c'est ce qui rend le calcul assez léger pour des centaines d'objets.",
       "vuDans": "Les moteurs Box2D, Bullet, PhysX, Havok et Jolt ; les notes de cours SIGGRAPH « Physically Based Modeling » de David Baraff et Andrew Witkin, référence classique sur le sujet.",
       "aDemander": "« Passe les caisses en corps rigides avec une masse réaliste et laisse le moteur physique gérer chutes et empilements, au lieu d'animer leur position à la main. »",
@@ -50,7 +49,6 @@
     },
     {
       "terme": "Separating axis theorem (SAT)",
-      "fr": "théorème de l'axe séparateur",
       "definition": "Deux formes convexes ne se touchent pas si, et seulement si, on peut trouver un axe sur lequel leurs ombres projetées ne se recouvrent pas. En 2D, il suffit d'essayer les normales des arêtes des deux polygones. Pour deux boîtes orientées en 3D, il y a 15 axes à essayer : 3 normales de faces par boîte et 9 produits vectoriels d'arêtes. Dès qu'un axe sépare, on s'arrête. Si aucun ne sépare, l'axe où le recouvrement est le plus petit donne la direction dans laquelle repousser. Le test ne vaut que pour des formes convexes.",
       "vuDans": "Le test de recouvrement entre boîtes orientées de l'article OBBTree (Gottschalk, Lin et Manocha, SIGGRAPH 1996) ; de nombreux moteurs 2D pour les collisions entre polygones.",
       "aDemander": "« Remplace le test AABB des ennemis pivotés par un SAT entre rectangles orientés, et renvoie l'axe de moindre recouvrement pour savoir de quel côté les repousser. »",
@@ -83,7 +81,6 @@
     },
     {
       "terme": "Constraints and joints",
-      "fr": "contraintes et liaisons",
       "definition": "Une contrainte est une règle que le solveur doit faire respecter entre des corps, et qui leur retire des degrés de liberté. Un joint en est la version « pièce mécanique » : charnière (revolute ou hinge) qui ne laisse qu'une rotation, glissière (prismatic) qui ne laisse qu'une translation, distance fixe, soudure, ressort. Un contact est lui aussi une contrainte : « ces deux corps ne doivent pas s'interpénétrer ». Les joints acceptent en général des limites d'angle et un moteur. Trop raides ou enchaînés en longues files, ils s'étirent ou tremblent.",
       "vuDans": "Les joints de Box2D (revolute, prismatic, distance, weld, wheel) ; les articulations d'un ragdoll, faites de joints à limites d'angle.",
       "aDemander": "« Attache la porte au cadre par un hinge joint limité de 0 à 110 degrés, avec un petit moteur qui la ramène fermée. »",
@@ -160,7 +157,6 @@
     },
     {
       "terme": "Restitution and friction (physics materials)",
-      "fr": "restitution et frottement",
       "definition": "Deux coefficients portés par la surface d'un collider. La restitution dit quelle part de la vitesse est rendue au rebond : à 0 l'objet s'écrase sans rebondir, à 1 il repart aussi vite qu'il est arrivé. Le frottement dit à quel point la surface résiste au glissement, souvent avec une valeur statique (pour démarrer) et une dynamique (une fois en mouvement). Un contact met en jeu deux surfaces, donc le moteur doit combiner leurs valeurs : moyenne, minimum, maximum ou produit selon le réglage. Cette règle de mélange surprend souvent plus que les valeurs elles-mêmes.",
       "vuDans": "Les Physics Materials d'Unity (Dynamic Friction, Static Friction, Bounciness et leurs modes Combine) ; Box2D, qui mélange par défaut les frottements par moyenne géométrique.",
       "aDemander": "« Crée un matériau physique glace avec un frottement de 0,05 et une restitution nulle, en mode de combinaison minimum pour que la glace l'emporte sur les semelles. »",
@@ -193,7 +189,6 @@
     },
     {
       "terme": "Buoyancy",
-      "fr": "flottabilité",
       "definition": "Faire flotter un objet en appliquant la poussée d'Archimède : une force vers le haut proportionnelle au volume immergé. En jeu, on ne calcule presque jamais ce volume exactement. On place quelques points ou sphères de flottaison sur l'objet, on mesure la profondeur de chacun sous la surface de l'eau, et on pousse à cet endroit en proportion. Plusieurs points écartés suffisent à faire tanguer et se redresser une coque. Sans frottement de l'eau ajouté, l'objet rebondit sans fin comme un bouchon.",
       "vuDans": "Le Buoyancy Component du plugin Water d'Unreal Engine, qui approxime l'objet par des sphères appelées pontons.",
       "aDemander": "« Ajoute quatre points de flottaison aux coins du radeau, avec une poussée proportionnelle à la profondeur de chacun et un amortissement dans l'eau pour qu'il se stabilise. »",
@@ -238,7 +233,6 @@
     },
     {
       "terme": "Soft bodies",
-      "fr": "corps mous, corps déformables",
       "definition": "Des objets qui se déforment sous les chocs puis reprennent plus ou moins leur forme : gelée, pneu, ballon, chair. On les modélise le plus souvent comme un nuage de points reliés par des contraintes de distance, complétées par une contrainte de volume ou une pression interne pour que l'objet ne s'aplatisse pas. Une autre approche, le shape matching, tire chaque point vers sa place dans la forme d'origine. C'est nettement plus coûteux et plus fragile qu'un corps rigide, donc on le réserve à quelques objets bien choisis.",
       "vuDans": "« Meshless Deformations Based on Shape Matching » (Müller, Heidelberger, Teschner et Gross, SIGGRAPH 2005) ; le nœud SoftBody3D de Godot ; les soft bodies de Jolt, avec contraintes d'arêtes, de volume et pression interne.",
       "aDemander": "« Fais du slime un soft body : contraintes de distance entre sommets, pression interne pour qu'il garde son volume, et une version basse résolution pour la simulation. »",
