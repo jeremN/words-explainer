@@ -36,7 +36,7 @@
       "terme": "Drunkard's walk",
       "fr": "marche de l'ivrogne",
       "definition": "Partir d'une carte pleine et lâcher un marcheur qui avance d'une case au hasard à chaque pas en creusant le sol derrière lui. On s'arrête quand assez de cases sont ouvertes. Le résultat est toujours d'un seul tenant, puisque tout a été creusé depuis le même chemin. Le réglage se fait sur le nombre de marcheurs, leur durée de vie et leur tendance à aller tout droit.",
-      "vuDans": "Les niveaux de Nuclear Throne (Vlambeer), creusés par des « FloorMakers » qui avancent, tournent et se dédoublent ; les générateurs « walker » des tutoriels de roguelike.",
+      "vuDans": "Les niveaux de Nuclear Throne (Vlambeer), creusés dès le prototype Wasteland Kings (2013) par des « FloorMakers » qui avancent, tournent et se dédoublent ; les générateurs « walker » des tutoriels de roguelike.",
       "aDemander": "« Creuse le niveau par marche aléatoire : trois marcheurs partis du centre, 10 % de chance de tourner à chaque pas, arrêt à 40 % de cases ouvertes. »",
       "liens": [
         {

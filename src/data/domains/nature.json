@@ -92,7 +92,7 @@
     {
       "terme": "Foliage interaction / grass bending",
       "definition": "Faire se coucher l'herbe et les buissons au passage d'un personnage. Les personnages inscrivent leur position et leur mouvement dans une texture, ou dans une courte liste, autour du joueur. Le vertex shader de la végétation lit cette donnée et incline chaque brin à l'écart. On laisse ensuite l'effet s'éteindre avec un petit rebond amorti, sinon l'herbe se redresse d'un coup et l'œil le voit.",
-      "vuDans": "Ghost of Tsushima, où l'herbe est poussée par le joueur et son cheval puis revient avec une oscillation amortie.",
+      "vuDans": "Ghost of Tsushima, où l'herbe est poussée par le joueur et son cheval puis revient avec une oscillation amortie, comme l'a décrit Matt Vainio (Sucker Punch) sur le blog PlayStation en 2021.",
       "aDemander": "« Fais plier l'herbe à 1 mètre autour du joueur, avec un retour amorti d'une demi-seconde. »",
       "liens": [
         {

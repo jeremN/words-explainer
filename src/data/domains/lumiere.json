@@ -188,7 +188,7 @@
     {
       "terme": "Voxel flood-fill lighting",
       "definition": "Dans un monde fait de cubes, chaque case stocke un petit niveau de lumière. Une source pose le niveau maximum dans sa case, puis un parcours en largeur le propage aux cases voisines en retirant un niveau à chaque pas. Les blocs opaques arrêtent la propagation. La lumière contourne donc les coins et s'éteint doucement, sans lancer un seul rayon. Le cas pénible est le retrait : quand on enlève une source ou qu'on pose un bloc, il faut effacer la lumière devenue fausse puis relancer la propagation.",
-      "vuDans": "Minecraft, avec ses niveaux de 0 à 15 et deux canaux séparés, la lumière du ciel et celle des blocs.",
+      "vuDans": "Minecraft, avec ses niveaux de 0 à 15 et deux canaux séparés, la lumière du ciel et celle des blocs. Seule exception à la règle du niveau perdu à chaque pas : la lumière du ciel à 15 descend à la verticale sans faiblir.",
       "aDemander": "« Propage la lumière des torches par flood fill sur 16 niveaux, et gère correctement le retrait d'une source. »",
       "liens": [
         {

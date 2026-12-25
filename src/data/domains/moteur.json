@@ -161,7 +161,7 @@
     {
       "terme": "Deterministic replay / input recording",
       "definition": "Enregistrer une partie en ne gardant que les entrées du joueur, image par image, plus la graine du hasard. Pour la revoir, on relance la simulation avec les mêmes entrées : elle refait exactement la même chose. Le fichier est minuscule comparé à une vidéo ou à une suite d'états. Tout repose sur le déterminisme : au moindre écart (version du jeu différente, hasard non rejoué, pas de temps variable), la partie rejouée diverge. On parle de désynchronisation.",
-      "vuDans": "Les démos de Doom (fichiers .lmp), qui ne contiennent que les commandes du joueur pour chaque tic, à 35 tics par seconde ; les replays des jeux de stratégie en temps réel.",
+      "vuDans": "Les démos de Doom (fichiers .lmp), qui ne contiennent que les commandes du joueur pour chaque tic, à 35 tics par seconde ; les replays des jeux de stratégie en temps réel, comme ceux de 0 A.D., qui consignent les commandes des joueurs tour par tour.",
       "aDemander": "« Enregistre les entrées à chaque pas fixe avec la graine du générateur, rejoue le fichier en test, et compare une somme de contrôle de l'état toutes les 60 frames pour repérer la première divergence. »",
       "liens": [
         {

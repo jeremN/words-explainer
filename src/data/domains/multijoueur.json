@@ -159,7 +159,7 @@
     {
       "terme": "Reliable UDP",
       "definition": "UDP envoie des paquets sans rien garantir : ils peuvent se perdre ou arriver dans le désordre. TCP garantit tout, mais un seul paquet perdu retient tous ceux qui le suivent (head-of-line blocking), ce qui fige un jeu. Le reliable UDP est une couche ajoutée par-dessus UDP, avec numéros de séquence et accusés de réception. Elle ne renvoie que les messages qui doivent arriver, comme un achat ou un message de chat, et laisse tomber les positions déjà périmées.",
-      "vuDans": "La bibliothèque ENet ; l'article « Reliability and Congestion Avoidance over UDP » de Glenn Fiedler, où chaque en-tête accuse réception du dernier paquet reçu et des 32 précédents dans un champ de bits.",
+      "vuDans": "La bibliothèque ENet de Lee Salzman, écrite à l'origine pour le jeu de tir Cube ; l'article « Reliability and Congestion Avoidance over UDP » de Glenn Fiedler, où chaque en-tête accuse réception du dernier paquet reçu et des 32 précédents dans un champ de bits.",
       "aDemander": "« Deux canaux sur UDP : un non fiable pour les positions, un fiable et ordonné pour les événements, avec renvoi tant que l'accusé de réception manque. »",
       "liens": [
         {
@@ -187,7 +187,7 @@
     {
       "terme": "WebRTC data channels / WebTransport",
       "definition": "Une page web ne peut pas ouvrir de socket UDP, et WebSocket repose sur TCP. Deux API donnent quand même des envois non fiables et sans ordre imposé, ce qu'il faut à un jeu rapide. Les data channels de WebRTC fonctionnent aussi de navigateur à navigateur, mais demandent un serveur de signalisation et toute la mécanique de traversée de NAT. WebTransport s'appuie sur HTTP/3 : plus simple, avec des flux fiables et des datagrammes non fiables, mais seulement entre un client et un serveur.",
-      "vuDans": "La RFC 8831 sur les data channels, qui cite le jeu en temps réel parmi ses cas d'usage ; l'API WebTransport, documentée par MDN (la prise en charge par les navigateurs est récente : à vérifier avant de s'y fier).",
+      "vuDans": "La RFC 8831 sur les data channels, qui cite le jeu en temps réel parmi ses cas d'usage ; l'API WebTransport, disponible dans Chrome depuis la version 97 (2022), dans Firefox depuis la 114 (2023) et dans Safari seulement depuis la 26.4 (mars 2026) : prévoir un repli pour les appareils Apple plus anciens.",
       "aDemander": "« Ouvre un data channel avec ordered à false et maxRetransmits à 0 pour les positions, et garde un canal fiable pour le reste. »",
       "liens": [
         {
@@ -203,7 +203,7 @@
     {
       "terme": "Packet fragmentation / MTU",
       "definition": "Le MTU est la taille maximale d'un paquet sur un lien, 1500 octets sur Ethernet. Un paquet plus gros est découpé en fragments par le réseau, et il suffit qu'un seul fragment se perde pour que tout le paquet soit perdu. Les jeux gardent donc leurs paquets sous une limite prudente, autour de 1200 octets, et découpent eux-mêmes les gros messages en morceaux numérotés.",
-      "vuDans": "L'article « Packet Fragmentation and Reassembly » de Glenn Fiedler ; la RFC 8900, « IP Fragmentation Considered Fragile ».",
+      "vuDans": "L'article « Packet Fragmentation and Reassembly » de Glenn Fiedler (2016), qui retient 1200 octets comme borne prudente, sous les 1280 octets que tout lien IPv6 doit laisser passer ; la RFC 8900, « IP Fragmentation Considered Fragile ».",
       "aDemander": "« Plafonne les paquets à 1200 octets. Au-delà, découpe le message en fragments numérotés et réassemble-les à l'arrivée. »",
       "liens": [
         {

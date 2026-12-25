@@ -326,7 +326,7 @@
     {
       "terme": "Group framing",
       "definition": "La caméra cadre plusieurs cibles à la fois au lieu d'en suivre une. Elle calcule la boîte qui les englobe, vise son centre, puis recule ou dézoome pour que le groupe occupe une part fixe de l'écran. Chaque cible peut avoir un poids. Il faut borner le recul : sinon un seul joueur qui s'éloigne rend tout le monde minuscule.",
-      "vuDans": "Le Target Group et l'extension Group Framing de Cinemachine, qui règlent la part d'écran occupée et les limites de recul.",
+      "vuDans": "Le Target Group et l'extension Group Framing de Cinemachine 3 (le Group Composer de Cinemachine 2), qui règlent la part d'écran occupée et les limites de recul.",
       "aDemander": "« Cadre les quatre joueurs ensemble : le groupe occupe 80 % de l'écran, avec un zoom borné entre deux distances. »",
       "liens": [
         {

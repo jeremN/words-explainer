@@ -81,7 +81,7 @@
     {
       "terme": "Draw-call sort keys",
       "definition": "Résumer dans un seul entier, souvent de 64 bits, tout ce qui décide de l'ordre de dessin d'un objet : la couche, opaque ou transparent, la profondeur, le matériau. Les critères les plus importants occupent les bits de poids fort, si bien qu'un simple tri d'entiers ordonne toute la frame. Pour les opaques, on regroupe par matériau ou on trie du plus proche au plus lointain. Pour les transparents, la profondeur passe en tête et l'ordre s'inverse, du fond vers l'avant.",
-      "vuDans": "Le billet « Order your graphics draw calls around! » de Christer Ericson, qui a fixé le vocabulaire.",
+      "vuDans": "Le billet « Order your graphics draw calls around! » de Christer Ericson (2008), souvent cité comme référence sur le sujet : une clé de 64 bits, où profondeur et matériau échangent leur place selon que l'objet est opaque ou transparent.",
       "aDemander": "« Construis une clé de tri 64 bits par draw call : couche, transparence, puis matériau et profondeur, et trie la file avant l'envoi. »",
       "liens": [
         {

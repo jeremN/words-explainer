@@ -83,7 +83,7 @@
     {
       "terme": "Mix buses / mixer snapshots",
       "definition": "Un bus est une voie de mixage où se rejoignent plusieurs sons d'une même famille : musique, voix, effets. Les bus se versent dans un bus maître. Régler un bus règle tout ce qui y passe, et c'est ce que font les curseurs de volume des options. Un snapshot est un état enregistré de tous ces réglages, vers lequel le mixeur glisse en un instant choisi : son étouffé dans le menu pause ou sous l'eau.",
-      "vuDans": "L'Audio Mixer de Unity, avec ses groupes et ses snapshots ; le Master Audio Bus de Wwise ; les snapshots de FMOD Studio.",
+      "vuDans": "L'Audio Mixer de Unity, avec ses groupes et ses snapshots ; le Main Audio Bus de Wwise (appelé Master Audio Bus avant la version 2025.1) ; les snapshots de FMOD Studio.",
       "aDemander": "« Trois bus, musique, voix et effets, reliés aux curseurs des options. Ajoute un snapshot Pause qui baisse les effets et filtre les aigus, avec une transition de 300 ms. »",
       "liens": [
         {
@@ -94,7 +94,7 @@
     },
     {
       "terme": "Distance attenuation / rolloff curves",
-      "definition": "La courbe qui donne le volume d'un son selon sa distance à l'auditeur. Dans la réalité, le niveau baisse d'environ 6 dB chaque fois que la distance double. En jeu on triche pour la lisibilité : une distance minimale sous laquelle le son reste à plein volume, une distance maximale où il se tait, et entre les deux une forme choisie. Le piège : une courbe réaliste n'atteint jamais zéro, donc le son se coupe d'un coup à la distance maximale.",
+      "definition": "La courbe qui donne le volume d'un son selon sa distance à l'auditeur. Dans la réalité, en plein air, le niveau baisse d'environ 6 dB chaque fois que la distance double. En jeu on triche pour la lisibilité : une distance minimale sous laquelle le son reste à plein volume, une distance maximale où il se tait, et entre les deux une forme choisie. Le piège : une courbe réaliste n'atteint jamais zéro, donc le son se coupe d'un coup à la distance maximale.",
       "vuDans": "Les réglages Sound Attenuation d'Unreal Engine (zone intérieure et Falloff Distance) ; les modes de rolloff de FMOD : inverse, linéaire ou courbe dessinée.",
       "aDemander": "« Plein volume jusqu'à 2 m, puis une courbe qui tombe vraiment à zéro à 40 m pour ne pas entendre la coupure. »",
       "liens": [

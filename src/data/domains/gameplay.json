@@ -206,7 +206,7 @@
     {
       "terme": "Blackboard",
       "definition": "Mémoire de travail d'une IA : un dictionnaire de clés et de valeurs (cible, dernière position connue) où la perception écrit et où la décision lit. Les deux côtés ne se connaissent pas, ils ne partagent que ce tableau. Mis en commun entre plusieurs agents, il sert aussi à coordonner une escouade. L'idée vient de l'IA des années 1970.",
-      "vuDans": "Les Blackboards d'Unreal Engine, où les arbres de comportement lisent leurs clés ; le système de reconnaissance de la parole Hearsay-II, première mise en œuvre de l'idée.",
+      "vuDans": "Les Blackboards d'Unreal Engine, où les arbres de comportement lisent leurs clés ; le système de reconnaissance de la parole Hearsay-II, l'une des premières mises en œuvre de l'idée.",
       "aDemander": "« Fais écrire la perception dans un blackboard (cible, dernière position vue, niveau d'alerte) et ne laisse l'arbre de comportement lire que ces clés. »",
       "liens": [
         {
