@@ -105,6 +105,124 @@
       "definition": "Règle d'arbitrage réseau : si le tir touchait sur l'écran du tireur, le serveur le compte comme touché, même si la cible s'était déjà déplacée de son propre point de vue. Le tir paraît juste à celui qui vise. Le prix à payer : la cible meurt parfois une fraction de seconde après s'être mise à couvert.",
       "vuDans": "Overwatch, dont les développeurs ont expliqué ce choix dans une vidéo sur leur netcode en 2016 ; la plupart des jeux de tir en ligne.",
       "aDemander": "« Valide les tirs côté serveur avec avantage au tireur, mais refuse la compensation au-delà de 250 ms de latence. »"
+    },
+    {
+      "terme": "Deterministic lockstep",
+      "definition": "Toutes les machines font tourner la même simulation et n'échangent que les commandes des joueurs, jamais l'état du jeu. Un tour n'est simulé que lorsque les commandes de tous les joueurs pour ce tour sont arrivées. Le débit reste minuscule même avec des milliers d'unités, mais la simulation doit être strictement déterministe et le jeu avance au rythme de la connexion la plus lente.",
+      "vuDans": "Age of Empires, décrit par Paul Bettner et Mark Terrano dans « 1500 Archers on a 28.8 » (GDC 2001) ; Factorio.",
+      "aDemander": "« Passe le multijoueur en lockstep déterministe : on n'envoie que les commandes, exécutées deux tours plus tard, et personne ne simule un tour tant qu'il manque une commande. »",
+      "liens": [
+        {
+          "vers": "Determinism",
+          "pourquoi": "la condition sans laquelle les simulations divergent"
+        },
+        {
+          "vers": "Rollback netcode",
+          "pourquoi": "l'autre approche : deviner au lieu d'attendre"
+        }
+      ]
+    },
+    {
+      "terme": "State replication (authority / ownership)",
+      "definition": "Une machine détient la version de référence de chaque objet et en recopie les changements chez les autres. L'autorité dit qui a le droit de modifier l'objet, le plus souvent le serveur. La propriété (ownership) dit à quel client l'objet est rattaché, donc qui peut envoyer des commandes pour lui. Le piège classique : modifier une variable répliquée sur une machine sans autorité ne change rien ailleurs, et la valeur sera écrasée à la prochaine mise à jour.",
+      "vuDans": "Les propriétés Replicated et les RPC d'Unreal Engine ; les NetworkVariable et l'ownership de Netcode for GameObjects dans Unity.",
+      "aDemander": "« Réplique la vie et la position depuis le serveur. Le client propriétaire envoie ses actions par RPC, et seul le serveur écrit les variables. »",
+      "liens": [
+        {
+          "vers": "Authoritative server",
+          "pourquoi": "le cas où le serveur a l'autorité sur tout"
+        },
+        {
+          "vers": "Interest management / relevancy",
+          "pourquoi": "choisit à qui répliquer chaque objet"
+        }
+      ]
+    },
+    {
+      "terme": "NAT traversal / relay servers",
+      "definition": "La box d'un joueur laisse sortir ses connexions mais bloque celles qui arrivent de l'extérieur. Le NAT traversal regroupe les techniques pour relier quand même deux joueurs : un serveur public indique à chacun son adresse vue d'Internet, puis les deux s'envoient des paquets en même temps pour ouvrir le passage (hole punching). Avec certains NAT cela échoue. Le trafic passe alors par un serveur relais, qui marche toujours mais coûte du débit à l'éditeur et peut ajouter du délai.",
+      "vuDans": "ICE (RFC 8445), qui combine STUN pour découvrir son adresse et TURN pour relayer ; Steam Datagram Relay de Valve, qui relaie le trafic et cache l'adresse IP des joueurs.",
+      "aDemander": "« Tente une connexion directe par hole punching, et bascule sur le relais si elle n'aboutit pas en 3 secondes. »",
+      "liens": [
+        {
+          "vers": "Matchmaking",
+          "pourquoi": "le service qui met les deux joueurs en relation avant la connexion"
+        }
+      ]
+    },
+    {
+      "terme": "Matchmaking",
+      "definition": "Service qui regroupe les joueurs en parties. Il cherche trois choses qui se contredisent : des niveaux proches, une bonne connexion entre les joueurs et une attente courte. La solution courante est d'élargir les critères à mesure que l'attente dure. Le niveau s'estime avec un classement de type Elo, que TrueSkill complète par une mesure d'incertitude sur chaque joueur.",
+      "vuDans": "TrueSkill, conçu par Microsoft Research pour Xbox Live (publié en 2006) et utilisé dans Halo 3 ; Open Match, framework open source lancé par Google Cloud et Unity.",
+      "aDemander": "« Apparie sur l'écart de classement et le ping. Commence strict, puis élargis la tolérance toutes les 10 secondes d'attente. »"
+    },
+    {
+      "terme": "Reliable UDP",
+      "definition": "UDP envoie des paquets sans rien garantir : ils peuvent se perdre ou arriver dans le désordre. TCP garantit tout, mais un seul paquet perdu retient tous ceux qui le suivent (head-of-line blocking), ce qui fige un jeu. Le reliable UDP est une couche ajoutée par-dessus UDP, avec numéros de séquence et accusés de réception. Elle ne renvoie que les messages qui doivent arriver, comme un achat ou un message de chat, et laisse tomber les positions déjà périmées.",
+      "vuDans": "La bibliothèque ENet ; l'article « Reliability and Congestion Avoidance over UDP » de Glenn Fiedler, où chaque en-tête accuse réception du dernier paquet reçu et des 32 précédents dans un champ de bits.",
+      "aDemander": "« Deux canaux sur UDP : un non fiable pour les positions, un fiable et ordonné pour les événements, avec renvoi tant que l'accusé de réception manque. »",
+      "liens": [
+        {
+          "vers": "Packet fragmentation / MTU",
+          "pourquoi": "l'autre contrainte quand on écrit son protocole sur UDP"
+        }
+      ]
+    },
+    {
+      "terme": "Desync detection (checksums)",
+      "definition": "Quand chaque machine simule de son côté, le moindre écart grossit jusqu'à donner deux parties différentes : c'est le desync. Pour le repérer, chaque machine calcule régulièrement une empreinte (checksum ou hash) de son état de jeu et la compare à celle des autres. L'empreinte dit à quel tour les états ont divergé, pas pourquoi. Il faut ensuite comparer les états eux-mêmes pour trouver la cause.",
+      "vuDans": "Supreme Commander, qui arrête la partie dès que deux hash diffèrent (récit de Forrest Smith, 2011) ; Factorio, dont le rapport de desync contient la sauvegarde du client et celle du serveur.",
+      "aDemander": "« Calcule un hash de l'état de simulation à chaque tour, envoie-le avec les commandes, et à la première différence sauvegarde les deux états pour les comparer. »",
+      "liens": [
+        {
+          "vers": "Deterministic lockstep",
+          "pourquoi": "l'architecture où un desync est fatal"
+        },
+        {
+          "vers": "Floating-point determinism",
+          "pourquoi": "une cause fréquente de divergence entre machines"
+        }
+      ]
+    },
+    {
+      "terme": "WebRTC data channels / WebTransport",
+      "definition": "Une page web ne peut pas ouvrir de socket UDP, et WebSocket repose sur TCP. Deux API donnent quand même des envois non fiables et sans ordre imposé, ce qu'il faut à un jeu rapide. Les data channels de WebRTC fonctionnent aussi de navigateur à navigateur, mais demandent un serveur de signalisation et toute la mécanique de traversée de NAT. WebTransport s'appuie sur HTTP/3 : plus simple, avec des flux fiables et des datagrammes non fiables, mais seulement entre un client et un serveur.",
+      "vuDans": "La RFC 8831 sur les data channels, qui cite le jeu en temps réel parmi ses cas d'usage ; l'API WebTransport, documentée par MDN (la prise en charge par les navigateurs est récente : à vérifier avant de s'y fier).",
+      "aDemander": "« Ouvre un data channel avec ordered à false et maxRetransmits à 0 pour les positions, et garde un canal fiable pour le reste. »",
+      "liens": [
+        {
+          "vers": "NAT traversal / relay servers",
+          "pourquoi": "WebRTC en a besoin pour relier deux navigateurs"
+        },
+        {
+          "vers": "Reliable UDP",
+          "pourquoi": "le même besoin, hors navigateur"
+        }
+      ]
+    },
+    {
+      "terme": "Packet fragmentation / MTU",
+      "definition": "Le MTU est la taille maximale d'un paquet sur un lien, 1500 octets sur Ethernet. Un paquet plus gros est découpé en fragments par le réseau, et il suffit qu'un seul fragment se perde pour que tout le paquet soit perdu. Les jeux gardent donc leurs paquets sous une limite prudente, autour de 1200 octets, et découpent eux-mêmes les gros messages en morceaux numérotés.",
+      "vuDans": "L'article « Packet Fragmentation and Reassembly » de Glenn Fiedler ; la RFC 8900, « IP Fragmentation Considered Fragile ».",
+      "aDemander": "« Plafonne les paquets à 1200 octets. Au-delà, découpe le message en fragments numérotés et réassemble-les à l'arrivée. »",
+      "liens": [
+        {
+          "vers": "Bandwidth budget",
+          "pourquoi": "la limite par seconde, là où le MTU est la limite par paquet"
+        }
+      ]
+    },
+    {
+      "terme": "Connection handshake / connect tokens",
+      "definition": "UDP n'a pas de notion de connexion : c'est au jeu d'en construire une. Le serveur répond à une demande par un défi que le client doit renvoyer, ce qui prouve qu'il reçoit bien les paquets à l'adresse qu'il annonce. Le connect token est un jeton chiffré, à durée de vie courte, que le backend remet au joueur une fois authentifié. Le serveur de jeu n'accepte que les clients qui en présentent un valide.",
+      "vuDans": "Le protocole netcode de Glenn Fiedler, dont la spécification précise que le défi sert à écarter les adresses source usurpées.",
+      "aDemander": "« Le backend délivre un connect token valable 30 secondes après le login, et le serveur de jeu ignore tout paquet qui n'en présente pas un valide. »",
+      "liens": [
+        {
+          "vers": "Cheat resistance",
+          "pourquoi": "même principe : ne rien croire de ce qu'envoie un client inconnu"
+        }
+      ]
     }
   ]
 }

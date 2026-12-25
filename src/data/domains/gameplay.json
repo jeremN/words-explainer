@@ -1,0 +1,271 @@
+{
+  "id": "gameplay",
+  "titre": "Gameplay systems",
+  "resume": "Les systèmes de règles d'un jeu : capacités, combat, objets, quêtes et décisions des personnages non joueurs.",
+  "termes": [
+    {
+      "terme": "Ability system (attributes, effects, tags)",
+      "definition": "Cadre commun pour tout ce qu'un personnage peut faire : sorts, attaques, objets à usage. Les attributs sont des nombres (vie, mana), les effets les modifient tout de suite ou pendant un temps, les étiquettes disent dans quel état on est. Une capacité se décrit alors par des données (coût, recharge, effets) au lieu d'un code à part pour chaque sort. C'est lourd à installer pour un jeu qui n'a que trois attaques.",
+      "vuDans": "Le Gameplay Ability System d'Unreal Engine, où un composant par acteur coordonne capacités, attributs, effets et étiquettes ; le projet d'exemple Lyra d'Epic, bâti dessus.",
+      "aDemander": "« Monte un système de capacités : attributs vie et mana, effets instantanés ou à durée, et chaque capacité déclare son coût, sa recharge et les étiquettes qui la bloquent. »",
+      "liens": [
+        {
+          "vers": "Gameplay tags",
+          "pourquoi": "les étiquettes qui autorisent ou bloquent une capacité"
+        },
+        {
+          "vers": "Buffs / status effects",
+          "pourquoi": "les effets à durée posés par les capacités"
+        }
+      ]
+    },
+    {
+      "terme": "Gameplay tags",
+      "definition": "Étiquettes hiérarchiques, écrites avec des points, qui décrivent l'état d'un objet du jeu : « Etat.Etourdi », « Degats.Feu ». Une requête sur le parent attrape les enfants : demander « Degats » répond oui pour « Degats.Feu ». Elles remplacent les booléens dispersés dans le code par des règles lisibles, du type « capacité bloquée si la cible porte Etat.Etourdi ».",
+      "vuDans": "Les Gameplay Tags d'Unreal Engine, enregistrées dans un dictionnaire central et rangées dans des conteneurs que l'on interroge.",
+      "aDemander": "« Remplace les booléens estEtourdi, estEnFeu et estInvisible par des étiquettes hiérarchiques, et fais dépendre l'activation des capacités de requêtes sur ces étiquettes. »",
+      "liens": [
+        {
+          "vers": "Ability system (attributes, effects, tags)",
+          "pourquoi": "le système qui s'appuie sur ces étiquettes"
+        }
+      ]
+    },
+    {
+      "terme": "Stat modifiers (flat, additive, multiplicative)",
+      "definition": "Une statistique se calcule à partir d'une base et d'une pile de modificateurs : ajouts fixes (+20), pourcentages qui s'additionnent (+10 % et +10 % font +20 %), multiplicateurs qui se composent (×1,5 deux fois font ×2,25). L'ordre change le résultat, il faut donc le fixer et l'écrire. On garde la liste et on recalcule au lieu de modifier la valeur en place : retirer un bonus redonne alors exactement la valeur d'avant.",
+      "vuDans": "Les modificateurs des Gameplay Effects d'Unreal, qui distinguent l'ajout à la base, les multiplicateurs additionnés, les multiplicateurs composés et le remplacement pur de la valeur.",
+      "aDemander": "« Ne modifie jamais la statistique en place : garde la base et la liste des modificateurs, et recalcule dans l'ordre ajouts fixes, pourcentages additionnés, puis multiplicateurs. »",
+      "liens": [
+        {
+          "vers": "Buffs / status effects",
+          "pourquoi": "ce qui pose et retire ces modificateurs"
+        }
+      ]
+    },
+    {
+      "terme": "Buffs / status effects",
+      "definition": "Effets temporaires posés sur un personnage : bonus (buff), malus (debuff) ou état comme poison, gel, étourdissement. Chacun a une durée, parfois un battement périodique, et une règle d'empilement. C'est elle qu'il faut décider tôt : une seconde application rallonge-t-elle la durée, ajoute-t-elle une charge jusqu'à un plafond, ou est-elle ignorée ?",
+      "vuDans": "Les Gameplay Effects d'Unreal, qui distinguent effets instantanés, à durée et infinis, avec période et limite d'empilement ; les poisons et saignements des jeux de rôle.",
+      "aDemander": "« Ajoute un effet de poison : 5 dégâts par seconde pendant 6 secondes, empilable jusqu'à 3 charges, et chaque nouvelle application remet la durée à zéro. »",
+      "liens": [
+        {
+          "vers": "Stat modifiers (flat, additive, multiplicative)",
+          "pourquoi": "comment un buff change une statistique"
+        },
+        {
+          "vers": "Cooldown / global cooldown (GCD)",
+          "pourquoi": "l'autre grande horloge d'un système de combat"
+        }
+      ]
+    },
+    {
+      "terme": "Cooldown / global cooldown (GCD)",
+      "definition": "Le cooldown est le délai pendant lequel une capacité qu'on vient d'utiliser reste indisponible. Le cooldown global est un délai court, commun à presque toutes les capacités, qui démarre dès qu'on en lance une : il fixe la cadence du combat, quel que soit le nombre de boutons. Piège classique : décrémenter un compteur à chaque image au lieu de stocker l'heure de fin.",
+      "vuDans": "World of Warcraft, où le cooldown global de base est de 1,5 seconde pour les lanceurs de sorts et raccourcit avec la hâte ; les jeux d'action à compétences en général.",
+      "aDemander": "« Donne 8 secondes de cooldown à la boule de feu et 1 seconde de cooldown global à toutes les capacités, en stockant l'heure de fin plutôt qu'un compteur. »",
+      "liens": [
+        {
+          "vers": "Ability system (attributes, effects, tags)",
+          "pourquoi": "la recharge fait partie de la description d'une capacité"
+        }
+      ]
+    },
+    {
+      "terme": "Damage pipeline (mitigation, armor, resistances)",
+      "definition": "La suite d'étapes, toujours dans le même ordre, qui transforme un coup en points de vie perdus : dégâts bruts, critique, réduction par l'armure ou les résistances, boucliers, vie. Deux réductions dominent : la soustraction (dégâts moins armure), qui annule les petits coups, et la division (dégâts × 100 / (100 + armure)), qui ne tombe jamais à zéro. Tout faire passer par une seule fonction évite que chaque arme calcule à sa façon.",
+      "vuDans": "League of Legends, dont les dégâts physiques sont multipliés par 100 / (100 + armure) : 100 d'armure divisent les dégâts par deux.",
+      "aDemander": "« Fais passer tous les dégâts par une seule fonction : brut, critique, réduction par 100 / (100 + armure), bouclier, puis vie, et journalise chaque étape. »",
+      "liens": [
+        {
+          "vers": "Hitbox and hurtbox",
+          "pourquoi": "décide si le coup touche, avant ce calcul"
+        },
+        {
+          "vers": "Stat modifiers (flat, additive, multiplicative)",
+          "pourquoi": "fournit l'attaque et l'armure finales"
+        }
+      ]
+    },
+    {
+      "terme": "Threat / aggro table",
+      "definition": "Tableau que tient chaque ennemi : un score de menace par joueur, qui monte avec les dégâts, les soins et certaines compétences. L'ennemi attaque celui qui est en tête. C'est ce qui rend possible le rôle de « tank », dont le travail est de rester premier de la liste. Sans marge avant de changer de cible, l'ennemi oscille entre deux joueurs au score voisin.",
+      "vuDans": "World of Warcraft et les autres jeux de rôle en ligne, où une compétence de provocation force l'ennemi à attaquer le tank pendant quelques secondes.",
+      "aDemander": "« Donne à chaque ennemi une table de menace : dégâts et soins ajoutent du score, et il ne change de cible que si quelqu'un dépasse la cible actuelle de 10 %. »",
+      "liens": [
+        {
+          "vers": "AI perception (sight cones, hearing)",
+          "pourquoi": "ce qui fait entrer un joueur dans la table"
+        }
+      ]
+    },
+    {
+      "terme": "Loot table (weighted random)",
+      "definition": "Liste de récompenses où chaque entrée porte un poids. On tire un nombre entre zéro et la somme des poids, et l'entrée où il tombe est choisie : un poids de 3 face à un poids de 1 sort trois fois sur quatre. Les tables vivent dans des fichiers de données et peuvent s'emboîter. Un poids n'est pas un pourcentage : ajouter une entrée change la chance de toutes les autres.",
+      "vuDans": "Les loot tables de Minecraft, fichiers JSON faits de « pools » tirés un certain nombre de fois parmi des entrées pondérées.",
+      "aDemander": "« Décris le butin du coffre dans une table pondérée en JSON : commun poids 70, rare 25, épique 5, deux tirages par coffre, et écris un test qui vérifie les fréquences sur 100 000 tirages. »",
+      "liens": [
+        {
+          "vers": "Pity timer",
+          "pourquoi": "corrige les longues séries de malchance d'un tirage pondéré"
+        },
+        {
+          "vers": "Loot gradient",
+          "pourquoi": "décide quelle table s'applique selon le risque"
+        }
+      ]
+    },
+    {
+      "terme": "Inventory system (slots, grid, weight)",
+      "definition": "La structure qui range ce que le joueur transporte, et la règle qui en limite la quantité. Trois modèles : des emplacements (un objet ou une pile par case), une grille où chaque objet occupe plusieurs cases selon sa forme, ou un poids total à ne pas dépasser. C'est un choix de design autant que de code, car il fixe ce que le joueur doit abandonner.",
+      "vuDans": "La grille de Diablo II, où un objet peut occuper deux cases sur quatre ; la mallette de Resident Evil 4 ; la limite de poids de Skyrim.",
+      "aDemander": "« Fais un inventaire en grille de 10 par 6 : chaque objet a une largeur et une hauteur, peut être tourné d'un quart de tour, et les munitions s'empilent par 50. »",
+      "liens": [
+        {
+          "vers": "Encumbrance",
+          "pourquoi": "ce que la limite de poids fait ressentir au joueur"
+        }
+      ]
+    },
+    {
+      "terme": "Quest system",
+      "definition": "Le système qui suit ce que le joueur doit faire et où il en est. Une quête est une petite machine à états (disponible, en cours, réussie, échouée) qui contient des objectifs, chacun abonné aux événements du jeu : parler à quelqu'un, ramener cinq objets. Le piège est l'ordre imprévu : le joueur qui a tué le monstre avant d'accepter la quête ne doit pas rester bloqué.",
+      "vuDans": "Le journal de quêtes des jeux de rôle comme The Witcher 3 ou World of Warcraft.",
+      "aDemander": "« Modélise les quêtes en données : états, prérequis, objectifs avec compteur, abonnés aux événements du jeu, et gère le cas où l'objectif est déjà rempli à l'acceptation. »",
+      "liens": [
+        {
+          "vers": "Finite state machine (FSM)",
+          "pourquoi": "chaque quête en est une"
+        },
+        {
+          "vers": "Event bus (signals)",
+          "pourquoi": "la façon dont les objectifs apprennent ce qui s'est passé"
+        }
+      ]
+    },
+    {
+      "terme": "Dialogue tree",
+      "definition": "Conversation écrite comme un graphe : chaque nœud est une réplique, chaque branche un choix du joueur. Des conditions et des variables masquent ou débloquent des branches selon ce qu'il a déjà fait. Malgré le nom, c'est rarement un arbre : les branches se rejoignent, sinon le volume de texte explose. Les outils actuels l'écrivent comme un script en texte, hors du code du jeu.",
+      "vuDans": "Ink, le langage libre d'inkle utilisé pour 80 Days et Heaven's Vault ; Yarn Spinner, utilisé pour Night in the Woods.",
+      "aDemander": "« Sors les dialogues du code : écris-les dans un script Ink ou Yarn, avec des variables pour les choix passés, et fais lire ce script par un seul lecteur de dialogue. »",
+      "liens": [
+        {
+          "vers": "Quest system",
+          "pourquoi": "les choix de dialogue font souvent avancer une quête"
+        }
+      ]
+    },
+    {
+      "terme": "Turn scheduling (initiative, energy, time units)",
+      "definition": "La règle qui décide qui joue, et quand, dans un jeu au tour par tour. Initiative : on trie les combattants une fois, puis chacun joue à son tour. Énergie : chaque acteur en gagne selon sa vitesse et agit en atteignant un seuil, donc un rapide joue plus souvent. Unités de temps : chaque action a un coût, et l'acteur est replacé plus loin dans une file triée par date.",
+      "vuDans": "Le jet d'initiative de Donjons et Dragons ; la jauge Active Time Battle des Final Fantasy ; le système d'énergie décrit par Bob Nystrom dans « A Turn-Based Game Loop » (2014).",
+      "aDemander": "« Remplace le tour fixe par un système d'énergie : chaque acteur gagne sa vitesse en énergie à chaque passage et agit dès qu'il atteint 100. »",
+      "liens": [
+        {
+          "vers": "Heap / priority queue",
+          "pourquoi": "la file triée par date du modèle en unités de temps"
+        },
+        {
+          "vers": "Game loop",
+          "pourquoi": "la boucle dans laquelle ce planificateur s'insère"
+        }
+      ]
+    },
+    {
+      "terme": "AI perception (sight cones, hearing)",
+      "definition": "Ce qui décide de ce qu'un personnage non joueur sait du monde, au lieu de lui donner la position du joueur en permanence. La vue est un cône : une distance, un angle, puis un rayon lancé vers la cible pour vérifier qu'aucun mur ne la cache, et l'ouïe un rayon autour des bruits émis. Ces sens sont volontairement simples : le joueur doit comprendre pourquoi il a été repéré.",
+      "vuDans": "Le composant AI Perception d'Unreal Engine, avec ses sens de vue et d'ouïe ; Thief: The Dark Project, dont le système sensoriel a été décrit par Tom Leonard en 2003.",
+      "aDemander": "« Donne aux gardes un cône de vue de 90 degrés sur 15 mètres avec test de ligne de vue, et une ouïe qui réagit aux bruits de pas dans un rayon de 6 mètres. »",
+      "liens": [
+        {
+          "vers": "Raycasting",
+          "pourquoi": "le test de ligne de vue"
+        },
+        {
+          "vers": "Alert states / wanted level",
+          "pourquoi": "ce que l'IA fait de ce qu'elle a perçu"
+        }
+      ]
+    },
+    {
+      "terme": "Alert states / wanted level",
+      "definition": "Échelle de vigilance qui traduit ce que les ennemis savent du joueur en comportements distincts : calme, soupçon, recherche, alerte, puis retour au calme. Une jauge de détection qui se remplit tant que le joueur est vu évite le passage brutal de rien à tout. En monde ouvert, c'est l'indice de recherche : plus les délits s'accumulent, plus la réponse est lourde.",
+      "vuDans": "Les phases Alert, Evasion et Caution de Metal Gear Solid 2 ; les étoiles de recherche de Grand Theft Auto.",
+      "aDemander": "« Ajoute trois états aux gardes, calme, soupçon et alerte, pilotés par une jauge de détection qui monte quand le joueur est vu et redescend lentement ensuite. »",
+      "liens": [
+        {
+          "vers": "AI perception (sight cones, hearing)",
+          "pourquoi": "ce qui alimente la jauge"
+        },
+        {
+          "vers": "Finite state machine (FSM)",
+          "pourquoi": "la forme habituelle de ces états"
+        }
+      ]
+    },
+    {
+      "terme": "Blackboard",
+      "definition": "Mémoire de travail d'une IA : un dictionnaire de clés et de valeurs (cible, dernière position connue) où la perception écrit et où la décision lit. Les deux côtés ne se connaissent pas, ils ne partagent que ce tableau. Mis en commun entre plusieurs agents, il sert aussi à coordonner une escouade. L'idée vient de l'IA des années 1970.",
+      "vuDans": "Les Blackboards d'Unreal Engine, où les arbres de comportement lisent leurs clés ; le système de reconnaissance de la parole Hearsay-II, première mise en œuvre de l'idée.",
+      "aDemander": "« Fais écrire la perception dans un blackboard (cible, dernière position vue, niveau d'alerte) et ne laisse l'arbre de comportement lire que ces clés. »",
+      "liens": [
+        {
+          "vers": "Behavior tree",
+          "pourquoi": "le lecteur le plus courant du blackboard"
+        },
+        {
+          "vers": "AI perception (sight cones, hearing)",
+          "pourquoi": "ce qui y écrit"
+        }
+      ]
+    },
+    {
+      "terme": "HTN planner (hierarchical task network)",
+      "definition": "Planificateur qui part d'une tâche générale (« attaquer la position ») et la découpe en sous-tâches jusqu'à des actions simples. Chaque tâche composée propose plusieurs méthodes, avec leurs conditions, et la première qui convient est retenue. À la différence de GOAP, qui cherche seul un enchaînement vers un but, le concepteur écrit ici les recettes : c'est plus prévisible, mais l'IA n'invente rien.",
+      "vuDans": "Les bots multijoueur de Killzone 2 (2009) chez Guerrilla Games ; Transformers: Fall of Cybertron, décrit dans le chapitre « Exploring HTN Planners through Example » de Game AI Pro.",
+      "aDemander": "« Écris l'IA des soldats en HTN : tâche racine combattre, méthodes prendre à revers, tenir la couverture et battre en retraite, chacune avec ses conditions, et replanifie quand l'état du monde change. »",
+      "liens": [
+        {
+          "vers": "GOAP (goal-oriented action planning)",
+          "pourquoi": "l'autre planificateur, qui cherche au lieu de décomposer"
+        },
+        {
+          "vers": "Behavior tree",
+          "pourquoi": "l'alternative réactive, sans plan"
+        }
+      ]
+    },
+    {
+      "terme": "Crowd avoidance (RVO / ORCA)",
+      "definition": "Évitement local pour que beaucoup d'agents se croisent sans se heurter. Chaque agent calcule, d'après la vitesse de ses voisins, les vitesses qui mèneraient à une collision, puis choisit la vitesse permise la plus proche de celle qu'il voulait. « Réciproque » : chacun suppose que l'autre fera la moitié de l'écart, ce qui supprime les hésitations en miroir. Cela corrige un chemin, sans le calculer.",
+      "vuDans": "Les articles de Jur van den Berg et de ses coauteurs (RVO en 2008, ORCA publié en 2011) et leur bibliothèque RVO2 ; l'évitement des agents de navigation de Godot, bâti sur RVO.",
+      "aDemander": "« Ajoute un évitement local de type ORCA aux unités : la recherche de chemin donne la vitesse voulue, l'évitement la corrige à chaque pas selon les voisins proches. »",
+      "liens": [
+        {
+          "vers": "Steering behaviors",
+          "pourquoi": "la famille plus ancienne d'évitement par forces"
+        },
+        {
+          "vers": "Navigation mesh (navmesh)",
+          "pourquoi": "fournit le chemin que l'évitement corrige"
+        }
+      ]
+    },
+    {
+      "terme": "Headless simulation / balance testing",
+      "definition": "Faire tourner les règles du jeu sans affichage, bien plus vite que le temps réel, avec des robots à la place des joueurs. On joue des milliers de parties et on mesure : taux de victoire par classe, durée d'un combat, objets jamais choisis. Il faut une logique séparée du rendu et un hasard piloté par une graine. Des robots simples trouvent les déséquilibres grossiers, pas ce qui est amusant.",
+      "vuDans": "Les options -batchmode et -nographics d'Unity et l'option --headless de Godot ; les travaux de recherche qui analysent des milliers de parties simulées pour repérer des actions déséquilibrées.",
+      "aDemander": "« Sépare la logique de combat du rendu, puis écris un script sans affichage qui joue 10 000 combats avec une graine fixe et sort le taux de victoire par classe. »",
+      "liens": [
+        {
+          "vers": "Determinism",
+          "pourquoi": "nécessaire pour rejouer une partie simulée"
+        },
+        {
+          "vers": "Playtesting",
+          "pourquoi": "ce que la simulation complète sans le remplacer"
+        }
+      ]
+    }
+  ]
+}

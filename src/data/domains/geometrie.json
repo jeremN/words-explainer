@@ -62,6 +62,62 @@
       "definition": "Dans le réel, aucune arête n'est parfaitement vive. Un petit chanfrein accroche la lumière, et l'usure s'y concentre.",
       "vuDans": "Les chanfreins à normales pondérées.",
       "aDemander": "« Ajoute un chanfrein de 2 mm aux arêtes vives et de l'usure dessus. »"
+    },
+    {
+      "terme": "Gaussian splatting (3DGS)",
+      "definition": "Représenter une scène capturée en photos par des millions de petites taches 3D floues et colorées, les gaussiennes, au lieu de triangles. Pour afficher, on les projette à l'écran et on les mélange de la plus proche à la plus lointaine. Leur position, leur taille, leur couleur et leur opacité sont réglées par optimisation, jusqu'à ce que le rendu ressemble aux photos. Le résultat s'affiche en temps réel, mais la scène reste difficile à retoucher, à rééclairer ou à animer.",
+      "vuDans": "L'article d'origine de Kerbl, Kopanas, Leimkühler et Drettakis (Inria, SIGGRAPH 2023), et son code public.",
+      "aDemander": "« Affiche cette capture en Gaussian splatting, et trie les splats par profondeur avant de les mélanger. »",
+      "liens": [
+        {
+          "vers": "Scanned / photogrammetry materials",
+          "pourquoi": "l'autre façon de capturer le réel, qui produit des maillages et des textures"
+        }
+      ]
+    },
+    {
+      "terme": "Vertex animation textures (VAT)",
+      "definition": "Enregistrer une animation dans une texture : une colonne par sommet, une ligne par image, et la couleur du pixel code la position du sommet à cet instant. Le vertex shader lit la texture et déplace les sommets, sans squelette ni calcul côté CPU. On rejoue ainsi une destruction, un tissu ou un fluide simulés à l'avance, ou une foule de personnages instanciés. En contrepartie, l'animation est figée et son poids en mémoire croît avec le nombre de sommets et d'images.",
+      "vuDans": "L'outil Vertex Animation Textures de SideFX Labs pour Houdini, avec ses modes corps mous, corps rigides et fluides, et ses shaders pour Unreal et Unity.",
+      "aDemander": "« Exporte cette simulation de destruction en VAT et rejoue-la dans le vertex shader. »",
+      "liens": [
+        {
+          "vers": "Skinning / blend shapes",
+          "pourquoi": "la méthode habituelle, que le VAT remplace quand il y a trop d'objets ou pas de squelette"
+        },
+        {
+          "vers": "Instancing / batching",
+          "pourquoi": "le VAT anime chaque instance sans coût CPU"
+        }
+      ]
+    },
+    {
+      "terme": "Flipbook animation / sprite sheets",
+      "definition": "Ranger toutes les images d'une animation en grille dans une seule texture, puis n'en montrer qu'une case à la fois en décalant les coordonnées UV. C'est ainsi qu'on anime la fumée, les explosions et les personnages 2D. Avec peu d'images, l'animation saccade : on fond alors chaque image dans la suivante au lieu de sauter de l'une à l'autre.",
+      "vuDans": "Le module SubUV des particules d'Unreal, le module Texture Sheet Animation de Unity.",
+      "aDemander": "« Joue ce flipbook de 8 × 8 images sur la durée de vie de la particule, avec un fondu entre images. »",
+      "liens": [
+        {
+          "vers": "Texture atlas",
+          "pourquoi": "une sprite sheet est un atlas dont les cases sont les images d'une animation"
+        },
+        {
+          "vers": "Particle system",
+          "pourquoi": "son premier utilisateur"
+        }
+      ]
+    },
+    {
+      "terme": "Sprite stacking",
+      "definition": "Donner du volume à un objet 2D en le découpant en tranches horizontales, une image par niveau de hauteur. On dessine les tranches l'une après l'autre, chacune décalée de quelques pixels vers le haut. En tournant toutes les tranches du même angle, l'objet semble pivoter en 3D alors que tout reste du pixel art. La technique convient aux formes simples vues de haut, comme une voiture ou une caisse. Animer l'objet est plus pénible, car il faut redessiner chaque tranche.",
+      "vuDans": "NIUM de Moppin, souvent cité comme le jeu qui a fait connaître la technique ; de nombreux tutoriels GameMaker, avec des tranches exportées de MagicaVoxel.",
+      "aDemander": "« Dessine la voiture en sprite stacking : 12 tranches, un pixel de décalage par tranche, toutes tournées selon l'angle du véhicule. »",
+      "liens": [
+        {
+          "vers": "Billboarding",
+          "pourquoi": "l'autre façon classique de placer de la 2D dans un monde qui tourne"
+        }
+      ]
     }
   ]
 }

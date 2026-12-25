@@ -290,6 +290,66 @@
       "definition": "Ensemble d'aides qui gardent un dérapage contrôlable : fenêtre d'angle élargie avant le tête-à-queue, contre-braquage partiellement automatique, vitesse préservée. Le terme n'est pas standardisé, mais l'idée est la même que pour le coyote time : pardonner l'erreur que le joueur ne voit pas.",
       "vuDans": "Les dérapages de Mario Kart et de Ridge Racer, qui tiennent presque tout seuls une fois lancés.",
       "aDemander": "« Rends le drift tolérant : pas de tête-à-queue avant 60° d'angle, et aide au contre-braquage proportionnelle à la vitesse. »"
+    },
+    {
+      "terme": "Camera collision / spring arm",
+      "definition": "En vue à la troisième personne, la caméra est au bout d'un bras accroché au personnage. À chaque image, une sonde part du personnage vers la caméra. Si elle touche un mur, le bras se raccourcit jusqu'au point de contact pour que la caméra reste du bon côté, puis il reprend sa longueur quand la voie est libre. Le piège : les sauts brusques près des obstacles. On rapproche vite, on recule doucement.",
+      "vuDans": "Le Spring Arm Component d'Unreal Engine, avec sa longueur de bras (Target Arm Length) et la taille de sa sonde (Probe Size).",
+      "aDemander": "« Mets la caméra sur un bras de 4 m avec test de collision par sphère : elle se rapproche tout de suite devant un mur et recule en douceur ensuite. »",
+      "liens": [
+        {
+          "vers": "Camera damping / smoothing",
+          "pourquoi": "adoucit le retour du bras à sa longueur"
+        },
+        {
+          "vers": "Raycasting",
+          "pourquoi": "la sonde qui détecte l'obstacle"
+        }
+      ]
+    },
+    {
+      "terme": "Virtual camera rigs",
+      "definition": "Une caméra virtuelle ne rend aucune image : elle décrit un cadrage, avec sa position, sa visée, sa focale et ses règles de suivi. On en pose une par situation : exploration, visée, dialogue. Un chef d'orchestre choisit celle qui a la priorité la plus haute, pilote l'unique vraie caméra et fond d'un cadrage à l'autre. On remplace ainsi un gros script de caméra par des réglages indépendants.",
+      "vuDans": "Cinemachine dans Unity : des CinemachineCamera classées par priorité, et un CinemachineBrain qui fait les fondus sur la caméra réelle.",
+      "aDemander": "« Crée une caméra virtuelle de visée, prioritaire tant que la gâchette est tenue, avec un fondu de 0,3 s depuis la caméra d'exploration. »",
+      "liens": [
+        {
+          "vers": "Group framing",
+          "pourquoi": "une règle de cadrage qu'une caméra virtuelle peut porter"
+        },
+        {
+          "vers": "Camera deadzone",
+          "pourquoi": "une autre règle de suivi réglable par caméra"
+        }
+      ]
+    },
+    {
+      "terme": "Group framing",
+      "definition": "La caméra cadre plusieurs cibles à la fois au lieu d'en suivre une. Elle calcule la boîte qui les englobe, vise son centre, puis recule ou dézoome pour que le groupe occupe une part fixe de l'écran. Chaque cible peut avoir un poids. Il faut borner le recul : sinon un seul joueur qui s'éloigne rend tout le monde minuscule.",
+      "vuDans": "Le Target Group et l'extension Group Framing de Cinemachine, qui règlent la part d'écran occupée et les limites de recul.",
+      "aDemander": "« Cadre les quatre joueurs ensemble : le groupe occupe 80 % de l'écran, avec un zoom borné entre deux distances. »",
+      "liens": [
+        {
+          "vers": "Virtual camera rigs",
+          "pourquoi": "le système de caméras qui porte ce cadrage"
+        }
+      ]
+    },
+    {
+      "terme": "Secondary motion (spring bones / jiggle)",
+      "definition": "Le mouvement de ce qui traîne derrière le geste principal : cheveux, queue, oreilles, antenne, sacoche. Plutôt que de l'animer à la main, on simule ces chaînes d'os avec des ressorts : une raideur les ramène vers leur pose, un amortissement les freine, la gravité les tire. C'est bien moins coûteux qu'une simulation de tissu. Sans volumes de collision, en revanche, les mèches traversent le corps.",
+      "vuDans": "Les SpringBone du format d'avatars VRM (raideur, frein, gravité, colliders) ; les nœuds AnimDynamics et Spring Controller d'Unreal Engine.",
+      "aDemander": "« Ajoute des spring bones sur la queue de cheval : raideur moyenne, fort amortissement, et un collider sur la tête et les épaules. »",
+      "liens": [
+        {
+          "vers": "Animation principles (anticipation, follow-through, overshoot)",
+          "pourquoi": "le follow-through, obtenu ici par simulation"
+        },
+        {
+          "vers": "Spring animation (stiffness, damping, mass)",
+          "pourquoi": "le même ressort, appliqué à l'interface"
+        }
+      ]
     }
   ]
 }

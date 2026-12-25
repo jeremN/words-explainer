@@ -40,6 +40,8 @@ const fullTitle = title ? `${title} · Le mot juste` : "Le mot juste";
   <nav class="seg" aria-label="Navigation principale">
     <a href={url()} id="nav-index" aria-current={label === "Index" ? "page" : undefined}>Index</a>
     <a href={url("planches/")} id="nav-planches" aria-current={label === "Planches" ? "page" : undefined}>Planches</a>
+    <a href={url("objectifs/")} id="nav-objectifs" aria-current={label === "Objectifs" ? "page" : undefined}>Je veux</a>
+    <a href={url("parcours/")} id="nav-parcours" aria-current={label === "Parcours" ? "page" : undefined}>Parcours</a>
     <a href={url("quiz/")} id="nav-quiz" aria-current={label === "Quiz" ? "page" : undefined}>Quiz</a>
     <a href={url("lire/")} id="nav-lire" aria-current={label === "Lire" ? "page" : undefined}>Lire</a>
   </nav>
@@ -67,7 +69,7 @@ const fullTitle = title ? `${title} · Le mot juste` : "Le mot juste";
   <span id="sheet">{i >= 0 ? `Feuille ${pad(i + 1)} / ${ORDER.length}` : label}</span>
   <a class="tb" id="btn-next" href={next ? url(next + "/") : undefined} aria-disabled={next ? undefined : "true"} aria-label="Domaine suivant">→</a>
 </nav>
-<footer><div class="wrap"><p>Définitions rédigées par Claude. Une partie a été recoupée par recherche web : les quelque 360 termes d'origine de jeu, de rendu, de systèmes et de théorie, puis les noms, dates et chiffres cités dans les 55 fiches de jeu et de cinéma ajoutées ensuite (décembre 2026, surtout à partir de sources secondaires). Les 109 fiches de code et d'IA ajoutées en décembre 2026 ont été recoupées par recherche web au moment de leur écriture. Les 249 fiches de sciences et d'idées ont été relues en décembre 2026 : presque toutes recoupées par recherche web, surtout à partir de sources secondaires ; une dizaine de fiches sans nom ni date n'ont été que relues. Les valeurs chiffrées des demandes types (frames, pourcentages, distances) sont des ordres de grandeur, pas des réglages recommandés. Méthode inspirée du skill <code>reframe</code> de pstack : un mot, son sens, un système réel qui l'emploie, ce qu'il permet de demander. Le choix des concepts de sciences et d'idées, les planches animées et le quiz s'inspirent d'Ideoglyph, et une vingtaine de termes de jeu viennent de la liste de gamedev-cheatsheet.com ; les textes sont originaux.</p></div></footer>
+<footer><div class="wrap"><p>Définitions rédigées par Claude. Une partie a été recoupée par recherche web : les quelque 360 termes d'origine de jeu, de rendu, de systèmes et de théorie, puis les noms, dates et chiffres cités dans les 55 fiches de jeu et de cinéma ajoutées ensuite (décembre 2026, surtout à partir de sources secondaires). Les 109 fiches de code et d'IA ajoutées en décembre 2026 ont été recoupées par recherche web au moment de leur écriture. Les 249 fiches de sciences et d'idées ont été relues en décembre 2026 : presque toutes recoupées par recherche web, surtout à partir de sources secondaires ; une dizaine de fiches sans nom ni date n'ont été que relues. Les 113 fiches de technique de jeu ajoutées fin décembre 2026 (moteur, physique, génération procédurale, systèmes de jeu, réseau, son, rendu) ont été recoupées par recherche web au moment de leur écriture ; quelques exemples cités restent de mémoire. Les valeurs chiffrées des demandes types (frames, pourcentages, distances) sont des ordres de grandeur, pas des réglages recommandés. Méthode inspirée du skill <code>reframe</code> de pstack : un mot, son sens, un système réel qui l'emploie, ce qu'il permet de demander. Le choix des concepts de sciences et d'idées, les planches animées et le quiz s'inspirent d'Ideoglyph, et une vingtaine de termes de jeu viennent de la liste de gamedev-cheatsheet.com, et le choix des termes de technique de jeu ainsi que l'idée des entrées « Je veux… » et « Parcours » s'inspirent de blueprintbin.com ; les textes sont originaux.</p></div></footer>
 
 <script>
   const base = document.body.dataset.base!;
@@ -159,6 +161,8 @@ const fullTitle = title ? `${title} · Le mot juste` : "Le mot juste";
     else if (k === "/") { ev.preventDefault(); q.focus(); }
     else if (k === "o") go("nav-index");
     else if (k === "p") go("nav-planches");
+    else if (k === "j") go("nav-objectifs");
+    else if (k === "r") go("nav-parcours");
     else if (k === "q") go("nav-quiz");
     else if (k === "l") go("nav-lire");
     else if (k === "t") toggleTheme();

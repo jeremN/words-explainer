@@ -152,6 +152,54 @@
       "definition": "Donner au soleil et au ciel leurs vraies intensités : environ 100 000 lux en plein soleil, quelques centaines en intérieur. L'exposition de la caméra fait ensuite le travail.",
       "vuDans": "Les valeurs de référence publiées par Frostbite.",
       "aDemander": "« Règle le soleil à sa valeur physique et ajuste l'exposition, pas la lumière. »"
+    },
+    {
+      "terme": "Forward vs deferred rendering",
+      "definition": "Deux façons d'organiser l'éclairage. En forward, chaque objet est éclairé au moment où on le dessine. En deferred, on dessine d'abord toute la scène sans l'éclairer, en notant dans des textures plein écran (le G-buffer) la couleur, la normale, la rugosité et la profondeur de ce qui est visible, puis on éclaire chaque pixel une seule fois. Le deferred encaisse beaucoup de lumières sans rien calculer pour les surfaces cachées. En échange, le G-buffer pèse lourd, les objets transparents doivent passer à part et le MSAA devient coûteux.",
+      "vuDans": "Le G-buffer vient de l'article de Saito et Takahashi (SIGGRAPH 1990) ; le chapitre de GPU Gems 2 sur le deferred shading de S.T.A.L.K.E.R.",
+      "aDemander": "« Le moteur est-il en forward ou en deferred, et que contient le G-buffer ? »",
+      "liens": [
+        {
+          "vers": "Light clustering / tiled lighting",
+          "pourquoi": "ce qui permet au forward de gérer lui aussi beaucoup de lumières"
+        },
+        {
+          "vers": "MSAA / FXAA / SMAA",
+          "pourquoi": "le MSAA va de soi en forward, pas en deferred"
+        }
+      ]
+    },
+    {
+      "terme": "Spectral rendering",
+      "definition": "Calculer le trajet de la lumière longueur d'onde par longueur d'onde, au lieu de trois canaux rouge, vert et bleu. On ne convertit en couleur affichable qu'à la fin. C'est nécessaire pour les effets qui dépendent de la longueur d'onde, comme la dispersion d'un prisme ou les irisations, et les couleurs restent justes sous un éclairage inhabituel. Le prix : du bruit coloré si l'on tire trop peu de longueurs d'onde, et des matériaux à décrire par un spectre. La technique reste surtout réservée au rendu hors ligne.",
+      "vuDans": "Manuka, le moteur de rendu de Weta Digital ; l'échantillonnage par hero wavelength de Wilkie et al. (2014).",
+      "aDemander": "« Rends le diamant en spectral pour obtenir la dispersion, et compare avec la version RGB. »",
+      "liens": [
+        {
+          "vers": "Path tracing",
+          "pourquoi": "le cadre dans lequel on fait presque toujours du rendu spectral"
+        },
+        {
+          "vers": "Thin-film interference",
+          "pourquoi": "un effet qui dépend de la longueur d'onde"
+        }
+      ]
+    },
+    {
+      "terme": "Voxel flood-fill lighting",
+      "definition": "Dans un monde fait de cubes, chaque case stocke un petit niveau de lumière. Une source pose le niveau maximum dans sa case, puis un parcours en largeur le propage aux cases voisines en retirant un niveau à chaque pas. Les blocs opaques arrêtent la propagation. La lumière contourne donc les coins et s'éteint doucement, sans lancer un seul rayon. Le cas pénible est le retrait : quand on enlève une source ou qu'on pose un bloc, il faut effacer la lumière devenue fausse puis relancer la propagation.",
+      "vuDans": "Minecraft, avec ses niveaux de 0 à 15 et deux canaux séparés, la lumière du ciel et celle des blocs.",
+      "aDemander": "« Propage la lumière des torches par flood fill sur 16 niveaux, et gère correctement le retrait d'une source. »",
+      "liens": [
+        {
+          "vers": "BFS / DFS",
+          "pourquoi": "la propagation est un parcours en largeur"
+        },
+        {
+          "vers": "Voxel GI",
+          "pourquoi": "une approche plus fidèle, sur une grille elle aussi"
+        }
+      ]
     }
   ]
 }

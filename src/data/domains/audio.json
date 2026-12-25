@@ -63,6 +63,70 @@
       "definition": "Baisser automatiquement le volume de certains sons quand un son plus important se fait entendre : la musique s'efface sous un dialogue, l'ambiance sous une explosion. L'oreille suit ce qui compte sans que le mixage ait besoin d'être fort.",
       "vuDans": "La musique qui baisse sous les dialogues dans la plupart des jeux narratifs ; la voix d'un animateur radio sur un morceau.",
       "aDemander": "« Applique un ducking : baisse musique et ambiance de 6 dB pendant les dialogues, avec 200 ms d'attaque et 500 ms de relâchement. »"
+    },
+    {
+      "terme": "Procedural audio",
+      "definition": "Un son calculé pendant le jeu par un modèle, au lieu d'être lu depuis un enregistrement : oscillateurs, bruit filtré, simulation d'un objet qui vibre. Il ne se répète jamais à l'identique, suit les paramètres du jeu et ne pèse presque rien en mémoire. En échange il consomme du processeur et il est difficile de le faire sonner juste. On le réserve donc à quelques familles de sons : vent, moteurs, créatures.",
+      "vuDans": "Le livre « Designing Sound » d'Andy Farnell (MIT Press, 2010), dont les exemples sont en Pure Data ; les cris des créatures de No Man's Sky, synthétisés par le plugin VocAlien (conférence GDC 2017 de Paul Weir).",
+      "aDemander": "« Synthétise le vent : un bruit filtré dont la fréquence de coupure et le volume suivent la vitesse du vent en jeu. »",
+      "liens": [
+        {
+          "vers": "RTPC / game parameters",
+          "pourquoi": "les valeurs du jeu qui pilotent la synthèse"
+        },
+        {
+          "vers": "Randomized variation (pitch, volume)",
+          "pourquoi": "la solution légère contre la répétition"
+        }
+      ]
+    },
+    {
+      "terme": "Mix buses / mixer snapshots",
+      "definition": "Un bus est une voie de mixage où se rejoignent plusieurs sons d'une même famille : musique, voix, effets. Les bus se versent dans un bus maître. Régler un bus règle tout ce qui y passe, et c'est ce que font les curseurs de volume des options. Un snapshot est un état enregistré de tous ces réglages, vers lequel le mixeur glisse en un instant choisi : son étouffé dans le menu pause ou sous l'eau.",
+      "vuDans": "L'Audio Mixer de Unity, avec ses groupes et ses snapshots ; le Master Audio Bus de Wwise ; les snapshots de FMOD Studio.",
+      "aDemander": "« Trois bus, musique, voix et effets, reliés aux curseurs des options. Ajoute un snapshot Pause qui baisse les effets et filtre les aigus, avec une transition de 300 ms. »",
+      "liens": [
+        {
+          "vers": "Audio ducking",
+          "pourquoi": "un bus qui en fait baisser un autre automatiquement"
+        }
+      ]
+    },
+    {
+      "terme": "Distance attenuation / rolloff curves",
+      "definition": "La courbe qui donne le volume d'un son selon sa distance à l'auditeur. Dans la réalité, le niveau baisse d'environ 6 dB chaque fois que la distance double. En jeu on triche pour la lisibilité : une distance minimale sous laquelle le son reste à plein volume, une distance maximale où il se tait, et entre les deux une forme choisie. Le piège : une courbe réaliste n'atteint jamais zéro, donc le son se coupe d'un coup à la distance maximale.",
+      "vuDans": "Les réglages Sound Attenuation d'Unreal Engine (zone intérieure et Falloff Distance) ; les modes de rolloff de FMOD : inverse, linéaire ou courbe dessinée.",
+      "aDemander": "« Plein volume jusqu'à 2 m, puis une courbe qui tombe vraiment à zéro à 40 m pour ne pas entendre la coupure. »",
+      "liens": [
+        {
+          "vers": "Audio LOD",
+          "pourquoi": "l'autre réglage qui dépend de la distance"
+        }
+      ]
+    },
+    {
+      "terme": "RTPC / game parameters",
+      "definition": "Une valeur continue que le jeu envoie au moteur audio : vitesse, santé, régime moteur. Une courbe la relie à une propriété du son, comme le volume, la hauteur ou un filtre. Le sound designer dessine cette courbe dans son outil, et le code se contente de publier la valeur. Le nom varie selon l'outil : RTPC dans Wwise, parameter dans FMOD.",
+      "vuDans": "Les RTPC (Real-Time Parameter Controls) de Wwise, attachés à un objet du jeu ; les paramètres d'événement de FMOD Studio.",
+      "aDemander": "« Expose le régime moteur comme paramètre de 0 à 1 et laisse le sound designer en faire dépendre la hauteur et le volume. »",
+      "liens": [
+        {
+          "vers": "Adaptive / dynamic music",
+          "pourquoi": "souvent pilotée par un paramètre d'intensité"
+        }
+      ]
+    },
+    {
+      "terme": "Stinger",
+      "definition": "Une phrase musicale très courte jouée par-dessus la musique en cours pour souligner un événement : coup critique, secret trouvé, ennemi qui vous repère. Pour rester musical, il ne part pas à l'instant de l'événement mais au prochain point de synchronisation, un temps ou une mesure. Il faut donc choisir entre réagir vite et tomber en rythme.",
+      "vuDans": "Les stingers de Wwise, que le jeu lance par un Trigger et qui se superposent à la musique en cours.",
+      "aDemander": "« Joue un stinger de cuivres quand le joueur est repéré, calé sur le prochain temps, sans interrompre la musique. »",
+      "liens": [
+        {
+          "vers": "Adaptive / dynamic music",
+          "pourquoi": "le système dans lequel le stinger s'insère"
+        }
+      ]
     }
   ]
 }

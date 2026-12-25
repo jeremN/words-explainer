@@ -20,9 +20,11 @@ const hero = PLATES.find((p) => p.terme.toLowerCase() === "coyote time") || PLAT
       <div class="actions">
         <button class="btn" id="rand" type="button" data-slugs={PLATES.map((p) => p.slug).join(",")} data-current={hero.slug}>Une planche au hasard</button>
         <a class="btn ghost" href={url("planches/")}>Toutes les planches</a>
+        <a class="btn ghost" href={url("objectifs/")}>Je veux…</a>
+        <a class="btn ghost" href={url("parcours/")}>Parcours</a>
         <a class="btn ghost" href={url("quiz/")}>Quiz</a>
       </div>
-      <p class="keys"><kbd>←</kbd> <kbd>→</kbd> domaine précédent / suivant · <kbd>/</kbd> chercher · <kbd>O</kbd> index · <kbd>P</kbd> planches · <kbd>Q</kbd> quiz · <kbd>L</kbd> lire · <kbd>T</kbd> thème</p>
+      <p class="keys"><kbd>←</kbd> <kbd>→</kbd> domaine précédent / suivant · <kbd>/</kbd> chercher · <kbd>O</kbd> index · <kbd>P</kbd> planches · <kbd>J</kbd> je veux · <kbd>R</kbd> parcours · <kbd>Q</kbd> quiz · <kbd>L</kbd> lire · <kbd>T</kbd> thème</p>
     </div>
     <div id="hero-plate"><Plate plate={hero} /></div>
   </section>

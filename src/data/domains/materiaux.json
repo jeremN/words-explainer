@@ -152,6 +152,54 @@
       "definition": "Construire un matériau en empilant des couches (métal, peinture, rouille, poussière) mélangées par des masques.",
       "vuDans": "Les Material Layers d'Unreal ; le mélange par hauteur.",
       "aDemander": "« Mélange peinture et rouille selon la hauteur, pas par un simple fondu. »"
+    },
+    {
+      "terme": "Toon / cel shading",
+      "definition": "Éclairer un objet 3D en aplats, comme un dessin animé. Au lieu d'un dégradé continu de la lumière vers l'ombre, on coupe l'éclairage en deux ou trois tons nets, par un seuil ou par une petite texture de dégradé appelée rampe. Le piège vient des normales : la moindre irrégularité devient une tache d'ombre nette, si bien que les studios les corrigent à la main sur les visages.",
+      "vuDans": "Jet Set Radio (2000), souvent cité comme le premier jeu commercial en cel shading ; Guilty Gear Xrd, dont Arc System Works a détaillé la méthode à la GDC 2015.",
+      "aDemander": "« Passe le personnage en toon shading à deux tons, avec une rampe réglable par matériau. »",
+      "liens": [
+        {
+          "vers": "Outlines (inverted hull / edge detection)",
+          "pourquoi": "le trait de contour qui complète presque toujours le rendu toon"
+        },
+        {
+          "vers": "Normals",
+          "pourquoi": "ce sont elles qui décident où tombe la limite de l'ombre"
+        }
+      ]
+    },
+    {
+      "terme": "Outlines (inverted hull / edge detection)",
+      "definition": "Tracer un trait autour des objets, comme à l'encre. Première méthode, la coque inversée : on redessine le modèle un peu gonflé le long de ses normales, en couleur unie, en ne gardant que ses faces arrière, et seul le bord qui dépasse reste visible. Seconde méthode : un filtre plein écran cherche les sauts de profondeur et de normale dans l'image et y pose un trait. La coque se règle objet par objet mais se déchire sur les arêtes vives. Le filtre traite toute la scène d'un coup mais laisse moins de contrôle à l'artiste.",
+      "vuDans": "Guilty Gear Xrd et les jeux de combat suivants d'Arc System Works, qui utilisent la coque inversée.",
+      "aDemander": "« Ajoute un contour par coque inversée, avec une épaisseur peinte dans les couleurs de sommet. »",
+      "liens": [
+        {
+          "vers": "Toon / cel shading",
+          "pourquoi": "les deux vont presque toujours ensemble"
+        },
+        {
+          "vers": "Normals",
+          "pourquoi": "la coque est gonflée le long des normales, d'où les trous sur les arêtes vives"
+        }
+      ]
+    },
+    {
+      "terme": "Indexed colour / palette swap",
+      "definition": "Stocker dans l'image non pas des couleurs, mais des numéros qui renvoient à une petite table de couleurs, la palette. Changer la palette recolore tout sans toucher à l'image : variantes d'un même ennemi, passage du jour à la nuit, eau animée en faisant tourner quelques couleurs. Aujourd'hui on le refait dans un shader, avec une texture d'indices et une texture de palette. Attention au filtrage : la moyenne de deux numéros n'a aucun sens, il faut lire les indices sans interpolation.",
+      "vuDans": "Les décors de Mark Ferrari pour les jeux LucasArts comme Loom, animés par simple rotation de palette (color cycling) ; le format GIF.",
+      "aDemander": "« Stocke les sprites en couleurs indexées et recolore les variantes d'ennemis par un échange de palette dans le shader. »",
+      "liens": [
+        {
+          "vers": "Nearest-neighbour filtering",
+          "pourquoi": "indispensable pour lire des indices sans les mélanger"
+        },
+        {
+          "vers": "Colour grading / LUT",
+          "pourquoi": "autre usage d'une table de correspondance de couleurs"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,258 @@
+{
+  "id": "moteur",
+  "titre": "Engine architecture",
+  "resume": "Les mots des couches internes d'un moteur de jeu : ranger les données, ordonner le travail, charger les ressources et outiller l'éditeur.",
+  "termes": [
+    {
+      "terme": "Save system / serialization",
+      "fr": "sauvegarde, sérialisation",
+      "definition": "Sérialiser, c'est transformer l'état vivant du jeu (objets, références, valeurs) en une suite d'octets ou de texte qu'on peut écrire sur disque, puis relire pour retrouver le même état. Un système de sauvegarde choisit quoi garder (la progression, pas les particules en vol) et sous quel format. Le piège arrive après la sortie : une mise à jour change les données, et il faut encore lire les anciennes sauvegardes. D'où un numéro de version dans le fichier et du code de migration.",
+      "vuDans": "La classe SaveGame d'Unreal Engine, écrite dans un emplacement par SaveGameToSlot ; le tutoriel « Saving games » de Godot, où chaque nœud d'un groupe « Persist » renvoie un dictionnaire écrit en JSON.",
+      "aDemander": "« Écris un système de sauvegarde : chaque objet persistant expose save() et load(), le fichier commence par un numéro de version, et une sauvegarde de la version 1 doit encore se charger. »"
+    },
+    {
+      "terme": "Hot reload",
+      "fr": "rechargement à chaud",
+      "definition": "Remplacer du code, un shader ou une ressource pendant que le jeu tourne, sans le relancer. On modifie un fichier, le moteur le détecte, recharge la nouvelle version et continue avec l'état en cours. Recharger une texture est simple. Recharger du code l'est moins : si la forme des données en mémoire a changé, les objets déjà créés ne correspondent plus au nouveau code.",
+      "vuDans": "Live Coding dans Unreal Engine, bâti sur Live++, qui recompile le C++ et corrige le binaire pendant que l'éditeur tourne ; la commande /reload de World of Warcraft, qui recharge les fichiers Lua et XML de l'interface.",
+      "aDemander": "« Surveille le dossier des shaders : quand un fichier change, recompile-le et remplace-le à chaud. Si la compilation échoue, garde l'ancien et affiche l'erreur à l'écran. »"
+    },
+    {
+      "terme": "Archetype storage / sparse sets",
+      "definition": "Les deux façons courantes de ranger les composants d'un ECS en mémoire. En archétypes, toutes les entités qui ont exactement la même liste de composants partagent une table, une colonne par composant : parcourir est très rapide, mais ajouter ou retirer un composant oblige à déplacer l'entité dans une autre table. En sparse sets, chaque type de composant a son propre tableau compact, plus un tableau d'index qui dit où se trouve chaque entité : ajouter ou retirer coûte peu, mais croiser plusieurs composants demande des sauts d'un tableau à l'autre.",
+      "vuDans": "Unity Entities range les entités par archétype dans des blocs de 16 Kio ; flecs fonctionne aussi par tables. EnTT repose sur des sparse sets. Bevy laisse choisir le stockage pour chaque composant.",
+      "aDemander": "« Le composant Étourdi est ajouté et retiré sans arrêt : passe-le en stockage sparse set pour ne plus déplacer l'entité d'une table à l'autre à chaque fois. »",
+      "liens": [
+        {
+          "vers": "Entity Component System (ECS)",
+          "pourquoi": "le modèle dont c'est le rangement en mémoire"
+        },
+        {
+          "vers": "Data-oriented design / cache locality",
+          "pourquoi": "la raison d'être des tables contiguës"
+        }
+      ]
+    },
+    {
+      "terme": "Structural changes / command buffer",
+      "definition": "Dans un ECS, un changement structurel est une opération qui réorganise le stockage : créer ou détruire une entité, lui ajouter ou lui retirer un composant. Modifier une valeur n'en est pas un. On ne peut pas faire ces changements pendant que d'autres systèmes parcourent les mêmes tableaux en parallèle. On les enregistre donc dans un tampon de commandes, rejoué plus tard à un moment où plus rien ne tourne. Le piège : entre l'enregistrement et le rejeu, l'entité créée n'existe pas encore.",
+      "vuDans": "Les EntityCommandBuffer d'Unity Entities, dont la documentation réserve les changements structurels au thread principal ; les Commands de Bevy.",
+      "aDemander": "« Ne détruis pas les entités dans la boucle parallèle : enregistre les destructions dans un command buffer et applique-le à la fin de la frame. »",
+      "liens": [
+        {
+          "vers": "Archetype storage / sparse sets",
+          "pourquoi": "pourquoi ajouter un composant déplace des données"
+        },
+        {
+          "vers": "System scheduling",
+          "pourquoi": "les points où le tampon est rejoué"
+        }
+      ]
+    },
+    {
+      "terme": "System scheduling",
+      "definition": "Décider dans quel ordre tournent les systèmes d'une frame, et lesquels peuvent tourner en même temps. Chaque système déclare ce qu'il lit et ce qu'il écrit. Deux systèmes qui ne touchent pas aux mêmes données en écriture peuvent partir sur deux cœurs. Les autres doivent passer l'un après l'autre. Le piège : si l'ordre entre deux systèmes en conflit n'est pas fixé, il peut changer d'une exécution à l'autre, et un bug n'apparaît qu'une fois sur dix.",
+      "vuDans": "Bevy, où les systèmes sont parallèles par défaut et s'ordonnent avec before, after ou chain, avec un détecteur d'ambiguïtés d'ordre ; Unity Entities, avec les attributs UpdateInGroup, UpdateBefore et UpdateAfter.",
+      "aDemander": "« Impose l'ordre entrées, puis mouvement, puis collisions, puis caméra, et active la détection des ambiguïtés pour lister les systèmes en conflit sans ordre défini. »",
+      "liens": [
+        {
+          "vers": "Job system / multithreading",
+          "pourquoi": "ce qui exécute les systèmes sur plusieurs cœurs"
+        },
+        {
+          "vers": "Topological sort",
+          "pourquoi": "l'ordre calculé à partir des contraintes avant/après"
+        }
+      ]
+    },
+    {
+      "terme": "Arena / stack / free-list allocators",
+      "definition": "Trois façons de distribuer la mémoire soi-même plutôt que de passer par malloc. L'arena (ou allocateur linéaire) avance un pointeur dans un grand bloc et libère tout d'un coup : parfait pour ce qui ne vit qu'une frame. L'allocateur en pile fait de même mais sait rendre la dernière allocation, en ordre inverse. La free list garde la liste des trous libres et accepte des libérations dans n'importe quel ordre, au prix d'une recherche et d'une mémoire qui se fragmente. On choisit selon la durée de vie des données.",
+      "vuDans": "Le chapitre mémoire de « Game Engine Architecture » de Jason Gregory (allocateurs en pile, à une frame, par pool) ; la série « Memory Allocation Strategies » de gingerBill.",
+      "aDemander": "« Alloue les données temporaires du rendu dans une arena de 4 Mo remise à zéro au début de chaque frame, et signale tout dépassement au lieu de retomber sur malloc. »",
+      "liens": [
+        {
+          "vers": "Memory pools / allocation-free frames",
+          "pourquoi": "le but recherché : aucune allocation générale pendant une frame"
+        },
+        {
+          "vers": "Object pooling",
+          "pourquoi": "le cas des objets de taille identique"
+        }
+      ]
+    },
+    {
+      "terme": "Scripting VM / bytecode",
+      "definition": "Embarquer dans le moteur un petit langage pour écrire la logique de jeu sans recompiler le moteur. Le script est traduit en bytecode, une suite d'instructions simples, qu'une machine virtuelle exécute une par une. On y gagne des itérations rapides, des mods et un bac à sable : le script ne peut appeler que ce que le moteur lui expose. On y perd en vitesse par rapport au code natif, et chaque aller-retour entre script et moteur a un coût.",
+      "vuDans": "Lua, dont la machine virtuelle est à registres depuis la version 5.0 ; les add-ons de World of Warcraft, écrits en Lua ; Luau, le dérivé de Lua de Roblox ; le chapitre « Bytecode » de « Game Programming Patterns ».",
+      "aDemander": "« Embarque Lua pour les scripts de quêtes : n'expose que les fonctions spawn, give_item et say, et coupe un script qui dépasse son budget d'instructions. »",
+      "liens": [
+        {
+          "vers": "Hot reload",
+          "pourquoi": "un script se recharge sans relancer le jeu"
+        },
+        {
+          "vers": "Sandbox",
+          "pourquoi": "limiter ce qu'un script peut toucher"
+        }
+      ]
+    },
+    {
+      "terme": "Scene graph / transform hierarchy",
+      "fr": "graphe de scène",
+      "definition": "Ranger les objets d'une scène en arbre, où chaque nœud stocke sa position, sa rotation et son échelle par rapport à son parent. La transformation dans le monde d'un nœud est le produit des transformations locales depuis la racine jusqu'à lui. Bouger le parent bouge donc tous ses descendants : l'épée suit la main, qui suit le bras. Le piège est le coût : déplacer un nœud haut dans l'arbre invalide tout ce qui est dessous.",
+      "vuDans": "L'arbre de nœuds de Godot ; la hiérarchie de Transform d'Unity ; les nœuds du format glTF 2.0, dont la transformation globale est définie comme ce produit.",
+      "aDemander": "« Attache l'arme comme enfant de l'os de la main, avec un décalage local, au lieu de recopier la position de la main à chaque frame. »",
+      "liens": [
+        {
+          "vers": "Dirty flag",
+          "pourquoi": "éviter de recalculer les transformations qui n'ont pas changé"
+        }
+      ]
+    },
+    {
+      "terme": "Dirty flag",
+      "definition": "Un booléen qui dit « cette valeur calculée n'est plus à jour ». Au lieu de recalculer un résultat coûteux à chaque modification de ses sources, on lève le drapeau, et on ne recalcule que lorsque quelqu'un demande le résultat. Exemple classique : la transformation monde d'un nœud, recalculée seulement si sa transformation locale ou celle d'un ancêtre a changé. Le piège est d'oublier de lever le drapeau quelque part, ou de ne pas le propager aux enfants : on lit alors une valeur périmée.",
+      "vuDans": "Le chapitre « Dirty Flag » de « Game Programming Patterns » de Robert Nystrom, qui prend justement le graphe de scène comme exemple.",
+      "aDemander": "« Ajoute un dirty flag sur la matrice monde : set_position le lève sur le nœud et ses descendants, et get_world_matrix ne recalcule que s'il est levé. »",
+      "liens": [
+        {
+          "vers": "Scene graph / transform hierarchy",
+          "pourquoi": "le cas d'usage le plus courant"
+        },
+        {
+          "vers": "Cache",
+          "pourquoi": "même idée : garder un résultat et savoir quand il est périmé"
+        }
+      ]
+    },
+    {
+      "terme": "Asset pipeline (import, cook, bundle)",
+      "definition": "La chaîne qui transforme les fichiers des artistes en données prêtes pour le jeu. L'import convertit un fichier source (PNG, FBX, WAV) au format interne du moteur. Le cook produit, pour chaque plateforme, la version optimisée : textures compressées dans le bon format, contenu inutilisé retiré. Le bundle regroupe le résultat en archives à charger ou à télécharger. Les fichiers sources restent la référence, et tout le reste se régénère. D'où l'usage de ne pas versionner le cache d'import.",
+      "vuDans": "Unreal Engine, où « cooking » désigne la conversion vers le format de la plateforme, rangée ensuite dans des fichiers .pak ; Godot, qui garde les ressources importées dans le dossier caché .godot/imported et les réglages dans un fichier .import à côté de la source.",
+      "aDemander": "« Ajoute une étape d'import pour les fichiers .aseprite : elle produit un atlas et les animations, et ne relance le travail que si la source ou les réglages ont changé. »",
+      "liens": [
+        {
+          "vers": "Asset compression (texture, mesh)",
+          "pourquoi": "une des étapes du cook"
+        },
+        {
+          "vers": "Rectangle packing (atlas packing)",
+          "pourquoi": "une étape d'import pour les sprites"
+        }
+      ]
+    },
+    {
+      "terme": "Frame graph / render graph",
+      "definition": "Décrire une image comme un graphe : chaque passe de rendu déclare les textures qu'elle lit et celles qu'elle écrit, avant que quoi que ce soit ne s'exécute. Le moteur compile ensuite ce graphe : il retire les passes dont personne n'utilise le résultat, trouve l'ordre, et fait partager la même mémoire à des textures temporaires qui ne vivent pas en même temps. Les fonctionnalités de rendu restent des modules séparés. Le graphe est en général reconstruit à chaque image.",
+      "vuDans": "La conférence « FrameGraph: Extensible Rendering Architecture in Frostbite » de Yuriy O'Donnell (GDC 2017) ; le Render Dependency Graph (RDG) d'Unreal Engine ; le Render Graph des pipelines scriptables d'Unity.",
+      "aDemander": "« Réécris le rendu en render graph : chaque passe déclare ses entrées et ses sorties, et le bloom ne doit rien coûter quand il est désactivé, puisque personne ne lit plus sa sortie. »",
+      "liens": [
+        {
+          "vers": "Topological sort",
+          "pourquoi": "l'ordre d'exécution des passes"
+        },
+        {
+          "vers": "Async compute",
+          "pourquoi": "le graphe aide à placer les passes sur une autre file"
+        }
+      ]
+    },
+    {
+      "terme": "Deterministic replay / input recording",
+      "definition": "Enregistrer une partie en ne gardant que les entrées du joueur, image par image, plus la graine du hasard. Pour la revoir, on relance la simulation avec les mêmes entrées : elle refait exactement la même chose. Le fichier est minuscule comparé à une vidéo ou à une suite d'états. Tout repose sur le déterminisme : au moindre écart (version du jeu différente, hasard non rejoué, pas de temps variable), la partie rejouée diverge. On parle de désynchronisation.",
+      "vuDans": "Les démos de Doom (fichiers .lmp), qui ne contiennent que les commandes du joueur pour chaque tic, à 35 tics par seconde ; les replays des jeux de stratégie en temps réel.",
+      "aDemander": "« Enregistre les entrées à chaque pas fixe avec la graine du générateur, rejoue le fichier en test, et compare une somme de contrôle de l'état toutes les 60 frames pour repérer la première divergence. »",
+      "liens": [
+        {
+          "vers": "Determinism",
+          "pourquoi": "la condition pour que le rejeu donne le même résultat"
+        },
+        {
+          "vers": "Fixed timestep",
+          "pourquoi": "sans pas constant, les entrées ne tombent pas au même moment"
+        }
+      ]
+    },
+    {
+      "terme": "Undo / redo stack",
+      "fr": "pile d'annulation",
+      "definition": "L'historique d'un éditeur, tenu sous forme de deux piles. Chaque action faite est empilée avec de quoi la défaire. Annuler dépile la dernière action, la défait, et la pose sur la pile « rétablir ». Faire une action nouvelle vide cette seconde pile. Deux pièges : toute modification qui contourne la pile casse l'historique, et un glissement de souris doit compter pour une seule action, pas pour cent.",
+      "vuDans": "La classe UndoRedo de Godot (create_action, add_do_method, add_undo_method, commit_action) ; Undo.RecordObject dans l'éditeur Unity, qui enregistre les propriétés modifiées.",
+      "aDemander": "« Fais passer toutes les modifications de la carte par une pile undo/redo, et fusionne un tracé au pinceau continu en une seule entrée d'historique. »",
+      "liens": [
+        {
+          "vers": "Command",
+          "pourquoi": "l'action représentée par un objet qui sait se défaire"
+        },
+        {
+          "vers": "Undo over confirmation",
+          "pourquoi": "pourquoi offrir l'annulation plutôt qu'une boîte de confirmation"
+        }
+      ]
+    },
+    {
+      "terme": "Editor gizmos",
+      "definition": "Les repères dessinés par-dessus la scène dans un éditeur, qui n'apparaissent pas dans le jeu final : icônes de lumières, rayon d'une zone de déclenchement, boîtes de collision. Le plus connu est le manipulateur à trois axes colorés qu'on tire pour déplacer, tourner ou redimensionner un objet. Le vocabulaire varie : Unity réserve « gizmo » aux dessins et appelle « handle » ce qu'on attrape à la souris, d'autres outils disent gizmo pour les deux.",
+      "vuDans": "Les classes Gizmos (OnDrawGizmos) et Handles d'Unity ; ImGuizmo, une bibliothèque de manipulateurs pour Dear ImGui.",
+      "aDemander": "« Dessine un gizmo pour la zone de détection de l'ennemi : un cercle en fil de fer visible seulement quand l'objet est sélectionné, avec une poignée pour régler le rayon. »"
+    },
+    {
+      "terme": "Rectangle packing (atlas packing)",
+      "definition": "Placer des rectangles de tailles variées dans un grand rectangle sans qu'ils se chevauchent, en perdant le moins de place possible. C'est le problème à résoudre pour construire un atlas de textures, de glyphes ou de lightmaps. Trouver le meilleur rangement est hors de portée en temps raisonnable, donc on utilise des heuristiques : étagères, skyline, découpe guillotine, MaxRects. Trier les rectangles du plus grand au plus petit avant de les placer améliore beaucoup le résultat.",
+      "vuDans": "L'étude « A Thousand Ways to Pack the Bin » de Jukka Jylänki et son code RectangleBinPack ; stb_rect_pack, qui applique la méthode skyline.",
+      "aDemander": "« Range ces sprites dans un atlas de 2048 × 2048 avec MaxRects, 2 pixels de marge entre eux, et écris un JSON qui donne le rectangle de chaque sprite. »",
+      "liens": [
+        {
+          "vers": "Texture atlas",
+          "pourquoi": "ce que ce rangement sert à construire"
+        }
+      ]
+    },
+    {
+      "terme": "Prefab / scene instancing",
+      "definition": "Un prefab est un modèle d'objet enregistré comme ressource : un ennemi complet, avec ses composants et ses enfants. On en pose des copies, les instances, qui restent liées au modèle. Modifier le modèle met à jour toutes les instances. Une instance peut quand même remplacer quelques valeurs, ses overrides, qui survivent aux mises à jour. Les modèles peuvent s'emboîter ou dériver les uns des autres. Le piège : avec plusieurs niveaux, savoir à quel étage une modification est enregistrée.",
+      "vuDans": "Les prefabs d'Unity, avec leurs variantes et leurs prefabs imbriqués ; les scènes de Godot, enregistrées en PackedScene et instanciées avec instantiate().",
+      "aDemander": "« Fais de l'ennemi un prefab, puis une variante “élite” qui ne remplace que les points de vie et la couleur : tout le reste doit continuer à suivre le modèle de base. »",
+      "liens": [
+        {
+          "vers": "Composition over inheritance",
+          "pourquoi": "un prefab assemble des composants au lieu d'hériter"
+        }
+      ]
+    },
+    {
+      "terme": "Resource handles / reference counting",
+      "fr": "comptage de références",
+      "definition": "Désigner une ressource (texture, son, maillage) par un petit identifiant, le handle, plutôt que par un pointeur brut vers la mémoire. Le gestionnaire de ressources peut alors charger, déplacer ou recharger la donnée sans casser ceux qui la désignent. Le comptage de références décide quand libérer : chaque utilisateur incrémente un compteur, et la ressource est déchargée quand il retombe à zéro. Le piège classique est le cycle : deux objets qui se référencent l'un l'autre ne sont jamais libérés, sauf si l'un des deux liens est faible.",
+      "vuDans": "La classe RefCounted de Godot, dont la documentation décrit ce risque de cycle et renvoie à weakref ; std::shared_ptr et std::weak_ptr en C++.",
+      "aDemander": "« Remplace les pointeurs de texture par des handles vers le gestionnaire de ressources, avec comptage de références, et affiche à la fermeture les ressources dont le compteur n'est pas revenu à zéro. »",
+      "liens": [
+        {
+          "vers": "Generational index",
+          "pourquoi": "un handle qui détecte qu'il désigne un objet disparu"
+        },
+        {
+          "vers": "Streaming",
+          "pourquoi": "charger et décharger sans casser les références"
+        }
+      ]
+    },
+    {
+      "terme": "Generational index",
+      "definition": "Un handle fait de deux nombres : un index dans un tableau, et un numéro de génération. Quand une case du tableau est libérée puis réutilisée, sa génération augmente. Un vieux handle porte encore l'ancienne génération : la comparaison échoue, et on sait qu'il désigne un objet disparu au lieu de lire le nouvel occupant par erreur. C'est une référence faible très bon marché, sans compteur à tenir. Les identifiants d'entité de nombreux ECS sont faits ainsi.",
+      "vuDans": "La conférence de clôture de Catherine West à RustConf 2018, « Using Rust for Game Development » ; la bibliothèque Rust slotmap ; les identifiants d'entité d'EnTT et de Bevy.",
+      "aDemander": "« Stocke la cible du missile comme un index générationnel, pas comme un pointeur : si la cible a été détruite et sa case réutilisée, le missile doit le voir et abandonner. »",
+      "liens": [
+        {
+          "vers": "Resource handles / reference counting",
+          "pourquoi": "l'autre façon de gérer la durée de vie"
+        },
+        {
+          "vers": "Object pooling",
+          "pourquoi": "les cases réutilisées qui rendent la génération nécessaire"
+        }
+      ]
+    }
+  ]
+}

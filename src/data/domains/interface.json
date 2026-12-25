@@ -112,6 +112,68 @@
       "definition": "Adapter le jeu à d'autres langues et cultures. Les textes s'allongent, certaines langues s'écrivent de droite à gauche, les pluriels suivent d'autres règles.",
       "vuDans": "L'allemand, souvent 30 % plus long que l'anglais ; ICU MessageFormat pour les pluriels.",
       "aDemander": "« Aucune chaîne en dur, aucune phrase assemblée par concaténation, des boîtes qui s'agrandissent. »"
+    },
+    {
+      "terme": "Immediate-mode UI",
+      "definition": "Une interface que le code redéclare à chaque image. Un seul appel comme « si bouton(OK) alors… » dessine le bouton et dit s'il vient d'être cliqué. Il n'y a pas d'arbre de widgets à créer, puis à tenir à jour avec les données, comme en mode retenu (retained mode). C'est idéal pour les outils de debug et les éditeurs. C'est moins adapté aux mises en page riches, aux animations et à l'accessibilité.",
+      "vuDans": "Le terme vient d'une présentation vidéo de Casey Muratori en 2005 ; Dear ImGui d'Omar Cornut, la bibliothèque de référence pour les outils de jeu.",
+      "aDemander": "« Ajoute un panneau de debug en mode immédiat avec Dear ImGui : un curseur pour la gravité et une case pour afficher les hitbox. »"
+    },
+    {
+      "terme": "Input rebinding / action maps",
+      "definition": "Le code du jeu écoute des actions, comme « sauter », jamais des touches. Une table, l'action map, relie chaque action à une ou plusieurs touches pour chaque périphérique. Le rebinding laisse le joueur changer ces liens pendant le jeu. Trois choses s'oublient souvent : gérer les conflits entre deux actions, sauvegarder les choix, et mettre à jour les icônes de touches affichées à l'écran.",
+      "vuDans": "L'Input System de Unity : rebinding interactif avec PerformInteractiveRebinding, puis sauvegarde des changements en JSON.",
+      "aDemander": "« Passe par des actions nommées et ajoute un écran de rebinding : écoute la prochaine touche, refuse les doublons, sauvegarde et recharge au lancement. »",
+      "liens": [
+        {
+          "vers": "Accessibility (remapping, subtitles, colour-blind modes, motion comfort)",
+          "pourquoi": "le remappage est une option d'accessibilité de base"
+        },
+        {
+          "vers": "Contextual prompts",
+          "pourquoi": "les icônes de touches doivent suivre les choix du joueur"
+        }
+      ]
+    },
+    {
+      "terme": "Text shaping / bidi",
+      "definition": "Le shaping transforme une suite de caractères Unicode en glyphes placés, à l'aide de la police : ligatures, accents combinés, lettres arabes qui changent de forme selon leur place dans le mot. Le bidi est une étape distincte, qui remet dans l'ordre d'affichage un texte mêlant droite-à-gauche et gauche-à-droite. Un moteur qui dessine un glyphe par caractère, de gauche à droite, affiche l'arabe en lettres détachées et à l'envers.",
+      "vuDans": "HarfBuzz, le moteur de shaping d'Android et de Firefox, qui laisse le bidi et les retours à la ligne à d'autres bibliothèques comme ICU ou FriBidi ; l'algorithme bidirectionnel d'Unicode (UAX #9).",
+      "aDemander": "« Le rendu de texte gère-t-il le shaping et le bidi ? Teste avec une phrase en arabe qui contient un nombre et un mot en anglais. »",
+      "liens": [
+        {
+          "vers": "Localization",
+          "pourquoi": "le chantier qui révèle ces manques"
+        }
+      ]
+    },
+    {
+      "terme": "SDF fonts (signed distance field)",
+      "definition": "Une texture de police où chaque texel stocke la distance au bord du glyphe au lieu d'une couleur. Le shader compare cette distance à un seuil. Le bord reste net à toutes les tailles, avec une petite texture, et un contour ou une lueur ne demandent qu'un second seuil. La limite : les angles s'arrondissent quand on grossit beaucoup. La variante multicanal (MSDF) les garde vifs.",
+      "vuDans": "La technique présentée par Chris Green (Valve) à SIGGRAPH 2007 ; TextMesh Pro dans Unity ; msdfgen de Viktor Chlumský pour la variante multicanal.",
+      "aDemander": "« Génère l'atlas de police en SDF pour que le texte reste net du HUD jusqu'aux panneaux dans le monde 3D. »",
+      "liens": [
+        {
+          "vers": "Readable text at distance (legibility)",
+          "pourquoi": "un texte net à toutes les tailles y contribue"
+        },
+        {
+          "vers": "Texture atlas",
+          "pourquoi": "les glyphes sont rangés dans une seule texture"
+        }
+      ]
+    },
+    {
+      "terme": "9-slice scaling",
+      "definition": "Une image de cadre coupée en neuf zones par deux lignes horizontales et deux verticales. Quand on l'agrandit, les quatre coins gardent leur taille, les bords s'étirent ou se répètent dans un seul sens, et le centre remplit le reste. Un même petit sprite habille ainsi un bouton ou un panneau de n'importe quelle taille sans déformer ses angles.",
+      "vuDans": "Le 9-slicing des sprites dans Unity ; le nœud NinePatchRect de Godot ; la propriété CSS border-image.",
+      "aDemander": "« Découpe le sprite du panneau en 9-slice avec des marges de 16 px pour qu'il s'adapte à la longueur du texte. »",
+      "liens": [
+        {
+          "vers": "Localization",
+          "pourquoi": "les boîtes doivent s'agrandir avec les textes traduits"
+        }
+      ]
     }
   ]
 }

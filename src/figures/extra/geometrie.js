@@ -69,4 +69,35 @@ export default {
   +T(132,22,"plaques texturées","tm")+T(385,22,"vrais brins","ta")
   +T(132,140,"quelques polygones plats","tm")+T(385,140,"une courbe par brin","ta"),
   `Deux façons de représenter une chevelure : à gauche, quelques plaques plates portant une image de cheveux ; à droite, chaque brin est une courbe simulée et éclairée pour elle-même.`],
+
+"gaussian splatting (3dgs)": [150,
+  (()=>{const E=(cx,cy,rx,ry,rot,c)=>`<ellipse class="${c}" fill-opacity="0.6" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${cx} ${cy})"/>`;
+  return E(300,40,26,10,20,"n lm")+E(420,104,30,12,-30,"n lm")+E(180,108,22,9,10,"n lm")+E(370,36,18,8,-15,"n lm")
+  +E(210,72,30,14,-25,"hs")+E(300,74,22,16,35,"hs")+E(400,70,34,13,10,"hs")
+  +L(48,72,470,72,"","k")+C(40,72,5,"f")
+  +T(40,96,"caméra","tm")+T(100,60,"un pixel","tm")
+  +T(300,138,"taches traversées, mélangées dans l'ordre","ta");})(),
+  `La scène est un nuage de taches floues. Pour un pixel, on mélange celles que son rayon traverse (en orange), de la plus proche à la plus lointaine. Les autres ne comptent pas pour ce pixel.`],
+"vertex animation textures (vat)": [156,
+  (()=>{let g="";for(let j=0;j<5;j++)for(let i=0;i<8;i++)g+=R(40+20*i,40+16*j,20,16,j===2?"hs":"n");
+  const vy=i=>Math.round(80-22*Math.sin(i*0.9+0.4));
+  let m="";for(let i=0;i<7;i++)m+=L(290+27*i,vy(i),290+27*(i+1),vy(i+1),"a","");
+  m+=L(290,112,479,112,"d lm","");
+  for(let i=0;i<8;i++)m+=C(290+27*i,112,2.5,"f")+L(290+27*i,112,290+27*i,vy(i),"lm","")+C(290+27*i,vy(i),4,"af");
+  return g+L(206,80,278,80,"a","a")+m
+  +T(120,30,"colonne = sommet","tm")+T(120,140,"ligne = image","tm")+T(242,70,"lecture","ta")
+  +T(385,30,"sommets déplacés","ta")+T(385,140,"pointillé : repos","tm");})(),
+  `Chaque ligne de la texture contient la position de tous les sommets à une image de l'animation. Le vertex shader lit la ligne de l'instant courant (en orange) et place les sommets en conséquence.`],
+"flipbook animation / sprite sheets": [156,
+  (()=>{let g="";for(let k=0;k<16;k++){const x=40+26*(k%4),y=22+26*Math.floor(k/4);g+=R(x,y,26,26,k===6?"hs":"n")+C(x+13,y+13,1.5+k*0.6,k===6?"af":"f");}
+  return g+L(150,74,290,74,"a","a")+R(300,34,80,80,"hs")+C(340,74,15.3,"af")
+  +T(92,146,"une texture, 16 images","tm")+T(220,64,"UV décalés","ta")+T(340,134,"image 7 affichée","ta");})(),
+  `Les seize images de l'animation tiennent dans une seule texture. À chaque instant, on décale les coordonnées UV pour n'afficher qu'une case, ici la septième.`],
+"sprite stacking": [156,
+  (()=>{const sl=(cx,cy,c)=>PG(`${cx-44},${cy} ${cx-12},${cy-14} ${cx+44},${cy-4} ${cx+12},${cy+10}`,c);
+  let a="",b="";for(let i=0;i<4;i++)a+=sl(130,116-26*i,i===3?"hs":"n");
+  for(let i=0;i<8;i++)b+=sl(380,112-6*i,i===7?"hs":"n");
+  return a+b+L(196,74,316,74,"","k")
+  +T(130,146,"tranches dessinées","tm")+T(380,146,"empilées avec décalage","ta");})(),
+  `À gauche, les tranches de l'objet, une par niveau de hauteur (vue éclatée). À droite, les mêmes tranches dessinées l'une sur l'autre avec quelques pixels de décalage : l'empilement donne l'illusion d'un volume.`],
 };

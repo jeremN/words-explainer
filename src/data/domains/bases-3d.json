@@ -44,6 +44,55 @@
       "definition": "Scintillement entre deux surfaces presque à la même profondeur. La précision du tampon de profondeur ne suffit plus à décider laquelle est devant, et le choix change d'un pixel à l'autre et d'une image à l'autre. Le défaut s'aggrave avec la distance et quand le plan proche de la caméra est réglé trop près.",
       "vuDans": "Une décalcomanie posée à plat sur un mur, une route sur un terrain vue de loin.",
       "aDemander": "« Supprime le z-fighting des décalcomanies avec un depth bias, et repousse le plan proche de la caméra à 0,1. »"
+    },
+    {
+      "terme": "SDF raymarching (sphere tracing)",
+      "definition": "Une fonction de distance signée (SDF) donne, pour n'importe quel point, la distance à la surface la plus proche. Pour lancer un rayon, on avance exactement de cette distance : on est sûr de ne rien traverser. On recommence jusqu'à ce que la distance tombe presque à zéro (touché) ou que le rayon soit parti trop loin (raté). Les formes se combinent par de simples min et max, sans aucun triangle. Deux pièges : un rayon qui frôle une surface avance à tout petits pas, et une fonction qui surestime la distance fait traverser les objets.",
+      "vuDans": "L'article de John Hart (1996), qui donne son nom au sphere tracing ; les articles d'Inigo Quilez ; les sculptures de Dreams (Media Molecule), décrites comme une liste de formes SDF ajoutées et soustraites.",
+      "aDemander": "« Rends cette scène par sphere tracing d'une SDF, 96 pas au plus par rayon, avec un seuil de contact réglable. »",
+      "liens": [
+        {
+          "vers": "Raycasting",
+          "pourquoi": "même question, à quoi touche ce rayon, posée à une fonction plutôt qu'à des triangles"
+        },
+        {
+          "vers": "Fragment shader",
+          "pourquoi": "c'est là que tourne la boucle, une fois par pixel"
+        }
+      ]
+    },
+    {
+      "terme": "Depth buffer / z-buffer",
+      "fr": "tampon de profondeur",
+      "definition": "Une image de la taille de l'écran qui retient, pour chaque pixel, la profondeur de la surface la plus proche déjà dessinée. Quand un nouveau fragment arrive, on compare : plus proche, il remplace l'ancien, sinon il est jeté. Les objets opaques peuvent ainsi être dessinés dans n'importe quel ordre. La précision n'est pas uniforme, elle se concentre près de la caméra. D'où l'astuce du reversed-Z : stocker 1 au plan proche et 0 au loin dans un tampon à virgule flottante, ce qui répartit bien mieux la précision.",
+      "vuDans": "L'idée date de 1974, dans les thèses d'Edwin Catmull et de Wolfgang Straßer ; l'article « Depth Precision Visualized » de Nathan Reed (2015) pour le reversed-Z.",
+      "aDemander": "« Passe le depth buffer en reversed-Z sur 32 bits flottants et inverse le test de profondeur. »",
+      "liens": [
+        {
+          "vers": "Z-fighting",
+          "pourquoi": "le défaut qui apparaît quand la précision du tampon ne suffit plus"
+        },
+        {
+          "vers": "Hierarchical Z-buffer (HZB)",
+          "pourquoi": "une pyramide construite à partir de ce tampon pour éliminer ce qui est caché"
+        }
+      ]
+    },
+    {
+      "terme": "Draw-call sort keys",
+      "definition": "Résumer dans un seul entier, souvent de 64 bits, tout ce qui décide de l'ordre de dessin d'un objet : la couche, opaque ou transparent, la profondeur, le matériau. Les critères les plus importants occupent les bits de poids fort, si bien qu'un simple tri d'entiers ordonne toute la frame. Pour les opaques, on regroupe par matériau ou on trie du plus proche au plus lointain. Pour les transparents, la profondeur passe en tête et l'ordre s'inverse, du fond vers l'avant.",
+      "vuDans": "Le billet « Order your graphics draw calls around! » de Christer Ericson, qui a fixé le vocabulaire.",
+      "aDemander": "« Construis une clé de tri 64 bits par draw call : couche, transparence, puis matériau et profondeur, et trie la file avant l'envoi. »",
+      "liens": [
+        {
+          "vers": "Draw calls",
+          "pourquoi": "ce que la clé met en ordre"
+        },
+        {
+          "vers": "State changes",
+          "pourquoi": "regrouper par matériau sert à en faire moins"
+        }
+      ]
     }
   ]
 }

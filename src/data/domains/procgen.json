@@ -1,0 +1,301 @@
+{
+  "id": "procgen",
+  "titre": "Procedural generation",
+  "resume": "Les mots pour faire fabriquer des niveaux, des terrains et des mondes par des règles et du hasard maîtrisé.",
+  "termes": [
+    {
+      "terme": "BSP dungeon generation",
+      "definition": "Découper un rectangle en deux, puis chaque moitié en deux, et ainsi de suite jusqu'à obtenir des zones de la taille d'une salle. On place une salle dans chaque zone finale, puis on relie les salles en remontant l'arbre des découpes. Deux salles ne peuvent pas se chevaucher et tout le donjon est relié. La seule vraie difficulté est de choisir où couper : trop régulier, le plan ressemble à un damier.",
+      "vuDans": "L'article « Basic BSP Dungeon generation » de RogueBasin ; le module BSP de la bibliothèque libtcod.",
+      "aDemander": "« Génère le donjon par BSP : découpe la carte de 80 × 50 jusqu'à des feuilles d'au moins 8 cases, une salle par feuille, et relie les feuilles sœurs par un couloir en L. »",
+      "liens": [
+        {
+          "vers": "Spatial partitioning",
+          "pourquoi": "le même arbre de découpe, employé ici pour construire plutôt que pour chercher"
+        },
+        {
+          "vers": "Drunkard's walk",
+          "pourquoi": "l'autre famille : creuser au hasard au lieu de découper"
+        }
+      ]
+    },
+    {
+      "terme": "Cellular automata caves",
+      "fr": "grottes par automate cellulaire",
+      "definition": "Remplir une grille de murs au hasard, puis lisser plusieurs fois avec une règle de voisinage : une case devient mur si la majorité des cases qui l'entourent sont des murs, sinon elle devient sol. Le bruit se regroupe en poches arrondies qui ressemblent à des grottes. Le piège : rien ne garantit que les poches communiquent, il faut vérifier par remplissage et relier ou supprimer les grottes isolées.",
+      "vuDans": "La méthode décrite sur RogueBasin (environ 45 % de murs au départ, règle dite « 4-5 ») ; l'article de Johnson, Yannakakis et Togelius sur les grottes infinies (2010).",
+      "aDemander": "« Génère la grotte par automate cellulaire : 45 % de murs au départ, cinq passes de lissage, puis garde seulement la plus grande zone connexe. »",
+      "liens": [
+        {
+          "vers": "Drunkard's walk",
+          "pourquoi": "donne aussi des grottes, mais toujours d'un seul tenant"
+        }
+      ]
+    },
+    {
+      "terme": "Drunkard's walk",
+      "fr": "marche de l'ivrogne",
+      "definition": "Partir d'une carte pleine et lâcher un marcheur qui avance d'une case au hasard à chaque pas en creusant le sol derrière lui. On s'arrête quand assez de cases sont ouvertes. Le résultat est toujours d'un seul tenant, puisque tout a été creusé depuis le même chemin. Le réglage se fait sur le nombre de marcheurs, leur durée de vie et leur tendance à aller tout droit.",
+      "vuDans": "Les niveaux de Nuclear Throne (Vlambeer), creusés par des « FloorMakers » qui avancent, tournent et se dédoublent ; les générateurs « walker » des tutoriels de roguelike.",
+      "aDemander": "« Creuse le niveau par marche aléatoire : trois marcheurs partis du centre, 10 % de chance de tourner à chaque pas, arrêt à 40 % de cases ouvertes. »",
+      "liens": [
+        {
+          "vers": "Cellular automata caves",
+          "pourquoi": "un lissage souvent appliqué après pour arrondir les parois"
+        }
+      ]
+    },
+    {
+      "terme": "Greedy meshing",
+      "definition": "Dans un monde en cubes, fusionner les faces voisines de même type et de même orientation en grands rectangles, au lieu d'envoyer un carré par face de cube. Un mur plat de 16 × 16 blocs devient un seul rectangle au lieu de 256. L'algorithme est glouton : il étend chaque rectangle tant qu'il peut, sans chercher le découpage optimal. Il faut d'abord avoir retiré les faces cachées entre deux blocs pleins.",
+      "vuDans": "L'article « Meshing in a Minecraft Game » de Mikola Lysenko (0fps, 2012), repris par la plupart des moteurs voxel amateurs.",
+      "aDemander": "« Remplace le maillage face par face des chunks par un greedy meshing, par direction et par type de bloc, et donne-moi le nombre de quads avant et après. »",
+      "liens": [
+        {
+          "vers": "Greedy algorithm",
+          "pourquoi": "le principe : prendre le plus grand rectangle possible sans revenir en arrière"
+        },
+        {
+          "vers": "Chunk streaming",
+          "pourquoi": "le maillage se refait chunk par chunk"
+        }
+      ]
+    },
+    {
+      "terme": "Marching cubes",
+      "definition": "Transformer un champ de valeurs en 3D (densité, distance) en surface de triangles. On parcourt une grille de cubes. Pour chacun, on regarde lesquels de ses huit coins sont à l'intérieur de la matière : cela donne 256 cas, et une table indique quels triangles tracer pour chaque cas. Les sommets sont placés par interpolation le long des arêtes. On obtient des terrains lisses avec grottes et surplombs, ce qu'une carte de hauteur ne sait pas faire.",
+      "vuDans": "L'article de Lorensen et Cline (SIGGRAPH 1987), écrit pour l'imagerie médicale ; les terrains destructibles lisses des jeux à voxels.",
+      "aDemander": "« Génère le maillage du terrain par marching cubes à partir du champ de densité, avec interpolation des sommets sur les arêtes et normales tirées du gradient. »",
+      "liens": [
+        {
+          "vers": "Signed distance field (SDF) modelling",
+          "pourquoi": "fournit le champ de valeurs à mailler"
+        },
+        {
+          "vers": "Heightmap",
+          "pourquoi": "l'autre représentation du relief, plus simple mais sans grottes"
+        }
+      ]
+    },
+    {
+      "terme": "Autotiling (bitmasking)",
+      "definition": "Choisir automatiquement la bonne tuile (bord, coin, intérieur) selon les voisines. Chaque voisine de même terrain allume un bit, et le nombre obtenu sert d'indice dans le jeu de tuiles. Avec les quatre voisines directes, il faut 16 tuiles. Avec les diagonales en plus, les 256 combinaisons se ramènent à 47 tuiles vraiment différentes. Le graphiste dessine le jeu une fois, et le niveau se peint ensuite sans placer les bords à la main.",
+      "vuDans": "Les terrains des TileSet de Godot (mode « Match Corners and Sides », 47 tuiles) ; les autotiles de RPG Maker.",
+      "aDemander": "« Ajoute un autotiling par masque de 4 bits (haut 1, droite 2, bas 4, gauche 8) sur la couche des murs, et recalcule la tuile et ses voisines à chaque modification. »",
+      "liens": [
+        {
+          "vers": "Wave Function Collapse",
+          "pourquoi": "va plus loin : choisit les tuiles elles-mêmes sous contraintes de voisinage"
+        }
+      ]
+    },
+    {
+      "terme": "Heightmap",
+      "fr": "carte de hauteur",
+      "definition": "Une image en niveaux de gris où chaque pixel donne l'altitude d'un point du terrain. C'est compact, facile à peindre, à générer par bruit et à éroder. La limite est dans la définition : une seule hauteur par point, donc ni grotte ni surplomb. Il faut du 16 bits, car 256 niveaux donnent un relief en marches d'escalier.",
+      "vuDans": "Le Terrain d'Unity et le Landscape d'Unreal Engine, qui importent des cartes en niveaux de gris 16 bits.",
+      "aDemander": "« Génère une heightmap 16 bits de 1025 × 1025 à partir du bruit, exporte-la en RAW et construis le terrain à partir de ce fichier. »",
+      "liens": [
+        {
+          "vers": "Fractal Brownian motion (fBm) / octaves",
+          "pourquoi": "la façon la plus courante de la remplir"
+        },
+        {
+          "vers": "Erosion / hydrology",
+          "pourquoi": "le traitement qui rend le relief crédible"
+        }
+      ]
+    },
+    {
+      "terme": "Fractal Brownian motion (fBm) / octaves",
+      "definition": "Additionner plusieurs couches du même bruit, appelées octaves. À chaque couche, on multiplie la fréquence (en général par 2, c'est la lacunarité) et on réduit l'amplitude (en général de moitié, c'est le gain). Les premières couches donnent les grandes formes, les suivantes le détail. Un seul bruit de Perlin donne des collines molles ; cinq ou six octaves donnent un relief. Le nom complet est « fractional Brownian motion », souvent écrit « fractal ».",
+      "vuDans": "L'article « fBM » d'Inigo Quilez ; les terrains fractals de F. Kenton Musgrave dans « Texturing and Modeling: A Procedural Approach ».",
+      "aDemander": "« Calcule la hauteur par fBm : 6 octaves de simplex, lacunarité 2, gain 0,5, et normalise le résultat entre 0 et 1. »",
+      "liens": [
+        {
+          "vers": "Seeded noise",
+          "pourquoi": "le bruit de base qu'on empile"
+        },
+        {
+          "vers": "Domain warping",
+          "pourquoi": "l'étape suivante pour casser l'aspect uniforme"
+        }
+      ]
+    },
+    {
+      "terme": "Domain warping",
+      "definition": "Déformer les coordonnées avant de lire un bruit : au lieu de bruit(p), on calcule bruit(p + décalage), où le décalage vient lui-même d'un autre bruit. Les formes s'étirent, s'enroulent et prennent un aspect de marbre, de fumée ou de strates plissées. C'est un moyen peu coûteux de casser l'aspect trop régulier d'un fBm.",
+      "vuDans": "L'article « Domain Warping » d'Inigo Quilez ; les options de déformation de la bibliothèque FastNoiseLite.",
+      "aDemander": "« Avant de lire le bruit du terrain, décale x et y par deux fBm indépendants d'amplitude 40 unités, pour tordre les crêtes. »",
+      "liens": [
+        {
+          "vers": "Fractal Brownian motion (fBm) / octaves",
+          "pourquoi": "le bruit qu'on déforme, et souvent celui qui déforme"
+        }
+      ]
+    },
+    {
+      "terme": "Worley noise (cellular noise)",
+      "definition": "Un bruit construit sur des points semés au hasard : la valeur en un endroit est sa distance au point le plus proche. On obtient un motif de cellules, comme une peau de reptile, des pavés ou des bulles. En combinant la distance au premier et au deuxième point le plus proche, on fait ressortir les frontières entre cellules. C'est le pendant « à cellules » du bruit de Perlin, qui lui est lisse.",
+      "vuDans": "L'article de Steven Worley, « A Cellular Texture Basis Function » (SIGGRAPH 1996) ; le nœud Voronoi Texture de Blender.",
+      "aDemander": "« Fais un shader de sol craquelé avec un bruit de Worley : F2 moins F1 pour dessiner les fissures entre cellules. »",
+      "liens": [
+        {
+          "vers": "Voronoi diagram / Delaunay triangulation",
+          "pourquoi": "les cellules du bruit sont celles d'un diagramme de Voronoï"
+        },
+        {
+          "vers": "Seeded noise",
+          "pourquoi": "l'autre grande famille de bruit"
+        }
+      ]
+    },
+    {
+      "terme": "Poisson-disk sampling",
+      "definition": "Semer des points au hasard en garantissant une distance minimale entre deux points. Le tirage purement aléatoire fait des paquets et des trous ; celui-ci donne une répartition régulière sans alignement visible, comme des arbres dans une forêt. L'algorithme de Bridson part d'un point, tente des candidats dans un anneau autour des points déjà placés et s'aide d'une grille pour tester vite les voisins. Son temps de calcul est proportionnel au nombre de points.",
+      "vuDans": "L'article de Robert Bridson, « Fast Poisson Disk Sampling in Arbitrary Dimensions » (SIGGRAPH 2007).",
+      "aDemander": "« Place les arbres par échantillonnage de Poisson avec 4 m d'écart minimum, puis retire ceux qui tombent sur une pente trop forte. »",
+      "liens": [
+        {
+          "vers": "Procedural scattering",
+          "pourquoi": "l'usage principal : répartir la végétation et les rochers"
+        },
+        {
+          "vers": "Blue noise / dithering",
+          "pourquoi": "la même propriété, pas de paquets, vue côté image"
+        }
+      ]
+    },
+    {
+      "terme": "Voronoi diagram / Delaunay triangulation",
+      "fr": "diagramme de Voronoï, triangulation de Delaunay",
+      "definition": "Deux découpages jumeaux d'un nuage de points. Le diagramme de Voronoï attribue à chaque point la zone qui est plus proche de lui que de tout autre. La triangulation de Delaunay relie les points dont les zones se touchent, et aucun point ne tombe dans le cercle qui passe par les trois sommets d'un triangle. On passe de l'un à l'autre directement. En génération, on en tire des régions, des provinces ou des parcelles irrégulières, et un graphe de voisinage prêt à l'emploi.",
+      "vuDans": "« Polygonal Map Generation for Games » d'Amit Patel (2010), qui régularise les cellules par relaxation de Lloyd ; la bibliothèque Delaunator.",
+      "aDemander": "« Découpe la carte en 500 cellules de Voronoï à partir de points de Poisson, et donne-moi pour chaque cellule la liste de ses voisines. »",
+      "liens": [
+        {
+          "vers": "Poisson-disk sampling",
+          "pourquoi": "donne des points de départ bien espacés, donc des cellules de taille voisine"
+        },
+        {
+          "vers": "Worley noise (cellular noise)",
+          "pourquoi": "le même découpage, lu comme une texture"
+        }
+      ]
+    },
+    {
+      "terme": "Cube sphere",
+      "definition": "Construire une planète à partir d'un cube : on quadrille ses six faces, puis on pousse chaque sommet à la même distance du centre. On garde six grilles carrées ordinaires, faciles à subdiviser en quadtree et à texturer, sans les pôles pincés d'un découpage en latitude et longitude. Le défaut : les cases sont plus serrées près des coins du cube qu'au centre des faces, et il faut raccorder les bords entre faces.",
+      "vuDans": "Le système PQS (« procedural quad sphere ») de Kerbal Space Program ; la série « Making Worlds » de Steven Wittens.",
+      "aDemander": "« Génère la planète en cube sphere : six faces en quadtree, sommets normalisés puis déplacés par le bruit 3D, et raccord sans couture aux arêtes du cube. »",
+      "liens": [
+        {
+          "vers": "Terrain LOD (clipmaps / CDLOD / quadtree)",
+          "pourquoi": "chaque face se raffine en quadtree près de la caméra"
+        }
+      ]
+    },
+    {
+      "terme": "City and road generation",
+      "definition": "Faire pousser un réseau de rues par règles plutôt que le dessiner. Deux approches dominent. La première étend les routes segment par segment, comme un L-système guidé par une carte de densité de population et corrigé par des contraintes locales : éviter l'eau, se raccorder à un carrefour proche. La seconde trace les rues le long d'un champ de directions que le concepteur peint. On découpe ensuite les îlots en parcelles, puis on y pose des bâtiments.",
+      "vuDans": "« Procedural Modeling of Cities » de Parish et Müller (SIGGRAPH 2001) ; « Interactive Procedural Street Modeling » de Chen et al. (SIGGRAPH 2008) ; le logiciel CityEngine.",
+      "aDemander": "« Génère le réseau routier par croissance : artères d'abord, guidées par la carte de densité, puis rues secondaires en grille, avec raccord au carrefour existant à moins de 15 m. »",
+      "liens": [
+        {
+          "vers": "Shape grammar",
+          "pourquoi": "l'étape suivante : générer les bâtiments sur les parcelles"
+        },
+        {
+          "vers": "Tree growth models (space colonization, L-systems)",
+          "pourquoi": "la même idée de règles de croissance, appliquée aux arbres"
+        }
+      ]
+    },
+    {
+      "terme": "Shape grammar",
+      "fr": "grammaire de formes",
+      "definition": "Décrire une forme par des règles qui remplacent une forme par d'autres plus détaillées. Pour un bâtiment : le volume se découpe en étages, chaque étage en travées, chaque travée reçoit une fenêtre. Un même jeu de règles, avec quelques paramètres tirés au hasard, donne des centaines d'immeubles du même style. Le travail de création se déplace : on écrit les règles au lieu de modeler chaque façade.",
+      "vuDans": "La grammaire CGA de « Procedural Modeling of Buildings » (Müller, Wonka et al., SIGGRAPH 2006), au cœur de CityEngine ; le terme vient de Stiny et Gips (1971).",
+      "aDemander": "« Écris une grammaire de façade : découpe en rez-de-chaussée et étages de 3 m, étages répétés en travées de 2,5 m, une fenêtre par travée, porte au centre du rez-de-chaussée. »",
+      "liens": [
+        {
+          "vers": "City and road generation",
+          "pourquoi": "fournit les parcelles à bâtir"
+        },
+        {
+          "vers": "Tree growth models (space colonization, L-systems)",
+          "pourquoi": "les L-systèmes sont des grammaires du même genre, faites pour ce qui pousse"
+        }
+      ]
+    },
+    {
+      "terme": "Markov-chain name generation",
+      "fr": "noms par chaîne de Markov",
+      "definition": "Inventer des noms qui sonnent comme une langue donnée. On parcourt une liste de vrais noms et on note quelle lettre suit chaque groupe de deux ou trois lettres, et à quelle fréquence. Puis on tire un nouveau nom lettre après lettre selon ces fréquences. L'ordre est le réglage clé : trop court, les noms sont imprononçables ; trop long, le générateur recrache les noms de la liste.",
+      "vuDans": "L'article « Names from a high order Markov Process » de RogueBasin ; la bibliothèque Markov Namegen.",
+      "aDemander": "« Fais un générateur de noms de villages par chaîne de Markov d'ordre 3 sur cette liste, longueur de 4 à 10 lettres, et rejette les noms déjà présents dans la liste. »"
+    },
+    {
+      "terme": "Terrain LOD (clipmaps / CDLOD / quadtree)",
+      "definition": "Afficher un terrain immense avec des triangles fins près de la caméra et de plus en plus gros au loin. Un quadtree subdivise les zones proches de la caméra. Les geometry clipmaps gardent des grilles carrées emboîtées, centrées sur la caméra, chacune deux fois plus grossière que la précédente. CDLOD part d'un quadtree et fait glisser les sommets en douceur d'un niveau à l'autre dans le vertex shader. Le piège commun : les fissures à la jonction de deux niveaux.",
+      "vuDans": "« Geometry Clipmaps » de Losasso et Hoppe (SIGGRAPH 2004) ; CDLOD de Filip Strugar (2010).",
+      "aDemander": "« Passe le terrain en CDLOD : quadtree sur la heightmap, sélection des nœuds par distance, et morphing des sommets entre niveaux pour éviter les fissures et le popping. »",
+      "liens": [
+        {
+          "vers": "LOD (level of detail)",
+          "pourquoi": "le principe général, appliqué ici à une surface continue"
+        },
+        {
+          "vers": "Heightmap",
+          "pourquoi": "la donnée que ces méthodes affichent"
+        }
+      ]
+    },
+    {
+      "terme": "Texture splatting (splatmap)",
+      "definition": "Peindre un terrain en mélangeant plusieurs matières (herbe, roche, sable) selon des cartes de poids. La splatmap est une image où chaque canal dit combien d'une matière on voit en ce point : quatre matières tiennent dans les canaux rouge, vert, bleu et alpha. Le shader lit les quatre textures et les mélange selon ces poids. En procédural, on remplit la carte par règles : roche sur les pentes, neige en altitude.",
+      "vuDans": "La technique décrite par Charles Bloom en 2000 ; les Terrain Layers d'Unity, dont les poids sont stockés dans des alphamaps.",
+      "aDemander": "« Génère la splatmap du terrain : roche au-dessus de 35° de pente, neige au-dessus de 1 800 m, herbe ailleurs, avec une transition sur 5°. »",
+      "liens": [
+        {
+          "vers": "Heightmap",
+          "pourquoi": "la pente et l'altitude qui pilotent les poids en sont tirées"
+        },
+        {
+          "vers": "Triplanar mapping",
+          "pourquoi": "corrige l'étirement des textures sur les falaises"
+        }
+      ]
+    },
+    {
+      "terme": "Hex grid coordinates (cube / axial)",
+      "fr": "coordonnées de grille hexagonale",
+      "definition": "Repérer les cases d'une grille hexagonale. Le repère naïf, ligne et colonne avec une ligne sur deux décalée, complique tous les calculs. Le repère cubique donne trois coordonnées q, r, s dont la somme vaut toujours zéro : distance, voisins, lignes et rotations s'écrivent alors simplement. Le repère axial est le même sans s, qu'on recalcule au besoin. L'usage courant : stocker en axial, calculer en cubique.",
+      "vuDans": "Le guide « Hexagonal Grids » de Red Blob Games (Amit Patel, 2013) ; les cartes de Civilization V, premier de la série à quitter les cases carrées.",
+      "aDemander": "« Stocke la carte hexagonale en coordonnées axiales (q, r), et écris distance, voisins et tracé de ligne en passant par les coordonnées cubiques. »",
+      "liens": [
+        {
+          "vers": "A* pathfinding",
+          "pourquoi": "s'applique tel quel une fois voisins et distance définis"
+        }
+      ]
+    },
+    {
+      "terme": "Signed distance field (SDF) modelling",
+      "fr": "champ de distance signée",
+      "definition": "Décrire une forme par une fonction qui donne, pour tout point de l'espace, sa distance à la surface : positive dehors, négative dedans. On combine les formes par des opérations très simples : le minimum de deux distances fait l'union, le maximum l'intersection. Un minimum adouci fond deux formes l'une dans l'autre, comme de la pâte à modeler. On affiche le résultat par ray marching ou on le convertit en triangles.",
+      "vuDans": "Les articles d'Inigo Quilez sur les fonctions de distance ; la sculpture de Dreams (Media Molecule) ; le sphere tracing de John Hart (1996).",
+      "aDemander": "« Modélise le rocher en SDF : union adoucie de trois sphères, moins une boîte, plus un bruit en surface, et affiche-le par ray marching dans un shader. »",
+      "liens": [
+        {
+          "vers": "Marching cubes",
+          "pourquoi": "convertit le champ de distance en maillage"
+        },
+        {
+          "vers": "Domain warping",
+          "pourquoi": "déformer l'espace avant d'évaluer la distance tord la forme"
+        }
+      ]
+    }
+  ]
+}

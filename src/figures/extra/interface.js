@@ -49,4 +49,34 @@ export default {
   +T(20,121,"arabe","","start")+R(110,104,110,26,"n a",4)+C(206,117,5,"f")+L(194,117,140,117,"w3","")
   +L(310,117,262,117,"a","a")+T(320,121,"droite à gauche","ta","start"),
   `Le même bouton en trois langues : le texte s'allonge en allemand, et toute la mise en page s'inverse en arabe (texte figuré par un trait).`],
+"input rebinding / action maps": [146,
+  L(120,38,213,72,"d lm","")+L(120,78,213,78,"a","a")+L(120,118,213,86)+L(305,78,398,78)
+  +R(30,24,90,28,"s d lm",4)+T(75,42,"Espace","tm")+box(30,64,90,28,"touche K","a")+box(30,104,90,28,"bouton A")
+  +box(215,64,90,28,"Sauter")+box(400,64,90,28,"code du jeu")
+  +T(130,30,"remplacée","tm","start")+T(260,54,"action","tm")+T(445,54,"inchangé","tm"),
+  `Le code du jeu ne connaît que l'action « Sauter ». Changer de touche, c'est remplacer un lien dans la table, sans toucher au code.`],
+"text shaping / bidi": [158,
+  ["f","i","n"].map((c,i)=>R(100+30*i,20,26,26,"n")+T(113+30*i,38,c)).join("")+L(192,33,228,33)
+  +R(236,20,40,26,"hs")+T(256,38,"fi","ta")+R(280,20,26,26,"n")+T(293,38,"n")
+  +[1,2,3,4,5].map((n,i)=>R(100+30*i,78,26,26,i>1?"hs":"n")+T(113+30*i,96,String(n),i>1?"ta":"")).join("")
+  +[1,2,5,4,3].map((n,i)=>R(100+30*i,114,26,26,i>1?"hs":"n")+T(113+30*i,132,String(n),i>1?"ta":"")).join("")
+  +L(244,150,164,150,"a","a")
+  +T(20,38,"shaping","","start")+T(20,96,"bidi","","start")+T(320,38,"3 caractères, 2 glyphes","tm","start")
+  +T(262,96,"ordre en mémoire","tm","start")+T(262,132,"ordre à l'écran","tm","start"),
+  `Le shaping remplace des caractères par les glyphes de la police, ici une ligature. Le bidi réordonne pour l'affichage le passage écrit de droite à gauche (en orange).`],
+"sdf fonts (signed distance field)": [156,
+  R(50,24,140,100,"n")+PG("50,124 50,104 78,104 78,84 106,84 106,64 134,64 134,44 162,44 162,24 190,24 190,124","f")
+  +[0,1,2,3].map(j=>[0,1,2,3].map(i=>R(216+22*i,30+22*j,22,22,i+j===3?"hs":"n")+T(227+22*i,45+22*j,String(3-i-j),i+j===3?"ta":"tm")).join("")).join("")
+  +L(308,74,326,74)+R(330,24,140,100,"n")+PG("330,124 330,104 442,24 470,24 470,124","f")+L(330,104,442,24,"a w3","")
+  +T(120,144,"bitmap agrandi","tm")+T(260,144,"distances","ta")+T(400,144,"SDF agrandi","tm"),
+  `Agrandi, un glyphe stocké en pixels montre ses marches. En SDF, chaque texel stocke sa distance au bord (valeurs d'exemple) : le bord se recalcule net à toute taille.`],
+"9-slice scaling": [160,
+  R(40,30,90,90,"n")+[[40,30],[110,30],[40,100],[110,100]].map(([x,y])=>R(x,y,20,20,"hs")).join("")
+  +L(60,30,60,120,"lm","")+L(110,30,110,120,"lm","")+L(40,50,130,50,"lm","")+L(40,100,130,100,"lm","")
+  +L(146,75,214,75)
+  +R(230,20,250,110,"n")+[[230,20],[460,20],[230,110],[460,110]].map(([x,y])=>R(x,y,20,20,"hs")).join("")
+  +L(250,20,250,130,"lm","")+L(460,20,460,130,"lm","")+L(230,40,480,40,"lm","")+L(230,110,480,110,"lm","")
+  +L(290,30,420,30)+L(240,52,240,98)
+  +T(85,142,"sprite d'origine","tm")+T(355,150,"coins intacts, bords étirés","ta"),
+  `Le sprite est coupé en neuf zones. Agrandi, ses quatre coins (en orange) gardent leur taille ; les bords s'étirent dans un seul sens et le centre dans les deux.`],
 };

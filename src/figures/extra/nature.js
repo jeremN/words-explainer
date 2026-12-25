@@ -35,4 +35,28 @@ export default {
   +`<path class="hs" d="M300 120 Q365 92 450 120 Z"/>`+P("M84 40 C122 80 186 106 276 111","a","a")
   +T(196,60,"ruissellement","ta","start")+T(70,128,"relief creusé","tm","start")+T(375,140,"sédiments déposés","ta")+T(330,40,"pointillé : avant","tm","start"),
   `Une pente vue en coupe, avant et après. L'eau qui ruisselle creuse le haut de la pente et dépose en bas ce qu'elle a arraché.`],
+
+"snow / ground deformation": [164,
+  PG("20,70 90,70 96,100 154,100 160,70 250,70 250,100 330,100 330,70 500,70 500,112 20,112","n")
+  +R(20,112,480,6,"f")+R(254,50,72,50,"n",8)
+  +Array.from({length:24},(_,i)=>{const x=20+20*i,m=x+10;return R(x,126,20,12,(m>92&&m<158)||(m>250&&m<330)?"hs":"n lm");}).join("")
+  +T(125,60,"trace","ta")+T(290,40,"pied")+T(430,60,"neige","tm")
+  +T(20,156,"texture de hauteur : orange = enfoncé","tm","start"),
+  `Vue en coupe. Ce qui s'enfonce dans la neige est noté dans une texture de hauteur (la bande du bas). La surface est abaissée là où la texture le dit, et la trace reste après le passage du pied.`],
+"heightfield terrain / heightfield collision": [150,
+  (()=>{const hs=[92,78,60,70,52,64,84,96],X=i=>60+60*i;
+  const yq=70+(52-70)*(265-240)/60;
+  return hs.map((h,i)=>L(X(i),120,X(i),h,"lm","")).join("")+L(40,120,500,120,"","")
+  +hs.slice(1).map((h,i)=>L(X(i),hs[i],X(i+1),h,"","")).join("")
+  +L(265,34,265,r1(yq),"a d","")+hs.map((h,i)=>C(X(i),h,4,i===3||i===4?"af":"f")).join("")
+  +C(265,24,9,"hs")+C(265,r1(yq),3,"af")
+  +T(300,28,"objet","ta","start")+T(60,140,"une hauteur par point de grille","tm","start");})(),
+  `Le terrain en coupe : des hauteurs posées à intervalles réguliers. Pour savoir où est le sol sous l'objet, on lit les échantillons voisins (en orange) et on interpole entre eux. Sur la grille complète, ils sont quatre.`],
+"foliage interaction / grass bending": [150,
+  (()=>{let g="";for(let x=38;x<=484;x+=18){const dx=x-260,a=Math.abs(dx);if(a<12)continue;
+    const k=Math.max(0,1-a/100),b=Math.sign(dx)*26*k,h=38-16*k;
+    g+=P(`M${x} 125 Q${x} ${r1(125-h*0.6)} ${r1(x+b)} ${r1(125-h)}`,k>0?"a":"","");}
+  return g+L(20,125,500,125,"","")+C(260,103,22,"n")
+  +T(260,70,"personnage")+T(70,146,"au repos","tm")+T(260,146,"brins écartés","ta");})(),
+  `Autour du personnage, chaque brin s'incline à l'écart, d'autant plus qu'il est proche. Plus loin, l'herbe reste droite.`],
 };

@@ -114,4 +114,20 @@ export default {
   L(70,70,470,70,"","")+[["1",70],["10",150],["100",230],["1 000",310],["10 000",390],["100 000",470]].map(([t,x])=>L(x,64,x,76,"","")+T(x,94,t,"tm")).join("")
   +L(254,70,306,70,"w","")+T(280,50,"intérieur")+C(470,70,6,"af")+T(496,50,"plein soleil","ta","end")+T(20,74,"lux","tm","start"),
   `Éclairement en lux, sur une échelle où chaque graduation vaut dix fois la précédente : quelques centaines en intérieur, environ 100 000 en plein soleil.`],
+
+"spectral rendering": [150,
+  PG("90,110 170,110 130,40","n")+L(30,95,108,78,"","")+L(108,78,152,78,"","")+L(152,78,235,102,"","k")
+  +PG("350,110 430,110 390,40","n")+L(290,95,368,78,"","")
+  +[[74,409.4,90],[76,410.6,97],[78,411.7,104],[80,412.9,111],[82,414,118]].map(([y,x,e])=>L(368,78,x,y,"a","")+L(x,y,495,e,"a","a")).join("")
+  +T(130,136,"RGB : un seul rayon","tm")+T(390,136,"spectral : dispersion","ta"),
+  `Un rayon traverse un prisme. En RGB, toute la lumière suit le même chemin. En spectral, chaque longueur d'onde est déviée d'un angle un peu différent, et le rayon s'ouvre en éventail.`],
+"voxel flood-fill lighting": [164,
+  (()=>{const W=14,H=5,S=24,ox=92,oy=14,wall=(i,j)=>i===7&&j<4;
+  const lv=Array.from({length:H},()=>Array(W).fill(0));lv[2][3]=9;const q=[[3,2]];
+  while(q.length){const [i,j]=q.shift();for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;
+    if(x<0||y<0||x>=W||y>=H||wall(x,y)||lv[y][x]>=lv[j][i]-1)continue;lv[y][x]=lv[j][i]-1;q.push([x,y]);}}
+  let g="";for(let j=0;j<H;j++)for(let i=0;i<W;i++){const x=ox+S*i,y=oy+S*j,v=lv[j][i];
+    g+=wall(i,j)?R(x,y,S,S,"f"):R(x,y,S,S,v===9?"hs":v>0?"n":"n lm")+(v>0?T(x+S/2,y+16,v,v===9?"ta":""):"");}
+  return g+T(20,154,"orange : source","ta","start")+T(500,154,"noir : blocs opaques","tm","end");})(),
+  `Vue en coupe. La source pose son niveau, puis chaque case voisine reçoit un niveau de moins. Le mur arrête la lumière, qui passe par-dessous et arrive très affaiblie de l'autre côté. Niveaux illustratifs.`],
 };

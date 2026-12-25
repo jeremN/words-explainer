@@ -80,6 +80,38 @@
       "definition": "La lumière change de direction en passant d'un milieu à un autre. En temps réel, on décale la lecture de l'image de fond selon la normale de la surface.",
       "vuDans": "La loi de Snell ; indice de 1,33 pour l'eau.",
       "aDemander": "« Déforme le fond vu à travers l'eau, sans faire baver les objets placés devant. »"
+    },
+    {
+      "terme": "Flow maps",
+      "definition": "Une texture dont chaque pixel code une direction et une vitesse d'écoulement. Le shader d'eau s'en sert pour faire glisser ses normal maps localement : l'eau contourne un rocher ou accélère dans un passage étroit, au lieu de défiler partout dans le même sens. Si on laissait la déformation s'accumuler, la texture s'étirerait sans fin. On fait donc tourner deux couches décalées d'une demi-période, chacune remise à zéro pendant que l'autre est visible.",
+      "vuDans": "L'eau de Left 4 Dead 2 puis de Portal 2, présentée par Alex Vlachos (Valve) au SIGGRAPH 2010, avec des flow maps produites dans Houdini.",
+      "aDemander": "« Anime la rivière avec une flow map : deux couches de normales décalées d'une demi-période, fondues l'une dans l'autre. »",
+      "liens": [
+        {
+          "vers": "Normal mapping",
+          "pourquoi": "ce sont les normal maps que la flow map fait glisser"
+        },
+        {
+          "vers": "FFT ocean",
+          "pourquoi": "l'autre famille, pour le large où l'eau n'a pas de direction imposée"
+        }
+      ]
+    },
+    {
+      "terme": "Screen-space fluid rendering",
+      "definition": "Afficher comme une surface lisse un liquide simulé par des particules, sans construire de maillage. On dessine chaque particule comme une sphère dans une image de profondeur, puis on lisse cette image pour fondre les bosses entre elles. Les normales se déduisent de la profondeur lissée, et on éclaire comme de l'eau. Seul ce qui est visible est calculé. Le réglage du lissage est délicat : trop faible, on voit des billes, trop fort, le liquide perd ses détails.",
+      "vuDans": "L'article de van der Laan, Green et Sainz (I3D 2009) ; la présentation de Simon Green (NVIDIA) à la GDC 2010.",
+      "aDemander": "« Rends ces particules d'eau en screen-space fluid : profondeur des sphères, lissage, puis normales reconstruites. »",
+      "liens": [
+        {
+          "vers": "Particle system",
+          "pourquoi": "la source des particules à habiller"
+        },
+        {
+          "vers": "Refraction",
+          "pourquoi": "ce qu'on applique ensuite à la surface obtenue"
+        }
+      ]
     }
   ]
 }

@@ -238,3 +238,36 @@ footer p{max-width:72ch;margin:0;border-top:1px solid var(--line);padding-top:16
 .prose h2{font-size:2.2rem;margin:48px 0 10px}
 @media (max-width:760px){.lire dl>div,.voisins li{grid-template-columns:minmax(0,1fr);gap:2px}.choices{grid-template-columns:minmax(0,1fr)}}
 .lire .lire-t,.voisins .lire-t{font-size:.68rem!important;margin-bottom:6px!important}
+
+/* objectifs et parcours */
+a.chip{text-decoration:none} a.chip:hover{background:var(--ink);color:var(--bg)}
+.goals,.path{margin-top:56px;scroll-margin-top:90px}
+.goals h2,.path h2{font-size:clamp(2rem,4.6vw,3rem)}
+.goals>ul{list-style:none;margin:14px 0 0;padding:0;border-bottom:1px solid var(--ink)}
+.goals>ul>li{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:8px 32px;padding:16px 0;border-top:1px solid var(--line);scroll-margin-top:90px}
+.goals>ul>li:first-child{border-top-color:var(--ink)}
+.goals strong{font:600 1.3rem/1.08 var(--display);letter-spacing:.02em;text-transform:uppercase}
+.goals li p{margin:6px 0 0;font-size:.92rem;color:var(--muted)}
+.mots{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;align-content:start}
+.mots a{text-decoration:none;border-bottom:1px solid var(--line);font-size:.98rem}
+.mots a:hover,.path a:hover strong{color:var(--accent);border-color:var(--accent)}
+.mots small,.path small{font:500 .64rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-left:6px}
+.path>header{border-bottom:1px solid var(--ink);padding-bottom:10px}
+.path>header p{margin:6px 0 0;color:var(--muted);max-width:62ch}
+.path ol{list-style:none;margin:0;padding:0}
+.path li{display:grid;grid-template-columns:34px minmax(0,300px) minmax(0,1fr);gap:4px 18px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.path .no{font:500 .72rem var(--mono);color:var(--accent)}
+.path a{text-decoration:none}
+.path strong{font:600 1.2rem/1.08 var(--display);letter-spacing:.02em;text-transform:uppercase}
+.path small{display:block;margin:3px 0 0}
+.path li p{margin:0;font-size:.95rem}
+@media (max-width:720px){
+  .goals>ul>li{grid-template-columns:minmax(0,1fr)}
+  .path li{grid-template-columns:34px minmax(0,1fr)} .path li p{grid-column:2}
+}
+
+/* six entrées dans la barre : sur petit écran elles passent à la ligne au lieu de pousser la page */
+@media (max-width:720px){
+  .top .seg{flex-wrap:wrap;max-width:100%}
+  .top .seg a{white-space:nowrap;padding-left:9px;padding-right:9px}
+}

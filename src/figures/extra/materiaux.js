@@ -124,4 +124,24 @@ export default {
   +T(20,132,"résultat","","start")+R(130,120,170,16,"n")+R(300,120,80,16,"hs")+R(380,120,20,16,"n")+R(400,120,80,16,"n")
   +T(215,132,"peinture","tm")+T(340,132,"rouille","ta")+T(440,132,"poussière","tm"),
   `Chaque couche a son masque : elle n'existe que là où il est plein. En tout point, c'est la couche la plus haute présente qui se voit.`],
+
+"toon / cel shading": [150,
+  AX(60,120,460,24)+L(60,120,460,40,"d lm","")+P("M60 100 H260 V44 H460","a w3","")
+  +T(68,20,"lumière renvoyée","tm","start")+T(60,138,"dos à la lumière","tm","start")+T(460,138,"face à la lumière","tm","end")
+  +T(160,90,"ton d'ombre","ta")+T(360,34,"ton clair","ta")+T(280,112,"pointillé : dégradé continu","tm","start"),
+  `Un éclairage classique passe de l'ombre à la lumière en dégradé (pointillé). Le toon shading le coupe par un seuil en deux tons nets (en orange) : la surface est soit dans l'ombre, soit éclairée.`],
+"outlines (inverted hull / edge detection)": [150,
+  C(90,66,30,"n")+C(240,66,37,"af")+C(420,66,37,"af")+C(420,66,30,"n")
+  +T(162,70,"+")+T(330,70,"=")
+  +T(90,128,"modèle","tm")+T(240,128,"coque gonflée","ta")+T(420,128,"contour visible","ta"),
+  `La coque inversée : une copie du modèle, un peu gonflée et de couleur unie, est dessinée derrière lui. Seul le bord qui dépasse reste visible et forme le trait.`],
+"indexed colour / palette swap": [164,
+  (()=>{const M=[[0,1,1,1,0],[1,2,2,2,1],[1,2,1,2,1],[1,2,2,2,1],[0,1,1,1,0]];
+  const grid=(ox,pal,num)=>M.map((row,j)=>row.map((v,i)=>R(ox+18*i,44+18*j,18,18,pal[v])+(num?T(ox+18*i+9,44+18*j+13,v,"tm"):"")).join("")).join("");
+  const A=["n lm","f","af"],B=["n lm","af","as"];
+  const sw=(ox,pal)=>pal.map((c,i)=>R(ox+24+16*i,14,14,14,c==="n lm"?"n":c==="as"?"hs":c)).join("");
+  return grid(30,["n","n","n"],1)+grid(230,A)+grid(390,B)+sw(230,A)+sw(390,B)
+  +L(126,89,222,89,"","k")+L(326,89,382,89,"a","a")
+  +T(75,32,"image d'indices","tm")+T(275,154,"palette A","tm")+T(435,154,"palette B","ta");})(),
+  `L'image ne contient que des numéros (à gauche). Chaque palette, les trois cases du haut, dit quelle couleur correspond à 0, 1 et 2 : changer de palette recolore le dessin sans toucher à l'image.`],
 };

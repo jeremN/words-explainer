@@ -1,0 +1,32 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { BY_ID, GOALS, url } from "../lib/lex.js";
+const n = GOALS.reduce((a, g) => a + g.items.length, 0);
+---
+<Layout title="Je veux…" description="Partir de ce qu'on cherche à obtenir, et trouver les mots qui permettent de le demander." label="Objectifs">
+  <header class="view-head">
+    <p class="kicker">Entrée par objectif<span class="dot"></span>{n} objectifs</p>
+    <h1>Je veux…</h1>
+    <p class="lead">Quand on ne connaît pas encore le mot, on connaît au moins ce qu'on veut obtenir. Chaque ligne part d'une intention et donne les termes qui permettent de la formuler précisément.</p>
+  </header>
+  <nav class="dom-meta" aria-label="Groupes d'objectifs">
+    {GOALS.map((g) => <a class="chip" href={"#" + g.id}>{g.groupe}</a>)}
+  </nav>
+  {GOALS.map((g) => (
+    <section class="goals" id={g.id}>
+      <h2>{g.groupe}</h2>
+      <ul>
+        {g.items.map((o) => (
+          <li id={o.slug}>
+            <div><strong>{o.titre}</strong>{o.note && <p>{o.note}</p>}</div>
+            <ul class="mots">
+              {o.termes.map((t) => (
+                <li><a href={url(`${t.dom}/#${t.slug}`)}>{t.terme}</a><small>{BY_ID[t.dom].titre}</small></li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Layout>

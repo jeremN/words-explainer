@@ -1,0 +1,28 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { BY_ID, PATHS, pad, url } from "../lib/lex.js";
+---
+<Layout title="Parcours" description="Des suites de termes à lire dans l'ordre, pour comprendre un sujet de bout en bout." label="Parcours">
+  <header class="view-head">
+    <p class="kicker">Lecture guidée<span class="dot"></span>{PATHS.length} parcours</p>
+    <h1>Parcours</h1>
+    <p class="lead">Un parcours enchaîne quelques termes dans l'ordre où on en a besoin pour construire quelque chose. Chaque étape dit pourquoi elle vient à ce moment-là.</p>
+  </header>
+  <nav class="dom-meta" aria-label="Liste des parcours">
+    {PATHS.map((p) => <a class="chip" href={"#" + p.id}>{p.titre}</a>)}
+  </nav>
+  {PATHS.map((p) => (
+    <section class="path" id={p.id}>
+      <header><h2>{p.titre}</h2><p>{p.resume}</p></header>
+      <ol>
+        {p.etapes.map((e, i) => (
+          <li>
+            <span class="no">{pad(i + 1)}</span>
+            <a href={url(`${e.t.dom}/#${e.t.slug}`)}><strong>{e.t.terme}</strong><small>{BY_ID[e.t.dom].titre}</small></a>
+            <p>{e.pourquoi}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</Layout>

@@ -101,4 +101,26 @@ export default {
   +L(170,12,170,46,"a w3","a")+L(80,32,80,46)+L(330,12,330,46,"a w3","a")+L(420,32,420,46)
   +T(250,20,"sens de marche →","tm")+T(125,128,"freinage : avant chargé","ta")+T(375,128,"accélération : arrière chargé","ta"),
   `Au freinage, le poids se reporte sur les roues avant ; à l'accélération, sur les roues arrière. Les roues chargées gagnent de l'adhérence.`],
+"camera collision / spring arm": [156,
+  L(30,120,230,120,"","")+L(76,102,196,52,"","")+C(70,110,10,"f")+R(196,40,20,14,"n")
+  +L(280,120,500,120,"","")+L(410,64,446,50,"d lm","")+R(446,40,20,14,"s d lm")+R(400,18,10,102,"f")
+  +L(326,102,384,78,"a w3","")+C(320,110,10,"f")+R(376,64,20,14,"hs")
+  +T(130,146,"voie libre","tm")+T(456,30,"prévue","tm")+T(340,56,"bras raccourci","ta")+T(390,146,"mur derrière le personnage","tm"),
+  `À gauche, le bras a toute sa longueur. À droite, un mur coupe la ligne entre le personnage et la caméra : le bras se raccourcit pour garder la caméra devant le mur.`],
+"virtual camera rigs": [156,
+  L(110,57,255,116,"lm","")+L(410,57,265,116,"lm","")+L(260,38,260,112,"a","a")
+  +P("M124 46 Q260 16 394 46","a d","a")+R(99,43,22,14,"s d")+R(399,43,22,14,"s d")+R(249,24,22,14,"hs")+C(260,122,8,"f")
+  +T(110,32,"exploration","tm")+T(410,32,"visée","tm")+T(260,14,"caméra réelle","ta")
+  +T(120,84,"priorité 10","tm","end")+T(400,84,"priorité 20","tm","start")+T(260,148,"sujet","tm"),
+  `Deux caméras virtuelles décrivent chacune un cadrage. Quand la plus prioritaire s'active, la caméra réelle glisse d'un cadrage à l'autre en fondu. Priorités d'exemple.`],
+"group framing": [154,
+  R(82,50,96,54,"s a")+R(102,68,56,18,"s d lm")+C(102,68,5,"f")+C(158,86,5,"f")
+  +R(290,18,192,108,"s a")+R(330,54,112,36,"s d lm")+C(330,54,5,"f")+C(442,90,5,"f")
+  +T(130,146,"cibles proches","tm")+T(386,146,"éloignées : cadre élargi","ta"),
+  `Vue de dessus. Le cadre de la caméra (en orange) s'ajuste à la boîte qui englobe les cibles : le groupe occupe toujours la même part de l'image.`],
+"secondary motion (spring bones / jiggle)": [148,
+  [[90,[[90,54],[90,74],[90,94],[90,114]],""],[260,[[260,54],[250,72],[236,88],[218,100]],"a"],[430,[[430,54],[436,73],[446,90],[460,104]],"a"]]
+    .map(([x,p,c])=>P("M"+p.map(q=>q.join(" ")).join(" L"),c+" w3","")+p.slice(1).map(q=>C(q[0],q[1],3,"f")).join("")+C(x,40,14,"n")).join("")
+  +L(232,14,288,14)+T(90,138,"immobile","tm")+T(260,138,"en mouvement","ta")+T(430,138,"arrêt : dépasse","ta"),
+  `La chaîne d'os suit la tête avec retard : elle traîne pendant le mouvement, dépasse à l'arrêt, puis le ressort la ramène vers sa pose.`],
 };

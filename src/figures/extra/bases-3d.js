@@ -33,4 +33,25 @@ export default {
   +T(95,28,"proches : distinguées","tm")+T(377,28,"loin : confondues","ta")
   +T(260,152,"graduations : valeurs que le tampon sait distinguer","tm"),
   `Deux paires de surfaces séparées par le même écart. Près de la caméra, le tampon de profondeur a des graduations fines et les sépare ; au loin, les deux tombent dans la même case et le pixel hésite. Graduations illustratives.`],
+
+"sdf raymarching (sphere tracing)": [170,
+  (()=>{const A=[140,50,22],WX=310,Y=90;const d=x=>Math.min(Math.hypot(x-A[0],Y-A[1])-A[2],WX-x);
+  let x=70,c="",p="";for(let k=0;k<12;k++){const r=d(x);p+=C(r1(x),Y,3.5,"af");if(r<0.5)break;c+=C(r1(x),Y,r1(r),"s lm");x+=r;}
+  return c+R(WX,12,50,150,"n")+C(A[0],A[1],A[2],"n")+L(70,Y,WX-2,Y,"a","a")+p+C(70,Y,5,"f")
+  +T(70,164,"caméra","tm")+T(335,94,"mur")
+  +T(372,56,"cercle : distance","tm","start")+T(372,72,"à la surface la","tm","start")+T(372,88,"plus proche","tm","start")
+  +T(372,116,"points : pas","ta","start")+T(372,132,"successifs","ta","start");})(),
+  `À chaque pas, la fonction de distance donne le rayon d'un cercle où il n'y a rien : le rayon avance d'autant. Près de l'objet rond, les pas raccourcissent, puis ils s'allongent jusqu'au mur.`],
+"depth buffer / z-buffer": [150,
+  L(40,75,470,75,"lm","")+L(220,40,220,110,"a w3","")+L(380,40,380,110,"w3","")
+  +C(40,75,5,"f")+C(220,75,5,"af")+C(380,75,5,"f")
+  +T(40,100,"caméra","tm")+T(130,66,"un pixel","tm")
+  +T(220,28,"proche : gardée","ta")+T(380,28,"loin : jetée","tm")
+  +T(220,130,"z = 0,3","ta")+T(380,130,"z = 0,7","tm")+T(500,144,"profondeur →","tm","end"),
+  `Deux surfaces se trouvent derrière le même pixel. Le tampon ne retient que la plus petite profondeur vue : la surface proche gagne, quel que soit l'ordre de dessin. Valeurs illustratives.`],
+"draw-call sort keys": [124,
+  box(40,44,70,32,"couche","a")+box(110,44,80,32,"passe")+box(190,44,140,32,"matériau")+box(330,44,150,32,"profondeur")
+  +T(40,30,"bits de poids fort","ta","start")+T(480,30,"poids faible","tm","end")
+  +L(40,98,200,98,"","k")+T(212,102,"le tri compare dans cet ordre","tm","start"),
+  `Une clé de tri découpée en champs. Le champ le plus à gauche l'emporte toujours : deux draw calls ne sont départagés par le matériau que s'ils ont la même couche et la même passe. Découpage illustratif.`],
 };

@@ -4,13 +4,14 @@ import { EMBLEM } from "../data/emblems.js";
 import { FIG } from "../figures/index.js";
 import { ANIM } from "../figures/anim.js";
 import { LIENS } from "../data/liens.js";
+import { OBJECTIFS, PARCOURS } from "../data/guides.js";
 
 const files = import.meta.glob("../data/domains/*.json", { eager: true });
 export const BY_ID = {};
 for (const m of Object.values(files)) { const d = m.default; BY_ID[d.id] = d; }
 
 export { FAMILIES, EMBLEM, FIG };
-export const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
+export const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 export const pad = (n) => String(n).padStart(2, "0");
 export const slugify = (s) =>
   s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -57,6 +58,23 @@ for (const t of TERMS) {
     return [{ terme: cible.terme, dom: cible.dom, slug: cible.slug, domaine: BY_ID[cible.dom].titre, pourquoi }];
   });
 }
+/* objectifs (« je veux… ») et parcours de lecture : des listes de termes, résolues vers leur fiche */
+const fiche = (nom, ou) => {
+  const c = FIRST[nom.toLowerCase()];
+  if (!c) missing.push(`${ou} → ${nom}`);
+  return c;
+};
+export const GOALS = OBJECTIFS.map((g) => ({
+  ...g,
+  items: g.items.map((o) => ({
+    ...o, slug: slugify(o.titre),
+    termes: o.termes.map((n) => fiche(n, `objectif « ${o.titre} »`)).filter(Boolean),
+  })),
+}));
+export const PATHS = PARCOURS.map((p) => ({
+  ...p,
+  etapes: p.etapes.map(([nom, pourquoi]) => ({ t: fiche(nom, `parcours « ${p.titre} »`), pourquoi })).filter((e) => e.t),
+}));
 for (const k of Object.keys(LIENS)) if (!FIRST[k]) missing.push(`liens.js : « ${k} » n'est pas un terme`);
 for (const k of Object.keys(ANIM)) if (!hasFig(k)) missing.push(`anim.js : « ${k} » n'a pas de planche fixe`);
 if (missing.length) throw new Error("Renvois introuvables :\n" + missing.join("\n"));

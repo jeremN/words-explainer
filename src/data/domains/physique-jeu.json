@@ -1,0 +1,257 @@
+{
+  "id": "physique-jeu",
+  "titre": "Game physics",
+  "resume": "Les mots du moteur physique : ce qui fait tomber, s'entrechoquer, rouler, flotter et casser les objets d'un jeu.",
+  "termes": [
+    {
+      "terme": "Rigid body dynamics",
+      "fr": "dynamique des corps rigides",
+      "definition": "Simuler des objets qui bougent et tournent sans jamais se déformer : une caisse, un tonneau, une voiture. Chaque corps se résume à une position, une orientation, une vitesse linéaire, une vitesse de rotation, une masse et un tenseur d'inertie qui dit à quel point il résiste à la rotation selon l'axe. À chaque pas, le moteur applique les forces, résout contacts et liaisons, puis avance les positions. Supposer l'objet indéformable est faux dans la réalité, mais c'est ce qui rend le calcul assez léger pour des centaines d'objets.",
+      "vuDans": "Les moteurs Box2D, Bullet, PhysX, Havok et Jolt ; les notes de cours SIGGRAPH « Physically Based Modeling » de David Baraff et Andrew Witkin, référence classique sur le sujet.",
+      "aDemander": "« Passe les caisses en corps rigides avec une masse réaliste et laisse le moteur physique gérer chutes et empilements, au lieu d'animer leur position à la main. »",
+      "liens": [
+        {
+          "vers": "Static / kinematic / dynamic bodies",
+          "pourquoi": "les trois façons de déclarer un corps"
+        },
+        {
+          "vers": "Sequential impulses (constraint solver)",
+          "pourquoi": "ce qui résout contacts et liaisons"
+        }
+      ]
+    },
+    {
+      "terme": "Static / kinematic / dynamic bodies",
+      "definition": "Les trois types de corps d'un moteur physique. Un corps statique ne bouge jamais (sol, murs). Un corps dynamique est entièrement simulé : il subit forces, gravité et chocs. Un corps cinématique se déplace selon la vitesse que le code lui donne, pousse les corps dynamiques, mais n'est poussé par rien, comme s'il avait une masse infinie. Le piège classique : déplacer un corps dynamique en écrivant directement sa position, ce qui court-circuite le solveur et produit des traversées et des tremblements.",
+      "vuDans": "Les types de corps de Box2D (static, kinematic, dynamic) ; la case « Is Kinematic » du Rigidbody d'Unity, utilisée pour les plateformes mobiles et les portes.",
+      "aDemander": "« Mets la plateforme mobile en corps cinématique pilotée par sa vitesse, le décor en statique, et ne garde en dynamique que les objets que le joueur peut bousculer. »",
+      "liens": [
+        {
+          "vers": "Rigid body dynamics",
+          "pourquoi": "ce que subit un corps dynamique"
+        }
+      ]
+    },
+    {
+      "terme": "Broad phase / narrow phase",
+      "definition": "La détection de collisions se fait en deux temps. La broad phase écarte vite les paires d'objets qui ne peuvent pas se toucher, en comparant seulement leurs boîtes englobantes alignées sur les axes (AABB). La narrow phase fait ensuite le calcul exact, bien plus coûteux, sur les seules paires restantes, et en tire les points de contact, la normale et la profondeur de pénétration. Sans ce tri, il faudrait tester chaque objet contre tous les autres.",
+      "vuDans": "Box2D, dont la broad phase est un arbre dynamique d'AABB un peu élargies ; PhysX, qui propose notamment le sweep and prune.",
+      "aDemander": "« Le profil montre que la narrow phase explose : vérifie que la broad phase filtre bien, et que le terrain n'est pas un seul collider géant qui recouvre tout. »",
+      "liens": [
+        {
+          "vers": "Spatial partitioning",
+          "pourquoi": "les structures qui servent à la broad phase"
+        },
+        {
+          "vers": "GJK / EPA",
+          "pourquoi": "un algorithme typique de narrow phase"
+        }
+      ]
+    },
+    {
+      "terme": "Separating axis theorem (SAT)",
+      "fr": "théorème de l'axe séparateur",
+      "definition": "Deux formes convexes ne se touchent pas si, et seulement si, on peut trouver un axe sur lequel leurs ombres projetées ne se recouvrent pas. En 2D, il suffit d'essayer les normales des arêtes des deux polygones. Pour deux boîtes orientées en 3D, il y a 15 axes à essayer : 3 normales de faces par boîte et 9 produits vectoriels d'arêtes. Dès qu'un axe sépare, on s'arrête. Si aucun ne sépare, l'axe où le recouvrement est le plus petit donne la direction dans laquelle repousser. Le test ne vaut que pour des formes convexes.",
+      "vuDans": "Le test de recouvrement entre boîtes orientées de l'article OBBTree (Gottschalk, Lin et Manocha, SIGGRAPH 1996) ; de nombreux moteurs 2D pour les collisions entre polygones.",
+      "aDemander": "« Remplace le test AABB des ennemis pivotés par un SAT entre rectangles orientés, et renvoie l'axe de moindre recouvrement pour savoir de quel côté les repousser. »",
+      "liens": [
+        {
+          "vers": "Broad phase / narrow phase",
+          "pourquoi": "le SAT est un test de narrow phase"
+        },
+        {
+          "vers": "GJK / EPA",
+          "pourquoi": "l'autre grande famille de tests entre convexes"
+        }
+      ]
+    },
+    {
+      "terme": "GJK / EPA",
+      "definition": "GJK (Gilbert, Johnson, Keerthi) calcule la distance entre deux formes convexes quelconques. Il ne demande à chaque forme qu'une « fonction de support » : le point le plus éloigné dans une direction donnée. Avec ces points, il cherche si la différence de Minkowski des deux formes contient l'origine, ce qui signifie qu'elles se chevauchent. GJK dit si ça touche, pas de combien ça s'enfonce : EPA (Expanding Polytope Algorithm) prend le relais pour trouver la profondeur et la direction de pénétration. L'intérêt est qu'une sphère, une capsule ou un polyèdre se traitent avec le même code.",
+      "vuDans": "L'article d'origine de Gilbert, Johnson et Keerthi (IEEE Journal of Robotics and Automation, 1988) ; EPA, présenté par Gino van den Bergen à la GDC 2001 ; les moteurs Bullet et Jolt.",
+      "aDemander": "« Pour les collisions capsule contre enveloppe convexe, utilise GJK avec une fonction de support par forme, puis EPA pour obtenir la normale et la profondeur de pénétration. »",
+      "liens": [
+        {
+          "vers": "Separating axis theorem (SAT)",
+          "pourquoi": "l'alternative pour boîtes et polyèdres simples"
+        },
+        {
+          "vers": "Shape cast / sweep test",
+          "pourquoi": "les balayages de formes convexes reposent sur les mêmes outils"
+        }
+      ]
+    },
+    {
+      "terme": "Constraints and joints",
+      "fr": "contraintes et liaisons",
+      "definition": "Une contrainte est une règle que le solveur doit faire respecter entre des corps, et qui leur retire des degrés de liberté. Un joint en est la version « pièce mécanique » : charnière (revolute ou hinge) qui ne laisse qu'une rotation, glissière (prismatic) qui ne laisse qu'une translation, distance fixe, soudure, ressort. Un contact est lui aussi une contrainte : « ces deux corps ne doivent pas s'interpénétrer ». Les joints acceptent en général des limites d'angle et un moteur. Trop raides ou enchaînés en longues files, ils s'étirent ou tremblent.",
+      "vuDans": "Les joints de Box2D (revolute, prismatic, distance, weld, wheel) ; les articulations d'un ragdoll, faites de joints à limites d'angle.",
+      "aDemander": "« Attache la porte au cadre par un hinge joint limité de 0 à 110 degrés, avec un petit moteur qui la ramène fermée. »",
+      "liens": [
+        {
+          "vers": "Sequential impulses (constraint solver)",
+          "pourquoi": "comment les contraintes sont résolues"
+        },
+        {
+          "vers": "Ragdoll / active ragdoll",
+          "pourquoi": "un assemblage de corps et de joints"
+        }
+      ]
+    },
+    {
+      "terme": "Sequential impulses (constraint solver)",
+      "definition": "La méthode de résolution la plus répandue dans les moteurs physiques de jeu. Le solveur passe sur chaque contact et chaque joint, l'un après l'autre, et applique une petite impulsion qui corrige les vitesses pour satisfaire cette contrainte. Corriger l'une dérange les autres, donc il recommence plusieurs fois : c'est le réglage « solver iterations ». Deux astuces font tenir les empilements : borner l'impulsion cumulée plutôt que chaque correction, et repartir des impulsions de l'image précédente (warm starting). Mathématiquement, c'est un Gauss-Seidel projeté (PGS). Trop peu d'itérations et les piles s'affaissent ou les joints s'étirent.",
+      "vuDans": "La conférence d'Erin Catto « Fast and Simple Physics using Sequential Impulses » (GDC 2006) et son moteur Box2D ; le réglage Solver Iterations d'Unity.",
+      "aDemander": "« La tour de caisses s'écrase sur elle-même : monte les itérations du solveur de 6 à 12 et vérifie que le warm starting est bien actif. »",
+      "liens": [
+        {
+          "vers": "Constraints and joints",
+          "pourquoi": "ce que le solveur doit satisfaire"
+        },
+        {
+          "vers": "XPBD / position-based dynamics",
+          "pourquoi": "l'autre approche, qui corrige les positions"
+        }
+      ]
+    },
+    {
+      "terme": "XPBD / position-based dynamics",
+      "definition": "Au lieu de calculer des forces puis des vitesses, la position-based dynamics (PBD) déplace directement les points pour satisfaire les contraintes (longueur d'un lien, non-pénétration), puis en déduit les vitesses. C'est très stable et facile à contrôler, d'où son succès pour le tissu, les cordes et les corps mous. Son défaut : la raideur obtenue dépend du nombre d'itérations et du pas de temps. XPBD (extended PBD) corrige cela en donnant à chaque contrainte une « compliance », l'inverse d'une raideur, qui garde le même comportement quels que soient ces réglages. En pratique, on préfère souvent beaucoup de petits sous-pas à une itération plutôt qu'un grand pas à plusieurs itérations.",
+      "vuDans": "« Position Based Dynamics » de Müller, Heidelberger, Hennix et Ratcliff (2006) ; « XPBD » de Macklin, Müller et Chentanez (2016) ; « Small Steps in Physics Simulation » (Macklin et al., 2019) pour l'usage des sous-pas.",
+      "aDemander": "« Simule la corde en XPBD : contraintes de distance avec une compliance réglable, 8 sous-pas par image et une seule itération par sous-pas. »",
+      "liens": [
+        {
+          "vers": "Cloth simulation",
+          "pourquoi": "l'usage le plus courant de la PBD"
+        },
+        {
+          "vers": "Fixed timestep",
+          "pourquoi": "les sous-pas découpent ce pas fixe"
+        }
+      ]
+    },
+    {
+      "terme": "Island sleeping",
+      "definition": "Le moteur regroupe en « îles » les corps reliés entre eux par des contacts ou des joints. Quand tous les corps d'une île restent presque immobiles pendant un certain temps, l'île entière s'endort : elle n'est plus simulée et ne coûte presque plus rien. Elle se réveille dès qu'une force, un choc ou un nouveau contact l'atteint. Une île dort ou veille en bloc, jamais à moitié. Piège connu : retirer ou déplacer « à la main » le support d'un objet endormi sans le réveiller, et l'objet reste suspendu en l'air.",
+      "vuDans": "Box2D, dont l'auteur Erin Catto a détaillé la construction des îles dans le billet « Simulation Islands » (2023) ; le Sleep Threshold et Rigidbody.WakeUp d'Unity.",
+      "aDemander": "« Laisse les débris s'endormir par île une fois posés, et réveille explicitement les corps voisins quand tu supprimes un bloc du décor. »",
+      "liens": [
+        {
+          "vers": "Rigid body dynamics",
+          "pourquoi": "ce qu'on cesse de calculer pour une île endormie"
+        }
+      ]
+    },
+    {
+      "terme": "Shape cast / sweep test",
+      "definition": "Un raycast épais. Au lieu de lancer une demi-droite sans épaisseur, on balaie une forme entière (sphère, capsule, boîte) le long d'un trajet et on récupère le premier obstacle touché. C'est le bon outil pour demander « un objet de cette taille peut-il avancer jusque-là ? » : un rayon passe dans une fente où le personnage, lui, ne passe pas. C'est plus coûteux qu'un rayon. Attention au cas où la forme chevauche déjà un obstacle au départ : selon le moteur, cet obstacle est ignoré ou signalé à distance nulle.",
+      "vuDans": "Physics.SphereCast et CapsuleCast dans Unity ; le nœud ShapeCast3D de Godot ; les contrôleurs de personnage, qui balaient une capsule avant chaque déplacement.",
+      "aDemander": "« Avant de déplacer le personnage, fais un capsule cast sur le trajet et arrête-le au point d'impact, au lieu d'un simple raycast depuis son centre. »",
+      "liens": [
+        {
+          "vers": "Raycasting",
+          "pourquoi": "la version sans épaisseur"
+        },
+        {
+          "vers": "Tunneling",
+          "pourquoi": "balayer le trajet est le remède classique"
+        }
+      ]
+    },
+    {
+      "terme": "Restitution and friction (physics materials)",
+      "fr": "restitution et frottement",
+      "definition": "Deux coefficients portés par la surface d'un collider. La restitution dit quelle part de la vitesse est rendue au rebond : à 0 l'objet s'écrase sans rebondir, à 1 il repart aussi vite qu'il est arrivé. Le frottement dit à quel point la surface résiste au glissement, souvent avec une valeur statique (pour démarrer) et une dynamique (une fois en mouvement). Un contact met en jeu deux surfaces, donc le moteur doit combiner leurs valeurs : moyenne, minimum, maximum ou produit selon le réglage. Cette règle de mélange surprend souvent plus que les valeurs elles-mêmes.",
+      "vuDans": "Les Physics Materials d'Unity (Dynamic Friction, Static Friction, Bounciness et leurs modes Combine) ; Box2D, qui mélange par défaut les frottements par moyenne géométrique.",
+      "aDemander": "« Crée un matériau physique glace avec un frottement de 0,05 et une restitution nulle, en mode de combinaison minimum pour que la glace l'emporte sur les semelles. »",
+      "liens": [
+        {
+          "vers": "Rigid body dynamics",
+          "pourquoi": "les contacts où ces coefficients s'appliquent"
+        },
+        {
+          "vers": "Deceleration / friction curves",
+          "pourquoi": "le frottement réglé à la main, côté sensation de jeu"
+        }
+      ]
+    },
+    {
+      "terme": "Raycast vehicle / suspension",
+      "definition": "La façon courante de simuler une voiture en jeu : le châssis est un seul corps rigide et les roues n'existent pas physiquement. Pour chaque roue, on lance un rayon vers le bas depuis le point d'attache de la suspension. La distance au sol donne la compression du ressort, et on applique au châssis une force de ressort plus une force d'amortisseur à cet endroit. L'adhérence des pneus se calcule à part, à partir du glissement. C'est bon marché, stable et facile à régler, mais c'est une approximation : la roue affichée n'est qu'un décor posé au point d'impact.",
+      "vuDans": "La classe btRaycastVehicle de Bullet ; le WheelCollider d'Unity, qui lance un rayon depuis le centre de la roue et calcule son frottement à part du reste du moteur.",
+      "aDemander": "« Fais la voiture en raycast vehicle : un rayon par roue, suspension ressort plus amortisseur appliquée au châssis, et place le modèle de roue au point d'impact. »",
+      "liens": [
+        {
+          "vers": "Raycasting",
+          "pourquoi": "un rayon par roue"
+        },
+        {
+          "vers": "Spring animation (stiffness, damping, mass)",
+          "pourquoi": "même trio raideur, amortissement, masse"
+        }
+      ]
+    },
+    {
+      "terme": "Buoyancy",
+      "fr": "flottabilité",
+      "definition": "Faire flotter un objet en appliquant la poussée d'Archimède : une force vers le haut proportionnelle au volume immergé. En jeu, on ne calcule presque jamais ce volume exactement. On place quelques points ou sphères de flottaison sur l'objet, on mesure la profondeur de chacun sous la surface de l'eau, et on pousse à cet endroit en proportion. Plusieurs points écartés suffisent à faire tanguer et se redresser une coque. Sans frottement de l'eau ajouté, l'objet rebondit sans fin comme un bouchon.",
+      "vuDans": "Le Buoyancy Component du plugin Water d'Unreal Engine, qui approxime l'objet par des sphères appelées pontons.",
+      "aDemander": "« Ajoute quatre points de flottaison aux coins du radeau, avec une poussée proportionnelle à la profondeur de chacun et un amortissement dans l'eau pour qu'il se stabilise. »",
+      "liens": [
+        {
+          "vers": "Rigid body dynamics",
+          "pourquoi": "la poussée est une force appliquée au corps rigide"
+        }
+      ]
+    },
+    {
+      "terme": "Fracture / destruction (Voronoi)",
+      "definition": "Casser un objet en morceaux qui deviennent chacun un corps rigide. Le découpage le plus courant est un diagramme de Voronoi : on sème des points dans le volume, et chaque morceau est la zone plus proche de son point que de tous les autres. Plus de points là où ça doit casser fin. Le plus souvent, l'objet est fracturé à l'avance dans l'éditeur. Les morceaux restent soudés tant que les dégâts reçus ne dépassent pas un seuil, puis se détachent. Le coût vient du nombre de corps libérés d'un coup, d'où des morceaux regroupés en grappes et des débris qui disparaissent vite.",
+      "vuDans": "Chaos Destruction dans Unreal Engine, dont l'outil de fracture uniforme repose sur Voronoi et dont les Geometry Collections portent un seuil de dégâts ; le nœud Voronoi Fracture de Houdini.",
+      "aDemander": "« Préfracture le mur en une trentaine de cellules de Voronoi, plus denses autour du point d'impact, et ne libère les morceaux que si les dégâts dépassent le seuil. »",
+      "liens": [
+        {
+          "vers": "Island sleeping",
+          "pourquoi": "ce qui rend les débris posés presque gratuits"
+        },
+        {
+          "vers": "Object pooling",
+          "pourquoi": "pour recycler les débris"
+        }
+      ]
+    },
+    {
+      "terme": "Fluid simulation (SPH / FLIP)",
+      "definition": "Deux familles pour simuler un liquide. SPH (smoothed particle hydrodynamics) représente le fluide uniquement par des particules : chacune calcule densité et pression à partir de ses voisines dans un petit rayon, sans aucune grille. FLIP (fluid implicit particle) est hybride : les particules transportent la matière et la vitesse, mais la pression se résout sur une grille, ce qui garde bien le volume et les éclaboussures. Dans les deux cas le coût grimpe vite avec le nombre de particules. En jeu, on se limite souvent à de petites quantités ou à des simulations précalculées. Ce FLIP n'a aucun rapport avec la technique d'animation web du même nom.",
+      "vuDans": "SPH, né en astrophysique en 1977 (Lucy ; Gingold et Monaghan), rendu interactif par Müller, Charypar et Gross en 2003. FLIP, introduit par Brackbill et Ruppel en 1986 et popularisé en image de synthèse par Zhu et Bridson (« Animating Sand as a Fluid », 2005) ; le FLIP Solver de Houdini.",
+      "aDemander": "« Pour la potion renversée, une petite simulation SPH de quelques milliers de particules suffit. Pour la vague de la cinématique, précalcule-la en FLIP et rejoue-la. »",
+      "liens": [
+        {
+          "vers": "Spatial partitioning",
+          "pourquoi": "pour trouver les particules voisines"
+        },
+        {
+          "vers": "FLIP (First, Last, Invert, Play)",
+          "pourquoi": "homonyme sans rapport, côté animation d'interface"
+        }
+      ]
+    },
+    {
+      "terme": "Soft bodies",
+      "fr": "corps mous, corps déformables",
+      "definition": "Des objets qui se déforment sous les chocs puis reprennent plus ou moins leur forme : gelée, pneu, ballon, chair. On les modélise le plus souvent comme un nuage de points reliés par des contraintes de distance, complétées par une contrainte de volume ou une pression interne pour que l'objet ne s'aplatisse pas. Une autre approche, le shape matching, tire chaque point vers sa place dans la forme d'origine. C'est nettement plus coûteux et plus fragile qu'un corps rigide, donc on le réserve à quelques objets bien choisis.",
+      "vuDans": "« Meshless Deformations Based on Shape Matching » (Müller, Heidelberger, Teschner et Gross, SIGGRAPH 2005) ; le nœud SoftBody3D de Godot ; les soft bodies de Jolt, avec contraintes d'arêtes, de volume et pression interne.",
+      "aDemander": "« Fais du slime un soft body : contraintes de distance entre sommets, pression interne pour qu'il garde son volume, et une version basse résolution pour la simulation. »",
+      "liens": [
+        {
+          "vers": "XPBD / position-based dynamics",
+          "pourquoi": "le solveur habituel des corps mous"
+        },
+        {
+          "vers": "Cloth simulation",
+          "pourquoi": "le cas particulier d'une surface sans volume"
+        }
+      ]
+    }
+  ]
+}

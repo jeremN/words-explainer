@@ -49,4 +49,25 @@ export default {
   +T(110,37,"musique")+T(280,52,"dialogue","ta")+T(280,114,"musique baissée","tm")
   +T(20,14,"volume","tm","start")+T(480,142,"temps →","tm","end"),
   `Dès que le dialogue commence, la musique descend d'elle-même ; elle remonte quand il s'arrête.`],
+"mix buses / mixer snapshots": [140,
+  [60,124,188,330,394,458].map((x,i)=>L(x,36,x,110,"lm","")+T(x,128,["musique","voix","effets"][i%3],"tm")
+    +R(x-10,[46,46,46,46,76,96][i],20,8,i>3?"hs":"f")).join("")
+  +L(236,72,290,72,"a","a")+T(263,62,"fondu","ta")+T(124,20,"snapshot Jeu")+T(394,20,"snapshot Pause","ta"),
+  `Chaque curseur est un bus, qui règle tous les sons d'une famille. Un snapshot mémorise la position de tous les curseurs ; passer de l'un à l'autre fait glisser le mixage. Réglages d'exemple.`],
+"distance attenuation / rolloff curves": [156,
+  AX(60,130,480,22)+L(130,130,130,40,"d lm","")+L(420,130,420,40,"d lm","")
+  +P("M60 40 H130 L420 130","","")+P("M130 40 C170 100 300 108 420 112","a w3","")+L(420,112,420,130,"a w3","")
+  +T(310,84,"linéaire","","start")+T(150,118,"inverse","ta","start")+T(430,124,"coupure","ta","start")
+  +T(130,148,"distance min","tm")+T(420,148,"distance max","tm")+T(20,16,"volume","tm","start"),
+  `Plein volume jusqu'à la distance minimale, silence à la distance maximale. La courbe inverse, plus proche du réel, n'atteint pas zéro : le son se coupe net au bout.`],
+"rtpc / game parameters": [146,
+  AX(70,120,470,24)+L(274,120,274,70,"d","")+L(268,63,78,63,"d","k")
+  +P("M70 110 C200 108 260 40 460 34","a w3","")+C(274,63,5,"af")
+  +T(470,138,"régime moteur (valeur du jeu)","tm","end")+T(20,16,"hauteur du son","tm","start"),
+  `Le jeu publie une valeur, ici le régime moteur. La courbe dessinée par le sound designer la convertit en propriété du son, ici la hauteur. Courbe d'exemple.`],
+"stinger": [136,
+  R(90,50,390,26,"n")+[150,210,270,330,390,450].map(x=>L(x,50,x,76,"lm","")).join("")
+  +L(235,22,235,48)+P("M235 76 V99 H268","a d","a")+R(270,88,90,22,"hs")
+  +T(20,67,"musique","","start")+T(235,16,"événement")+T(315,103,"stinger","ta")+T(315,126,"part sur la pulsation suivante","ta"),
+  `L'événement tombe entre deux pulsations (traits gris). Le stinger attend la suivante pour partir, par-dessus la musique qui continue.`],
 };

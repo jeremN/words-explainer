@@ -70,4 +70,23 @@ export default {
   +T(140,98,"rouge","ta","start")+T(226,88,"vert","","start")+T(336,72,"bleu","","start")
   +T(68,20,"lumière restante","tm","start")+T(480,150,"distance parcourue dans l'eau →","tm","end"),
   `Le rouge s'éteint en premier, le vert tient plus longtemps, le bleu va le plus loin : avec la distance, tout vire au bleu-vert avant de disparaître. Allure illustrative.`],
+
+"flow maps": [164,
+  (()=>{const cx=250,cy=80,Rr=28;let a="";
+  for(let y=44;y<=116;y+=24)for(let x=50;x<=470;x+=42){const dx=x-cx,dy=y-cy,r2=dx*dx+dy*dy;if(r2<(Rr+12)**2)continue;
+    const u=1-Rr*Rr*(dx*dx-dy*dy)/(r2*r2),v=-2*Rr*Rr*dx*dy/(r2*r2);
+    a+=L(r1(x-13*u),r1(y-13*v),r1(x+13*u),r1(y+13*v),"a","a");}
+  return L(20,26,500,26,"w3","")+L(20,134,500,134,"w3","")+a+C(cx,cy,Rr,"n")+T(cx,cy+4,"rocher")
+  +T(20,16,"rive","tm","start")+T(500,154,"chaque flèche : un pixel de la flow map","ta","end");})(),
+  `Une rivière vue de dessus. La flow map donne en chaque point la direction et la vitesse du courant : l'eau s'écarte devant le rocher, accélère sur ses côtés et se referme derrière. Champ illustratif.`],
+"screen-space fluid rendering": [160,
+  (()=>{const cs=[[50,92],[78,84],[104,94],[132,80],[160,90],[188,96],[214,86]],rr=18;
+  const env=x=>Math.min(...cs.filter(([c])=>Math.abs(x-c)<rr).map(([c,y])=>y-Math.sqrt(rr*rr-(x-c)*(x-c))));
+  const sm=x=>{let s=0,n=0;for(let t=-22;t<=22;t+=2){const xx=Math.min(230,Math.max(34,x+t));s+=env(xx);n++;}return s/n;};
+  const circ=(ox,c)=>cs.map(([x,y])=>C(ox+x,y,rr,c)).join("");
+  return circ(0,"n")+F(34,230,env,"w3")+circ(250,"s lm")+`<g transform="translate(250 0)">${F(34,230,sm,"a w3")}</g>`
+  +L(238,88,276,88,"","k")
+  +T(260,26,"vu depuis la caméra, placée au-dessus","tm")
+  +T(132,138,"profondeur brute","tm")+T(382,138,"profondeur lissée","ta");})(),
+  `À gauche, la profondeur des particules dessinées comme des sphères : on voit des billes. À droite, la même profondeur après lissage : les bosses se fondent en une surface continue, qu'on éclaire ensuite comme de l'eau.`],
 };

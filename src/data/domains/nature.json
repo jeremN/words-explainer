@@ -56,6 +56,54 @@
       "definition": "Simuler l'eau qui ruisselle, creuse des ravines et dépose des sédiments, pour obtenir un relief crédible.",
       "vuDans": "World Machine, Gaea, Houdini.",
       "aDemander": "« Applique une érosion hydraulique et tire-en des masques d'écoulement pour les textures. »"
+    },
+    {
+      "terme": "Snow / ground deformation",
+      "definition": "Garder la trace de ce qui écrase le sol : pas dans la neige, sillons dans la boue ou le sable. Une caméra placée sous le sol regarde vers le haut et enregistre dans une texture de hauteur ce qui s'enfonce dans la couche (pieds, corps, roues). Cette texture sert ensuite à abaisser la surface et à passer au matériau tassé. Elle ne couvre que les environs du joueur, et on la laisse se reboucher lentement pour que les traces s'effacent.",
+      "vuDans": "Batman: Arkham Origins, dont la neige déformable a été présentée à la GDC 2014 par Colin Barré-Brisebois.",
+      "aDemander": "« Ajoute des traces de pas dans la neige : une texture de hauteur autour du joueur, qui se rebouche en 30 secondes. »",
+      "liens": [
+        {
+          "vers": "Displacement / tessellation",
+          "pourquoi": "ce qui creuse vraiment la surface à partir de la texture"
+        },
+        {
+          "vers": "Snow / dust accumulation",
+          "pourquoi": "la couche qu'on vient ensuite tasser"
+        }
+      ]
+    },
+    {
+      "terme": "Heightfield terrain / heightfield collision",
+      "definition": "Décrire un terrain par une grille régulière de hauteurs plutôt que par un maillage quelconque. Trouver le sol sous un point revient à lire les quatre échantillons autour et à interpoler, ce qui rend la collision rapide et peu gourmande en mémoire. La limite est dans le principe même : une seule hauteur par position, donc ni grotte ni surplomb. On les ajoute avec des maillages classiques posés par-dessus.",
+      "vuDans": "Le PxHeightField de PhysX, que sa documentation présente comme moins souple qu'un maillage de triangles mais plus rapide et plus léger.",
+      "aDemander": "« Utilise une collision heightfield pour le terrain, et des maillages séparés pour les grottes et les surplombs. »",
+      "liens": [
+        {
+          "vers": "Erosion / hydrology",
+          "pourquoi": "ces simulations travaillent sur la même grille de hauteurs"
+        },
+        {
+          "vers": "Terrain blending (objects into ground)",
+          "pourquoi": "pour fondre dans le sol les maillages ajoutés par-dessus"
+        }
+      ]
+    },
+    {
+      "terme": "Foliage interaction / grass bending",
+      "definition": "Faire se coucher l'herbe et les buissons au passage d'un personnage. Les personnages inscrivent leur position et leur mouvement dans une texture, ou dans une courte liste, autour du joueur. Le vertex shader de la végétation lit cette donnée et incline chaque brin à l'écart. On laisse ensuite l'effet s'éteindre avec un petit rebond amorti, sinon l'herbe se redresse d'un coup et l'œil le voit.",
+      "vuDans": "Ghost of Tsushima, où l'herbe est poussée par le joueur et son cheval puis revient avec une oscillation amortie.",
+      "aDemander": "« Fais plier l'herbe à 1 mètre autour du joueur, avec un retour amorti d'une demi-seconde. »",
+      "liens": [
+        {
+          "vers": "Grass blades",
+          "pourquoi": "les brins qu'on incline"
+        },
+        {
+          "vers": "Wind animation (trunk, branch, leaf)",
+          "pourquoi": "l'autre mouvement, qui s'additionne à celui-ci"
+        }
+      ]
     }
   ]
 }
